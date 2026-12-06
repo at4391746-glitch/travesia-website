@@ -1,0 +1,4202 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travesia - Your Journey, Our Priority</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Just+Another+Hand&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://infinitytripplanners.com/assets/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://infinitytripplanners.com/assets/css/flaticon_tik.css">
+<link rel="stylesheet" href="https://infinitytripplanners.com/assets/css/swiper-bundle.css">
+<link rel="stylesheet" href="https://infinitytripplanners.com/assets/css/style.css">
+<link rel="stylesheet" href="style.css">
+  <style id="travesia-zero-flicker-header">
+    /* ===== ZERO-FLICKER TRAVESIA HEADER (SYNCHRONIZED ACROSS ALL PAGES) ===== */
+    @view-transition { navigation: auto; }
+    .tn-header {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      z-index: 9999 !important;
+      background: #fff !important;
+    }
+    .sticky-wrapper,
+    .sticky-active {
+      position: static !important;
+      top: auto !important;
+      transform: none !important;
+    }
+    body {
+      padding-top: 157px !important;
+      margin: 0 !important;
+    }
+    .tn-header .container--custom {
+      width: 100% !important;
+      max-width: 1490px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      padding-left: 20px !important;
+      padding-right: 20px !important;
+      box-sizing: border-box !important;
+    }
+    .tn-header__top {
+      background: linear-gradient(90deg, #07162e 0%, #0b1b36 45%, #122a52 100%) !important;
+      border-bottom: 2px solid #ff1a1a !important;
+      padding: 0 !important;
+      position: relative;
+      overflow: hidden;
+    }
+    .tn-header__top::before {
+      display: none !important;
+      content: none !important;
+    }
+    .tn-header__top::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+    }
+    .tn-header__top .d-flex {
+      display: flex !important;
+      align-items: center !important;
+    }
+    .tn-header__top .justify-content-between { justify-content: space-between !important; }
+    .tn-header__top .w-100 { width: 100% !important; }
+    .tn-header__top .gap-3 { gap: 1rem !important; }
+    .tn-header__top .gap-2 { gap: .5rem !important; }
+    .tn-header__top .ms-2 { margin-left: .5rem !important; }
+    .tn-header .sticky-active .row {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      flex-wrap: nowrap !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      margin-left: -12px !important;
+      margin-right: -12px !important;
+    }
+    .tn-header .sticky-active .col { flex: 1 0 0% !important; padding-left: 12px !important; padding-right: 12px !important; }
+    .tn-header .sticky-active .col-auto { flex: 0 0 auto !important; width: auto !important; padding-left: 12px !important; padding-right: 12px !important; }
+    .tn-header__logo img { display: block; max-height: 82px; width: auto; }
+    .my-magic-menu:not(.active) {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .main-menu > ul { list-style: none; margin: 0; padding: 0; }
+    .main-menu > ul > li { display: inline-block; list-style: none; }
+    .main-menu > ul > li > a { text-decoration: none; }
+    .tn-header__top .container--custom {
+      padding-top: 9px !important;
+      padding-bottom: 9px !important;
+    }
+    .tn-header__top .top-link {
+      color: #dbe6f5 !important;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      letter-spacing: .2px;
+      text-decoration: none !important;
+      transition: .25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tn-header__top .top-link:hover { color: #fff !important; }
+    .tn-header__top .top-link i { color: #ff1a1a !important; font-size: 13px; }
+    .tn-header__top .top-divider { color: rgba(255,255,255,.18) !important; margin: 0 2px; }
+    #top-email-pill, #top-phone-pill {
+      background: rgba(255,255,255,.08) !important;
+      border: 1px solid rgba(255,255,255,.18) !important;
+      padding: 6px 13px !important;
+      border-radius: 999px !important;
+      color: #fff !important;
+      font-weight: 600 !important;
+      cursor: pointer;
+      position: relative;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+    }
+    #top-email-pill:hover, #top-phone-pill:hover {
+      background: #fff !important;
+      color: #0b1b36 !important;
+      border-color: #fff !important;
+    }
+    #top-email-pill:hover i, #top-phone-pill:hover i { color: #ff1a1a !important; }
+    #top-email-pill i, #top-phone-pill i { color: #ff1a1a !important; }
+    #top-feedback-btn, #top-support-btn {
+      background: rgba(255,255,255,.08) !important;
+      border: 1px solid rgba(255,255,255,.18) !important;
+      padding: 6px 14px !important;
+      border-radius: 999px !important;
+      color: #fff !important;
+      font-size: 12.5px !important;
+      font-weight: 600 !important;
+    }
+    #top-feedback-btn:hover { background: #fff !important; color: #0b1b36 !important; border-color: #fff !important; }
+    #top-support-btn {
+      background: #ff1a1a !important;
+      border-color: #ff1a1a !important;
+      box-shadow: 0 6px 16px rgba(255,26,26,.35);
+    }
+    #top-support-btn:hover { background: #fff !important; color: #ff1a1a !important; border-color: #fff !important; transform: translateY(-1px); }
+    #top-feedback-btn i, #top-support-btn i { color: inherit !important; }
+    .tn-header__top .top-social {
+      width: 30px !important;
+      height: 30px !important;
+      background: rgba(255,255,255,.08) !important;
+      border: 1px solid rgba(255,255,255,.18) !important;
+      border-radius: 50% !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      color: #fff !important;
+      font-size: 13px !important;
+      transition: .25s;
+      text-decoration: none !important;
+    }
+    .tn-header__top .top-social:hover { background: #ff1a1a !important; border-color: #ff1a1a !important; transform: translateY(-2px); }
+
+    @media (min-width: 992px) {
+      .tn-header .d-lg-none { display: none !important; }
+      .tn-header .d-none.d-lg-block { display: block !important; }
+    }
+    @media (max-width: 991px) {
+      .tn-header__top { display: none !important; }
+      .tn-header .d-none.d-lg-block { display: none !important; }
+      body { padding-top: 90px !important; }
+      .tn-header__top .top-link { font-size: 12px !important; }
+      #top-feedback-btn, #top-support-btn { padding: 5px 10px !important; font-size: 11.5px !important; }
+    }
+
+    /* Active Red + Red Line Only (nav spacing handled by style.css) */
+    .main-menu ul li a .tn-nav-inner { position: relative !important; display: inline-flex !important; align-items: center !important; }
+    .main-menu ul li a .tn-nav-inner::after {
+      content: "" !important; position: absolute !important; left: 0 !important; right: 0 !important;
+      bottom: -5px !important; height: 2px !important; border-radius: 2px !important;
+      background: #ff1a1a !important; transform: scaleX(0) !important;
+      transform-origin: center !important; transition: transform .2s ease !important;
+    }
+    .main-menu ul li a.tn-nav-active { color: #ff1a1a !important; font-weight: 700 !important; }
+    .main-menu ul li a.tn-nav-active .tn-nav-inner::after { transform: scaleX(1) !important; }
+
+    /* Hide markers on top-bar buttons & when cleared */
+    .tn-header__top a.tn-nav-active, .tn-header__top a.active,
+    .tn-header__top button.tn-nav-active, .tn-header__top button.active {
+      border-bottom: none !important; text-decoration: none !important;
+    }
+    .tn-header__top a::after, .tn-header__top a::before,
+    .tn-header__top button::after, .tn-header__top button::before {
+      display: none !important; opacity: 0 !important; transform: scaleX(0) !important;
+    }
+    .tn-header.tn-markers-cleared .main-menu a,
+    .tn-header.tn-markers-cleared .main-menu a.active,
+    .tn-header.tn-markers-cleared .main-menu a.tn-nav-active {
+      border-bottom: none !important; text-decoration: none !important;
+    }
+    .tn-header.tn-markers-cleared .main-menu a:not(:hover) { color: inherit !important; font-weight: 600 !important; }
+    .tn-header.tn-markers-cleared .main-menu a::after,
+    .tn-header.tn-markers-cleared .main-menu a::before,
+    .tn-header.tn-markers-cleared .main-menu .tn-nav-inner::after {
+      display: none !important; opacity: 0 !important; transform: scaleX(0) !important;
+    }
+
+    /* Contact Popup */
+    .travesia-contact-pop {
+      position: fixed; z-index: 99999; width: 260px;
+      background: #fff; border-radius: 16px; padding: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.25); border: 1px solid rgba(10,37,64,.08);
+      display: none; animation: travesiaPop .25s ease;
+    }
+    @keyframes travesiaPop { from { opacity: 0; transform: translateY(-8px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .travesia-contact-pop .tcp-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .travesia-contact-pop .tcp-icon {
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+      background: #0b1b36; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px;
+    }
+    .travesia-contact-pop .tcp-icon.red { background: #ff1a1a; }
+    .travesia-contact-pop .tcp-title { font-size: 13px; font-weight: 700; color: #0b1b36; margin: 0; line-height: 1.2; }
+    .travesia-contact-pop .tcp-value { font-size: 12.5px; color: #64748b; margin: 0; word-break: break-all; }
+    .travesia-contact-pop .tcp-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 10px; border-radius: 10px; border: none; cursor: pointer;
+      font-size: 13px; font-weight: 700; margin-top: 8px; transition: .2s;
+    }
+    .travesia-contact-pop .tcp-btn.primary { background: #0b1b36; color: #fff; }
+    .travesia-contact-pop .tcp-btn.primary:hover { background: #122a52; }
+    .travesia-contact-pop .tcp-btn.red { background: #ff1a1a; color: #fff; }
+    .travesia-contact-pop .tcp-btn.red:hover { background: #e60000; }
+    .travesia-contact-pop .tcp-btn.ghost { background: #f1f5f9; color: #0b1b36; }
+    .travesia-contact-pop .tcp-btn.ghost:hover { background: #e2e8f0; }
+    .travesia-contact-pop .tcp-close {
+      position: absolute; top: 10px; right: 12px; border: none; background: none;
+      font-size: 16px; color: #94a3b8; cursor: pointer; line-height: 1;
+    }
+    .travesia-contact-pop .tcp-close:hover { color: #0b1b36; }
+  </style>
+</head>
+
+<body>
+<!-- ADD ONLY - Travesia 2.5s 3D Flight Preloader, Unbordered Back-to-Top Arrow & Outer-Text 0.1s Reveal -->
+<style id="tn-sitewide-ux-css">
+  #tn-site-preloader {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2147483000 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #000000 !important;
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: auto;
+  }
+
+  #tn-site-preloader.is-leaving {
+    opacity: 0 !important;
+    transform: scale(1.015) !important;
+    pointer-events: none !important;
+  }
+
+  #tn-site-preloader.is-done {
+    display: none !important;
+  }
+
+  .tn-pre-stage {
+    position: relative;
+    width: 248px;
+    height: 174px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1100px;
+  }
+
+  .tn-pre-shadow {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    width: 176px;
+    height: 18px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.08) 0%, transparent 72%);
+    filter: blur(7px);
+    pointer-events: none;
+  }
+
+  .tn-pre-medallion {
+    position: relative;
+    z-index: 2;
+    width: 222px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(125% 110% at 32% 22%, #ffffff 0%, #ffffff 78%, #f1f5fa 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow:
+      0 2px 0 #e2e8f0,
+      0 4px 0 #cbd5e1,
+      0 22px 46px rgba(0, 0, 0, 0.85),
+      0 0 28px rgba(255, 255, 255, 0.14),
+      inset 0 2px 3px rgba(255, 255, 255, 1),
+      inset 0 -2px 5px rgba(11, 27, 54, 0.06);
+    transform: translate3d(0, 0, 0);
+    animation: tnPreOvalLift 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes tnPreOvalLift {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0) rotateX(10deg) scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    }
+  }
+
+  .tn-pre-logo-box {
+    position: relative;
+    width: 196px;
+    aspect-ratio: 3 / 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tn-pre-logo {
+    position: relative;
+    z-index: 2;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .tn-pre-fallback {
+    position: relative;
+    z-index: 2;
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+  }
+
+  .tn-pre-pin-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: #ffffff;
+    pointer-events: none;
+    opacity: 0;
+    clip-path: polygon(76.8% 40.8%, 85.0% 40.8%, 85.0% 48.6%, 82.6% 52.0%, 80.7% 53.9%, 78.8% 52.0%, 76.8% 48.6%);
+    -webkit-clip-path: polygon(76.8% 40.8%, 85.0% 40.8%, 85.0% 48.6%, 82.6% 52.0%, 80.7% 53.9%, 78.8% 52.0%, 76.8% 48.6%);
+  }
+
+  .tn-pre-pin-mover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 4;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0;
+    transform-origin: 80.7% 53.5%;
+    will-change: transform, opacity;
+    clip-path: polygon(77.4% 41.6%, 84.4% 41.6%, 84.5% 48.2%, 82.4% 52.0%, 80.7% 54.1%, 79.1% 52.0%, 77.3% 48.2%);
+    -webkit-clip-path: polygon(77.4% 41.6%, 84.4% 41.6%, 84.5% 48.2%, 82.4% 52.0%, 80.7% 54.1%, 79.1% 52.0%, 77.3% 48.2%);
+  }
+
+  .tn-pre-flight-svg {
+    position: absolute;
+    left: -11.1111%;
+    top: -13.3333%;
+    width: 122.2222%;
+    height: 126.6667%;
+    z-index: 5;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  @media (max-width: 480px) {
+    .tn-pre-stage { width: 216px; height: 152px; }
+    .tn-pre-medallion { width: 194px; height: 132px; }
+    .tn-pre-logo-box { width: 170px; }
+    .tn-pre-shadow { width: 150px; height: 14px; }
+  }
+
+  /* Outer-Text 0.1s Scroll Reveal (Reveals downward once, stays steady when scrolling back up) */
+  .tn-tx-ready [data-tn-tx="pending"] {
+    opacity: 0 !important;
+    transform: translate3d(0, 20px, 0) !important;
+    filter: blur(2px) !important;
+  }
+
+  .tn-tx-ready [data-tn-tx] {
+    transition:
+      opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .tn-tx-ready [data-tn-tx="shown"] {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) !important;
+    filter: blur(0) !important;
+  }
+
+  /* Bottom-Right Unbordered 3D Brand-Navy Back-to-Top Arrow */
+  #tn-back-to-top {
+    position: fixed !important;
+    right: 22px !important;
+    bottom: 22px !important;
+    z-index: 99990 !important;
+    width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    outline: none !important;
+    border-radius: 12px !important;
+    background: linear-gradient(155deg, #163669 0%, #0b1b36 58%, #061022 100%) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    box-shadow:
+      0 10px 24px rgba(7, 22, 46, 0.34),
+      0 3px 8px rgba(7, 22, 46, 0.22),
+      inset 0 1px 1px rgba(255, 255, 255, 0.18) !important;
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.88);
+    pointer-events: none;
+    transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                background 0.2s ease,
+                box-shadow 0.2s ease !important;
+  }
+
+  #tn-back-to-top.is-visible {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) scale(1) !important;
+    pointer-events: auto !important;
+  }
+
+  #tn-back-to-top:hover {
+    background: linear-gradient(155deg, #ff3838 0%, #ff1a1a 56%, #c80b0b 100%) !important;
+    transform: translate3d(0, -3px, 0) scale(1.04) !important;
+    box-shadow:
+      0 14px 28px rgba(255, 26, 26, 0.34),
+      0 5px 12px rgba(7, 22, 46, 0.22),
+      inset 0 1px 1px rgba(255, 255, 255, 0.24) !important;
+  }
+
+  #tn-back-to-top:active {
+    transform: translate3d(0, 1px, 0) scale(0.97) !important;
+    box-shadow:
+      0 6px 14px rgba(7, 22, 46, 0.28),
+      inset 0 1px 1px rgba(255, 255, 255, 0.16) !important;
+  }
+
+  #tn-back-to-top:focus-visible {
+    outline: 2px solid #ff1a1a !important;
+    outline-offset: 3px !important;
+  }
+
+  .tn-btt-glyph {
+    width: 20px;
+    height: 20px;
+    display: block;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tn-btt-horizon {
+    transition: stroke 0.2s ease;
+  }
+
+  #tn-back-to-top:hover .tn-btt-glyph {
+    transform: translateY(-2px);
+  }
+
+  #tn-back-to-top:hover .tn-btt-horizon {
+    stroke: #ffffff;
+  }
+
+  @media (max-width: 640px) {
+    #tn-back-to-top {
+      right: 16px !important;
+      bottom: 16px !important;
+      width: 39px !important;
+      height: 39px !important;
+      border-radius: 11px !important;
+    }
+
+    .tn-btt-glyph {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tn-pre-medallion {
+      animation: none !important;
+    }
+
+    .tn-tx-ready [data-tn-tx] {
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+  }
+
+  .tn-iq-btn,
+  .custom-form-container .submit-btn,
+  .hc-submit-btn,
+  .tk-submit-btn {
+    transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease !important;
+  }
+
+  .tn-iq-btn:hover:not(:disabled),
+  .tn-iq-btn:focus-visible:not(:disabled),
+  .custom-form-container .submit-btn:hover:not(:disabled),
+  .custom-form-container .submit-btn:focus-visible:not(:disabled),
+  .hc-submit-btn:hover:not(:disabled),
+  .hc-submit-btn:focus-visible:not(:disabled) {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 18px -6px rgba(11, 27, 54, 0.30) !important;
+  }
+
+  .custom-form-container .submit-btn:hover:not(:disabled),
+  .custom-form-container .submit-btn:focus-visible:not(:disabled),
+  .hc-submit-btn:hover:not(:disabled),
+  .hc-submit-btn:focus-visible:not(:disabled) {
+    background-color: #004494 !important;
+  }
+
+  .tk-submit-btn:hover:not(:disabled),
+  .tk-submit-btn:focus-visible:not(:disabled) {
+    background-color: #d90f0f !important;
+    transform: scale(1.018) !important;
+    box-shadow: 0 8px 18px -6px rgba(217, 15, 15, 0.38) !important;
+  }
+
+  .tn-iq-btn:active:not(:disabled),
+  .custom-form-container .submit-btn:active:not(:disabled),
+  .hc-submit-btn:active:not(:disabled),
+  .tk-submit-btn:active:not(:disabled) {
+    transform: translateY(1px) !important;
+    box-shadow: none !important;
+  }
+</style>
+<div id="tn-site-preloader" role="status" aria-live="polite" aria-label="Loading Travesia">
+  <div class="tn-pre-stage">
+    <div class="tn-pre-shadow" aria-hidden="true"></div>
+    <div class="tn-pre-medallion">
+      <div class="tn-pre-logo-box">
+        <img src="logo.png" alt="Travesia" class="tn-pre-logo" onerror="this.style.display='none';var c=document.getElementById('tn-pin-cover'),m=document.getElementById('tn-pin-mover'),f=this.parentNode&&this.parentNode.querySelector('.tn-pre-fallback');if(c)c.style.display='none';if(m)m.style.display='none';if(f)f.style.display='flex';">
+        <div id="tn-pin-cover" class="tn-pre-pin-cover" aria-hidden="true"></div>
+        <img src="logo.png" alt="" id="tn-pin-mover" class="tn-pre-pin-mover" aria-hidden="true">
+        <div class="tn-pre-fallback" aria-hidden="true">
+          <svg viewBox="0 0 360 240" width="100%" height="100%" fill="none">
+            <circle cx="164" cy="70" r="54" fill="url(#tnFbGlobe)"/>
+            <path d="M22 142 C44 102, 232 94, 286 52" stroke="#eab308" stroke-width="8" stroke-linecap="round"/>
+            <text x="190" y="160" text-anchor="middle" font-family="Playfair Display, serif" font-size="52" font-weight="800" fill="#0b1b36">Travesia</text>
+            <path d="M308.5 92 C301 92 296 97.5 296 104 C296 112 308.5 126 308.5 126 C308.5 126 321 112 321 104 C321 97.5 316 92 308.5 92 Z" fill="#eab308"/>
+            <circle cx="308.5" cy="103" r="4.5" fill="#ffffff"/>
+            <text x="180" y="196" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="14" font-weight="700" fill="#0b1b36">Your Journey, Our Priority</text>
+            <g transform="translate(286,52) rotate(-24)">
+              <path d="M-24 -2.2 L10 -3.4 L26 0 L10 3.4 L-24 2.2 Z" fill="#0a449b"/>
+              <path d="M-6 -2.5 L-17 -18 L-9 -18 L7 -2.5 Z" fill="#072c6b"/>
+              <path d="M-4 2.5 L-14 17 L-6 17 L8 2.5 Z" fill="#0a449b"/>
+              <path d="M-19 -2 L-27 -11 L-22 -11 L-13 -2 Z" fill="#072c6b"/>
+              <path d="M-20 1.4 L10 2.4 L24 0.3 L10 4.2 L-20 3 Z" fill="#eab308"/>
+            </g>
+            <defs>
+              <linearGradient id="tnFbGlobe" x1="120" y1="20" x2="210" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#073b8c"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <svg class="tn-pre-flight-svg" viewBox="-40 -32 440 304" aria-hidden="true">
+          <defs>
+            <radialGradient id="tnSmokeBlackGrad" cx="46%" cy="46%" r="54%">
+              <stop offset="0%" stop-color="#090b10" stop-opacity="0.96"/>
+              <stop offset="48%" stop-color="#1e222d" stop-opacity="0.72"/>
+              <stop offset="78%" stop-color="#4b5563" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#6b7280" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="tnJetBodyGrad" x1="-26" y1="-6" x2="28" y2="6" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#011238"/>
+              <stop offset="48%" stop-color="#021f54"/>
+              <stop offset="84%" stop-color="#083678"/>
+              <stop offset="100%" stop-color="#124f9e"/>
+            </linearGradient>
+            <linearGradient id="tnJetGoldGrad" x1="-22" y1="0" x2="26" y2="5" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#9a6510"/>
+              <stop offset="52%" stop-color="#d69e26"/>
+              <stop offset="100%" stop-color="#f5cc58"/>
+            </linearGradient>
+            <filter id="tnPlane3DShadow" x="-40%" y="-40%" width="180%" height="180%">
+              <feDropShadow dx="1.5" dy="3.5" stdDeviation="2.4" flood-color="#000000" flood-opacity="0.52"/>
+            </filter>
+            <filter id="tnSmokeBlur" x="-45%" y="-45%" width="190%" height="190%">
+              <feGaussianBlur stdDeviation="2.1"/>
+            </filter>
+          </defs>
+
+          <!-- Continuous flight path barely running on the white border edge (no drawn red line) -->
+          <path id="tn-flight-path"
+                d="M 286 52 C 330 33, 385 48, 385 120 A 205 139 0 0 1 180 259 A 205 139 0 0 1 -25 120 A 205 139 0 0 1 180 -19 A 205 139 0 0 1 385 120 A 205 139 0 0 1 180 259 C 56 259, -22 212, -20 142 C -17 104, 16 118, 72 114 C 142 108, 222 81, 286 52"
+                fill="none" stroke="none"/>
+
+          <!-- 3D graduated soft-black exhaust smoke plumes behind airplane tail -->
+          <g id="tn-smoke-trail" filter="url(#tnSmokeBlur)" opacity="0"></g>
+
+          <!-- Duplicate 3D Travesia Jetliner matched to exact original dark midnight-navy logo colors -->
+          <g id="tn-flight-plane" transform="translate(286, 52) rotate(-24) scale(1.38)" filter="url(#tnPlane3DShadow)" opacity="1">
+            <path d="M-4 -2.2 L-19 -20 L-10.5 -20 L7.5 -2.2 Z" fill="#011134"/>
+            <path d="M-4 -2.2 L-17.5 -18.5 L-11 -18.5 L6.5 -2.2 Z" fill="#021d52"/>
+            <path d="M-19.5 -2 L-28.5 -12.5 L-22.8 -12.5 L-12.5 -2 Z" fill="#011238"/>
+            <path d="M-20.5 2 L-27 8.5 L-22 8.5 L-15 2 Z" fill="#021a49"/>
+            <path d="M-25.5 -1.8 L11 -3.6 C19 -3.6 26.5 -1.8 29.5 0 C26.5 1.8 19 3.6 11 3.6 L-25.5 2 Z" fill="url(#tnJetBodyGrad)"/>
+            <path d="M-18 -2.3 L12 -3.3 C18 -3.1 24 -2.0 27.2 -0.6 L13 -2.2 Z" fill="#7dd3fc" opacity="0.72"/>
+            <path d="M-23 1.4 L10.5 2.4 C18 2.4 25.5 1.2 28.5 0.1 C25 2.4 17.5 4.2 10 4.2 L-23 2.8 Z" fill="url(#tnJetGoldGrad)"/>
+            <path d="M-2 2.2 L-14.5 19.2 L-5.5 19.2 L9.5 2.2 Z" fill="#01163f"/>
+            <path d="M-1.5 2.2 L-13.2 17.6 L-6.2 17.6 L8.5 2.2 Z" fill="#042663"/>
+            <ellipse cx="0.5" cy="9.2" rx="4.4" ry="2.2" fill="#01102e"/>
+            <ellipse cx="3.2" cy="9.2" rx="1.6" ry="1.8" fill="#d69e26"/>
+            <path d="M16.5 -2.1 C20.5 -1.9 23.8 -1.2 25.2 -0.4 L18.5 -0.4 Z" fill="#c3e9ff" opacity="0.9"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="tn-header">
+    <div class="tn-header__top">
+      <div class="container container--custom">
+        <div class="d-flex justify-content-between align-items-center w-100">
+          <div class="d-flex align-items-center gap-3">
+            <a href="javascript:void(0)" class="top-link" id="top-email-pill"><i class="fa-regular fa-envelope me-1"></i> Admin@Travesia.in</a>
+            <span class="top-divider">|</span>
+            <a href="javascript:void(0)" class="top-link" id="top-phone-pill"><i class="fa-solid fa-phone me-1"></i> +91 84229 94807</a>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <a href="feedback.html" class="top-link" id="top-feedback-btn"><i class="fa-regular fa-comment-dots me-1"></i> Feedback</a>
+            <span class="top-divider">|</span>
+            <a href="contact.html" class="top-link" id="top-support-btn"><i class="fa-solid fa-headset me-1"></i> Support</a>
+            <span class="top-divider">|</span>
+            <div class="d-flex gap-3 ms-2">
+              <a href="https://www.facebook.com/profile.php?id=61597376991926" target="_blank" rel="noopener" class="top-social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="https://www.instagram.com/travesia.in/?fbclid=IwY2xjawV-YONleHRuA2FlbQIxMQBwZG9mBGJyaWQRMDNtU3hiWEthMzJ0ekJ5NTVzcnRjBmFwcF9pZAEwAAEfbWYRjz1F1TVmSKMLDEAYLgBzLBI-LMYP_vavu_K5rkkAltT13MY4-mASblo_aem_FdrzVgPm5hcgG6wYA-lhhw" target="_blank" rel="noopener" class="top-social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="https://wa.me/918422994807?text=Hi%20Travesia!%20I%20want%20to%20plan%20a%20trip." target="_blank" rel="noopener" class="top-social" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sticky-wrapper">
+      <div class="sticky-active">
+        <div class="container container--custom">
+          <div class="row justify-content-between align-items-center">
+            <div class="col">
+              <div class="tn-header__logo">
+                <a href="index.html"><img src="logo.png" alt="Travesia" class="logo"></a>
+              </div>
+            </div>
+            <div class="col-auto d-none d-lg-block">
+              <nav class="main-menu">
+                <ul>
+                  <li><a href="index.html" class="tn-nav-active"><span class="tn-nav-inner">Home</span></a></li>
+                  <li><a href="tickets.html"><span class="tn-nav-inner">Tickets</span></a></li>
+                  <li><a href="packages.html" id="nav-packages"><span class="tn-nav-inner">Packages</span></a></li>
+                  <li><a href="hotel-car.html" id="nav-hotel-car"><span class="tn-nav-inner">Hotel &amp; Car</span></a></li>
+                  <li><a href="visa.html"><span class="tn-nav-inner">Visa</span></a></li>
+                  <li><a href="ok-to-board.html"><span class="tn-nav-inner">Ok to Board</span></a></li>
+                  <li><a href="about.html"><span class="tn-nav-inner">About us</span></a></li>
+                </ul>
+              </nav>
+            </div>
+            <div class="col-auto d-lg-none">
+              <div class="tn-header__action">
+                <button class="hamburger" id="hamburger" type="button" aria-label="Menu">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="my-magic-menu" id="dropdownMenu">
+    <div class="menu-logo">
+      <a href="index.html"><img src="logo.png" alt="Travesia"></a>
+    </div>
+    <a href="index.html" class="tn-nav-active">Home</a>
+    <a href="tickets.html">Tickets</a>
+    <a href="packages.html" id="mobile-nav-packages">Packages</a>
+    <a href="hotel-car.html" id="mobile-nav-hotel-car">Hotel &amp; Car</a>
+    <a href="visa.html">Visa</a>
+    <a href="ok-to-board.html">Ok to Board</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+    <a href="feedback.html">Feedback</a>
+    <div class="menu-contact">
+      <p><i class="fa-solid fa-phone"></i> +91 84229 94807</p>
+      <p><i class="fa-solid fa-envelope"></i> Admin@Travesia.in</p>
+    </div>
+  </nav>
+
+<!-- HERO SECTION -->
+<main class="tn-main">
+    <section class="tn-hero">
+    <div class="swiper heroSwiper">
+        <div class="swiper-wrapper">
+        <div class="swiper-slide">
+            <div class="tn-hero__bg" style="background-image: url('https://images.unsplash.com/photo-1564507592333-c60657eea523?q=80&w=2071&auto=format&fit=crop'); background-size: cover; background-position: center;"></div>
+            <div class="container">
+            <div class="tn-hero__content">
+                <div class="tn-hero__shape">
+                <span class="tn-hero__title--sub tn-hero__anim">Welcome to Travesia</span>
+                <h1 class="tn-hero__title--main tn-hero__anim text-white">
+                    Your <span>Jounrey</span> Our <span>Priority</span>
+                </h1>
+                <p class="tn-hero__desc tn-hero__anim" style="color: #213a66 !important;">
+ Bespoke Journeys, Seamless Flights, Swift Visas & Luxury Stays <br />Around The World — Made Effortless.
+                </p>
+                <a href="contact.html" class="tn-btn tn-btn__red tn-hero__anim">Contact us</a>              
+            </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    </section>
+</main>
+
+<!-- ========================================== -->
+<!-- 🚨 POPULAR TRAVEL PACKAGES SECTION 🚨 -->
+<!-- ========================================== -->
+<section class="tn-packages-section">
+    <div class="container">
+        <div class="packages-header text-center">
+            <span class="packages-subtitle">OUR FEATURED PACKAGES</span>
+            <h2 class="packages-title">Popular Travel Packages</h2>
+            <p class="packages-desc">Handpicked routes. Verified stays.</p>
+        </div>
+
+        <div class="packages-grid">
+            <!-- Card 1: Sri Lanka -->
+            <a href="#package-form-modal" class="package-card" data-destination="Sri Lanka" style="text-decoration: none; display: block; position: relative;">
+                <div class="card-bg" style="background-image: url('https://imgs.search.brave.com/qraAjtNUtQ_rk-Ukipj5PbL3wMwPS-LoGLtmrrxNp3A/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzE5LzM0LzIzLzI5/LzM2MF9GXzE5MzQy/MzI5ODFfd2gxMWgy/TmVsYU9xeU5YM3ZF/dU1zN3FHMm9GOE1h/WGYuanBn');"></div>
+                <div class="card-overlay"></div>
+                <div class="card-content">
+                    <h3 class="country-title">Sri Lanka</h3>
+                    <p class="city-subtitle">Colombo • Kandy • Ella</p>
+                </div>
+                <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+            </a>
+
+            <!-- Card 2: Singapore -->
+            <a href="#package-form-modal" class="package-card" data-destination="Singapore" style="text-decoration: none; display: block; position: relative;">
+                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1000&auto=format&fit=crop');"></div>
+                <div class="card-overlay"></div>
+                <div class="card-content">
+                    <h3 class="country-title">Singapore</h3>
+                    <p class="city-subtitle">Marina Bay • Sentosa</p>
+                </div>
+                <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+            </a>
+
+            <!-- Card 3: Indonesia -->
+            <a href="#package-form-modal" class="package-card" data-destination="Indonesia" style="text-decoration: none; display: block; position: relative;">
+                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1555400038-63f5ba517a47?q=80&w=1000&auto=format&fit=crop');"></div>
+                <div class="card-overlay"></div>
+                <div class="card-content">
+                    <h3 class="country-title">Indonesia</h3>
+                    <p class="city-subtitle">Bali • Jakarta</p>
+                </div>
+                <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+            </a>
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="contact.html" class="view-all-btn">
+                Explore All Packages <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+<!-- END PACKAGES SECTION -->
+
+<!-- ADD ONLY - Tickets & Hotel & Car 3D Editorial Showcase Sections (Brand Navy / Red / White) -->
+<style id="tn-tickets-hotelcar-cover-css">
+  #tickets-cover-section,
+  #hotel-car-cover-section {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 120px 0;
+    font-family: 'Inter Tight', 'Roboto', sans-serif;
+    overflow: clip;
+    scroll-margin-top: 157px;
+  }
+
+  #tickets-cover-section *,
+  #hotel-car-cover-section * {
+    box-sizing: border-box;
+  }
+
+  #tickets-cover-section {
+    background: #f7f9fc;
+    border-top: 1px solid rgba(11, 27, 54, 0.08);
+    color: #0b1b36;
+  }
+
+  #hotel-car-cover-section {
+    background: #0b1b36;
+    border-top: 2px solid #ff1a1a;
+    color: #ffffff;
+  }
+
+  .tn-cover-container {
+    width: 100%;
+    max-width: 1490px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .tn-cover-grid {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .tn-cover-grid.is-reversed {
+    grid-template-columns: 0.88fr 1.12fr;
+  }
+
+  .tn-cover-visual {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  }
+
+  #tickets-cover-section .tn-cover-visual {
+    background: #eef2f7;
+    border: 1px solid rgba(11, 27, 54, 0.09);
+    box-shadow: 0 28px 60px -32px rgba(11, 27, 54, 0.22);
+  }
+
+  #hotel-car-cover-section .tn-cover-visual {
+    background: #071226;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 30px 64px -26px rgba(0, 0, 0, 0.58);
+  }
+
+  .tn-cover-visual img {
+    position: relative;
+    z-index: 1;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    transform: scale(1.01);
+    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tn-cover-visual:hover img {
+    transform: scale(1.04);
+  }
+
+  .tn-cover-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    background: radial-gradient(
+      420px circle at var(--tn-cmx, 50%) var(--tn-cmy, 50%),
+      rgba(255, 255, 255, 0.16),
+      transparent 60%
+    );
+    transition: opacity 0.35s ease;
+  }
+
+  @media (hover: hover) {
+    .tn-cover-visual:hover::after {
+      opacity: 1;
+    }
+  }
+
+  .tn-cover-visual.is-fallback img {
+    display: none !important;
+  }
+
+  .tn-cover-fallback {
+    position: absolute;
+    inset: 0;
+    display: none;
+    pointer-events: none;
+  }
+
+  .tn-cover-visual.is-fallback .tn-cover-fallback {
+    display: block;
+  }
+
+  .tn-cover-fallback svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .tn-cover-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tn-cover-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #ff1a1a;
+    margin-bottom: 16px;
+  }
+
+  #hotel-car-cover-section .tn-cover-eyebrow {
+    color: #ffffff;
+  }
+
+  .tn-cover-eyebrow::before {
+    content: "";
+    display: block;
+    width: 34px;
+    height: 2px;
+    background: #ff1a1a;
+  }
+
+  .tn-cover-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.05rem, 3.35vw, 3rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    margin: 0 0 18px 0;
+    text-wrap: balance;
+  }
+
+  #tickets-cover-section .tn-cover-heading {
+    color: #0b1b36;
+  }
+
+  #hotel-car-cover-section .tn-cover-heading {
+    color: #ffffff;
+  }
+
+  .tn-cover-desc {
+    font-size: 15.5px;
+    line-height: 1.72;
+    margin: 0 0 26px 0;
+    max-width: 52ch;
+  }
+
+  #tickets-cover-section .tn-cover-desc {
+    color: #3e4e68;
+  }
+
+  #hotel-car-cover-section .tn-cover-desc {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .tn-cover-meta {
+    width: 100%;
+    padding: 15px 0 28px 0;
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+
+  #tickets-cover-section .tn-cover-meta {
+    border-top: 1px solid rgba(11, 27, 54, 0.10);
+    color: #4a5a75;
+  }
+
+  #hotel-car-cover-section .tn-cover-meta {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .tn-cover-meta strong {
+    font-weight: 700;
+  }
+
+  #tickets-cover-section .tn-cover-meta strong {
+    color: #0b1b36;
+  }
+
+  #hotel-car-cover-section .tn-cover-meta strong {
+    color: #ffffff;
+  }
+
+  /* Curvy CTA matching Support / Speak With an Advisor */
+  .tn-cover-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 28px;
+    border-radius: 999px;
+    font-family: 'Inter Tight', 'Roboto', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tn-cover-cta.is-navy {
+    background: #0b1b36;
+    color: #ffffff !important;
+    box-shadow: 0 10px 24px -12px rgba(11, 27, 54, 0.45);
+  }
+
+  .tn-cover-cta.is-navy:hover {
+    background: #ff1a1a;
+    color: #ffffff !important;
+    box-shadow: 0 12px 26px -10px rgba(255, 26, 26, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .tn-cover-cta.is-red {
+    background: #ff1a1a;
+    color: #ffffff !important;
+    box-shadow: 0 10px 24px -10px rgba(255, 26, 26, 0.42);
+  }
+
+  .tn-cover-cta.is-red:hover {
+    background: #ffffff;
+    color: #ff1a1a !important;
+    box-shadow: 0 12px 28px -10px rgba(255, 255, 255, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .tn-cover-cta:focus-visible {
+    outline: 2px solid #ff1a1a;
+    outline-offset: 3px;
+  }
+
+  /* Scroll Motion Stage */
+  .tn-cover-motion-ready [data-tn-cover-stage] {
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.76s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+  }
+
+  .tn-cover-motion-ready [data-tn-cover-stage][data-tn-vis="out-down"] {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 36px, -20px) rotateX(2deg) scale(0.968);
+    filter: blur(3px);
+    pointer-events: none;
+  }
+
+  .tn-cover-motion-ready [data-tn-cover-stage][data-tn-vis="out-up"] {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, -28px, -14px) rotateX(-1.5deg) scale(0.976);
+    filter: blur(2px);
+    pointer-events: none;
+  }
+
+  .tn-cover-motion-ready [data-tn-cover-stage][data-tn-vis="in"] {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(var(--tn-crx, 0deg)) rotateY(var(--tn-cry, 0deg)) scale(1);
+    filter: blur(0);
+    pointer-events: auto;
+  }
+
+  @media (max-width: 991px) {
+    #tickets-cover-section,
+    #hotel-car-cover-section {
+      padding: 76px 0;
+      scroll-margin-top: 90px;
+    }
+
+    .tn-cover-grid,
+    .tn-cover-grid.is-reversed {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    #hotel-car-cover-section .tn-cover-visual {
+      order: -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    #tickets-cover-section,
+    #hotel-car-cover-section {
+      padding: 58px 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tn-cover-visual img,
+    .tn-cover-cta,
+    .tn-cover-motion-ready [data-tn-cover-stage] {
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+  }
+</style>
+
+<div id="tn-tickets-hotelcar-cover-wrapper">
+  <!-- 1. TICKETS COVER SECTION -->
+  <section id="tickets-cover-section" aria-labelledby="tn-tickets-cover-heading">
+    <div class="tn-cover-container">
+      <div class="tn-cover-grid">
+        <div class="tn-cover-visual">
+<img src="tickets-index-logo.avif" alt="Realistic 3D studio render of a Travesia widebody jet beside a sculpted airport terminal curve and glass boarding pass" referrerpolicy="no-referrer">          <div class="tn-cover-fallback" aria-hidden="true">
+            <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+              <rect width="800" height="600" fill="#eef2f7"/>
+              <path d="M120 420 Q 400 180 680 340" stroke="#0b1b36" stroke-width="3" fill="none" stroke-dasharray="10 8"/>
+              <circle cx="120" cy="420" r="9" fill="#ff1a1a"/>
+              <circle cx="680" cy="340" r="9" fill="#0b1b36"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="tn-cover-copy">
+          <span class="tn-cover-eyebrow">Air Ticketing Desk</span>
+          <h2 class="tn-cover-heading" id="tn-tickets-cover-heading">Global Airfare Held With Live Routing Precision.</h2>
+          <p class="tn-cover-desc">Whether booking international 195-country corridors or domestic pan-India sectors, skip algorithmic price swings and hidden transit catches. Every itinerary is checked manually for connection timing, baggage allowance, and passport compliance before ticketing.</p>
+          <p class="tn-cover-meta"><strong>International &amp; Domestic</strong> &middot; Multi-City &amp; Group Fares &middot; Direct WhatsApp Fare Desk</p>
+          <a href="tickets.html" class="tn-cover-cta is-navy">Book Flight Tickets <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. HOTEL & CAR COVER SECTION -->
+  <section id="hotel-car-cover-section" aria-labelledby="tn-hotelcar-cover-heading">
+    <div class="tn-cover-container">
+      <div class="tn-cover-grid is-reversed">
+        <div class="tn-cover-copy">
+          <span class="tn-cover-eyebrow">Stays &amp; Chauffeur Mobility</span>
+          <h2 class="tn-cover-heading" id="tn-hotelcar-cover-heading">Vetted Stays. Effortless Ground Transfers.</h2>
+          <p class="tn-cover-desc">Pair inspected 3-to-5-star properties worldwide with reliable airport pickups, local hourly hires, and outstation fleet travel. Room preferences, meal plans, and vehicle dispatch stay aligned under one responsive booking coordinator.</p>
+          <p class="tn-cover-meta"><strong>Global 3&#9733;&ndash;5&#9733; Hotels</strong> &middot; Airport, Local &amp; Outstation Cabs &middot; Curated Ground Fleet</p>
+          <a href="hotel-car.html" class="tn-cover-cta is-red">Book Hotel &amp; Car <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="tn-cover-visual">
+<img src="hotel-index-logo.avif" alt="Realistic 3D architectural twilight render of a warm-timber luxury boutique hotel entrance and deep-navy executive chauffeur sedan" referrerpolicy="no-referrer">          <div class="tn-cover-fallback" aria-hidden="true">
+            <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+              <rect width="800" height="600" fill="#0b1b36"/>
+              <rect x="160" y="180" width="480" height="240" rx="16" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none"/>
+              <line x1="160" y1="320" x2="640" y2="320" stroke="#ff1a1a" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script id="tn-tickets-hotelcar-cover-js">
+(function () {
+  var wrapper = document.getElementById("tn-tickets-hotelcar-cover-wrapper");
+  if (!wrapper) return;
+
+  wrapper.querySelectorAll(".tn-cover-visual img").forEach(function (img) {
+    img.addEventListener("error", function () {
+      if (this.parentNode) this.parentNode.classList.add("is-fallback");
+    });
+    if (img.complete && img.naturalWidth === 0 && img.parentNode) {
+      img.parentNode.classList.add("is-fallback");
+    }
+  });
+
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) return;
+
+  var stages = [];
+  wrapper.querySelectorAll(".tn-cover-visual, .tn-cover-copy").forEach(function (el, idx) {
+    el.setAttribute("data-tn-cover-stage", "1");
+    el.dataset.tnDelay = (idx % 2 === 0 ? 0 : 80) + "ms";
+    el.style.transitionDelay = el.dataset.tnDelay;
+    stages.push(el);
+  });
+
+  var tickPending = false;
+  function updateCoverStages() {
+    tickPending = false;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    var headerH = window.innerWidth <= 991 ? 90 : 157;
+    var topCutoff = headerH * 0.42;
+    var bottomCutoff = vh * 0.94;
+
+    stages.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      var nextVis;
+      if (r.bottom <= topCutoff) {
+        nextVis = "out-up";
+      } else if (r.top >= bottomCutoff) {
+        nextVis = "out-down";
+      } else {
+        nextVis = "in";
+      }
+      if (el.getAttribute("data-tn-vis") !== nextVis) {
+        el.setAttribute("data-tn-vis", nextVis);
+        el.style.transitionDelay = nextVis === "in" ? (el.dataset.tnDelay || "0ms") : "0ms";
+      }
+    });
+  }
+
+  function requestCoverTick() {
+    if (tickPending) return;
+    tickPending = true;
+    requestAnimationFrame(updateCoverStages);
+  }
+
+  updateCoverStages();
+  wrapper.classList.add("tn-cover-motion-ready");
+  window.addEventListener("scroll", requestCoverTick, { passive: true });
+  window.addEventListener("resize", requestCoverTick, { passive: true });
+  window.addEventListener("load", requestCoverStages);
+
+  var canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (canHover) {
+    wrapper.querySelectorAll(".tn-cover-visual").forEach(function (card) {
+      card.addEventListener("mousemove", function (e) {
+        if (card.getAttribute("data-tn-vis") !== "in") return;
+        var r = card.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var x = (e.clientX - r.left) / r.width;
+        var y = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--tn-crx", ((0.5 - y) * 3.2).toFixed(2) + "deg");
+        card.style.setProperty("--tn-cry", ((x - 0.5) * 4.0).toFixed(2) + "deg");
+        card.style.setProperty("--tn-cmx", (x * 100).toFixed(1) + "%");
+        card.style.setProperty("--tn-cmy", (y * 100).toFixed(1) + "%");
+      });
+      card.addEventListener("mouseleave", function () {
+        card.style.setProperty("--tn-crx", "0deg");
+        card.style.setProperty("--tn-cry", "0deg");
+      });
+    });
+  }
+})();
+</script>
+
+<!-- ADD ONLY - Packages Stretch + About Us, FAQs & Testimonials (Brand Blue / Red / White) -->
+<style id="tn-index-editorial-sections">
+  /* Popular Travel Packages: Edge-to-Edge Stretch & Proportional Card / CTA Scale */
+  .tn-packages-section .packages-subtitle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    font-family: 'Inter Tight', 'Roboto', sans-serif !important;
+    font-size: 15.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.18em !important;
+    text-transform: uppercase !important;
+    color: #ff1a1a !important;
+    margin-bottom: 14px !important;
+  }
+
+  .tn-packages-section .packages-subtitle::before,
+  .tn-packages-section .packages-subtitle::after {
+    content: "" !important;
+    display: block !important;
+    width: 34px !important;
+    height: 2px !important;
+    background: #ff1a1a !important;
+    border: none !important;
+  }
+
+  .tn-packages-section .packages-title {
+    font-family: 'Playfair Display', serif !important;
+    font-size: clamp(2.15rem, 3.5vw, 3.05rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.015em !important;
+    color: #0b1b36 !important;
+    margin: 0 0 12px 0 !important;
+  }
+
+  .tn-packages-section .packages-desc {
+    font-family: 'Inter Tight', 'Roboto', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    line-height: 1.6 !important;
+    color: #3e4e68 !important;
+    margin: 0 auto !important;
+  }
+
+  .tn-packages-section .container {
+    width: 100% !important;
+    max-width: 1490px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    box-sizing: border-box !important;
+  }
+
+  .tn-packages-section .packages-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 28px !important;
+  }
+
+  .tn-packages-section .package-card {
+    height: 310px !important;
+    border-radius: 18px !important;
+  }
+
+  .tn-packages-section .package-card .card-content {
+    padding: 28px 30px !important;
+  }
+
+  .tn-packages-section .package-card .country-title {
+    font-size: 32px !important;
+    line-height: 1.15 !important;
+  }
+
+  .tn-packages-section .package-card .city-subtitle {
+    font-size: 14.5px !important;
+  }
+
+  .tn-packages-section .view-all-btn {
+    padding: 16px 40px !important;
+    font-size: 16px !important;
+    letter-spacing: 0.01em !important;
+    gap: 10px !important;
+  }
+
+  /* Shared Editorial Section Tokens */
+  #about-us-section,
+  #faq-section,
+  #testimonials-section {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: 'Inter Tight', 'Roboto', sans-serif;
+    scroll-margin-top: 157px;
+  }
+
+  #about-us-section *,
+  #faq-section *,
+  #testimonials-section * {
+    box-sizing: border-box;
+  }
+
+  .tn-ed-container {
+    width: 100%;
+    max-width: 1490px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .tn-ed-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #ff1a1a;
+    margin-bottom: 16px;
+  }
+
+  .tn-ed-eyebrow::before {
+    content: "";
+    display: block;
+    width: 34px;
+    height: 2px;
+    background: #ff1a1a;
+  }
+
+  .tn-ed-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.95rem, 3.1vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.16;
+    color: #0b1b36;
+    margin: 0 0 18px 0;
+    text-wrap: balance;
+  }
+
+  .tn-ed-lead {
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: #3e4e68;
+    margin: 0 0 16px 0;
+  }
+
+  .tn-img-frame {
+    position: relative;
+    overflow: hidden;
+    background: #0b1b36;
+    border: 1px solid rgba(11, 27, 54, 0.08);
+  }
+
+  .tn-img-frame img {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    transform: translate3d(0, var(--tn-parallax, 0px), 0) scale(1.07);
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+  }
+
+  .tn-img-frame.is-fallback img {
+    display: none;
+  }
+
+  .tn-img-fallback {
+    position: absolute;
+    inset: 0;
+    display: none;
+    pointer-events: none;
+  }
+
+  .tn-img-frame.is-fallback .tn-img-fallback {
+    display: block;
+  }
+
+  .tn-img-fallback svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* ===== 1. ABOUT US SECTION ===== */
+  #about-us-section {
+    background: #ffffff;
+    padding: 120px 0;
+    overflow: clip;
+  }
+
+  #about-us-section > .tn-ed-container {
+    position: relative;
+  }
+
+  .tn-about-masthead {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 56px;
+    align-items: end;
+    padding-bottom: 42px;
+    border-bottom: 1px solid rgba(11, 27, 54, 0.08);
+    margin-bottom: 38px;
+  }
+
+  .tn-about-masthead-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.25rem, 3.7vw, 3.35rem);
+    font-weight: 700;
+    line-height: 1.09;
+    letter-spacing: -0.015em;
+    color: #0b1b36;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .tn-about-masthead-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .tn-about-masthead-copy p {
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: #3e4e68;
+    margin: 0;
+  }
+
+  .tn-about-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .tn-about-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #0b1b36;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 14.5px;
+    font-weight: 600;
+    padding: 13px 26px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tn-about-cta:hover {
+    background: #ff1a1a;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+  }
+
+  .tn-about-cta:focus-visible {
+    outline: 2px solid #ff1a1a;
+    outline-offset: 3px;
+  }
+
+  .tn-about-secondary-note {
+    font-size: 13.5px;
+    color: #52627a;
+    line-height: 1.4;
+  }
+
+  .tn-about-secondary-note strong {
+    color: #0b1b36;
+    font-weight: 600;
+  }
+
+  .tn-about-bento {
+    display: grid;
+    grid-template-columns: 1.24fr 0.88fr 0.88fr;
+    gap: 22px;
+    align-items: stretch;
+  }
+
+  .tn-about-feature-photo {
+    border-radius: 16px;
+    min-height: 460px;
+    height: 100%;
+  }
+
+  .tn-about-feature-photo:hover img {
+    transform: translate3d(0, var(--tn-parallax, 0px), 0) scale(1.095);
+  }
+
+  .tn-about-feature-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(11, 27, 54, 0.94) 0%, rgba(11, 27, 54, 0.42) 44%, rgba(11, 27, 54, 0.04) 100%);
+    pointer-events: none;
+  }
+
+  .tn-about-feature-caption {
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    bottom: 26px;
+    z-index: 2;
+    color: #ffffff;
+    pointer-events: none;
+  }
+
+  .tn-about-feature-kicker {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #ff1a1a;
+    margin-bottom: 6px;
+  }
+
+  .tn-about-feature-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #ffffff;
+    margin: 0 0 6px 0;
+  }
+
+  .tn-about-feature-sub {
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+  }
+
+  .tn-about-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .tn-about-monolith {
+    background: #0b1b36;
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 28px 28px 24px 28px;
+    border-top: 3px solid #ff1a1a;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 16px;
+    flex: 1 1 auto;
+  }
+
+  .tn-about-monolith-kicker {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 10px;
+  }
+
+  .tn-about-monolith-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.1rem, 4vw, 3.9rem);
+    font-weight: 700;
+    line-height: 0.95;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 10px;
+  }
+
+  .tn-about-monolith-num span {
+    color: #ff1a1a;
+  }
+
+  .tn-about-monolith-label {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .tn-about-monolith-desc {
+    font-size: 13.5px;
+    line-height: 1.56;
+    color: rgba(255, 255, 255, 0.80);
+    margin: 0;
+  }
+
+  .tn-about-monolith-meta {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .tn-about-monolith-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+
+  .tn-about-monolith-key {
+    color: rgba(255, 255, 255, 0.64);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .tn-about-monolith-val {
+    color: #ffffff;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .tn-about-ledger {
+    background: #f7f9fc;
+    border: 1px solid rgba(11, 27, 54, 0.10);
+    border-radius: 16px;
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .tn-about-ledger-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(11, 27, 54, 0.08);
+  }
+
+  .tn-about-ledger-row:first-child {
+    padding-top: 0;
+  }
+
+  .tn-about-ledger-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .tn-about-ledger-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #0b1b36;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .tn-about-ledger-val span {
+    color: #ff1a1a;
+  }
+
+  .tn-about-ledger-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #4a5a75;
+    text-align: right;
+  }
+
+  .tn-about-wide-photo {
+    border-radius: 16px;
+    height: 236px;
+    flex-shrink: 0;
+    background: #f4f7fb;
+  }
+
+  .tn-about-wide-photo img {
+    object-position: center 22% !important;
+  }
+
+  .tn-about-wide-photo:hover img {
+    transform: translate3d(0, var(--tn-parallax, 0px), 0) scale(1.095);
+  }
+
+  .tn-about-standards {
+    background: #ffffff;
+    border: 1px solid rgba(11, 27, 54, 0.10);
+    border-radius: 16px;
+    padding: 24px 26px;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .tn-about-std-row {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(11, 27, 54, 0.08);
+    align-items: baseline;
+  }
+
+  .tn-about-std-row:first-child {
+    padding-top: 0;
+  }
+
+  .tn-about-std-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .tn-about-std-num {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #ff1a1a;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tn-about-std-row h3 {
+    font-family: 'Inter Tight', 'Roboto', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0b1b36;
+    margin: 0 0 2px 0;
+  }
+
+  .tn-about-std-row p {
+    font-size: 13px;
+    line-height: 1.48;
+    color: #4a5a75;
+    margin: 0;
+  }
+
+  /* ===== 2. FAQS SECTION ===== */
+  #faq-section {
+    background: #f7f9fc;
+    padding: 120px 0;
+    overflow: clip;
+  }
+
+  #faq-section > .tn-ed-container {
+    position: relative;
+  }
+
+  .tn-faq-grid {
+    display: grid;
+    grid-template-columns: 0.78fr 1.22fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .tn-faq-aside {
+    position: sticky;
+    top: 180px;
+  }
+
+  .tn-faq-photo {
+    border-radius: 14px;
+    aspect-ratio: 4 / 3;
+    margin: 22px 0 0 0;
+    background: #eef3fa;
+  }
+
+  .tn-faq-photo:hover img {
+    transform: translate3d(0, var(--tn-parallax, 0px), 0) scale(1.095);
+  }
+
+  .tn-faq-query-link {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(11, 27, 54, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+    color: #42526b;
+  }
+
+  .tn-faq-query-link strong {
+    color: #0b1b36;
+    font-weight: 700;
+  }
+
+  .tn-faq-query-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #0b1b36 !important;
+    font-weight: 700;
+    text-decoration: none !important;
+    border-bottom: 1.5px solid #ff1a1a;
+    padding-bottom: 2px;
+    transition: color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .tn-faq-query-cta:hover {
+    color: #ff1a1a !important;
+  }
+
+  .tn-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .tn-faq-item {
+    background: #ffffff;
+    border: 1px solid rgba(11, 27, 54, 0.08);
+    border-radius: 14px;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tn-faq-item:hover {
+    border-color: rgba(11, 27, 54, 0.22);
+    transform: translateY(-1px);
+  }
+
+  .tn-faq-item.is-open {
+    border-color: rgba(11, 27, 54, 0.26);
+    box-shadow: 0 16px 34px -20px rgba(11, 27, 54, 0.14);
+  }
+
+  .tn-faq-trigger {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 20px 22px;
+    display: grid;
+    grid-template-columns: 28px 1fr 28px;
+    gap: 12px;
+    align-items: center;
+    text-align: left;
+    cursor: pointer;
+    color: #0b1b36;
+  }
+
+  .tn-faq-trigger:focus-visible {
+    outline: 2px solid #ff1a1a;
+    outline-offset: -2px;
+    border-radius: 12px;
+  }
+
+  .tn-faq-idx {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #ff1a1a;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tn-faq-q {
+    font-family: 'Inter Tight', 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #0b1b36;
+  }
+
+  .tn-faq-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(11, 27, 54, 0.16);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: #0b1b36;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  }
+
+  .tn-faq-item.is-open .tn-faq-icon {
+    background: #0b1b36;
+    border-color: #0b1b36;
+    color: #ffffff;
+    transform: rotate(45deg);
+  }
+
+  .tn-faq-item.is-open .tn-faq-trigger:hover .tn-faq-icon {
+    background: #173260;
+    border-color: #173260;
+  }
+
+  .tn-faq-panel {
+    display: none;
+    padding: 0 22px 20px 62px;
+  }
+
+  .tn-faq-item.is-open .tn-faq-panel {
+    display: block;
+  }
+
+  @keyframes tnFaqReveal {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .tn-faq-panel p {
+    font-size: 14.5px;
+    line-height: 1.68;
+    color: #42526b;
+    margin: 0;
+  }
+
+  .tn-faq-item.is-open .tn-faq-panel p {
+    animation: tnFaqReveal 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* ===== SCROLL-DRIVEN EDITORIAL STAGE & 3D TILT ===== */
+  .tn-about-feature-photo,
+  .tn-about-wide-photo,
+  .tn-about-monolith,
+  .tn-faq-photo {
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  .tn-about-feature-photo::after,
+  .tn-about-wide-photo::after,
+  .tn-about-monolith::after,
+  .tn-faq-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    background: radial-gradient(
+      420px circle at var(--tn-mx, 50%) var(--tn-my, 50%),
+      rgba(255, 255, 255, 0.16),
+      transparent 60%
+    );
+    transition: opacity 0.35s ease;
+  }
+
+  @media (hover: hover) {
+    .tn-about-feature-photo:hover::after,
+    .tn-about-wide-photo:hover::after,
+    .tn-about-monolith:hover::after,
+    .tn-faq-photo:hover::after {
+      opacity: 1;
+    }
+  }
+
+  .tn-motion-ready [data-tn-stage] {
+    transition:
+      opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.22s ease,
+      box-shadow 0.35s ease;
+    will-change: transform, opacity;
+  }
+
+  .tn-motion-ready [data-tn-stage][data-tn-vis="out-down"] {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 40px, -24px) rotateX(2.4deg) scale(0.962);
+    filter: blur(4px);
+    pointer-events: none;
+  }
+
+  .tn-motion-ready [data-tn-stage][data-tn-vis="out-up"] {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, -30px, -16px) rotateX(-1.6deg) scale(0.972);
+    filter: blur(3px);
+    pointer-events: none;
+  }
+
+  .tn-motion-ready [data-tn-stage][data-tn-vis="in"] {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(var(--tn-rx, 0deg)) rotateY(var(--tn-ry, 0deg)) scale(1);
+    filter: blur(0);
+    pointer-events: auto;
+  }
+
+  .tn-motion-ready .tn-faq-item[data-tn-stage][data-tn-vis="in"]:hover {
+    border-color: rgba(11, 27, 54, 0.22);
+    transform: perspective(1200px) translate3d(0, -2px, 0) scale(1);
+    box-shadow: 0 12px 28px -18px rgba(11, 27, 54, 0.16);
+  }
+
+  .tn-motion-ready .tn-img-frame[data-tn-stage][data-tn-vis="out-down"] img,
+  .tn-motion-ready .tn-img-frame[data-tn-stage][data-tn-vis="out-up"] img {
+    transform: translate3d(0, var(--tn-parallax, 0px), 0) scale(1.13);
+  }
+
+  /* ===== 3. TESTIMONIALS SECTION ===== */
+  #testimonials-section {
+    background: #0b1b36;
+    border-top: 2px solid #ff1a1a;
+    padding: 144px 0;
+    color: #ffffff;
+  }
+
+  .tn-testi-head {
+    max-width: 680px;
+    margin: 0 auto 46px auto;
+    text-align: center;
+  }
+
+  .tn-testi-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-bottom: 16px;
+  }
+
+  .tn-testi-eyebrow::before,
+  .tn-testi-eyebrow::after {
+    content: "";
+    display: block;
+    width: 32px;
+    height: 2px;
+    background: #ff1a1a;
+  }
+
+  .tn-testi-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.95rem, 3.1vw, 2.7rem);
+    font-weight: 700;
+    line-height: 1.18;
+    color: #ffffff;
+    margin: 0 0 12px 0;
+    text-wrap: balance;
+  }
+
+  .tn-testi-head p {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.78);
+    margin: 0;
+  }
+
+  .tn-testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .tn-testi-card {
+    background: #ffffff;
+    color: #0b1b36;
+    border-radius: 14px;
+    padding: 30px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .tn-testi-route {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #ff1a1a;
+    margin-bottom: 14px;
+  }
+
+  .tn-testi-quote {
+    font-size: 15px;
+    line-height: 1.68;
+    color: #243551;
+    margin: 0 0 24px 0;
+  }
+
+  .tn-testi-author {
+    padding-top: 16px;
+    border-top: 1px solid rgba(11, 27, 54, 0.10);
+  }
+
+  .tn-testi-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #0b1b36;
+    margin: 0 0 3px 0;
+  }
+
+  .tn-testi-meta {
+    font-size: 13px;
+    color: #52627a;
+    margin: 0;
+  }
+
+  @media (max-width: 1120px) {
+    .tn-about-bento {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .tn-about-feature-photo {
+      grid-column: 1 / -1;
+      min-height: 360px;
+    }
+  }
+
+  @media (max-width: 991px) {
+    .tn-packages-section .packages-grid {
+      grid-template-columns: 1fr !important;
+      gap: 20px !important;
+    }
+
+    .tn-packages-section .package-card {
+      height: 260px !important;
+    }
+
+    #about-us-section,
+    #faq-section {
+      padding: 76px 0;
+      scroll-margin-top: 90px;
+    }
+
+    #testimonials-section {
+      padding: 104px 0;
+      scroll-margin-top: 90px;
+    }
+
+    .tn-about-masthead,
+    .tn-about-bento,
+    .tn-faq-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .tn-about-masthead {
+      padding-bottom: 30px;
+      margin-bottom: 28px;
+    }
+
+    .tn-about-feature-photo {
+      min-height: 300px;
+    }
+
+    .tn-faq-aside {
+      position: static;
+    }
+
+    .tn-testi-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    #about-us-section,
+    #faq-section {
+      padding: 58px 0;
+    }
+
+    .tn-about-feature-photo {
+      min-height: 260px;
+    }
+
+    .tn-about-feature-caption {
+      left: 20px;
+      right: 20px;
+      bottom: 18px;
+    }
+
+    .tn-faq-trigger {
+      padding: 18px 16px;
+      grid-template-columns: 24px 1fr 26px;
+    }
+
+    .tn-faq-panel {
+      padding: 0 16px 18px 16px;
+    }
+
+    .tn-testi-card {
+      padding: 24px 22px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tn-img-frame img,
+    .tn-about-cta,
+    .tn-faq-icon,
+    .tn-faq-item.is-open .tn-faq-panel p,
+    .tn-motion-ready [data-tn-stage] {
+      transition: none !important;
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+  }
+</style>
+
+<div id="tn-index-editorial-wrapper">
+  <!-- 1. ABOUT US SECTION -->
+  <section id="about-us-section" aria-labelledby="tn-about-heading">
+    <div class="tn-ed-container">
+      <div class="tn-about-masthead">
+        <div>
+          <span class="tn-ed-eyebrow">About Us</span>
+          <h2 class="tn-about-masthead-title" id="tn-about-heading">Ten Years Behind Every Smooth Departure.</h2>
+        </div>
+        <div class="tn-about-masthead-copy">
+          <p>Operating from Mira Road &amp; Greater Mumbai since 2015, Travesia handles what automated booking apps skip—live TIMATIC passport checks, consulate-ready visa files, urgent OK To Board remarks, and vetted ground partners across 12 global corridors.</p>
+          <div class="tn-about-actions">
+            <a href="contact.html" class="tn-about-cta">Speak With an Advisor <i class="fa-solid fa-arrow-right"></i></a>
+            <span class="tn-about-secondary-note"><strong>Mira Road East, Thane</strong> &middot; Mon &ndash; Sat, 11 AM &ndash; 7 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tn-about-bento">
+        <!-- Left Tall 2D Vector Feature -->
+        <div class="tn-img-frame tn-about-feature-photo">
+          <img id="tn-img-about-main" src="about-us-logo.jpg" alt="2D editorial globe route artwork illustrating global visa and ticketing coordination" referrerpolicy="no-referrer">
+          <div class="tn-img-fallback" aria-hidden="true">
+            <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice">
+              <rect width="600" height="460" fill="#0b1b36"/>
+              <g stroke="rgba(255,255,255,0.12)" stroke-width="1.5" fill="none">
+                <circle cx="300" cy="195" r="135"/>
+                <ellipse cx="300" cy="195" rx="68" ry="135"/>
+                <line x1="165" y1="195" x2="435" y2="195"/>
+                <line x1="185" y1="135" x2="415" y2="135"/>
+                <line x1="185" y1="255" x2="415" y2="255"/>
+              </g>
+              <path d="M170 230 Q 290 95 430 175" stroke="#ff1a1a" stroke-width="3" fill="none" stroke-dasharray="8 6"/>
+              <circle cx="170" cy="230" r="7" fill="#ff1a1a"/>
+              <circle cx="430" cy="175" r="7" fill="#ffffff" stroke="#ff1a1a" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="tn-about-feature-scrim"></div>
+          <div class="tn-about-feature-caption">
+            <span class="tn-about-feature-kicker">Travesia Advisory Desk</span>
+            <h3 class="tn-about-feature-title">Precision Itineraries &amp; Pre-Flight Documentation</h3>
+            <p class="tn-about-feature-sub">Checked manually against consulate and airline rules before ticketing.</p>
+          </div>
+        </div>
+
+        <!-- Middle Column: 10+ Experience Monolith + Key Metrics -->
+        <div class="tn-about-stack">
+          <div class="tn-about-monolith">
+            <div>
+              <div class="tn-about-monolith-kicker">Industry Experience</div>
+              <div class="tn-about-monolith-num">10<span>+</span></div>
+              <h3 class="tn-about-monolith-label">Years of Direct Travel Craft</h3>
+            </div>
+            <p class="tn-about-monolith-desc">Over a decade resolving complex multi-sector fares, family Schengen files, and last-minute boarding clearances.</p>
+            <div class="tn-about-monolith-meta">
+              <div class="tn-about-monolith-item">
+                <span class="tn-about-monolith-key">Established</span>
+                <span class="tn-about-monolith-val">2015 &middot; Mira Road East</span>
+              </div>
+              <div class="tn-about-monolith-item">
+                <span class="tn-about-monolith-key">Core Scope</span>
+                <span class="tn-about-monolith-val">Visas &middot; OTB &middot; Airfare</span>
+              </div>
+              <div class="tn-about-monolith-item">
+                <span class="tn-about-monolith-key">Desk Hours</span>
+                <span class="tn-about-monolith-val">Mon &ndash; Sat, 11 AM &ndash; 7 PM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tn-about-ledger">
+            <div class="tn-about-ledger-row">
+              <span class="tn-about-ledger-val">14,200<span>+</span></span>
+              <span class="tn-about-ledger-name">Visas, Tickets &amp; OTB Cleared</span>
+            </div>
+            <div class="tn-about-ledger-row">
+              <span class="tn-about-ledger-val">48 <span>hrs</span></span>
+              <span class="tn-about-ledger-name">Pre-Flight TIMATIC Check</span>
+            </div>
+            <div class="tn-about-ledger-row">
+              <span class="tn-about-ledger-val">12 <span>Routes</span></span>
+              <span class="tn-about-ledger-name">Vetted Global Corridors</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: 2D Airliner Art + 3 Service Standards -->
+        <div class="tn-about-stack">
+          <div class="tn-img-frame tn-about-wide-photo">
+            <img id="tn-img-about-wide" src="about-us-logo2.jpg" alt="Smiling Travesia travel advisor consulting with a family over a trip itinerary folder" referrerpolicy="no-referrer">
+            <div class="tn-img-fallback" aria-hidden="true">
+              <svg viewBox="0 0 495 240" preserveAspectRatio="xMidYMid slice">
+                <rect width="495" height="240" fill="#f4f7fb"/>
+                <circle cx="315" cy="96" r="56" fill="#ff1a1a"/>
+                <rect x="0" y="182" width="495" height="58" fill="#0b1b36"/>
+                <path d="M95 162 L215 112 L245 72 L272 72 L255 112 L345 118 L368 95 L385 95 L368 134 L125 170 Z" fill="#0b1b36"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="tn-about-standards">
+            <div class="tn-about-std-row">
+              <span class="tn-about-std-num">01</span>
+              <div><h3>Manual Visa Pre-Audit</h3><p>Bank balances, ITR continuity, and NOCs verified before VFS or consulate submission.</p></div>
+            </div>
+            <div class="tn-about-std-row">
+              <span class="tn-about-std-num">02</span>
+              <div><h3>Verifiable GDS Holds</h3><p>Live embassy-trackable reservations and transparent fare penalties upfront.</p></div>
+            </div>
+            <div class="tn-about-std-row">
+              <span class="tn-about-std-num">03</span>
+              <div><h3>Single Specialist Ownership</h3><p>One dedicated coordinator on call and WhatsApp from quote to return arrival.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. FAQS SECTION -->
+  <section id="faq-section" aria-labelledby="tn-faq-heading">
+    <div class="tn-ed-container">
+      <div class="tn-faq-grid">
+        <div class="tn-faq-aside">
+          <span class="tn-ed-eyebrow">Visa &amp; OK To Board FAQs</span>
+          <h2 class="tn-ed-heading" id="tn-faq-heading">Honest Answers Before You Fly.</h2>
+          <p class="tn-ed-lead">Most airport delays stem from overlooked airline rules rather than missing bookings. Here are direct answers on OK To Board clearances, visa timelines, and real check-in pitfalls.</p>
+          <div class="tn-img-frame tn-faq-photo">
+            <img id="tn-img-faq-side" src="faq-logo.jpg" alt="Traveller presenting dark navy passport and boarding pass at airport check-in counter" referrerpolicy="no-referrer">
+            <div class="tn-img-fallback" aria-hidden="true">
+              <svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice">
+                <rect width="600" height="450" fill="#eef3fa"/>
+                <rect x="75" y="110" width="135" height="225" rx="12" fill="#0b1b36"/>
+                <circle cx="142" cy="195" r="34" stroke="#ffffff" stroke-width="3" fill="none"/>
+                <rect x="240" y="90" width="105" height="250" rx="10" fill="#ffffff" stroke="#0b1b36" stroke-width="3"/>
+                <path d="M455 130 L525 162 L525 236 C525 276 490 305 455 318 C420 305 385 276 385 236 L385 162 Z" fill="#ffffff" stroke="#0b1b36" stroke-width="6"/>
+                <path d="M425 224 L448 248 L496 196" stroke="#ff1a1a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </div>
+          </div>
+          <div class="tn-faq-query-link">
+            <span><strong>Having a query?</strong> Get direct answers from our desk.</span>
+            <a href="contact.html" class="tn-faq-query-cta">Let&rsquo;s Talk <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="tn-faq-list" id="tn-faq-list">
+          <div class="tn-faq-item is-open">
+            <button type="button" class="tn-faq-trigger" id="tn-faq-btn-01" aria-expanded="true" aria-controls="tn-faq-panel-01">
+              <span class="tn-faq-idx">01</span>
+              <span class="tn-faq-q">What is OK To Board (OTB), and which travellers actually require it?</span>
+              <span class="tn-faq-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+            </button>
+            <div class="tn-faq-panel" id="tn-faq-panel-01" role="region" aria-labelledby="tn-faq-btn-01">
+              <p>OK To Board (OTB) is an official airline verification remark added to your PNR confirming your visa is authenticated against destination immigration records before check-in. It is mandatory for ECR passport holders and select paper or third-party e-visas flying to Gulf hubs on carriers like Air India Express, IndiGo, Flydubai, and Air Arabia.</p>
+            </div>
+          </div>
+
+          <div class="tn-faq-item">
+            <button type="button" class="tn-faq-trigger" id="tn-faq-btn-02" aria-expanded="false" aria-controls="tn-faq-panel-02">
+              <span class="tn-faq-idx">02</span>
+              <span class="tn-faq-q">Can an airline deny check-in even when I already hold a valid visa?</span>
+              <span class="tn-faq-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+            </button>
+            <div class="tn-faq-panel" id="tn-faq-panel-02" role="region" aria-labelledby="tn-faq-btn-02">
+              <p>Yes, because check-in counters enforce live TIMATIC rules rather than generic checklists. Boarding is commonly denied if a passport has under 6 months' validity, lacks two blank pages, has a name order mismatch with the MRZ line, or lacks a confirmed return/onward ticket on one-way trips to hubs like Dubai, Bangkok, or Singapore.</p>
+            </div>
+          </div>
+
+          <div class="tn-faq-item">
+            <button type="button" class="tn-faq-trigger" id="tn-faq-btn-03" aria-expanded="false" aria-controls="tn-faq-panel-03">
+              <span class="tn-faq-idx">03</span>
+              <span class="tn-faq-q">My departure is in under 24 hours and OK To Board is pending. Can it still be updated?</span>
+              <span class="tn-faq-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+            </button>
+            <div class="tn-faq-panel" id="tn-faq-panel-03" role="region" aria-labelledby="tn-faq-btn-03">
+              <p>In many cases yes, depending on the airline's counter cut-off window. Most Gulf carriers request OTB submissions 24 to 48 hours ahead and close verification queues 4 to 8 hours before departure. Share your ticket and visa on WhatsApp immediately so we can push priority PNR clearance or advise you in time to reschedule before a no-show.</p>
+            </div>
+          </div>
+
+          <div class="tn-faq-item">
+            <button type="button" class="tn-faq-trigger" id="tn-faq-btn-04" aria-expanded="false" aria-controls="tn-faq-panel-04">
+              <span class="tn-faq-idx">04</span>
+              <span class="tn-faq-q">How far ahead should I apply for Schengen, Singapore, or Japan visas—and what triggers refusals?</span>
+              <span class="tn-faq-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+            </button>
+            <div class="tn-faq-panel" id="tn-faq-panel-04" role="region" aria-labelledby="tn-faq-btn-04">
+              <p>Apply 5 to 6 weeks ahead for Schengen, 3 weeks for Japan, and 10 to 14 working days for Singapore through an authorized agency. Refusals mostly stem from unexplained cash deposits in bank statements, mismatched flight and hotel dates, or inconsistent employment NOC and ITR records, all of which we audit before filing.</p>
+            </div>
+          </div>
+
+          <div class="tn-faq-item">
+            <button type="button" class="tn-faq-trigger" id="tn-faq-btn-05" aria-expanded="false" aria-controls="tn-faq-panel-05">
+              <span class="tn-faq-idx">05</span>
+              <span class="tn-faq-q">Should I buy non-refundable airline tickets before my visa is stamped?</span>
+              <span class="tn-faq-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+            </button>
+            <div class="tn-faq-panel" id="tn-faq-panel-05" role="region" aria-labelledby="tn-faq-btn-05">
+              <p>No, unless an embassy category explicitly requires a paid ticket. For Schengen, UK, and Japan tourist files, consulates accept live verifiable GDS itinerary holds paired with flexible hotel confirmations. Avoid expired 24-hour dummy PDFs, as visa officers validate active PNRs mid-assessment.</p>
+            </div>
+          </div>
+
+          <div class="tn-faq-item">
+            <button type="button" class="tn-faq-trigger" id="tn-faq-btn-06" aria-expanded="false" aria-controls="tn-faq-panel-06">
+              <span class="tn-faq-idx">06</span>
+              <span class="tn-faq-q">How do you handle visa delays or airline schedule changes close to departure?</span>
+              <span class="tn-faq-icon" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+            </button>
+            <div class="tn-faq-panel" id="tn-faq-panel-06" role="region" aria-labelledby="tn-faq-btn-06">
+              <p>We walk you through exact fare penalties, date-change rules, and transit-visa requirements before any ticket is issued. If visa processing runs late or an airline shifts your connection, our desk handles fare recalculations, hotel date changes, and protective re-issuance over phone and WhatsApp.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TESTIMONIALS SECTION -->
+  <section id="testimonials-section" aria-labelledby="tn-testi-heading">
+    <div class="tn-ed-container">
+      <div class="tn-testi-head">
+        <span class="tn-testi-eyebrow">Client Experiences</span>
+        <h2 id="tn-testi-heading">Notes From Recent Departures &amp; Visa Files</h2>
+        <p>Practical feedback from travellers who relied on our desk for tight OTB clearances, family visa audits, and live itinerary changes.</p>
+      </div>
+      <div class="tn-testi-grid">
+        <article class="tn-testi-card">
+          <div>
+            <div class="tn-testi-route">Mumbai &rarr; Dubai &middot; Urgent OK To Board</div>
+            <p class="tn-testi-quote">"I had booked a late-night FlyDubai flight through an online app that never flagged that my ECR passport needed OK To Board on that fare class. Travesia inspected the PNR at 4 PM, processed the airline remark directly, and sent the cleared confirmation before I left for Terminal 2."</p>
+          </div>
+          <div class="tn-testi-author">
+            <h3 class="tn-testi-name">Rohan Deshmukh</h3>
+            <p class="tn-testi-meta">Thane West &middot; Corporate Travel</p>
+          </div>
+        </article>
+
+        <article class="tn-testi-card">
+          <div>
+            <div class="tn-testi-route">Mumbai &rarr; Paris &amp; Lucerne &middot; Schengen Family File</div>
+            <p class="tn-testi-quote">"Instead of handing us a generic document list, they spotted a recent bonus credit in our joint bank account that would have looked out of place at VFS, added the employer salary break-up, and aligned refundable stays. All four family visas were approved in nine working days."</p>
+          </div>
+          <div class="tn-testi-author">
+            <h3 class="tn-testi-name">Meera &amp; Siddharth Nair</h3>
+            <p class="tn-testi-meta">Bandra, Mumbai &middot; 10-Day Europe Holiday</p>
+          </div>
+        </article>
+
+        <article class="tn-testi-card">
+          <div>
+            <div class="tn-testi-route">Pune &rarr; Tokyo &amp; Kyoto &middot; Multi-City Itinerary</div>
+            <p class="tn-testi-quote">"Air India moved our Delhi connection by four hours three weeks before departure, which broke our evening train transfer to Kyoto. One message on WhatsApp and their team re-timed the domestic flight, adjusted the first night in Tokyo, and sent updated vouchers the same evening."</p>
+          </div>
+          <div class="tn-testi-author">
+            <h3 class="tn-testi-name">Pranav Kulkarni</h3>
+            <p class="tn-testi-meta">Pune &middot; Private Group Journey</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script id="tn-index-editorial-sections-script">
+(function () {
+  // === PUT YOUR 3 IMAGE FILENAMES HERE (e.g. "logo.jpeg" or "assets/images/your-photo.jpg") ===
+  var SECTION_IMAGES = {
+    aboutMain: "about-us-logo.jpg",     // 1. About Us left vertical artwork
+    aboutWide: "about-us-logo2.jpg",   // 2. About Us right smiling advisor photo
+    faqSide:   "faq-logo.jpg"// 3. FAQs left airport check-in passport photo
+  };
+
+  var imgMap = {
+    "tn-img-about-main": SECTION_IMAGES.aboutMain,
+    "tn-img-about-wide": SECTION_IMAGES.aboutWide,
+    "tn-img-faq-side":   SECTION_IMAGES.faqSide
+  };
+
+  function trimGlobeBorder(img) {
+    if (!img || img.dataset.tnTrimmed) return;
+    img.dataset.tnTrimmed = "1";
+    try {
+      var w = img.naturalWidth, h = img.naturalHeight;
+      if (!w || !h) return;
+      var c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      var ctx = c.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      var d = ctx.getImageData(0, 0, w, h).data;
+      function isNavy(x, y) {
+        var i = (y * w + x) * 4;
+        return d[i] < 60 && d[i + 1] < 75 && d[i + 2] < 110;
+      }
+      function isPale(x, y) {
+        var i = (y * w + x) * 4;
+        return d[i] > 180 && d[i + 1] > 185 && d[i + 2] > 195;
+      }
+      var xs = [Math.floor(w * 0.18), Math.floor(w * 0.34), Math.floor(w * 0.5), Math.floor(w * 0.66), Math.floor(w * 0.82)];
+      var ys = [Math.floor(h * 0.18), Math.floor(h * 0.34), Math.floor(h * 0.5), Math.floor(h * 0.66), Math.floor(h * 0.82)];
+      function paleRow(y) {
+        var n = 0;
+        for (var k = 0; k < xs.length; k++) if (isPale(xs[k], y)) n++;
+        return n >= 3;
+      }
+      function navyRow(y) {
+        var n = 0;
+        for (var k = 0; k < xs.length; k++) if (isNavy(xs[k], y)) n++;
+        return n >= 3;
+      }
+      function navyCol(x) {
+        var n = 0;
+        for (var k = 0; k < ys.length; k++) if (isNavy(x, ys[k])) n++;
+        return n >= 3;
+      }
+      if (!paleRow(2) && !isPale(2, ys[2]) && !isPale(w - 3, ys[2])) return;
+      var my = Math.floor(h / 2), mx = Math.floor(w / 2);
+      var top = 0, bottom = h - 1, left = 0, right = w - 1;
+      while (top < my && !navyRow(top)) top++;
+      while (bottom > my && !navyRow(bottom)) bottom--;
+      while (left < mx && !navyCol(left)) left++;
+      while (right > mx && !navyCol(right)) right--;
+      var cw = right - left + 1, ch = bottom - top + 1;
+      if (cw > w * 0.5 && ch > h * 0.5 && (top > 2 || left > 2 || h - 1 - bottom > 2 || w - 1 - right > 2)) {
+        var out = document.createElement("canvas");
+        out.width = cw; out.height = ch;
+        out.getContext("2d").drawImage(c, left, top, cw, ch, 0, 0, cw, ch);
+        img.src = out.toDataURL("image/jpeg", 0.95);
+      }
+    } catch (e) {
+      if (img.naturalWidth >= 1180 && img.naturalHeight >= 880) {
+        img.style.setProperty("top", "-12.6%", "important");
+        img.style.setProperty("bottom", "-12.6%", "important");
+        img.style.setProperty("height", "125.2%", "important");
+      }
+    }
+  }
+
+  Object.keys(imgMap).forEach(function (id) {
+    var img = document.getElementById(id);
+    if (!img) return;
+    img.addEventListener("error", function () {
+      if (this.parentNode) this.parentNode.classList.add("is-fallback");
+    });
+    if (id === "tn-img-about-main") {
+      img.addEventListener("load", function () { trimGlobeBorder(this); });
+    }
+    if (img.getAttribute("src") !== imgMap[id]) {
+      img.setAttribute("src", imgMap[id]);
+    }
+    if (id === "tn-img-about-main" && img.complete && img.naturalWidth > 0) {
+      trimGlobeBorder(img);
+    }
+    if (img.complete && img.naturalWidth === 0 && img.parentNode) {
+      img.parentNode.classList.add("is-fallback");
+    }
+  });
+
+  // Accessible FAQ Accordion
+  var faqList = document.getElementById("tn-faq-list");
+  if (faqList) {
+    faqList.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest(".tn-faq-trigger") : null;
+      if (!btn) return;
+      var item = btn.closest(".tn-faq-item");
+      var wasOpen = item.classList.contains("is-open");
+
+      faqList.querySelectorAll(".tn-faq-item").forEach(function (el) {
+        el.classList.remove("is-open");
+        var b = el.querySelector(".tn-faq-trigger");
+        if (b) b.setAttribute("aria-expanded", "false");
+      });
+
+      if (!wasOpen) {
+        item.classList.add("is-open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  }
+
+  // Route "About us" / "About Us" in Nav, Dropdown, or Footer directly to separate about.html page
+  function tagAboutLinks() {
+    document.querySelectorAll(".main-menu a, #dropdownMenu a, .my-magic-menu a, .travesia-footer a").forEach(function (link) {
+      var txt = (link.textContent || "").replace(/[\u2192\u2190]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+      var href = (link.getAttribute("href") || "").toLowerCase();
+      if (txt === "about us" || href === "#about-us" || href === "#about-us-section" || href.indexOf("about.html") !== -1) {
+        link.setAttribute("href", "about.html");
+      }
+    });
+  }
+  tagAboutLinks();
+  window.addEventListener("DOMContentLoaded", tagAboutLinks);
+
+  window.addEventListener("click", function (e) {
+    var link = e.target && e.target.closest ? e.target.closest("a") : null;
+    if (!link) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
+    var txt = (link.textContent || "").replace(/[\u2192\u2190]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+    var href = (link.getAttribute("href") || "").toLowerCase();
+    var isNavOrFooterAbout =
+      (txt === "about us" || href === "#about-us" || href === "#about-us-section" || href.indexOf("about.html") !== -1) &&
+      (link.closest(".main-menu") || link.closest("#dropdownMenu") || link.closest(".my-magic-menu") || link.closest(".travesia-footer"));
+
+    if (isNavOrFooterAbout) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      window.location.href = "about.html";
+    }
+  }, true);
+
+  // =========================================================================
+  // EFFORTLESS SCROLL CHOREOGRAPHY: BIDIRECTIONAL EMERGE / HIDE, PARALLAX,
+  // TABULAR METRIC ROLL-UP & 3D MICRO-TILT (About Us + FAQs)
+  // =========================================================================
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var wrapper = document.getElementById("tn-index-editorial-wrapper");
+  if (wrapper && !reduceMotion) {
+    var stageSpecs = [
+      { sel: "#about-us-section .tn-about-masthead", delay: 0 },
+      { sel: "#about-us-section .tn-about-feature-photo", delay: 60 },
+      { sel: "#about-us-section .tn-about-monolith", delay: 110 },
+      { sel: "#about-us-section .tn-about-ledger", delay: 170 },
+      { sel: "#about-us-section .tn-about-wide-photo", delay: 130 },
+      { sel: "#about-us-section .tn-about-standards", delay: 190 },
+      { sel: "#faq-section .tn-faq-aside .tn-ed-eyebrow", delay: 0 },
+      { sel: "#faq-section .tn-faq-aside .tn-ed-heading", delay: 45 },
+      { sel: "#faq-section .tn-faq-aside .tn-ed-lead", delay: 85 },
+      { sel: "#faq-section .tn-faq-aside .tn-faq-photo", delay: 120 },
+      { sel: "#faq-section .tn-faq-aside .tn-faq-query-link", delay: 155 }
+    ];
+
+    var stageEls = [];
+    stageSpecs.forEach(function (spec) {
+      var el = document.querySelector(spec.sel);
+      if (!el) return;
+      el.setAttribute("data-tn-stage", "1");
+      el.dataset.tnDelay = spec.delay + "ms";
+      el.style.transitionDelay = el.dataset.tnDelay;
+      stageEls.push(el);
+    });
+
+    document.querySelectorAll("#faq-section .tn-faq-item").forEach(function (item, idx) {
+      item.setAttribute("data-tn-stage", "1");
+      item.dataset.tnDelay = (Math.min(idx, 5) * 45) + "ms";
+      item.style.transitionDelay = item.dataset.tnDelay;
+      stageEls.push(item);
+    });
+
+    // Tabular metric roll-up targets inside About Us
+    var metricSpecs = [];
+    var monolithNum = document.querySelector("#about-us-section .tn-about-monolith-num");
+    if (monolithNum) {
+      metricSpecs.push({
+        el: monolithNum,
+        container: monolithNum.closest(".tn-about-monolith"),
+        target: 10,
+        suffixHtml: "<span>+</span>",
+        ran: false
+      });
+    }
+    var ledgerTargets = [
+      { target: 14200, comma: true, suffixHtml: "<span>+</span>" },
+      { target: 48, comma: false, suffixHtml: " <span>hrs</span>" },
+      { target: 12, comma: false, suffixHtml: " <span>Routes</span>" }
+    ];
+    document.querySelectorAll("#about-us-section .tn-about-ledger-val").forEach(function (el, idx) {
+      var cfg = ledgerTargets[idx];
+      if (!cfg) return;
+      metricSpecs.push({
+        el: el,
+        container: el.closest(".tn-about-ledger"),
+        target: cfg.target,
+        comma: cfg.comma,
+        suffixHtml: cfg.suffixHtml,
+        ran: false
+      });
+    });
+
+    function animateMetric(spec) {
+      if (spec.rafId) cancelAnimationFrame(spec.rafId);
+      var start = null;
+      var duration = 680;
+      function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min(1, (ts - start) / duration);
+        var eased = 1 - Math.pow(1 - p, 3);
+        var val = Math.round(spec.target * eased);
+        var formatted = spec.comma ? val.toLocaleString("en-US") : String(val);
+        spec.el.innerHTML = formatted + spec.suffixHtml;
+        if (p < 1) {
+          spec.rafId = requestAnimationFrame(step);
+        } else {
+          spec.rafId = 0;
+        }
+      }
+      spec.rafId = requestAnimationFrame(step);
+    }
+
+    var parallaxFrames = Array.prototype.slice.call(
+      document.querySelectorAll("#about-us-section .tn-img-frame, #faq-section .tn-img-frame")
+    );
+
+    var tickPending = false;
+    function updateScrollChoreo() {
+      tickPending = false;
+      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      var headerH = window.innerWidth <= 991 ? 90 : 157;
+      var topCutoff = headerH * 0.42;
+      var bottomCutoff = vh * 0.94;
+
+      stageEls.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        var nextVis;
+        if (r.bottom <= topCutoff) {
+          nextVis = "out-up";
+        } else if (r.top >= bottomCutoff) {
+          nextVis = "out-down";
+        } else {
+          nextVis = "in";
+        }
+        if (el.getAttribute("data-tn-vis") !== nextVis) {
+          el.setAttribute("data-tn-vis", nextVis);
+          el.style.transitionDelay = nextVis === "in" ? (el.dataset.tnDelay || "0ms") : "0ms";
+        }
+      });
+
+      metricSpecs.forEach(function (spec) {
+        if (!spec.container) return;
+        var vis = spec.container.getAttribute("data-tn-vis");
+        if (vis === "in" && !spec.ran) {
+          spec.ran = true;
+          animateMetric(spec);
+        } else if (vis && vis !== "in" && spec.ran) {
+          spec.ran = false;
+        }
+      });
+
+      parallaxFrames.forEach(function (frame) {
+        var r = frame.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var center = r.top + r.height * 0.5;
+        var progress = Math.max(-1, Math.min(1, (center - vh * 0.52) / (vh * 0.65)));
+        frame.style.setProperty("--tn-parallax", (progress * -15).toFixed(2) + "px");
+      });
+    }
+
+    function requestChoreoTick() {
+      if (tickPending) return;
+      tickPending = true;
+      requestAnimationFrame(updateScrollChoreo);
+    }
+
+    updateScrollChoreo();
+    wrapper.classList.add("tn-motion-ready");
+    window.addEventListener("scroll", requestChoreoTick, { passive: true });
+    window.addEventListener("resize", requestChoreoTick, { passive: true });
+    window.addEventListener("load", requestChoreoTick);
+
+    // Subtle desktop 3D tilt + specular sheen on hover-capable pointers
+    var canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (canHover) {
+      document.querySelectorAll(
+        "#about-us-section .tn-about-feature-photo, #about-us-section .tn-about-wide-photo, #about-us-section .tn-about-monolith, #faq-section .tn-faq-photo"
+      ).forEach(function (card) {
+        card.addEventListener("mousemove", function (e) {
+          if (card.getAttribute("data-tn-vis") !== "in") return;
+          var r = card.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          var x = (e.clientX - r.left) / r.width;
+          var y = (e.clientY - r.top) / r.height;
+          var ry = ((x - 0.5) * 4.2).toFixed(2) + "deg";
+          var rx = ((0.5 - y) * 3.4).toFixed(2) + "deg";
+          card.style.setProperty("--tn-rx", rx);
+          card.style.setProperty("--tn-ry", ry);
+          card.style.setProperty("--tn-mx", (x * 100).toFixed(1) + "%");
+          card.style.setProperty("--tn-my", (y * 100).toFixed(1) + "%");
+        });
+        card.addEventListener("mouseleave", function () {
+          card.style.setProperty("--tn-rx", "0deg");
+          card.style.setProperty("--tn-ry", "0deg");
+        });
+      });
+    }
+  }
+})();
+</script>
+
+<!-- PACKAGES MODAL -->
+<div id="package-form-modal">
+    <div class="custom-form-container">
+    <i class="fa-solid fa-xmark close-btn" id="close-form"></i>
+    <form id="quote-form">
+        <div class="input-group">
+            <label>Enter Destination</label>
+            <input type="text" id="destination" placeholder="e.g. Singapore" required>
+        </div>
+        
+        <!-- 🚨 CITY INPUT WITH DATALIST + SOFT WARNING + HARD ERROR 🚨 -->
+        <div class="input-group" id="city-group">
+            <label>Enter City Name</label>
+            <input type="text" id="city" placeholder="e.g. Marina Bay" list="city-suggestions" required>
+            <datalist id="city-suggestions">
+                <!-- Options injected by JavaScript -->
+            </datalist>
+            <!-- SOFT WARNING - Less common city, DON'T BLOCK -->
+            <div id="city-soft-warning" style="display: none; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; font-size: 12px; margin-top: 5px; font-weight: 500; padding: 8px 10px; border-radius: 6px;">
+                <i class="fa-solid fa-circle-info"></i> This is a less common city, we'll confirm availability on WhatsApp.
+            </div>
+            <div id="city-error" style="display: none; color: #d9534f; font-size: 12px; margin-top: 5px; font-weight: 500;">
+                <i class="fa-solid fa-circle-exclamation"></i> <span id="city-error-text">We currently do not operate in this city.</span>
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="input-group">
+                <label>Rooms</label>
+                <input type="number" id="rooms" placeholder="e.g. 1" min="1" required>
+            </div>
+            <div class="input-group">
+                <label>Guests</label>
+                <input type="number" id="guests" placeholder="e.g. 2" min="1" required>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="input-group">
+                <label>Hotel Rating</label>
+                <select id="rating">
+                    <option value="3 Star">3 Star</option>
+                    <option value="4 Star">4 Star</option>
+                    <option value="5 Star">5 Star</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Departure Date</label>
+                <input type="date" id="date" required>
+            </div>
+        </div>
+        <div class="input-group">
+            <label>No of Nights</label>
+            <input type="number" id="nights" placeholder="e.g. 4" min="1" required>
+        </div>
+        <button type="submit" class="submit-btn">
+            <i class="fa-brands fa-whatsapp" style="font-size: 20px; margin-right: 8px;"></i> GET INSTANT QUOTES
+        </button>
+    </form>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="https://infinitytripplanners.com/assets/js/vendor/jquery-3.7.1.min.js"></script>
+<script src="https://infinitytripplanners.com/assets/js/bootstrap.min.js"></script>
+<script src="https://infinitytripplanners.com/assets/js/swiper-bundle.js"></script>
+<script src="script.js"></script>
+
+<!-- 🚨 UPDATED INLINE SCRIPT - CITY FREE + SMART, DESTINATION STRICT 12 🚨 -->
+
+<script src="script.js"></script>
+
+<!-- CSS for the New Error UI (Add this to your style.css or keep it here) -->
+<style>
+    #city-error {
+        color: #e74c3c !important;
+        font-size: 12px;
+        margin-top: 5px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        animation: fadeInError 0.3s ease;
+    }
+    .input-group.has-error input {
+        border-color: #e74c3c !important;
+        background-color: #fff9f9;
+    }
+    @keyframes fadeInError {
+        from { opacity: 0; transform: translateY(-5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        50% { transform: translateX(5px); }
+        75% { transform: translateX(-5px); }
+    }
+</style>
+<!-- ADD ONLY - SAME Blue Restore Box INSIDE Modal for 3 Sample Packages - Home Page - Same as 12 Packages Page -->
+<script>
+// === BULLETPROOF OVERRIDE FOR HOME - SAME AS packages.html - MUST BE LAST SCRIPT IN index.html ===
+(function(){
+  const modal = document.getElementById('package-form-modal');
+  const form = document.getElementById('quote-form');
+  const dest = document.getElementById('destination');
+  const city = document.getElementById('city');
+  const closeBtn = document.getElementById('close-form');
+  if(!modal || !form || !dest) return;
+
+  const KEYS = ["sri lanka","singapore","indonesia","japan","thailand","vietnam","uae","bhutan","himachal pradesh","kashmir","kerala","north east"];
+  function key(v){ v=(v||"").toLowerCase().trim(); if(!v) return null; return KEYS.find(k=>k===v) || KEYS.find(k=>v.includes(k)) || null; }
+  function all(){ try{ return JSON.parse(localStorage.getItem('travesia_drafts')||'{}')||{}; }catch(e){ return {}; } }
+  function get(k){ return k ? all()[k]||null : null; }
+  function save(){
+    const k=key(dest.value); if(!k) return;
+    const has=['city','rooms','guests','date','nights'].some(id=>{ const e=document.getElementById(id); return e&&(e.value||'').trim()!==''; });
+    if(!has) return;
+    const a=all();
+    a[k]={ destination:dest.value, city:city.value, rooms:document.getElementById('rooms').value, guests:document.getElementById('guests').value, rating:document.getElementById('rating').value, date:document.getElementById('date').value, nights:document.getElementById('nights').value };
+    try{ localStorage.setItem('travesia_drafts', JSON.stringify(a)); }catch(e){}
+  }
+  function hide(){ const el=document.getElementById('draft-restore-popup'); if(el) el.style.display='none'; }
+  function show(){
+    const k=key(dest.value); if(!k){ hide(); return; }
+    const d=get(k); if(!d){ hide(); return; }
+    const otherFilled=['city','rooms','guests','date','nights'].some(id=>{ const e=document.getElementById(id); return e&&(e.value||'').trim()!==''; });
+    if(otherFilled){ hide(); return; }
+    let el=document.getElementById('draft-restore-popup');
+    if(!el){
+      el=document.createElement('div');
+      el.id='draft-restore-popup';
+      el.style.cssText='display:none;margin:10px 0 12px 0;padding:10px 12px;border-radius:10px;background:#eef6ff;border:1px solid #bcd8ff;font-size:13px;color:#1a4a7a;cursor:pointer;align-items:center;justify-content:space-between;gap:8px;';
+      el.innerHTML='<span id="draft-restore-text"></span><span style="font-weight:700;color:#0b5ed7;white-space:nowrap;">Restore ↺</span>';
+      form.insertBefore(el, dest.parentNode.nextSibling);
+      el.addEventListener('click', ()=>{
+        const kk=key(dest.value); const dd=get(kk); if(!dd) return;
+        dest.value=dd.destination||''; city.value=dd.city||'';
+        ['rooms','guests','rating','date','nights'].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=dd[id]||''; });
+        hide();
+      });
+    }
+    document.getElementById('draft-restore-text').textContent='Continue where you left off for '+(d.destination||k)+'? Tap to restore your last details.';
+    el.style.display='flex';
+  }
+  document.querySelectorAll('.package-card[data-destination]').forEach(card=>{
+    card.addEventListener('click', ()=>{
+      if(modal.classList.contains('show-modal')) save();
+      form.reset();
+      hide();
+      setTimeout(()=>{ show(); }, 60);
+    }, true);
+  });
+  const cta=document.getElementById('cta-open-form');
+  if(cta) cta.addEventListener('click', ()=>{ if(modal.classList.contains('show-modal')) save(); form.reset(); hide(); }, true);
+  if(closeBtn) closeBtn.addEventListener('click', ()=>{ save(); setTimeout(()=>{ form.reset(); hide(); }, 20); }, true);
+  window.addEventListener('click', (e)=>{ if(e.target===modal){ save(); setTimeout(()=>{ form.reset(); hide(); }, 20); } }, true);
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && modal.classList.contains('show-modal')){ save(); setTimeout(()=>{ form.reset(); hide(); }, 20); } });
+  form.addEventListener('input', ()=>{ show(); });
+  dest.addEventListener('input', ()=>{ show(); });
+  form.addEventListener('submit', ()=>{
+    const k=key(dest.value); if(!k) return;
+    setTimeout(()=>{ try{ const a=all(); delete a[k]; localStorage.setItem('travesia_drafts', JSON.stringify(a)); }catch(e){} hide(); form.reset(); }, 100);
+  }, true);
+  new MutationObserver(()=>{
+    if(modal.classList.contains('show-modal')){
+      setTimeout(()=>{
+        const leaked = ['city','rooms','guests','date','nights'].some(id=>{ const e=document.getElementById(id); return e&&(e.value||'').trim()!==''; });
+        const popup=document.getElementById('draft-restore-popup');
+        const restored = popup && popup.dataset.restored==='1';
+        if(leaked && !restored){
+          const keepDest = dest.value;
+          form.reset();
+          dest.value = keepDest;
+          hide();
+          show();
+        }
+      }, 70);
+    }
+  }).observe(modal, { attributes:true, attributeFilter:['class'] });
+})();
+</script>
+
+<!-- ADD ONLY - Force Correct WhatsApp Number On GET INSTANT QUOTES - Paste At Very End -->
+<script>
+(function(){
+  var MY_WHATSAPP = '918422994807'; // <-- YOUR number, digits only
+
+  var KEYS = ["sri lanka","singapore","indonesia","japan","thailand","vietnam","uae","bhutan","himachal pradesh","kashmir","kerala","north east"];
+  function getKey(v){
+    v = (v||"").toLowerCase().trim(); if(!v) return null;
+    return KEYS.find(k=>k===v) || KEYS.find(k=>v.includes(k)) || null;
+  }
+
+  // Capture = runs BEFORE script.js wrong-number handler
+  document.addEventListener('submit', function(e){
+    var form = e.target;
+    if(!form || form.id !== 'quote-form') return;
+
+    var destEl = document.getElementById('destination');
+    var destKey = getKey(destEl ? destEl.value : '');
+    // If destination invalid, DON'T block - let your old validation show red error
+    if(!destKey) return;
+
+    // If destination valid, STOP the old wrong-number handler and use YOUR number
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+
+    var city = document.getElementById('city')?.value || '';
+    var rooms = document.getElementById('rooms')?.value || '';
+    var guests = document.getElementById('guests')?.value || '';
+    var rating = document.getElementById('rating')?.value || '';
+    var date = document.getElementById('date')?.value || '';
+    var nights = document.getElementById('nights')?.value || '';
+
+    var msg = '*New Package Inquiry - Travesia*%0A%0A'
+      + '*Destination:* ' + encodeURIComponent(destEl.value) + '%0A'
+      + '*City:* ' + encodeURIComponent(city) + '%0A'
+      + '*Rooms:* ' + encodeURIComponent(rooms) + '%0A'
+      + '*Guests:* ' + encodeURIComponent(guests) + '%0A'
+      + '*Hotel Rating:* ' + encodeURIComponent(rating) + '%0A'
+      + '*Departure Date:* ' + encodeURIComponent(date) + '%0A'
+      + '*Nights:* ' + encodeURIComponent(nights);
+
+    window.open('https://wa.me/' + MY_WHATSAPP + '?text=' + msg, '_blank');
+
+    var modal = document.getElementById('package-form-modal');
+    if(modal) modal.classList.remove('show-modal');
+    form.reset();
+  }, true);
+})();
+</script>
+<script id="travesia-header-runtime">
+(function () {
+  "use strict";
+  var CONFIG = {
+    email: "Admin@Travesia.in",
+    phone: "+91 84229 94807"
+  };
+
+  // Mobile Menu (bind only when external script.js is absent so it never double-toggles)
+  var hamburger = document.getElementById("hamburger");
+  var dropdown = document.getElementById("dropdownMenu");
+  var hasExternalScriptJs = !!document.querySelector("script[src*=\"script.js\"]");
+  if (hamburger && dropdown && !hasExternalScriptJs && !hamburger.dataset.tnBound) {
+    hamburger.dataset.tnBound = "1";
+    hamburger.addEventListener("click", function (e) {
+      e.stopPropagation();
+      dropdown.classList.toggle("active");
+      hamburger.classList.toggle("active");
+    });
+    document.addEventListener("click", function (e) {
+      if (!dropdown.contains(e.target) && !hamburger.contains(e.target)) {
+        dropdown.classList.remove("active");
+        hamburger.classList.remove("active");
+      }
+    });
+  }
+
+  // Contact Popup (Email & Phone)
+  var emailLink = document.getElementById("top-email-pill");
+  var phoneLink = document.getElementById("top-phone-pill");
+  if ((emailLink || phoneLink) && !document.querySelector(".travesia-contact-pop")) {
+    var pop = document.createElement("div");
+    pop.className = "travesia-contact-pop";
+    pop.innerHTML =
+      "<button type=\"button\" class=\"tcp-close\">&times;</button>" +
+      "<div class=\"tcp-head\">" +
+        "<div class=\"tcp-icon\" id=\"tcp-icon\"><i class=\"fa-solid fa-envelope\"></i></div>" +
+        "<div><p class=\"tcp-title\" id=\"tcp-title\">Email Us</p><p class=\"tcp-value\" id=\"tcp-value\"></p></div>" +
+      "</div>" +
+      "<div id=\"tcp-actions\"></div>";
+    document.body.appendChild(pop);
+
+    function hidePop() { pop.style.display = "none"; }
+    function showPop(anchor, type) {
+      var rect = anchor.getBoundingClientRect();
+      var titleEl = document.getElementById("tcp-title");
+      var valueEl = document.getElementById("tcp-value");
+      var iconEl = document.getElementById("tcp-icon");
+      var actionsEl = document.getElementById("tcp-actions");
+      if (type === "email") {
+        titleEl.textContent = "Email Us";
+        valueEl.textContent = CONFIG.email;
+        iconEl.className = "tcp-icon";
+        iconEl.innerHTML = "<i class=\"fa-solid fa-envelope\"></i>";
+        actionsEl.innerHTML =
+          "<button type=\"button\" class=\"tcp-btn primary\" id=\"tcp-main\"><i class=\"fa-solid fa-paper-plane\"></i> Send Email</button>" +
+          "<button type=\"button\" class=\"tcp-btn ghost\" id=\"tcp-copy\"><i class=\"fa-solid fa-copy\"></i> Copy Email</button>";
+        document.getElementById("tcp-main").onclick = function () {
+          var gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent("admin@travesia.in") +
+            "&su=" + encodeURIComponent("Trip Enquiry - Travesia") +
+            "&body=" + encodeURIComponent("Hi Travesia,\n\nI want to plan a trip.\n\nDestination: \nTravel Date: \nGuests: \n\nThank you!");
+          window.open(gmailUrl, "_blank", "noopener");
+          hidePop();
+        };
+        document.getElementById("tcp-copy").onclick = function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(CONFIG.email);
+          this.innerHTML = "<i class=\"fa-solid fa-check\"></i> Copied!";
+        };
+      } else {
+        titleEl.textContent = "Call Us";
+        valueEl.textContent = CONFIG.phone;
+        iconEl.className = "tcp-icon red";
+        iconEl.innerHTML = "<i class=\"fa-solid fa-phone\"></i>";
+        actionsEl.innerHTML =
+          "<button type=\"button\" class=\"tcp-btn red\" id=\"tcp-main\"><i class=\"fa-solid fa-phone\"></i> Call Now</button>" +
+          "<button type=\"button\" class=\"tcp-btn ghost\" id=\"tcp-copy\"><i class=\"fa-solid fa-copy\"></i> Copy Number</button>";
+        document.getElementById("tcp-main").onclick = function () {
+          window.location.href = "tel:+918422994807";
+          hidePop();
+        };
+        document.getElementById("tcp-copy").onclick = function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(CONFIG.phone);
+          this.innerHTML = "<i class=\"fa-solid fa-check\"></i> Copied!";
+        };
+      }
+      pop.style.display = "block";
+      pop.style.left = Math.max(10, Math.min(rect.left, window.innerWidth - 280)) + "px";
+      pop.style.top = (rect.bottom + 10) + "px";
+    }
+
+    if (emailLink) emailLink.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); showPop(emailLink, "email"); });
+    if (phoneLink) phoneLink.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); showPop(phoneLink, "phone"); });
+    pop.querySelector(".tcp-close").addEventListener("click", hidePop);
+    document.addEventListener("click", function (e) { if (!pop.contains(e.target)) hidePop(); });
+  }
+
+  // Nav Active Marker + Clear All Markers on Top-Bar Click
+  function getLinkKey(el) {
+    var href = (el.getAttribute("href") || "").toLowerCase();
+    var txt = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+    if (href.indexOf("hotel-car") !== -1 || txt === "hotel & car") return "hotel-car";
+    if (href.indexOf("package") !== -1 || txt === "packages") return "packages";
+    if (href.indexOf("about") !== -1 || txt === "about us") return "about";
+    if (href.indexOf("ticket") !== -1 || txt === "tickets") return "tickets";
+    if (href.indexOf("visa") !== -1 || txt === "visa") return "visa";
+    if (href.indexOf("board") !== -1 || txt === "ok to board") return "ok-to-board";
+    if (href.indexOf("contact") !== -1 || txt === "contact" || txt === "support") return "contact";
+    if (href.indexOf("feedback") !== -1 || txt === "feedback") return "feedback";
+    return "home";
+  }
+  function detectPageKey() {
+    var seg = ((window.location.pathname || "").toLowerCase().replace(/\/+$/, "").split("/").pop() || "");
+    if (seg.indexOf("hotel-car") !== -1) return "hotel-car";
+    if (seg.indexOf("package") !== -1) return "packages";
+    if (seg.indexOf("ticket") !== -1) return "tickets";
+    if (seg.indexOf("feedback") !== -1) return "feedback";
+    if (seg.indexOf("contact") !== -1) return "contact";
+    if (seg.indexOf("about") !== -1) return "about";
+    if (seg.indexOf("board") !== -1) return "ok-to-board";
+    return "home";
+  }
+  function clearAllMarkers() {
+    var header = document.querySelector(".tn-header");
+    if (header) header.classList.add("tn-markers-cleared");
+    document.querySelectorAll(".main-menu a, .main-menu li, #dropdownMenu a, .tn-header__top a, .tn-header__top button").forEach(function (el) {
+      el.classList.remove("active", "tn-nav-active", "current", "is-active");
+      el.removeAttribute("aria-current");
+    });
+  }
+  function applyActiveKey(key) {
+    if (!key || key === "feedback" || key === "contact") { clearAllMarkers(); return; }
+    clearAllMarkers();
+    var header = document.querySelector(".tn-header");
+    if (header) header.classList.remove("tn-markers-cleared");
+    document.querySelectorAll(".main-menu a, #dropdownMenu a").forEach(function (a) {
+      if (getLinkKey(a) === key) a.classList.add("tn-nav-active");
+    });
+  }
+  var PAGE_ROUTES = {
+    home: "index.html",
+    tickets: "tickets.html",
+    packages: "packages.html",
+    "hotel-car": "hotel-car.html",
+    "ok-to-board": "ok-to-board.html",
+    about: "about.html",
+    contact: "contact.html",
+    feedback: "feedback.html"
+  };
+  document.querySelectorAll(".main-menu a, #dropdownMenu a").forEach(function (a) {
+    var k = getLinkKey(a);
+    if (PAGE_ROUTES[k]) {
+      var curHref = (a.getAttribute("href") || "").trim();
+      if (!curHref || curHref === "#") a.setAttribute("href", PAGE_ROUTES[k]);
+    }
+    a.addEventListener("click", function () { applyActiveKey(getLinkKey(a)); });
+  });
+  document.querySelectorAll(".tn-header__top a, .tn-header__top button").forEach(function (el) {
+    el.addEventListener("click", clearAllMarkers, true);
+  });
+  if (!window.__tnHeaderNavBypassBound) {
+    window.__tnHeaderNavBypassBound = true;
+    window.addEventListener("click", function (e) {
+      var link = e.target && e.target.closest
+        ? e.target.closest(".main-menu a, #dropdownMenu a, .tn-header__logo a, .tn-header__top a, .travesia-footer a")
+        : null;
+      if (!link) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      if ((link.getAttribute("target") || "").toLowerCase() === "_blank") return;
+      var href = (link.getAttribute("href") || "").trim();
+      var key = getLinkKey(link);
+      var inHeader = !!link.closest(".tn-header, #dropdownMenu");
+      if ((!href || href === "#" || href.charAt(0) === "#") && inHeader && PAGE_ROUTES[key]) {
+        href = PAGE_ROUTES[key];
+      }
+      if (!href || href === "#" || href.charAt(0) === "#" || href.toLowerCase().indexOf("javascript:") === 0 || href.toLowerCase().indexOf("mailto:") === 0 || href.toLowerCase().indexOf("tel:") === 0) return;
+      if (!/\.html(?:[?#].*)?$/i.test(href)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      if (dropdown) dropdown.classList.remove("active");
+      if (hamburger) hamburger.classList.remove("active");
+      applyActiveKey(key);
+      window.location.href = href;
+    }, true);
+  }
+  applyActiveKey(detectPageKey());
+  window.addEventListener("pageshow", function () { applyActiveKey(detectPageKey()); });
+})();
+</script>
+<!-- ADD ONLY - Featured Cards Direct to Packages Grid (Zero Modal on Index, 100% Original Explore All Packages CTA Restored) -->
+<script>
+(function () {
+  var oldStyle = document.getElementById("tn-index-packages-clean");
+  if (oldStyle && oldStyle.parentNode) {
+    oldStyle.parentNode.removeChild(oldStyle);
+  }
+
+  function toSlug(val) {
+    return (val || "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+
+  document.querySelectorAll(".tn-packages-section .package-card[data-destination]").forEach(function (card) {
+    var slug = toSlug(card.getAttribute("data-destination"));
+    if (slug) card.setAttribute("href", "packages.html?focus=" + encodeURIComponent(slug));
+  });
+
+  var viewAll = document.querySelector(".tn-packages-section .view-all-btn");
+  if (viewAll) {
+    viewAll.setAttribute("href", "packages.html");
+    viewAll.innerHTML = 'Explore All Packages <i class="fa-solid fa-arrow-right"></i>';
+  }
+
+  window.addEventListener("click", function (e) {
+    var card = e.target && e.target.closest ? e.target.closest(".tn-packages-section .package-card[data-destination]") : null;
+    if (card) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      window.location.href = card.getAttribute("href") || "packages.html";
+      return;
+    }
+
+    var allBtn = e.target && e.target.closest ? e.target.closest(".tn-packages-section .view-all-btn") : null;
+    if (allBtn) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      window.location.href = "packages.html";
+    }
+  }, true);
+})();
+</script>
+
+<!-- ===== TRAVESIA FOOTER ===== -->
+<style>
+  .travesia-footer {
+    background: #050a12 !important; color: #fff !important;
+    padding: 60px 0 0 !important; margin-top: 0 !important;
+    font-family: 'Inter', sans-serif !important;
+  }
+  .tf-inner {
+    max-width: 1200px !important; margin: 0 auto !important; padding: 0 20px 50px !important;
+    display: grid !important; grid-template-columns: 1.2fr 0.8fr 0.8fr 1fr !important; gap: 40px !important;
+  }
+  .travesia-footer .tf-brand {
+    display: flex !important; flex-direction: column !important; align-items: flex-start !important;
+  }
+  .travesia-footer .tf-logo {
+    display: block !important; width: 170px !important; height: auto !important;
+    margin: 0 !important; padding: 8px !important; background: #fff !important;
+    border-radius: 8px !important; object-fit: contain !important; object-position: center center !important;
+  }
+  .tf-brand p {
+    color: #d1d5db !important; font-size: 14px !important; line-height: 1.7 !important;
+    margin: 20px 0 22px !important; max-width: 340px !important;
+  }
+  .travesia-footer .tf-follow {
+    display: flex !important; flex-direction: row !important; align-items: center !important;
+    justify-content: flex-start !important; gap: 10px !important; flex-wrap: nowrap !important;
+    margin: 0 !important; padding: 6px 0 0 0 !important; line-height: 1 !important; overflow: visible !important;
+  }
+  .travesia-footer .tf-follow b {
+    display: flex !important; align-items: center !important; margin: 0 !important; padding: 0 !important;
+    line-height: 1 !important; font-size: 14px !important; font-weight: 700 !important;
+    color: #fff !important; white-space: nowrap !important; flex-shrink: 0 !important;
+  }
+  .travesia-footer .tf-follow a {
+    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    width: 36px !important; height: 36px !important; min-width: 36px !important; min-height: 36px !important;
+    margin: 0 !important; padding: 0 !important; line-height: 1 !important; border-radius: 50% !important;
+    background: #2a2f3a !important; color: #fff !important; text-decoration: none !important;
+    flex-shrink: 0 !important; box-sizing: border-box !important; overflow: visible !important; transition: background .25s ease;
+  }
+  .travesia-footer .tf-follow a:hover { background: #ff1a1a !important; }
+  .travesia-footer .tf-follow a i {
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    margin: 0 !important; padding: 0 !important; line-height: 1 !important; font-size: 14px !important;
+  }
+  .travesia-footer .tf-col h3 {
+    color: #fff !important; font-weight: 700 !important; font-family: 'Playfair Display', serif !important;
+    font-size: 20px !important; margin: 0 0 22px !important;
+  }
+  .tf-col a {
+    display: block !important; color: #d1d5db !important; text-decoration: none !important;
+    font-size: 14px !important; margin-bottom: 14px !important; transition: color .2s ease;
+  }
+  .tf-col a:hover { color: #fff !important; }
+  .tf-gallery { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
+  .tf-gallery img {
+    width: 100% !important; height: 68px !important; object-fit: cover !important;
+    border-radius: 8px !important; display: block !important;
+  }
+  .tf-bottom {
+    border-top: 1px solid rgba(255,255,255,.08) !important; text-align: center !important;
+    padding: 22px 15px !important; font-size: 13px !important; color: #6b7280 !important;
+  }
+  .tf-bottom span { color: #ff1a1a !important; }
+  @media (max-width: 900px) { .tf-inner { grid-template-columns: 1fr 1fr !important; } }
+  @media (max-width: 550px) {
+    .tf-inner { grid-template-columns: 1fr !important; }
+    .travesia-footer .tf-logo { width: 150px !important; }
+  }
+</style>
+
+<footer class="travesia-footer">
+  <div class="tf-inner">
+    <div class="tf-col tf-brand">
+      <img src="logo.png" alt="Travesia" class="tf-logo">
+      <p>Bespoke Journeys, Seamless Flights, Swift Visas &amp; Luxury Stays Around The World — Made Effortless.</p>
+      <div class="tf-follow">
+        <b>Follow Us :</b>
+        <a href="https://www.facebook.com/profile.php?id=61597376991926" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/travesia.in/?fbclid=IwY2xjawV-YONleHRuA2FlbQIxMQBwZG9mBGJyaWQRMDNtU3hiWEthMzJ0ekJ5NTVzcnRjBmFwcF9pZAEwAAEfbWYRjz1F1TVmSKMLDEAYLgBzLBI-LMYP_vavu_K5rkkAltT13MY4-mASblo_aem_FdrzVgPm5hcgG6wYA-lhhw" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://wa.me/918422994807?text=Hi%20Travesia!%20I%20want%20to%20plan%20a%20trip." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="tf-col">
+      <h3>Quick Links</h3>
+      <a href="index.html">&rarr; Home</a>
+      <a href="about.html">&rarr; About Us</a>
+      <a href="packages.html">&rarr; Tour Packages</a>
+      <a href="contact.html">&rarr; Contact Us</a>
+      <a href="feedback.html">&rarr; Feedback</a>
+    </div>
+    <div class="tf-col">
+      <h3>Our Services</h3>
+      <a href="tickets.html">&rarr; Flight Booking</a>
+      <a href="packages.html">&rarr; Tour Packages</a>
+      <a href="visa.html">&rarr; Visa Assistance</a>
+      <a href="hotel-car.html">&rarr; Hotel Booking</a>
+      <a href="ok-to-board.html">&rarr; Ok To Board</a>
+    </div>
+    <div class="tf-col">
+      <h3>Gallery</h3>
+      <div class="tf-gallery">
+        <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=400&q=80" alt="Taj Mahal">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&q=80" alt="Dubai">
+        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&q=80" alt="London">
+        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400&q=80" alt="Kyoto">
+        <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=400&q=80" alt="Venice">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&q=80" alt="Paris">
+      </div>
+    </div>
+  </div>
+  <div class="tf-bottom">&copy; 2026 Travesia. All Rights Reserved.</div>
+<script id="travesia-footer-gallery-rotator">
+(function () {
+  var GALLERY_IMAGES = [
+    { src: "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=400&q=80", alt: "Taj Mahal" },
+    { src: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&q=80", alt: "Dubai" },
+    { src: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&q=80", alt: "London" },
+    { src: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400&q=80", alt: "Kyoto" },
+    { src: "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=400&q=80", alt: "Venice" },
+    { src: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&q=80", alt: "Paris" },
+
+    { src: "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=400&q=80", alt: "Santorini, Greece" },
+    { src: "https://images.unsplash.com/photo-1687681188708-19ee3ce122fb?w=400&q=80", alt: "Cappadocia, Turkey" },
+    { src: "https://images.unsplash.com/photo-1521401830884-6c03c1c87ebb?w=400&q=80", alt: "Banff Rockies, Canada" },
+    { src: "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=400&q=80", alt: "Machu Picchu, Peru" },
+    { src: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=400&q=80", alt: "Maldives Atoll" },
+    { src: "https://images.unsplash.com/photo-1528155124528-06c125d81e89?w=400&q=80", alt: "Lapland Aurora" },
+
+    { src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&q=80", alt: "Petra, Jordan" },
+    { src: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=400&q=80", alt: "Amalfi Coast, Italy" },
+    { src: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=400&q=80", alt: "Chefchaouen, Morocco" },
+    { src: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&q=80", alt: "Patagonia, Chile" },
+    { src: "https://images.unsplash.com/photo-1528837516156-0a7225a43641?w=400&q=80", alt: "Iceland Highlands" },
+    { src: "https://images.unsplash.com/photo-1474044159687-1ee9f3a51722?w=400&q=80", alt: "Grand Canyon, USA" },
+
+    { src: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=400&q=80", alt: "Sahara Dunes" },
+    { src: "https://images.unsplash.com/photo-1491466424936-e304919aada7?w=400&q=80", alt: "Northern Lights" },
+    { src: "https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=400&q=80", alt: "Bali Terraces" },
+    { src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80", alt: "Seychelles Lagoon" },
+    { src: "https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=400&q=80", alt: "Swiss Alps" },
+    { src: "https://images.unsplash.com/photo-1528127269322-539801943592?w=400&q=80", alt: "Ha Long Bay, Vietnam" },
+
+    { src: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=400&q=80", alt: "Singapore Marina" },
+    { src: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=400&q=80", alt: "Krabi Cliffs" },
+    { src: "https://images.unsplash.com/photo-1546708973-b339540b5162?w=400&q=80", alt: "Sri Lanka Highlands" },
+    { src: "https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=400&q=80", alt: "Kashmir Dal Lake" },
+    { src: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=400&q=80", alt: "Kerala Backwaters" },
+    { src: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=400&q=80", alt: "Bora Bora Lagoon" }
+  ];
+
+  var BATCH_SIZE = 6;
+  var TOTAL_BATCHES = Math.floor(GALLERY_IMAGES.length / BATCH_SIZE);
+  var LS_BATCH = "travesia_footer_batch_v1";
+  var LS_VISITED = "travesia_footer_visited_v1";
+  var SS_SESSION = "travesia_footer_session_v1";
+  var SS_HARD = "travesia_footer_hard_reload_v1";
+  var SS_LEFT = "travesia_footer_left_site_v1";
+
+  window.addEventListener("keydown", function (e) {
+    var k = (e.key || "").toLowerCase();
+    var isHardR = (k === "r") && (e.ctrlKey || e.metaKey) && e.shiftKey;
+    var isHardF5 = (e.key === "F5") && (e.shiftKey || e.ctrlKey || e.metaKey);
+    if (isHardR || isHardF5) {
+      try { sessionStorage.setItem(SS_HARD, "1"); } catch (err) {}
+    }
+  }, true);
+
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = (a.getAttribute("href") || "").trim();
+    if (!href || href.charAt(0) === "#" || href.indexOf("javascript:") === 0) return;
+    if ((a.getAttribute("target") || "").toLowerCase() === "_blank") return;
+    try {
+      var u = new URL(href, window.location.href);
+      if (u.protocol.indexOf("http") === 0 && u.hostname !== window.location.hostname) {
+        sessionStorage.setItem(SS_LEFT, "1");
+      }
+    } catch (err) {}
+  }, true);
+
+  function getNavType() {
+    try {
+      var entries = performance.getEntriesByType && performance.getEntriesByType("navigation");
+      if (entries && entries.length && entries[0].type) return entries[0].type;
+    } catch (err) {}
+    try {
+      if (performance && performance.navigation) {
+        if (performance.navigation.type === 1) return "reload";
+        if (performance.navigation.type === 2) return "back_forward";
+      }
+    } catch (err) {}
+    return "navigate";
+  }
+
+  function isHardReloadDetected() {
+    try {
+      if (sessionStorage.getItem(SS_HARD) === "1") {
+        sessionStorage.removeItem(SS_HARD);
+        return true;
+      }
+    } catch (err) {}
+    try {
+      var res = performance.getEntriesByType && performance.getEntriesByType("resource");
+      if (res && res.length) {
+        for (var i = 0; i < res.length; i++) {
+          if (res[i].name && res[i].name.indexOf("font-awesome/6.5.1/css/all.min.css") !== -1) {
+            if (typeof res[i].transferSize === "number" && res[i].transferSize > 0) {
+              return true;
+            }
+          }
+        }
+      }
+    } catch (err) {}
+    return false;
+  }
+
+  function returnedFromOutside() {
+    try {
+      if (sessionStorage.getItem(SS_LEFT) === "1") {
+        sessionStorage.removeItem(SS_LEFT);
+        return true;
+      }
+    } catch (err) {}
+    try {
+      if (document.referrer) {
+        var refUrl = new URL(document.referrer);
+        if (refUrl.hostname && window.location.hostname && refUrl.hostname !== window.location.hostname) {
+          return true;
+        }
+      }
+    } catch (err) {}
+    return false;
+  }
+
+  function renderBatch(idx) {
+    var galleries = document.querySelectorAll(".travesia-footer .tf-gallery");
+    if (!galleries.length) return;
+    var start = ((idx % TOTAL_BATCHES) + TOTAL_BATCHES) % TOTAL_BATCHES * BATCH_SIZE;
+    var slice = GALLERY_IMAGES.slice(start, start + BATCH_SIZE);
+    galleries.forEach(function (gallery) {
+      var imgs = gallery.querySelectorAll("img");
+      for (var i = 0; i < slice.length; i++) {
+        var item = slice[i];
+        var img = imgs[i];
+        if (!img) {
+          img = document.createElement("img");
+          gallery.appendChild(img);
+        }
+        if (img.getAttribute("src") !== item.src) {
+          img.setAttribute("src", item.src);
+        }
+        img.setAttribute("alt", item.alt);
+        img.setAttribute("title", item.alt);
+        img.onerror = function () {
+          this.onerror = null;
+          this.src = GALLERY_IMAGES[0].src;
+        };
+      }
+    });
+  }
+
+  function resolveBatch() {
+    var currentBatch = 0;
+    var hasVisited = false;
+    var hasSession = false;
+    try {
+      var saved = parseInt(localStorage.getItem(LS_BATCH), 10);
+      if (!isNaN(saved) && saved >= 0 && saved < TOTAL_BATCHES) currentBatch = saved;
+      hasVisited = localStorage.getItem(LS_VISITED) === "1";
+      hasSession = sessionStorage.getItem(SS_SESSION) === "1";
+    } catch (err) {}
+
+    var navType = getNavType();
+    var shouldAdvance = false;
+
+    if (!hasSession) {
+      if (hasVisited) {
+        shouldAdvance = true;
+      }
+    } else if (navType === "reload") {
+      if (isHardReloadDetected()) {
+        shouldAdvance = true;
+      }
+    } else if (returnedFromOutside()) {
+      shouldAdvance = true;
+    }
+
+    if (shouldAdvance) {
+      currentBatch = (currentBatch + 1) % TOTAL_BATCHES;
+    }
+
+    try {
+      localStorage.setItem(LS_BATCH, String(currentBatch));
+      localStorage.setItem(LS_VISITED, "1");
+      sessionStorage.setItem(SS_SESSION, "1");
+    } catch (err) {}
+
+    renderBatch(currentBatch);
+  }
+
+  resolveBatch();
+
+  window.addEventListener("pageshow", function (e) {
+    if (e && e.persisted) {
+      try {
+        if (sessionStorage.getItem(SS_LEFT) === "1") {
+          sessionStorage.removeItem(SS_LEFT);
+          var cur = parseInt(localStorage.getItem(LS_BATCH), 10);
+          var next = (isNaN(cur) ? 0 : cur + 1) % TOTAL_BATCHES;
+          localStorage.setItem(LS_BATCH, String(next));
+          renderBatch(next);
+        }
+      } catch (err) {}
+    }
+  });
+})();
+</script>
+</footer>
+<button type="button" id="tn-back-to-top" aria-label="Back to top" title="Back to top">
+  <svg class="tn-btt-glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 15.6V6.2" stroke="#ffffff" stroke-width="2.45" stroke-linecap="round"/>
+    <path d="M7 11.2L12 6L17 11.2" stroke="#ffffff" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="tn-btt-horizon" d="M8.2 19.2H15.8" stroke="#ff1a1a" stroke-width="2.35" stroke-linecap="round"/>
+  </svg>
+</button>
+<script id="tn-sitewide-ux-js">
+(function () {
+  var TOTAL_PRELOADER_MS = 2200;
+  var FLIGHT_DURATION_MS = 1780;
+  var PIN_DURATION_MS = 380;
+  var preloader = document.getElementById("tn-site-preloader");
+  var flightPath = document.getElementById("tn-flight-path");
+  var smokeGroup = document.getElementById("tn-smoke-trail");
+  var flightPlane = document.getElementById("tn-flight-plane");
+  var pinCover = document.getElementById("tn-pin-cover");
+  var pinMover = document.getElementById("tn-pin-mover");
+  var smokePuffs = [];
+  var preTimer = 0;
+  var preHideTimer = 0;
+  var flightRaf = 0;
+
+  if (smokeGroup) {
+    var ns = "http://www.w3.org/2000/svg";
+    for (var i = 0; i < 14; i++) {
+      var puff = document.createElementNS(ns, "circle");
+      puff.setAttribute("fill", "url(#tnSmokeBlackGrad)");
+      puff.setAttribute("opacity", "0");
+      smokeGroup.appendChild(puff);
+      smokePuffs.push(puff);
+    }
+  }
+
+  function easeInOutSine(t) {
+    return -(Math.cos(Math.PI * t) - 1) / 2;
+  }
+
+  function resetFlightVisuals() {
+    if (flightPlane) {
+      flightPlane.setAttribute("transform", "translate(286, 52) rotate(-24) scale(1.38)");
+      flightPlane.setAttribute("opacity", "1");
+    }
+    if (smokeGroup) {
+      smokeGroup.setAttribute("opacity", "0");
+    }
+    for (var i = 0; i < smokePuffs.length; i++) {
+      smokePuffs[i].setAttribute("opacity", "0");
+    }
+    if (pinCover) {
+      pinCover.style.opacity = "0";
+    }
+    if (pinMover) {
+      pinMover.style.opacity = "0";
+      pinMover.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
+      pinMover.style.filter = "";
+    }
+  }
+
+  function runFlightChoreography() {
+    if (flightRaf) cancelAnimationFrame(flightRaf);
+    if (!flightPath || !flightPlane || typeof flightPath.getTotalLength !== "function") return;
+
+    var totalLen = flightPath.getTotalLength();
+    if (!totalLen) return;
+
+    var startTs = performance.now();
+
+    function frame(now) {
+      if (!preloader || preloader.classList.contains("is-leaving") || preloader.classList.contains("is-done")) return;
+      var elapsed = now - startTs;
+
+      if (elapsed <= FLIGHT_DURATION_MS) {
+        var raw = Math.min(1, Math.max(0, elapsed / FLIGHT_DURATION_MS));
+        var eased = easeInOutSine(raw);
+        var dist = eased * totalLen;
+        var pt = flightPath.getPointAtLength(dist);
+        var backDist = Math.max(0, dist - 2.5);
+        var aheadDist = Math.min(totalLen, dist + 2.5);
+        var p0 = flightPath.getPointAtLength(backDist);
+        var p1 = flightPath.getPointAtLength(aheadDist);
+        var angleDeg = (raw > 0.985)
+          ? -24
+          : Math.atan2(p1.y - p0.y, p1.x - p0.x) * (180 / Math.PI);
+
+        var scaleVal = 1.38 + Math.sin(raw * Math.PI) * 0.14;
+        var planeOpacity = raw > 0.92 ? Math.max(0, 1 - (raw - 0.92) / 0.08) : 1;
+
+        flightPlane.setAttribute(
+          "transform",
+          "translate(" + pt.x.toFixed(2) + ", " + pt.y.toFixed(2) + ") rotate(" + angleDeg.toFixed(2) + ") scale(" + scaleVal.toFixed(3) + ")"
+        );
+        flightPlane.setAttribute("opacity", planeOpacity.toFixed(3));
+
+        if (smokeGroup && smokePuffs.length) {
+          var smokeFade = raw < 0.04 ? (raw / 0.04) : (raw > 0.88 ? Math.max(0, 1 - (raw - 0.88) / 0.12) : 1);
+          smokeGroup.setAttribute("opacity", smokeFade.toFixed(3));
+          for (var k = 0; k < smokePuffs.length; k++) {
+            var trailDist = dist - (26 + k * 15);
+            if (trailDist < 0) {
+              smokePuffs[k].setAttribute("opacity", "0");
+              continue;
+            }
+            var sp = flightPath.getPointAtLength(trailDist);
+            var drift = Math.sin(k * 1.65 + dist * 0.03) * (1.2 + k * 0.25);
+            var radius = Math.max(2.6, 11.5 - k * 0.62);
+            var alpha = Math.max(0.05, 0.88 * Math.pow(1 - k / smokePuffs.length, 1.35));
+            smokePuffs[k].setAttribute("cx", (sp.x + drift).toFixed(2));
+            smokePuffs[k].setAttribute("cy", (sp.y - drift * 0.7).toFixed(2));
+            smokePuffs[k].setAttribute("r", radius.toFixed(2));
+            smokePuffs[k].setAttribute("opacity", alpha.toFixed(3));
+          }
+        }
+      } else {
+        flightPlane.setAttribute("opacity", "0");
+        if (smokeGroup) smokeGroup.setAttribute("opacity", "0");
+
+        var pinElapsed = Math.min(PIN_DURATION_MS, Math.max(0, elapsed - FLIGHT_DURATION_MS));
+        var pinT = pinElapsed / PIN_DURATION_MS;
+        var arc = Math.sin(pinT * Math.PI);
+        var liftPx = -10.5 * arc;
+        var pushX = -1.6 * arc;
+        var tiltDeg = -11 * arc;
+        var pinScale = 1 + 0.08 * arc;
+
+        if (pinCover) {
+          pinCover.style.opacity = pinT < 1 ? "1" : "0";
+        }
+        if (pinMover) {
+          if (pinT < 1) {
+            pinMover.style.opacity = "1";
+            pinMover.style.transform = "translate3d(" + pushX.toFixed(2) + "px, " + liftPx.toFixed(2) + "px, 0) rotate(" + tiltDeg.toFixed(2) + "deg) scale(" + pinScale.toFixed(3) + ")";
+            pinMover.style.filter = "drop-shadow(0 " + (1.5 + 3.5 * arc).toFixed(1) + "px " + (2 + 4 * arc).toFixed(1) + "px rgba(11, 27, 54, 0.28))";
+          } else {
+            pinMover.style.opacity = "0";
+            pinMover.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
+            pinMover.style.filter = "";
+          }
+        }
+
+        if (pinT >= 1) {
+          return;
+        }
+      }
+
+      flightRaf = requestAnimationFrame(frame);
+    }
+
+    flightRaf = requestAnimationFrame(frame);
+  }
+
+  function clearPreloader() {
+    if (!preloader) return;
+    if (flightRaf) cancelAnimationFrame(flightRaf);
+    preloader.classList.add("is-leaving");
+    preHideTimer = window.setTimeout(function () {
+      preloader.classList.add("is-done");
+      try {
+        window.dispatchEvent(new CustomEvent("tn:preloaderDone"));
+      } catch (err) {}
+    }, 300);
+  }
+
+  function startPreloader() {
+    if (!preloader) return;
+    if (preTimer) window.clearTimeout(preTimer);
+    if (preHideTimer) window.clearTimeout(preHideTimer);
+    if (flightRaf) cancelAnimationFrame(flightRaf);
+    preloader.classList.remove("is-done", "is-leaving");
+    preloader.querySelectorAll(".tn-pre-medallion").forEach(function (el) {
+      el.style.animation = "none";
+      void el.offsetWidth;
+      el.style.animation = "";
+    });
+    resetFlightVisuals();
+    runFlightChoreography();
+    preTimer = window.setTimeout(clearPreloader, TOTAL_PRELOADER_MS);
+  }
+
+  startPreloader();
+
+  /* Outer-Text 0.1s Scroll Reveal (Reveals downward once, stays steady when scrolling back up) */
+  var TARGET_SELECTORS = [
+    ".travesia-hero-feedback-inner h1",
+    ".travesia-hero-feedback-inner p",
+    ".tn-hero__content .tn-hero__title--sub",
+    ".tn-hero__content .tn-hero__title--main",
+    ".tn-hero__content .tn-hero__desc",
+    ".tn-hero__content .tn-btn",
+    ".packages-header .packages-subtitle",
+    ".packages-header .packages-title",
+    ".packages-header .packages-desc",
+    ".packages-grid .package-card",
+    ".tn-packages-section .view-all-btn",
+    ".tn-testi-head .tn-testi-eyebrow",
+    ".tn-testi-head h2",
+    ".tn-testi-head p",
+    ".tn-testi-grid .tn-testi-card",
+    "main h1, main h2, main h3, section h1, section h2, section h3",
+    "main p, section p",
+    ".why-item, .feature-card, .mission-card, .info-card, .contact-info-card, .about-card",
+    ".visa-country-card, .visa-std-card, .visa-faq-item",
+    ".otb-step, .otb-carrier-pill, .otb-faq-item",
+    ".travesia-footer .tf-col"
+  ].join(", ");
+
+  var EXCLUDED_WRAP = [
+    ".tn-header",
+    "#dropdownMenu",
+    ".travesia-contact-pop",
+    "#tn-site-preloader",
+    "#tn-back-to-top",
+    "#package-form-modal",
+    "[role='dialog']",
+    "form",
+    "#about-us-section",
+    "#faq-section",
+    "#tickets-cover-section",
+    "#hotel-car-cover-section",
+    ".packages-grid-expanded",
+    ".package-card",
+    ".card-content"
+  ].join(", ");
+
+  var trackedEls = [];
+  var io = null;
+  var revealActive = false;
+
+  function collectOuterTexts() {
+    var seen = [];
+    document.querySelectorAll(TARGET_SELECTORS).forEach(function (el) {
+      if (!el || el.nodeType !== 1) return;
+      if (el.closest && el.closest(EXCLUDED_WRAP)) return;
+      if (el.hasAttribute("data-tn-stage") || el.hasAttribute("data-tn-cover-stage")) return;
+      var st = window.getComputedStyle ? window.getComputedStyle(el) : null;
+      if (st && (st.display === "none" || st.visibility === "hidden")) return;
+      if (el.getBoundingClientRect().height === 0) return;
+      seen.push(el);
+    });
+
+    /* Prevent nested double transitions if an ancestor is already in the list */
+    var set = new Set(seen);
+    trackedEls = seen.filter(function (el) {
+      var p = el.parentElement;
+      while (p) {
+        if (set.has(p)) return false;
+        p = p.parentElement;
+      }
+      return true;
+    });
+
+    trackedEls.forEach(function (el) {
+      el.setAttribute("data-tn-tx", "pending");
+      el.style.transitionDelay = "0.1s";
+    });
+    document.documentElement.classList.add("tn-tx-ready");
+  }
+
+  function revealBatch(entries) {
+    var queue = [];
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      if (el.getAttribute("data-tn-tx") !== "shown") {
+        queue.push(el);
+      }
+      if (io) io.unobserve(el);
+    });
+    queue.sort(function (a, b) {
+      return a.getBoundingClientRect().top - b.getBoundingClientRect().top;
+    });
+    queue.forEach(function (el, idx) {
+      var delayMs = 100 + Math.min(idx, 5) * 80;
+      el.style.transitionDelay = delayMs + "ms";
+      el.setAttribute("data-tn-tx", "shown");
+    });
+  }
+
+  function armScrollReveal() {
+    if (revealActive) return;
+    revealActive = true;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      trackedEls.forEach(function (el) { el.setAttribute("data-tn-tx", "shown"); });
+      return;
+    }
+
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    var initial = [];
+    trackedEls.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.96 && r.bottom > -20) {
+        initial.push(el);
+      }
+    });
+    requestAnimationFrame(function () {
+      initial.forEach(function (el, idx) {
+        var delayMs = 100 + Math.min(idx, 6) * 75;
+        el.style.transitionDelay = delayMs + "ms";
+        el.setAttribute("data-tn-tx", "shown");
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      if (io) io.disconnect();
+      io = new IntersectionObserver(revealBatch, {
+        threshold: 0.06,
+        rootMargin: "0px 0px -36px 0px"
+      });
+      trackedEls.forEach(function (el) {
+        if (el.getAttribute("data-tn-tx") !== "shown") {
+          io.observe(el);
+        }
+      });
+    } else {
+      trackedEls.forEach(function (el) { el.setAttribute("data-tn-tx", "shown"); });
+    }
+  }
+
+  collectOuterTexts();
+  window.addEventListener("tn:preloaderDone", armScrollReveal);
+
+  window.addEventListener("pageshow", function (e) {
+    if (e && e.persisted) {
+      revealActive = false;
+      if (io) { io.disconnect(); io = null; }
+      trackedEls.forEach(function (el) {
+        el.setAttribute("data-tn-tx", "pending");
+        el.style.transitionDelay = "0.1s";
+      });
+      startPreloader();
+    }
+  });
+
+  /* Bottom-Right Unbordered 3D Back-to-Top Button */
+  var bttBtn = document.getElementById("tn-back-to-top");
+  var bttPending = false;
+
+  function updateBackToTop() {
+    bttPending = false;
+    if (!bttBtn) return;
+    var scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (scrollY > 180) {
+      bttBtn.classList.add("is-visible");
+    } else {
+      bttBtn.classList.remove("is-visible");
+    }
+  }
+
+  function requestBttTick() {
+    if (bttPending) return;
+    bttPending = true;
+    requestAnimationFrame(updateBackToTop);
+  }
+
+  if (bttBtn) {
+    bttBtn.addEventListener("click", function () {
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      bttBtn.blur();
+    });
+    updateBackToTop();
+    window.addEventListener("scroll", requestBttTick, { passive: true });
+    window.addEventListener("resize", requestBttTick, { passive: true });
+  }
+
+  /* Soft hover pop-up tagging for all Get Instant Quote buttons */
+  function tagInstantQuoteButtons(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var candidates = scope.querySelectorAll("button, a, .submit-btn, .hc-submit-btn, .tk-submit-btn");
+    for (var i = 0; i < candidates.length; i++) {
+      var el = candidates[i];
+      if (!el || el.classList.contains("tn-iq-btn")) continue;
+      var txt = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (/get\s+instant\s+quotes?/i.test(txt)) {
+        el.classList.add("tn-iq-btn");
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { tagInstantQuoteButtons(document); });
+  } else {
+    tagInstantQuoteButtons(document);
+  }
+
+  if (typeof MutationObserver !== "undefined" && document.body) {
+    var iqObs = new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var nodes = muts[i].addedNodes;
+        for (var j = 0; j < nodes.length; j++) {
+          if (nodes[j] && nodes[j].nodeType === 1) tagInstantQuoteButtons(nodes[j]);
+        }
+      }
+    });
+    iqObs.observe(document.body, { childList: true, subtree: true });
+  }
+
+})();
+</script>
+<script id="tn-enterprise-resilience">
+(function () {
+  "use strict";
+  if (window.__tnResilienceArmed) return;
+  window.__tnResilienceArmed = true;
+
+  // 1. Fail-safe preloader & scroll-reveal recovery (never locks screen on stalled asset)
+  window.setTimeout(function () {
+    try {
+      var pre = document.getElementById("tn-site-preloader");
+      if (pre && pre.parentNode && !pre.classList.contains("is-hidden")) {
+        pre.classList.add("is-hidden");
+        window.dispatchEvent(new CustomEvent("tn:preloaderDone"));
+      }
+      document.querySelectorAll("[data-tn-tx='pending']").forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        if (r.top < vh * 1.15) el.setAttribute("data-tn-tx", "shown");
+      });
+    } catch (_) {}
+  }, 3400);
+
+  // 2. BFCache / back-navigation button unlock (prevents stuck Sending/Verifying buttons)
+  window.addEventListener("pageshow", function (e) {
+    if (!e || !e.persisted) return;
+    try {
+      document.querySelectorAll("button[disabled]").forEach(function (btn) {
+        if (btn.classList.contains("tk-lever-btn")) return;
+        btn.disabled = false;
+      });
+    } catch (_) {}
+  });
+
+  // 3. External API fetch timeout shield (10s cap on Nominatim/Photon/FormSubmit when no signal provided)
+  if (typeof window.fetch === "function" && typeof AbortController === "function") {
+    var origFetch = window.fetch;
+    window.fetch = function (input, init) {
+      try {
+        var url = typeof input === "string" ? input : (input && input.url ? input.url : "");
+        var isProtectedApi = /nominatim\.openstreetmap\.org|photon\.komoot\.io|formsubmit\.co/i.test(url);
+        if (isProtectedApi && (!init || !init.signal)) {
+          var ac = new AbortController();
+          var opts = Object.assign({}, init || {}, { signal: ac.signal });
+          var t = window.setTimeout(function () { try { ac.abort(); } catch (_) {} }, 10000);
+          return origFetch.call(window, input, opts).finally(function () {
+            window.clearTimeout(t);
+          });
+        }
+      } catch (_) {}
+      return origFetch.apply(window, arguments);
+    };
+  }
+
+  // 4. Security hardening for external target="_blank" links
+  function hardenExternalLinks(root) {
+    try {
+      (root || document).querySelectorAll('a[target="_blank"]').forEach(function (a) {
+        var rel = (a.getAttribute("rel") || "").toLowerCase();
+        if (rel.indexOf("noopener") === -1 || rel.indexOf("noreferrer") === -1) {
+          a.setAttribute("rel", "noopener noreferrer");
+        }
+      });
+    } catch (_) {}
+  }
+
+  // 5. Transient remote image retry-once under flaky mobile connections
+  document.addEventListener("error", function (ev) {
+    var img = ev && ev.target;
+    if (!img || img.tagName !== "IMG") return;
+    if (img.dataset.tnRetried === "1") return;
+    var src = img.getAttribute("src") || "";
+    if (!/^https?:\/\//i.test(src)) return;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+    img.dataset.tnRetried = "1";
+    window.setTimeout(function () {
+      try {
+        var sep = src.indexOf("?") === -1 ? "?" : "&";
+        img.src = src + sep + "tn_r=" + Date.now();
+      } catch (_) {}
+    }, 900);
+  }, true);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { hardenExternalLinks(document); });
+  } else {
+    hardenExternalLinks(document);
+  }
+
+  // 6. Silent global resilience shield for unhandled promise/script hiccups
+  window.addEventListener("unhandledrejection", function (ev) {
+    try { if (ev && typeof ev.preventDefault === "function") ev.preventDefault(); } catch (_) {}
+  });
+})();
+</script>
+</body>
+</html>

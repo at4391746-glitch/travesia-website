@@ -1,0 +1,3899 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visa Services - Travesia</title>
+
+  <!-- Google Fonts - SAME AS OTHER PAGES -->
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Just+Another+Hand&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- SAME AS OTHER PAGES -->
+  <link rel="stylesheet" href="https://infinitytripplanners.com/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://infinitytripplanners.com/assets/css/flaticon_tik.css">
+  <link rel="stylesheet" href="https://infinitytripplanners.com/assets/css/swiper-bundle.css">
+  <link rel="stylesheet" href="https://infinitytripplanners.com/assets/css/style.css">
+  <link rel="stylesheet" href="style.css">
+
+  <style id="travesia-zero-flicker-header">
+    /* ===== ZERO-FLICKER TRAVESIA HEADER (SYNCHRONIZED ACROSS ALL PAGES) ===== */
+    @view-transition { navigation: auto; }
+    .tn-header {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      z-index: 9999 !important;
+      background: #fff !important;
+    }
+    .sticky-wrapper,
+    .sticky-active {
+      position: static !important;
+      top: auto !important;
+      transform: none !important;
+    }
+    body {
+      padding-top: 157px !important;
+      margin: 0 !important;
+      background: #ffffff;
+    }
+    .tn-header .container--custom {
+      width: 100% !important;
+      max-width: 1490px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      padding-left: 20px !important;
+      padding-right: 20px !important;
+      box-sizing: border-box !important;
+    }
+    .tn-header__top {
+      background: linear-gradient(90deg, #07162e 0%, #0b1b36 45%, #122a52 100%) !important;
+      border-bottom: 2px solid #ff1a1a !important;
+      padding: 0 !important;
+      position: relative;
+      overflow: hidden;
+    }
+    .tn-header__top::before {
+      display: none !important;
+      content: none !important;
+    }
+    .tn-header__top::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+    }
+    .tn-header__top .d-flex {
+      display: flex !important;
+      align-items: center !important;
+    }
+    .tn-header__top .justify-content-between { justify-content: space-between !important; }
+    .tn-header__top .w-100 { width: 100% !important; }
+    .tn-header__top .gap-3 { gap: 1rem !important; }
+    .tn-header__top .gap-2 { gap: .5rem !important; }
+    .tn-header__top .ms-2 { margin-left: .5rem !important; }
+    .tn-header .sticky-active .row {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      flex-wrap: nowrap !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      margin-left: -12px !important;
+      margin-right: -12px !important;
+    }
+    .tn-header .sticky-active .col { flex: 1 0 0% !important; padding-left: 12px !important; padding-right: 12px !important; }
+    .tn-header .sticky-active .col-auto { flex: 0 0 auto !important; width: auto !important; padding-left: 12px !important; padding-right: 12px !important; }
+    .tn-header__logo img { display: block; max-height: 82px; width: auto; }
+    .my-magic-menu:not(.active) {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .main-menu > ul { list-style: none; margin: 0; padding: 0; }
+    .main-menu > ul > li { display: inline-block; list-style: none; }
+    .main-menu > ul > li > a { text-decoration: none; }
+    .tn-header__top .container--custom {
+      padding-top: 9px !important;
+      padding-bottom: 9px !important;
+    }
+    .tn-header__top .top-link {
+      color: #dbe6f5 !important;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      letter-spacing: .2px;
+      text-decoration: none !important;
+      transition: .25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tn-header__top .top-link:hover { color: #fff !important; }
+    .tn-header__top .top-link i { color: #ff1a1a !important; font-size: 13px; }
+    .tn-header__top .top-divider { color: rgba(255,255,255,.18) !important; margin: 0 2px; }
+    #top-email-pill, #top-phone-pill {
+      background: rgba(255,255,255,.08) !important;
+      border: 1px solid rgba(255,255,255,.18) !important;
+      padding: 6px 13px !important;
+      border-radius: 999px !important;
+      color: #fff !important;
+      font-weight: 600 !important;
+      cursor: pointer;
+      position: relative;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+    }
+    #top-email-pill:hover, #top-phone-pill:hover {
+      background: #fff !important;
+      color: #0b1b36 !important;
+      border-color: #fff !important;
+    }
+    #top-email-pill:hover i, #top-phone-pill:hover i { color: #ff1a1a !important; }
+    #top-email-pill i, #top-phone-pill i { color: #ff1a1a !important; }
+    #top-feedback-btn, #top-support-btn {
+      background: rgba(255,255,255,.08) !important;
+      border: 1px solid rgba(255,255,255,.18) !important;
+      padding: 6px 14px !important;
+      border-radius: 999px !important;
+      color: #fff !important;
+      font-size: 12.5px !important;
+      font-weight: 600 !important;
+    }
+    #top-feedback-btn:hover { background: #fff !important; color: #0b1b36 !important; border-color: #fff !important; }
+    #top-support-btn {
+      background: #ff1a1a !important;
+      border-color: #ff1a1a !important;
+      box-shadow: 0 6px 16px rgba(255,26,26,.35);
+    }
+    #top-support-btn:hover { background: #fff !important; color: #ff1a1a !important; border-color: #fff !important; transform: translateY(-1px); }
+    #top-feedback-btn i, #top-support-btn i { color: inherit !important; }
+    .tn-header__top .top-social {
+      width: 30px !important;
+      height: 30px !important;
+      background: rgba(255,255,255,.08) !important;
+      border: 1px solid rgba(255,255,255,.18) !important;
+      border-radius: 50% !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      color: #fff !important;
+      font-size: 13px !important;
+      transition: .25s;
+      text-decoration: none !important;
+    }
+    .tn-header__top .top-social:hover { background: #ff1a1a !important; border-color: #ff1a1a !important; transform: translateY(-2px); }
+
+    @media (min-width: 992px) {
+      .tn-header .d-lg-none { display: none !important; }
+      .tn-header .d-none.d-lg-block { display: block !important; }
+    }
+    @media (max-width: 991px) {
+      .tn-header__top { display: none !important; }
+      .tn-header .d-none.d-lg-block { display: none !important; }
+      body { padding-top: 90px !important; }
+      .tn-header__top .top-link { font-size: 12px !important; }
+      #top-feedback-btn, #top-support-btn { padding: 5px 10px !important; font-size: 11.5px !important; }
+    }
+
+    /* Active Red + Red Line Only */
+    .main-menu ul li a .tn-nav-inner { position: relative !important; display: inline-flex !important; align-items: center !important; }
+    .main-menu ul li a .tn-nav-inner::after {
+      content: "" !important; position: absolute !important; left: 0 !important; right: 0 !important;
+      bottom: -5px !important; height: 2px !important; border-radius: 2px !important;
+      background: #ff1a1a !important; transform: scaleX(0) !important;
+      transform-origin: center !important; transition: transform .2s ease !important;
+    }
+    .main-menu ul li a.tn-nav-active { color: #ff1a1a !important; font-weight: 700 !important; }
+    .main-menu ul li a.tn-nav-active .tn-nav-inner::after { transform: scaleX(1) !important; }
+    #dropdownMenu a.tn-nav-active { color: #ff1a1a !important; font-weight: 700 !important; }
+
+    .tn-header__top a.tn-nav-active, .tn-header__top a.active,
+    .tn-header__top button.tn-nav-active, .tn-header__top button.active {
+      border-bottom: none !important; text-decoration: none !important;
+    }
+    .tn-header__top a::after, .tn-header__top a::before,
+    .tn-header__top button::after, .tn-header__top button::before {
+      display: none !important; opacity: 0 !important; transform: scaleX(0) !important;
+    }
+    .tn-header.tn-markers-cleared .main-menu a,
+    .tn-header.tn-markers-cleared .main-menu a.active,
+    .tn-header.tn-markers-cleared .main-menu a.tn-nav-active {
+      border-bottom: none !important; text-decoration: none !important;
+    }
+    .tn-header.tn-markers-cleared .main-menu a:not(:hover) { color: inherit !important; font-weight: 600 !important; }
+    .tn-header.tn-markers-cleared .main-menu a::after,
+    .tn-header.tn-markers-cleared .main-menu a::before,
+    .tn-header.tn-markers-cleared .main-menu .tn-nav-inner::after {
+      display: none !important; opacity: 0 !important; transform: scaleX(0) !important;
+    }
+
+    /* Contact Popup */
+    .travesia-contact-pop {
+      position: fixed; z-index: 99999; width: 260px;
+      background: #fff; border-radius: 16px; padding: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.25); border: 1px solid rgba(10,37,64,.08);
+      display: none; animation: travesiaPop .25s ease;
+    }
+    @keyframes travesiaPop { from { opacity: 0; transform: translateY(-8px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .travesia-contact-pop .tcp-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .travesia-contact-pop .tcp-icon {
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+      background: #0b1b36; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px;
+    }
+    .travesia-contact-pop .tcp-icon.red { background: #ff1a1a; }
+    .travesia-contact-pop .tcp-title { font-size: 13px; font-weight: 700; color: #0b1b36; margin: 0; line-height: 1.2; }
+    .travesia-contact-pop .tcp-value { font-size: 12.5px; color: #64748b; margin: 0; word-break: break-all; }
+    .travesia-contact-pop .tcp-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 10px; border-radius: 10px; border: none; cursor: pointer;
+      font-size: 13px; font-weight: 700; margin-top: 8px; transition: .2s;
+    }
+    .travesia-contact-pop .tcp-btn.primary { background: #0b1b36; color: #fff; }
+    .travesia-contact-pop .tcp-btn.primary:hover { background: #122a52; }
+    .travesia-contact-pop .tcp-btn.red { background: #ff1a1a; color: #fff; }
+    .travesia-contact-pop .tcp-btn.red:hover { background: #e60000; }
+    .travesia-contact-pop .tcp-btn.ghost { background: #f1f5f9; color: #0b1b36; }
+    .travesia-contact-pop .tcp-btn.ghost:hover { background: #e2e8f0; }
+    .travesia-contact-pop .tcp-close {
+      position: absolute; top: 10px; right: 12px; border: none; background: none;
+      font-size: 16px; color: #94a3b8; cursor: pointer; line-height: 1;
+    }
+    .travesia-contact-pop .tcp-close:hover { color: #0b1b36; }
+  </style>
+
+  <style id="travesia-hero-banner-style">
+    /* ===== SAME 100% DITTO BANNER IMAGE AS OTHER SECTIONS ===== */
+    .travesia-hero-feedback {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      background-image: url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=2000&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center 30%;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .travesia-hero-feedback::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(7,22,46,.78) 0%, rgba(7,22,46,.28) 48%, rgba(7,22,46,.12) 100%);
+    }
+    .travesia-hero-feedback-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px 36px;
+      color: #ffffff;
+    }
+    .travesia-hero-feedback-inner h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0 0 8px;
+      color: #ffffff !important;
+      text-shadow: 0 2px 12px rgba(0,0,0,.4);
+    }
+    .travesia-hero-feedback-inner p {
+      font-size: 16px;
+      line-height: 1.5;
+      color: rgba(255,255,255,.92) !important;
+      margin: 0;
+      max-width: 560px;
+    }
+    @media (max-width: 768px) {
+      .travesia-hero-feedback { height: 320px; }
+      .travesia-hero-feedback-inner h1 { font-size: 32px; }
+      .travesia-hero-feedback-inner p { font-size: 14.5px; }
+    }
+  </style>
+
+  <style id="travesia-visa-styles">
+    /* =========================================================
+       TRAVESIA GLOBAL VISA ADVISORY & FILING ARCHITECTURE
+       Brand Navy Canvas + Minimalist White Console + 14-Country Matrix
+       ========================================================= */
+    .visa-main-wrap {
+      font-family: 'Inter Tight', 'Inter', 'Roboto', sans-serif;
+      color: #0b1b36;
+    }
+    .visa-main-wrap * {
+      box-sizing: border-box;
+    }
+
+    .visa-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Section 1: 14-Country Cards + Interactive Embassy Dossier */
+    .visa-countries-section {
+      background: #f8fafc;
+      border-top: 2px solid #ff1a1a;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 60px 20px 64px;
+    }
+    .visa-sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .visa-sec-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ff1a1a;
+      margin: 0 0 8px;
+    }
+    .visa-sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3vw, 36px);
+      font-weight: 700;
+      color: #0b1b36;
+      margin: 0;
+      line-height: 1.18;
+      text-wrap: balance;
+    }
+    .visa-sec-sub {
+      font-size: 14.5px;
+      color: #475569;
+      margin: 0;
+      max-width: 470px;
+      line-height: 1.55;
+    }
+
+    /* Region Segmented Control */
+    .visa-filter-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 5px;
+      margin-bottom: 20px;
+    }
+    .visa-filter-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color .16s ease, color .16s ease;
+    }
+    .visa-filter-btn:hover {
+      background: #f1f5f9;
+      color: #0b1b36;
+    }
+    .visa-filter-btn.is-active {
+      background: #0b1b36;
+      color: #ffffff;
+    }
+    .visa-filter-btn:focus-visible {
+      outline: 2px solid #ff1a1a;
+      outline-offset: 2px;
+    }
+
+    /* 14 Country Cards Grid */
+    .visa-country-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .visa-country-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid #dce4ee;
+      border-radius: 12px;
+      padding: 18px 18px 16px;
+      min-height: 132px;
+      cursor: pointer;
+      transition: transform .18s cubic-bezier(0.16, 1, 0.3, 1), border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+    }
+    .visa-country-card:hover {
+      border-color: #94a3b8;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -18px rgba(11, 27, 54, 0.25);
+    }
+    .visa-country-card:focus-visible {
+      outline: 2px solid #ff1a1a;
+      outline-offset: 2px;
+    }
+    .visa-country-card.is-active {
+      background: #0b1b36;
+      border-color: #0b1b36;
+      color: #ffffff;
+      box-shadow: 0 18px 34px -20px rgba(7, 22, 46, 0.52);
+    }
+    .visa-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .visa-flag-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 22px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(11, 27, 54, 0.14);
+      background: #f1f5f9;
+      flex-shrink: 0;
+    }
+    .visa-country-card.is-active .visa-flag-wrap {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .visa-flag-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .visa-iso-code {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      font-variant-numeric: tabular-nums;
+    }
+    .visa-country-card.is-active .visa-iso-code {
+      color: #ff4d4d;
+    }
+    .visa-country-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #0b1b36;
+      margin: 0 0 6px;
+    }
+    .visa-country-card.is-active .visa-country-name {
+      color: #ffffff;
+    }
+    .visa-country-meta {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #475569;
+      line-height: 1.4;
+      margin: 0;
+    }
+    .visa-country-card.is-active .visa-country-meta {
+      color: rgba(255, 255, 255, 0.80);
+    }
+    .visa-country-sep {
+      margin: 0 4px;
+      color: #94a3b8;
+    }
+    .visa-country-card.is-active .visa-country-sep {
+      color: #ff4d4d;
+    }
+
+    /* Flush Span-2 Desk Utility Card for Other Destinations */
+    .visa-desk-card {
+      grid-column: span 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 20px 24px;
+      min-height: 132px;
+    }
+    .visa-desk-card.is-full-row {
+      grid-column: 1 / -1;
+    }
+    .visa-desk-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ff1a1a;
+      margin: 0 0 6px;
+    }
+    .visa-desk-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #0b1b36;
+      margin: 0 0 4px;
+      line-height: 1.25;
+    }
+    .visa-desk-sub {
+      font-size: 13px;
+      color: #475569;
+      margin: 0;
+      line-height: 1.45;
+    }
+    .visa-desk-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 9px;
+      background: #0b1b36;
+      color: #ffffff !important;
+      text-decoration: none !important;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color .16s ease;
+    }
+    .visa-desk-cta:hover {
+      background: #ff1a1a;
+    }
+
+    /* Synchronized Country Dossier Panel */
+    .visa-detail-panel {
+      background: #ffffff;
+      border: 1px solid #dce4ee;
+      border-radius: 14px;
+      padding: 28px 30px;
+      transition: opacity .16s ease;
+    }
+    .visa-detail-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 22px;
+    }
+    .visa-detail-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .visa-detail-flag {
+      width: 44px;
+      height: 30px;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid rgba(11, 27, 54, 0.14);
+      flex-shrink: 0;
+    }
+    .visa-detail-flag svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .visa-detail-corridor {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #475569;
+      margin: 0 0 4px;
+    }
+    .visa-detail-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #0b1b36;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .visa-prefill-btn {
+      padding: 11px 20px;
+      border-radius: 9px;
+      border: 1.5px solid #0b1b36;
+      background: #ffffff;
+      color: #0b1b36;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color .16s ease, color .16s ease;
+    }
+    .visa-prefill-btn:hover {
+      background: #0b1b36;
+      color: #ffffff;
+    }
+    .visa-policy-summary {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #334155;
+      margin: 0 0 24px;
+    }
+    .visa-detail-cols {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 28px;
+      padding-top: 22px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .visa-detail-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin: 0 0 14px;
+    }
+    .visa-doc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .visa-doc-list li {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #0f172a;
+      align-items: start;
+    }
+    .visa-doc-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ff1a1a;
+      font-variant-numeric: tabular-nums;
+      padding-top: 2px;
+    }
+    .visa-timing-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .visa-timing-block h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0b1b36;
+      margin: 0 0 4px;
+    }
+    .visa-timing-block p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #475569;
+      margin: 0;
+    }
+
+    /* Section 2: Navy Executive Split Console (OTB-Matched Architecture) */
+    .visa-console-section {
+      background: linear-gradient(155deg, #07162e 0%, #0b1b36 52%, #0e2d61 100%);
+      border-top: 2px solid #ff1a1a;
+      padding: 62px 20px 70px;
+      color: #ffffff;
+    }
+    .visa-split-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 48px;
+      align-items: stretch;
+    }
+    .visa-brief {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px 0;
+    }
+    .visa-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ff4d4d;
+      margin: 0 0 12px;
+    }
+    .visa-brief-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #ffffff !important;
+      margin: 0 0 14px;
+      max-width: 460px;
+      text-wrap: balance;
+    }
+    .visa-brief-desc {
+      font-size: 15px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.82);
+      margin: 0 0 28px;
+      max-width: 480px;
+    }
+    .visa-steps {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .visa-step-row {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .visa-step-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: #93c5fd;
+      font-variant-numeric: tabular-nums;
+      padding-top: 2px;
+    }
+    .visa-step-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      margin: 0 0 4px;
+      line-height: 1.3;
+    }
+    .visa-step-text {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.74);
+      margin: 0;
+    }
+    .visa-brief-footnote {
+      margin-top: 20px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.5;
+    }
+    .visa-brief-footnote strong {
+      color: #ffffff;
+    }
+
+    /* Right Form Card (Minimalist White Console) */
+    .visa-card {
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 16px;
+      padding: 30px 30px 28px;
+      box-shadow: 0 24px 60px rgba(3, 10, 24, 0.34);
+      color: #0b1b36;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .visa-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .visa-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #0b1b36;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .visa-card-meta {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #64748b;
+    }
+    .visa-restore-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #eef6ff;
+      border: 1px solid #bcd8ff;
+      color: #1a4a7a;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      cursor: pointer;
+      transition: background-color .18s ease;
+    }
+    .visa-restore-btn:hover { background: #e1effe; }
+    .visa-restore-cta {
+      font-weight: 700;
+      color: #0056b3;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .visa-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 16px;
+      margin-bottom: 18px;
+    }
+    .visa-field {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .visa-field-full {
+      grid-column: 1 / -1;
+    }
+    .visa-field label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 7px;
+      line-height: 1.25;
+    }
+    .visa-req {
+      color: #ff1a1a;
+    }
+    .visa-input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #0b1b36;
+      background: #ffffff;
+      outline: none;
+      transition: border-color .18s ease, background-color .18s ease;
+    }
+    .visa-input::placeholder {
+      font-weight: 400;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .visa-input:focus {
+      border-color: #0056b3;
+      background: #fbfdff;
+    }
+    .visa-input.visa-invalid {
+      border-color: #e74c3c !important;
+      background-color: #fff9f9 !important;
+    }
+    .visa-hint {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 5px;
+      line-height: 1.35;
+    }
+    .visa-error-msg {
+      color: #e74c3c;
+      font-size: 12px;
+      margin-top: 6px;
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      line-height: 1.35;
+      animation: visaFadeIn .18s ease;
+    }
+    .visa-error-msg i {
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    @keyframes visaFadeIn {
+      from { opacity: 0; transform: translateY(-3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .visa-wa-note {
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .visa-wa-note strong {
+      color: #0b1b36;
+    }
+    .visa-submit-btn {
+      width: 100%;
+      min-height: 50px;
+      background-color: #ff1a1a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color .18s ease, transform .18s ease;
+    }
+    .visa-submit-btn i {
+      font-size: 15px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .visa-submit-btn:hover {
+      background-color: #d90f0f;
+    }
+    .visa-submit-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Section 3: Pre-Filing Readiness Strip (Clean White Hairline Columns — Zero Card Clutter) */
+    .visa-standards-section {
+      background: #ffffff;
+      padding: 58px 20px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .visa-standards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      margin-top: 26px;
+    }
+    .visa-standard-col {
+      padding: 26px 28px 26px 0;
+      border-right: 1px solid #e2e8f0;
+    }
+    .visa-standard-col:not(:first-child) {
+      padding-left: 28px;
+    }
+    .visa-standard-col:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+    .visa-standard-num {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #ff1a1a;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 10px;
+    }
+    .visa-standard-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0b1b36;
+      margin: 0 0 8px;
+      line-height: 1.25;
+    }
+    .visa-standard-copy {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #475569;
+      margin: 0;
+    }
+
+    /* Section 4: Essential Visa FAQs (2-3 Sentences Max) */
+    .visa-faq-section {
+      background: #f8fafc;
+      padding: 58px 20px 68px;
+    }
+    .visa-faq-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .visa-faq-intro-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 700;
+      color: #0b1b36;
+      margin: 0 0 12px;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+    .visa-faq-intro-copy {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #475569;
+      margin: 0 0 20px;
+    }
+    .visa-faq-tip {
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #334155;
+    }
+    .visa-faq-tip strong {
+      color: #0b1b36;
+    }
+    .visa-faq-query-link {
+      margin-top: 18px;
+      padding: 15px 18px;
+      border: 1px solid #dce4ee;
+      border-radius: 11px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: #334155;
+    }
+    .visa-faq-query-link strong {
+      color: #0b1b36;
+      font-weight: 700;
+    }
+    .visa-faq-query-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ff1a1a;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color .16s ease;
+    }
+    .visa-faq-query-cta:hover {
+      color: #0b1b36;
+      text-decoration: underline;
+    }
+
+    .visa-faq-list {
+      border-top: 1px solid #cbd5e1;
+    }
+    .visa-faq-item {
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .visa-faq-trigger {
+      width: 100%;
+      padding: 18px 0;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 600;
+      color: #0b1b36;
+      cursor: pointer;
+      transition: color .16s ease;
+    }
+    .visa-faq-trigger:hover {
+      color: #0056b3;
+    }
+    .visa-faq-trigger i {
+      font-size: 13px;
+      color: #64748b;
+      transition: transform .2s ease, color .2s ease;
+      flex-shrink: 0;
+    }
+    .visa-faq-item.is-open .visa-faq-trigger {
+      color: #ff1a1a;
+    }
+    .visa-faq-item.is-open .visa-faq-trigger i {
+      transform: rotate(45deg);
+      color: #ff1a1a;
+    }
+    .visa-faq-answer {
+      display: none;
+      padding: 0 0 18px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #475569;
+    }
+    .visa-faq-item.is-open .visa-faq-answer {
+      display: block;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .visa-country-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .visa-desk-card {
+        grid-column: 1 / -1;
+      }
+      .visa-split-grid,
+      .visa-faq-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .visa-standards-grid {
+        grid-template-columns: 1fr;
+      }
+      .visa-standard-col {
+        padding: 22px 0;
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .visa-standard-col:not(:first-child) {
+        padding-left: 0;
+      }
+      .visa-standard-col:last-child {
+        border-bottom: none;
+      }
+    }
+    @media (max-width: 640px) {
+      .visa-countries-section,
+      .visa-standards-section,
+      .visa-faq-section {
+        padding: 46px 14px;
+      }
+      .visa-console-section {
+        padding: 38px 14px 48px;
+      }
+      .visa-country-grid,
+      .visa-form-grid,
+      .visa-detail-cols {
+        grid-template-columns: 1fr;
+      }
+      .visa-desk-card {
+        grid-column: auto;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .visa-card {
+        padding: 22px 18px 20px;
+      }
+      .visa-detail-panel {
+        padding: 22px 18px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .visa-country-card,
+      .visa-submit-btn,
+      .visa-faq-trigger i {
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <style id="travesia-footer-styles">
+    /* ===== EXACT TRAVESIA END FOOTER ===== */
+    .travesia-footer {
+      background: #050a12 !important; color: #fff !important;
+      padding: 60px 0 0 !important; margin-top: 0 !important;
+      font-family: 'Inter', sans-serif !important;
+    }
+    .tf-inner {
+      max-width: 1200px !important; margin: 0 auto !important; padding: 0 20px 50px !important;
+      display: grid !important; grid-template-columns: 1.2fr 0.8fr 0.8fr 1fr !important; gap: 40px !important;
+    }
+    .travesia-footer .tf-brand {
+      display: flex !important; flex-direction: column !important; align-items: flex-start !important;
+    }
+    .travesia-footer .tf-logo {
+      display: block !important; width: 170px !important; height: auto !important;
+      margin: 0 !important; padding: 8px !important; background: #fff !important;
+      border-radius: 8px !important; object-fit: contain !important; object-position: center center !important;
+    }
+    .tf-brand p {
+      color: #d1d5db !important; font-size: 14px !important; line-height: 1.7 !important;
+      margin: 20px 0 22px !important; max-width: 340px !important;
+    }
+    .travesia-footer .tf-follow {
+      display: flex !important; flex-direction: row !important; align-items: center !important;
+      justify-content: flex-start !important; gap: 10px !important; flex-wrap: nowrap !important;
+      margin: 0 !important; padding: 6px 0 0 0 !important; line-height: 1 !important; overflow: visible !important;
+    }
+    .travesia-footer .tf-follow b {
+      display: flex !important; align-items: center !important; margin: 0 !important; padding: 0 !important;
+      line-height: 1 !important; font-size: 14px !important; font-weight: 700 !important;
+      color: #fff !important; white-space: nowrap !important; flex-shrink: 0 !important;
+    }
+    .travesia-footer .tf-follow a {
+      display: inline-flex !important; align-items: center !important; justify-content: center !important;
+      width: 36px !important; height: 36px !important; min-width: 36px !important; min-height: 36px !important;
+      margin: 0 !important; padding: 0 !important; line-height: 1 !important; border-radius: 50% !important;
+      background: #2a2f3a !important; color: #fff !important; text-decoration: none !important;
+      flex-shrink: 0 !important; box-sizing: border-box !important; overflow: visible !important; transition: background .25s ease;
+    }
+    .travesia-footer .tf-follow a:hover { background: #ff1a1a !important; }
+    .travesia-footer .tf-follow a i {
+      display: flex !important; align-items: center !important; justify-content: center !important;
+      margin: 0 !important; padding: 0 !important; line-height: 1 !important; font-size: 14px !important;
+    }
+    .travesia-footer .tf-col h3 {
+      color: #fff !important; font-weight: 700 !important; font-family: 'Playfair Display', serif !important;
+      font-size: 20px !important; margin: 0 0 22px !important;
+    }
+    .tf-col a {
+      display: block !important; color: #d1d5db !important; text-decoration: none !important;
+      font-size: 14px !important; margin-bottom: 14px !important; transition: color .2s ease;
+    }
+    .tf-col a:hover { color: #fff !important; }
+    .tf-gallery { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
+    .tf-gallery img {
+      width: 100% !important; height: 68px !important; object-fit: cover !important;
+      border-radius: 8px !important; display: block !important;
+    }
+    .tf-bottom {
+      border-top: 1px solid rgba(255,255,255,.08) !important; text-align: center !important;
+      padding: 22px 15px !important; font-size: 13px !important; color: #6b7280 !important;
+    }
+    .tf-bottom span { color: #ff1a1a !important; }
+
+    @media (max-width: 900px) { .tf-inner { grid-template-columns: 1fr 1fr !important; } }
+    @media (max-width: 550px) {
+      .tf-inner { grid-template-columns: 1fr !important; }
+      .travesia-footer .tf-logo { width: 150px !important; }
+    }
+  </style>
+</head>
+<body>
+<!-- ADD ONLY - Travesia 2.5s 3D Flight Preloader, Unbordered Back-to-Top Arrow & Outer-Text 0.1s Reveal -->
+<style id="tn-sitewide-ux-css">
+  #tn-site-preloader {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2147483000 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #000000 !important;
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: auto;
+  }
+
+  #tn-site-preloader.is-leaving {
+    opacity: 0 !important;
+    transform: scale(1.015) !important;
+    pointer-events: none !important;
+  }
+
+  #tn-site-preloader.is-done {
+    display: none !important;
+  }
+
+  .tn-pre-stage {
+    position: relative;
+    width: 248px;
+    height: 174px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1100px;
+  }
+
+  .tn-pre-shadow {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    width: 176px;
+    height: 18px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.08) 0%, transparent 72%);
+    filter: blur(7px);
+    pointer-events: none;
+  }
+
+  .tn-pre-medallion {
+    position: relative;
+    z-index: 2;
+    width: 222px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(125% 110% at 32% 22%, #ffffff 0%, #ffffff 78%, #f1f5fa 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow:
+      0 2px 0 #e2e8f0,
+      0 4px 0 #cbd5e1,
+      0 22px 46px rgba(0, 0, 0, 0.85),
+      0 0 28px rgba(255, 255, 255, 0.14),
+      inset 0 2px 3px rgba(255, 255, 255, 1),
+      inset 0 -2px 5px rgba(11, 27, 54, 0.06);
+    transform: translate3d(0, 0, 0);
+    animation: tnPreOvalLift 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes tnPreOvalLift {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0) rotateX(10deg) scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    }
+  }
+
+  .tn-pre-logo-box {
+    position: relative;
+    width: 196px;
+    aspect-ratio: 3 / 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tn-pre-logo {
+    position: relative;
+    z-index: 2;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .tn-pre-fallback {
+    position: relative;
+    z-index: 2;
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+  }
+
+  .tn-pre-pin-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: #ffffff;
+    pointer-events: none;
+    opacity: 0;
+    clip-path: polygon(76.8% 40.8%, 85.0% 40.8%, 85.0% 48.6%, 82.6% 52.0%, 80.7% 53.9%, 78.8% 52.0%, 76.8% 48.6%);
+    -webkit-clip-path: polygon(76.8% 40.8%, 85.0% 40.8%, 85.0% 48.6%, 82.6% 52.0%, 80.7% 53.9%, 78.8% 52.0%, 76.8% 48.6%);
+  }
+
+  .tn-pre-pin-mover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 4;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0;
+    transform-origin: 80.7% 53.5%;
+    will-change: transform, opacity;
+    clip-path: polygon(77.4% 41.6%, 84.4% 41.6%, 84.5% 48.2%, 82.4% 52.0%, 80.7% 54.1%, 79.1% 52.0%, 77.3% 48.2%);
+    -webkit-clip-path: polygon(77.4% 41.6%, 84.4% 41.6%, 84.5% 48.2%, 82.4% 52.0%, 80.7% 54.1%, 79.1% 52.0%, 77.3% 48.2%);
+  }
+
+  .tn-pre-flight-svg {
+    position: absolute;
+    left: -11.1111%;
+    top: -13.3333%;
+    width: 122.2222%;
+    height: 126.6667%;
+    z-index: 5;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  @media (max-width: 480px) {
+    .tn-pre-stage { width: 216px; height: 152px; }
+    .tn-pre-medallion { width: 194px; height: 132px; }
+    .tn-pre-logo-box { width: 170px; }
+    .tn-pre-shadow { width: 150px; height: 14px; }
+  }
+
+  /* Outer-Text 0.1s Scroll Reveal (Reveals downward once, stays steady when scrolling back up) */
+  .tn-tx-ready [data-tn-tx="pending"] {
+    opacity: 0 !important;
+    transform: translate3d(0, 20px, 0) !important;
+    filter: blur(2px) !important;
+  }
+
+  .tn-tx-ready [data-tn-tx] {
+    transition:
+      opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .tn-tx-ready [data-tn-tx="shown"] {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) !important;
+    filter: blur(0) !important;
+  }
+
+  /* Bottom-Right Unbordered 3D Brand-Navy Back-to-Top Arrow */
+  #tn-back-to-top {
+    position: fixed !important;
+    right: 22px !important;
+    bottom: 22px !important;
+    z-index: 99990 !important;
+    width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    outline: none !important;
+    border-radius: 12px !important;
+    background: linear-gradient(155deg, #163669 0%, #0b1b36 58%, #061022 100%) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    box-shadow:
+      0 10px 24px rgba(7, 22, 46, 0.34),
+      0 3px 8px rgba(7, 22, 46, 0.22),
+      inset 0 1px 1px rgba(255, 255, 255, 0.18) !important;
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.88);
+    pointer-events: none;
+    transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                background 0.2s ease,
+                box-shadow 0.2s ease !important;
+  }
+
+  #tn-back-to-top.is-visible {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) scale(1) !important;
+    pointer-events: auto !important;
+  }
+
+  #tn-back-to-top:hover {
+    background: linear-gradient(155deg, #ff3838 0%, #ff1a1a 56%, #c80b0b 100%) !important;
+    transform: translate3d(0, -3px, 0) scale(1.04) !important;
+    box-shadow:
+      0 14px 28px rgba(255, 26, 26, 0.34),
+      0 5px 12px rgba(7, 22, 46, 0.22),
+      inset 0 1px 1px rgba(255, 255, 255, 0.24) !important;
+  }
+
+  #tn-back-to-top:active {
+    transform: translate3d(0, 1px, 0) scale(0.97) !important;
+    box-shadow:
+      0 6px 14px rgba(7, 22, 46, 0.28),
+      inset 0 1px 1px rgba(255, 255, 255, 0.16) !important;
+  }
+
+  #tn-back-to-top:focus-visible {
+    outline: 2px solid #ff1a1a !important;
+    outline-offset: 3px !important;
+  }
+
+  .tn-btt-glyph {
+    width: 20px;
+    height: 20px;
+    display: block;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tn-btt-horizon {
+    transition: stroke 0.2s ease;
+  }
+
+  #tn-back-to-top:hover .tn-btt-glyph {
+    transform: translateY(-2px);
+  }
+
+  #tn-back-to-top:hover .tn-btt-horizon {
+    stroke: #ffffff;
+  }
+
+  @media (max-width: 640px) {
+    #tn-back-to-top {
+      right: 16px !important;
+      bottom: 16px !important;
+      width: 39px !important;
+      height: 39px !important;
+      border-radius: 11px !important;
+    }
+
+    .tn-btt-glyph {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tn-pre-medallion {
+      animation: none !important;
+    }
+
+    .tn-tx-ready [data-tn-tx] {
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+  }
+
+  .tn-iq-btn,
+  .custom-form-container .submit-btn,
+  .hc-submit-btn,
+  .tk-submit-btn {
+    transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease !important;
+  }
+
+  .tn-iq-btn:hover:not(:disabled),
+  .tn-iq-btn:focus-visible:not(:disabled),
+  .custom-form-container .submit-btn:hover:not(:disabled),
+  .custom-form-container .submit-btn:focus-visible:not(:disabled),
+  .hc-submit-btn:hover:not(:disabled),
+  .hc-submit-btn:focus-visible:not(:disabled) {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 18px -6px rgba(11, 27, 54, 0.30) !important;
+  }
+
+  .custom-form-container .submit-btn:hover:not(:disabled),
+  .custom-form-container .submit-btn:focus-visible:not(:disabled),
+  .hc-submit-btn:hover:not(:disabled),
+  .hc-submit-btn:focus-visible:not(:disabled) {
+    background-color: #004494 !important;
+  }
+
+  .tk-submit-btn:hover:not(:disabled),
+  .tk-submit-btn:focus-visible:not(:disabled) {
+    background-color: #d90f0f !important;
+    transform: scale(1.018) !important;
+    box-shadow: 0 8px 18px -6px rgba(217, 15, 15, 0.38) !important;
+  }
+
+  .tn-iq-btn:active:not(:disabled),
+  .custom-form-container .submit-btn:active:not(:disabled),
+  .hc-submit-btn:active:not(:disabled),
+  .tk-submit-btn:active:not(:disabled) {
+    transform: translateY(1px) !important;
+    box-shadow: none !important;
+  }
+</style>
+<div id="tn-site-preloader" role="status" aria-live="polite" aria-label="Loading Travesia">
+  <div class="tn-pre-stage">
+    <div class="tn-pre-shadow" aria-hidden="true"></div>
+    <div class="tn-pre-medallion">
+      <div class="tn-pre-logo-box">
+        <img src="logo.png" alt="Travesia" class="tn-pre-logo" onerror="this.style.display='none';var c=document.getElementById('tn-pin-cover'),m=document.getElementById('tn-pin-mover'),f=this.parentNode&&this.parentNode.querySelector('.tn-pre-fallback');if(c)c.style.display='none';if(m)m.style.display='none';if(f)f.style.display='flex';">
+        <div id="tn-pin-cover" class="tn-pre-pin-cover" aria-hidden="true"></div>
+        <img src="logo.png" alt="" id="tn-pin-mover" class="tn-pre-pin-mover" aria-hidden="true">
+        <div class="tn-pre-fallback" aria-hidden="true">
+          <svg viewBox="0 0 360 240" width="100%" height="100%" fill="none">
+            <circle cx="164" cy="70" r="54" fill="url(#tnFbGlobe)"/>
+            <path d="M22 142 C44 102, 232 94, 286 52" stroke="#eab308" stroke-width="8" stroke-linecap="round"/>
+            <text x="190" y="160" text-anchor="middle" font-family="Playfair Display, serif" font-size="52" font-weight="800" fill="#0b1b36">Travesia</text>
+            <path d="M308.5 92 C301 92 296 97.5 296 104 C296 112 308.5 126 308.5 126 C308.5 126 321 112 321 104 C321 97.5 316 92 308.5 92 Z" fill="#eab308"/>
+            <circle cx="308.5" cy="103" r="4.5" fill="#ffffff"/>
+            <text x="180" y="196" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="14" font-weight="700" fill="#0b1b36">Your Journey, Our Priority</text>
+            <g transform="translate(286,52) rotate(-24)">
+              <path d="M-24 -2.2 L10 -3.4 L26 0 L10 3.4 L-24 2.2 Z" fill="#0a449b"/>
+              <path d="M-6 -2.5 L-17 -18 L-9 -18 L7 -2.5 Z" fill="#072c6b"/>
+              <path d="M-4 2.5 L-14 17 L-6 17 L8 2.5 Z" fill="#0a449b"/>
+              <path d="M-19 -2 L-27 -11 L-22 -11 L-13 -2 Z" fill="#072c6b"/>
+              <path d="M-20 1.4 L10 2.4 L24 0.3 L10 4.2 L-20 3 Z" fill="#eab308"/>
+            </g>
+            <defs>
+              <linearGradient id="tnFbGlobe" x1="120" y1="20" x2="210" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#073b8c"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <svg class="tn-pre-flight-svg" viewBox="-40 -32 440 304" aria-hidden="true">
+          <defs>
+            <radialGradient id="tnSmokeBlackGrad" cx="46%" cy="46%" r="54%">
+              <stop offset="0%" stop-color="#090b10" stop-opacity="0.96"/>
+              <stop offset="48%" stop-color="#1e222d" stop-opacity="0.72"/>
+              <stop offset="78%" stop-color="#4b5563" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#6b7280" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="tnJetBodyGrad" x1="-26" y1="-6" x2="28" y2="6" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#011238"/>
+              <stop offset="48%" stop-color="#021f54"/>
+              <stop offset="84%" stop-color="#083678"/>
+              <stop offset="100%" stop-color="#124f9e"/>
+            </linearGradient>
+            <linearGradient id="tnJetGoldGrad" x1="-22" y1="0" x2="26" y2="5" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#9a6510"/>
+              <stop offset="52%" stop-color="#d69e26"/>
+              <stop offset="100%" stop-color="#f5cc58"/>
+            </linearGradient>
+            <filter id="tnPlane3DShadow" x="-40%" y="-40%" width="180%" height="180%">
+              <feDropShadow dx="1.5" dy="3.5" stdDeviation="2.4" flood-color="#000000" flood-opacity="0.52"/>
+            </filter>
+            <filter id="tnSmokeBlur" x="-45%" y="-45%" width="190%" height="190%">
+              <feGaussianBlur stdDeviation="2.1"/>
+            </filter>
+          </defs>
+
+          <!-- Continuous flight path barely running on the white border edge (no drawn red line) -->
+          <path id="tn-flight-path"
+                d="M 286 52 C 330 33, 385 48, 385 120 A 205 139 0 0 1 180 259 A 205 139 0 0 1 -25 120 A 205 139 0 0 1 180 -19 A 205 139 0 0 1 385 120 A 205 139 0 0 1 180 259 C 56 259, -22 212, -20 142 C -17 104, 16 118, 72 114 C 142 108, 222 81, 286 52"
+                fill="none" stroke="none"/>
+
+          <!-- 3D graduated soft-black exhaust smoke plumes behind airplane tail -->
+          <g id="tn-smoke-trail" filter="url(#tnSmokeBlur)" opacity="0"></g>
+
+          <!-- Duplicate 3D Travesia Jetliner matched to exact original dark midnight-navy logo colors -->
+          <g id="tn-flight-plane" transform="translate(286, 52) rotate(-24) scale(1.38)" filter="url(#tnPlane3DShadow)" opacity="1">
+            <path d="M-4 -2.2 L-19 -20 L-10.5 -20 L7.5 -2.2 Z" fill="#011134"/>
+            <path d="M-4 -2.2 L-17.5 -18.5 L-11 -18.5 L6.5 -2.2 Z" fill="#021d52"/>
+            <path d="M-19.5 -2 L-28.5 -12.5 L-22.8 -12.5 L-12.5 -2 Z" fill="#011238"/>
+            <path d="M-20.5 2 L-27 8.5 L-22 8.5 L-15 2 Z" fill="#021a49"/>
+            <path d="M-25.5 -1.8 L11 -3.6 C19 -3.6 26.5 -1.8 29.5 0 C26.5 1.8 19 3.6 11 3.6 L-25.5 2 Z" fill="url(#tnJetBodyGrad)"/>
+            <path d="M-18 -2.3 L12 -3.3 C18 -3.1 24 -2.0 27.2 -0.6 L13 -2.2 Z" fill="#7dd3fc" opacity="0.72"/>
+            <path d="M-23 1.4 L10.5 2.4 C18 2.4 25.5 1.2 28.5 0.1 C25 2.4 17.5 4.2 10 4.2 L-23 2.8 Z" fill="url(#tnJetGoldGrad)"/>
+            <path d="M-2 2.2 L-14.5 19.2 L-5.5 19.2 L9.5 2.2 Z" fill="#01163f"/>
+            <path d="M-1.5 2.2 L-13.2 17.6 L-6.2 17.6 L8.5 2.2 Z" fill="#042663"/>
+            <ellipse cx="0.5" cy="9.2" rx="4.4" ry="2.2" fill="#01102e"/>
+            <ellipse cx="3.2" cy="9.2" rx="1.6" ry="1.8" fill="#d69e26"/>
+            <path d="M16.5 -2.1 C20.5 -1.9 23.8 -1.2 25.2 -0.4 L18.5 -0.4 Z" fill="#c3e9ff" opacity="0.9"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="tn-header">
+  <div class="tn-header__top">
+    <div class="container container--custom">
+      <div class="d-flex justify-content-between align-items-center w-100">
+        <div class="d-flex align-items-center gap-3">
+          <a href="javascript:void(0)" class="top-link" id="top-email-pill"><i class="fa-regular fa-envelope me-1"></i> Admin@Travesia.in</a>
+          <span class="top-divider">|</span>
+          <a href="javascript:void(0)" class="top-link" id="top-phone-pill"><i class="fa-solid fa-phone me-1"></i> +91 84229 94807</a>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <a href="feedback.html" class="top-link" id="top-feedback-btn"><i class="fa-regular fa-comment-dots me-1"></i> Feedback</a>
+          <span class="top-divider">|</span>
+          <a href="contact.html" class="top-link" id="top-support-btn"><i class="fa-solid fa-headset me-1"></i> Support</a>
+          <span class="top-divider">|</span>
+          <div class="d-flex gap-3 ms-2">
+            <a href="https://www.facebook.com/profile.php?id=61597376991926" target="_blank" rel="noopener" class="top-social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/travesia.in/?fbclid=IwY2xjawV-YONleHRuA2FlbQIxMQBwZG9mBGJyaWQRMDNtU3hiWEthMzJ0ekJ5NTVzcnRjBmFwcF9pZAEwAAEfbWYRjz1F1TVmSKMLDEAYLgBzLBI-LMYP_vavu_K5rkkAltT13MY4-mASblo_aem_FdrzVgPm5hcgG6wYA-lhhw" target="_blank" rel="noopener" class="top-social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/918422994807?text=Hi%20Travesia!%20I%20want%20to%20plan%20a%20trip." target="_blank" rel="noopener" class="top-social" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sticky-wrapper">
+    <div class="sticky-active">
+      <div class="container container--custom">
+        <div class="row justify-content-between align-items-center">
+          <div class="col">
+            <div class="tn-header__logo">
+              <a href="index.html"><img src="logo.png" alt="Travesia" class="logo"></a>
+            </div>
+          </div>
+          <div class="col-auto d-none d-lg-block">
+            <nav class="main-menu">
+              <ul>
+                <li><a href="index.html"><span class="tn-nav-inner">Home</span></a></li>
+                <li><a href="tickets.html"><span class="tn-nav-inner">Tickets</span></a></li>
+                <li><a href="packages.html" id="nav-packages"><span class="tn-nav-inner">Packages</span></a></li>
+                <li><a href="hotel-car.html" id="nav-hotel-car"><span class="tn-nav-inner">Hotel &amp; Car</span></a></li>
+                <li><a href="visa.html" class="tn-nav-active"><span class="tn-nav-inner">Visa</span></a></li>
+                <li><a href="ok-to-board.html"><span class="tn-nav-inner">Ok to Board</span></a></li>
+                <li><a href="about.html"><span class="tn-nav-inner">About us</span></a></li>
+              </ul>
+            </nav>
+          </div>
+          <div class="col-auto d-lg-none">
+            <div class="tn-header__action">
+              <button class="hamburger" id="hamburger" type="button" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="my-magic-menu" id="dropdownMenu">
+  <div class="menu-logo">
+    <a href="index.html"><img src="logo.png" alt="Travesia"></a>
+  </div>
+  <a href="index.html">Home</a>
+  <a href="tickets.html">Tickets</a>
+  <a href="packages.html" id="mobile-nav-packages">Packages</a>
+  <a href="hotel-car.html" id="mobile-nav-hotel-car">Hotel &amp; Car</a>
+  <a href="visa.html" class="tn-nav-active">Visa</a>
+  <a href="ok-to-board.html">Ok to Board</a>
+  <a href="about.html">About Us</a>
+  <a href="contact.html">Contact</a>
+  <a href="feedback.html">Feedback</a>
+  <div class="menu-contact">
+    <p><i class="fa-solid fa-phone"></i> +91 84229 94807</p>
+    <p><i class="fa-solid fa-envelope"></i> Admin@Travesia.in</p>
+  </div>
+</nav>
+
+<!-- ===== SAME 100% DITTO BANNER IMAGE AS OTHER SECTIONS ===== -->
+<section class="travesia-hero-feedback">
+  <div class="travesia-hero-feedback-inner">
+    <h1>Effortless Global Visas</h1>
+    <p>Embassy-vetted files, biometric slots, and verified approvals across 16 global corridors.</p>
+  </div>
+</section>
+
+<!-- ===== MAIN VISA WORKSPACE ===== -->
+<main class="visa-main-wrap">
+  <datalist id="visa-countries-list">
+    <option value="United Arab Emirates (UAE)"></option>
+    <option value="United States (US)"></option>
+    <option value="United Kingdom (UK)"></option>
+    <option value="Singapore"></option>
+    <option value="Thailand"></option>
+    <option value="Malaysia"></option>
+    <option value="Qatar"></option>
+    <option value="Oman"></option>
+    <option value="Bahrain"></option>
+    <option value="Vietnam"></option>
+    <option value="Indonesia"></option>
+    <option value="Egypt"></option>
+    <option value="Azerbaijan"></option>
+    <option value="China"></option>
+    <option value="Australia"></option>
+    <option value="New Zealand"></option>
+  </datalist>
+
+  <!-- 1. 16 COUNTRIES WE ISSUE VISAS FOR + INTERACTIVE COUNTRY DOSSIER -->
+  <section class="visa-countries-section" id="visa-countries-guide">
+    <div class="visa-container">
+      <div class="visa-sec-head">
+        <div>
+          <p class="visa-sec-eyebrow">16 Active Visa Corridors</p>
+          <h2 class="visa-sec-title">Destinations We Issue Visas For</h2>
+        </div>
+        <p class="visa-sec-sub">Select any country below to inspect filing formats, mandatory documents, and embassy turnaround windows—or load it directly into your Visa Request.</p>
+      </div>
+
+      <div class="visa-filter-bar" role="tablist" aria-label="Filter visa destinations by region">
+        <button type="button" role="tab" aria-selected="true" class="visa-filter-btn is-active" data-region="all">All 16 Countries</button>
+        <button type="button" role="tab" aria-selected="false" class="visa-filter-btn" data-region="gulf">Gulf &amp; Middle East</button>
+        <button type="button" role="tab" aria-selected="false" class="visa-filter-btn" data-region="asia">Asia &amp; Caucasus</button>
+        <button type="button" role="tab" aria-selected="false" class="visa-filter-btn" data-region="west">US, UK &amp; Oceania</button>
+      </div>
+
+      <div class="visa-country-grid" id="visa-country-grid" role="tablist" aria-label="Select a country to inspect visa requirements"></div>
+
+      <div class="visa-detail-panel" id="visa-detail-panel" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 2. EXECUTIVE SPLIT VISA CONSOLE (SYNCHRONIZED WITH OTB ARCHITECTURE) -->
+  <section class="visa-console-section" id="visa-request-section">
+    <div class="visa-container">
+      <div class="visa-split-grid">
+        <!-- Left Brief -->
+        <div class="visa-brief">
+          <div>
+            <p class="visa-kicker">Consulate &amp; E-Visa Filing Desk</p>
+            <h2 class="visa-brief-title">Embassy-Ready Files Audited Before You Submit.</h2>
+            <p class="visa-brief-desc">
+              Every consulate scrutinizes travel purpose, bank statement continuity, and itinerary verification differently. We verify every line of your file manually before lodging an e-visa portal entry or booking VFS biometrics.
+            </p>
+
+            <div class="visa-steps">
+              <div class="visa-step-row">
+                <span class="visa-step-num">01.</span>
+                <div>
+                  <h3 class="visa-step-title">Select Country, Visa Category &amp; Travel Date</h3>
+                  <p class="visa-step-text">Enter your destination country, travel purpose, intended departure date, and full name matching your passport.</p>
+                </div>
+              </div>
+              <div class="visa-step-row">
+                <span class="visa-step-num">02.</span>
+                <div>
+                  <h3 class="visa-step-title">Receive Personalized Checklist on WhatsApp</h3>
+                  <p class="visa-step-text">Share your passport front/back scan on WhatsApp so our specialist can audit your documents, NOCs, and verifiable flight or hotel holds.</p>
+                </div>
+              </div>
+              <div class="visa-step-row">
+                <span class="visa-step-num">03.</span>
+                <div>
+                  <h3 class="visa-step-title">Submission, Biometrics &amp; Visa Clearance</h3>
+                  <p class="visa-step-text">We lodge official e-visas or manage DS-160, UKVI, and VFS appointments right through passport stamping and delivery.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="visa-brief-footnote">
+            <strong>Recommended lead time:</strong> Apply 7 to 14 days ahead for Gulf and Southeast Asian e-visas, and 4 to 8 weeks ahead for biometric, sticker, or online files such as US, UK, China, Australia, or New Zealand.
+          </p>
+        </div>
+
+        <!-- Right Minimalist Visa Form -->
+        <div class="visa-card">
+          <div>
+            <div class="visa-card-head">
+              <h2 class="visa-card-title">Visa Assistance Request</h2>
+              <span class="visa-card-meta">Direct WhatsApp Filing Desk</span>
+            </div>
+
+            <button type="button" id="visa-restore-btn" class="visa-restore-btn" style="display:none;">
+              <span id="visa-restore-label">Continue your previous visa enquiry? Tap to restore.</span>
+              <span class="visa-restore-cta">Restore <i class="fa-solid fa-rotate-left"></i></span>
+            </button>
+
+            <form id="visa-form" novalidate>
+              <div class="visa-form-grid">
+                <div class="visa-field">
+                  <label for="visa-country">Country Name <span class="visa-req">*</span></label>
+                  <input id="visa-country" type="text" class="visa-input" list="visa-countries-list" autocomplete="off" placeholder="e.g. UAE, US, UK, Singapore, Thailand" required>
+                  <span class="visa-hint">Choose or enter destination country</span>
+                  <div id="visa-country-err" class="visa-error-msg" style="display:none;">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="visa-country-err-txt"></span>
+                  </div>
+                </div>
+
+                <div class="visa-field">
+                  <label for="visa-category">Visa Type / Purpose <span class="visa-req">*</span></label>
+                  <select id="visa-category" class="visa-input" required>
+                    <option value="">Select visa category</option>
+                    <option value="Tourist / Visit Visa">Tourist / Visit Visa</option>
+                    <option value="Business Visa">Business Visa</option>
+                    <option value="Family / Relative Visit">Family / Relative Visit</option>
+                    <option value="Transit / Short Stay">Transit / Short Stay</option>
+                    <option value="Work / Employment Assistance">Work / Employment Assistance</option>
+                  </select>
+                  <span class="visa-hint">Purpose of your upcoming trip</span>
+                  <div id="visa-category-err" class="visa-error-msg" style="display:none;">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="visa-category-err-txt"></span>
+                  </div>
+                </div>
+
+                <div class="visa-field">
+                  <label for="visa-travel-date">Intended Travel Date <span class="visa-req">*</span></label>
+                  <input id="visa-travel-date" type="date" class="visa-input" required>
+                  <span class="visa-hint">Target departure date</span>
+                  <div id="visa-travel-date-err" class="visa-error-msg" style="display:none;">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="visa-travel-date-err-txt"></span>
+                  </div>
+                </div>
+
+                <div class="visa-field">
+                  <label for="visa-pax-name">Applicant Name (as on Passport) <span class="visa-req">*</span></label>
+                  <input id="visa-pax-name" type="text" class="visa-input" autocomplete="off" placeholder="e.g. Aarav Rajesh Sharma" required>
+                  <span class="visa-hint">Match passport MRZ spelling exactly</span>
+                  <div id="visa-pax-name-err" class="visa-error-msg" style="display:none;">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="visa-pax-name-err-txt"></span>
+                  </div>
+                </div>
+
+                <div class="visa-field visa-field-full">
+                  <label for="visa-applicants">Applicants Travelling <span class="visa-req">*</span></label>
+                  <select id="visa-applicants" class="visa-input" required>
+                    <option value="1 Applicant (Individual)">1 Applicant (Individual)</option>
+                    <option value="2 Applicants">2 Applicants</option>
+                    <option value="3 Applicants">3 Applicants</option>
+                    <option value="4 Applicants (Family / Small Group)">4 Applicants (Family / Small Group)</option>
+                    <option value="5+ Applicants (Group Filing)">5+ Applicants (Group Filing)</option>
+                  </select>
+                  <span class="visa-hint">Exact documents &amp; passport copies will be confirmed next on WhatsApp</span>
+                </div>
+              </div>
+
+              <div class="visa-wa-note">
+                <strong>Next on WhatsApp:</strong> Submitting opens our Travesia Visa Desk directly in WhatsApp so you can share passport front/back scans and confirm exact embassy requirements, fees, and appointment slots.
+              </div>
+
+              <button type="submit" id="visa-submit-btn" class="visa-submit-btn">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>REQUEST VISA ASSISTANCE</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. UNIVERSAL PRE-FILING READINESS STANDARD -->
+  <section class="visa-standards-section" id="visa-standards">
+    <div class="visa-container">
+      <div class="visa-sec-head" style="margin-bottom:0;">
+        <div>
+          <p class="visa-sec-eyebrow">Travesia Pre-Audit Discipline</p>
+          <h2 class="visa-sec-title">What Every Clean Visa File Gets Checked For</h2>
+        </div>
+        <p class="visa-sec-sub">Before an application touches VFS or an immigration portal, our coordinators audit these three non-negotiables.</p>
+      </div>
+
+      <div class="visa-standards-grid">
+        <div class="visa-standard-col">
+          <span class="visa-standard-num">01.</span>
+          <h3 class="visa-standard-title">Passport &amp; Photo Compliance</h3>
+          <p class="visa-standard-copy">Minimum six months passport validity beyond return travel, at least two blank facing pages, crisp MRZ clarity, and embassy-exact matte white photograph sizing.</p>
+        </div>
+        <div class="visa-standard-col">
+          <span class="visa-standard-num">02.</span>
+          <h3 class="visa-standard-title">Financial &amp; Employment Trail</h3>
+          <p class="visa-standard-copy">Consistent three-to-six-month stamped bank balances, ITR acknowledgements, business GST/registration proofs, or employer NOCs explaining every source of funds cleanly.</p>
+        </div>
+        <div class="visa-standard-col">
+          <span class="visa-standard-num">03.</span>
+          <h3 class="visa-standard-title">Verifiable Itinerary Alignment</h3>
+          <p class="visa-standard-copy">Live GDS flight holds and flexible accommodation bookings matching your exact travel dates and cover letter—protecting you from buying non-refundable fares prematurely.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ESSENTIAL VISA FAQS (CONCISE 2-3 SENTENCES MAX) -->
+  <section class="visa-faq-section" id="visa-faqs">
+    <div class="visa-container">
+      <div class="visa-faq-grid">
+        <div>
+          <p class="visa-sec-eyebrow">Essential Guidance</p>
+          <h2 class="visa-faq-intro-title">Key Visa Questions Answered</h2>
+          <p class="visa-faq-intro-copy">
+            Most delays or refusals happen due to mismatched documents, unclear financial trails, or premature non-refundable bookings. Review these essentials before submitting.
+          </p>
+          <div class="visa-faq-tip">
+            <strong>Quick Pre-Check:</strong> Ensure your passport carries at least 6 months validity from your return date and that your name matches across tickets, invitations, and bank records.
+          </div>
+          <div class="visa-faq-query-link">
+            <span><strong>Having a query?</strong> Get direct answers from our desk.</span>
+            <a href="contact.html" class="visa-faq-query-cta">Let&rsquo;s Talk <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="visa-faq-list" id="visa-faq-list">
+          <div class="visa-faq-item is-open">
+            <button type="button" class="visa-faq-trigger" aria-expanded="true">
+              <span>Should I buy non-refundable airline tickets before my visa is approved?</span>
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <div class="visa-faq-answer">
+              No, unless a specific embassy category explicitly mandates a paid ticket. For biometric sticker visas like US, UK, or China, we provide verifiable live GDS flight holds and refundable hotel confirmations so you avoid financial loss if processing extends.
+            </div>
+          </div>
+
+          <div class="visa-faq-item">
+            <button type="button" class="visa-faq-trigger" aria-expanded="false">
+              <span>How early should I apply for Gulf/Asian e-visas versus US or UK visas?</span>
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <div class="visa-faq-answer">
+              Start e-visa applications for UAE, Oman, Bahrain, Qatar, Singapore, Thailand, Malaysia, Vietnam, Indonesia, Egypt, or Azerbaijan 10 to 15 days before departure. For US (B1/B2), UK Standard Visitor, China sticker visas, Australia (Subclass 600), and New Zealand Visitor files, begin 4 to 8 weeks ahead to account for biometrics and embassy queues.
+            </div>
+          </div>
+
+          <div class="visa-faq-item">
+            <button type="button" class="visa-faq-trigger" aria-expanded="false">
+              <span>What basic documents are required when filing a visa through Travesia?</span>
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <div class="visa-faq-answer">
+              Digital e-visas typically require clear colour passport front/back scans, a recent white-background photograph, and travel dates. Consulate and online biometric filings such as UK, US, China, Australia, and New Zealand additionally need bank statements, ITRs, employment or business proof, and a tailored cover letter reviewed by our desk.
+            </div>
+          </div>
+
+          <div class="visa-faq-item">
+            <button type="button" class="visa-faq-trigger" aria-expanded="false">
+              <span>How does your team handle US (B1/B2) and UK Standard Visitor applications?</span>
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <div class="visa-faq-answer">
+              For the US, we prepare an accurate DS-160 form, structure your financial and employment profile, and coordinate OFC plus consular interview slots. For the UK, we audit six months of bank continuity and supporting proofs before booking your VFS Global biometric appointment.
+            </div>
+          </div>
+
+          <div class="visa-faq-item">
+            <button type="button" class="visa-faq-trigger" aria-expanded="false">
+              <span>What causes most visa rejections, and how do you help prevent them?</span>
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <div class="visa-faq-answer">
+              Refusals usually stem from unexplained lump-sum bank deposits, weak home-tie evidence, inconsistent itineraries, or incomplete employer NOCs. Our coordinators inspect your statements and forms line-by-line beforehand so every explanation matches your supporting documents.
+            </div>
+          </div>
+
+          <div class="visa-faq-item">
+            <button type="button" class="visa-faq-trigger" aria-expanded="false">
+              <span>Will you assist with Ok To Board if my visa requires it after approval?</span>
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <div class="visa-faq-answer">
+              Yes, once your Gulf or applicable e-visa is approved, we immediately cross-check your passport status and operating airline rules. If an Ok To Board remark is required in your PNR, our desk coordinates clearance directly before departure.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== TRAVESIA FOOTER (100% DITTO) ===== -->
+<footer class="travesia-footer">
+  <div class="tf-inner">
+    <div class="tf-col tf-brand">
+      <img src="logo.png" alt="Travesia" class="tf-logo">
+      <p>Bespoke Journeys, Seamless Flights, Swift Visas &amp; Luxury Stays Around The World — Made Effortless.</p>
+      <div class="tf-follow">
+        <b>Follow Us :</b>
+        <a href="https://www.facebook.com/profile.php?id=61597376991926" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/travesia.in/?fbclid=IwY2xjawV-YONleHRuA2FlbQIxMQBwZG9mBGJyaWQRMDNtU3hiWEthMzJ0ekJ5NTVzcnRjBmFwcF9pZAEwAAEfbWYRjz1F1TVmSKMLDEAYLgBzLBI-LMYP_vavu_K5rkkAltT13MY4-mASblo_aem_FdrzVgPm5hcgG6wYA-lhhw" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://wa.me/918422994807?text=Hi%20Travesia!%20I%20want%20to%20plan%20a%20trip." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="tf-col">
+      <h3>Quick Links</h3>
+      <a href="index.html">&rarr; Home</a>
+      <a href="about.html">&rarr; About Us</a>
+      <a href="packages.html">&rarr; Tour Packages</a>
+      <a href="contact.html">&rarr; Contact Us</a>
+      <a href="feedback.html">&rarr; Feedback</a>
+    </div>
+    <div class="tf-col">
+      <h3>Our Services</h3>
+      <a href="tickets.html">&rarr; Flight Booking</a>
+      <a href="packages.html">&rarr; Tour Packages</a>
+      <a href="visa.html">&rarr; Visa Assistance</a>
+      <a href="hotel-car.html">&rarr; Hotel Booking</a>
+      <a href="ok-to-board.html">&rarr; Ok To Board</a>
+    </div>
+    <div class="tf-col">
+      <h3>Gallery</h3>
+      <div class="tf-gallery">
+        <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=400&q=80" alt="Taj Mahal">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&q=80" alt="Dubai">
+        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&q=80" alt="London">
+        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400&q=80" alt="Kyoto">
+        <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=400&q=80" alt="Venice">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&q=80" alt="Paris">
+      </div>
+    </div>
+  </div>
+  <div class="tf-bottom">© 2026 Travesia. All Rights Reserved.</div>
+<script id="travesia-footer-gallery-rotator">
+(function () {
+  var GALLERY_IMAGES = [
+    { src: "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=400&q=80", alt: "Taj Mahal" },
+    { src: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&q=80", alt: "Dubai" },
+    { src: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&q=80", alt: "London" },
+    { src: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400&q=80", alt: "Kyoto" },
+    { src: "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=400&q=80", alt: "Venice" },
+    { src: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&q=80", alt: "Paris" },
+
+    { src: "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=400&q=80", alt: "Santorini, Greece" },
+    { src: "https://images.unsplash.com/photo-1687681188708-19ee3ce122fb?w=400&q=80", alt: "Cappadocia, Turkey" },
+    { src: "https://images.unsplash.com/photo-1521401830884-6c03c1c87ebb?w=400&q=80", alt: "Banff Rockies, Canada" },
+    { src: "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=400&q=80", alt: "Machu Picchu, Peru" },
+    { src: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=400&q=80", alt: "Maldives Atoll" },
+    { src: "https://images.unsplash.com/photo-1528155124528-06c125d81e89?w=400&q=80", alt: "Lapland Aurora" },
+
+    { src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&q=80", alt: "Petra, Jordan" },
+    { src: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=400&q=80", alt: "Amalfi Coast, Italy" },
+    { src: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=400&q=80", alt: "Chefchaouen, Morocco" },
+    { src: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&q=80", alt: "Patagonia, Chile" },
+    { src: "https://images.unsplash.com/photo-1528837516156-0a7225a43641?w=400&q=80", alt: "Iceland Highlands" },
+    { src: "https://images.unsplash.com/photo-1474044159687-1ee9f3a51722?w=400&q=80", alt: "Grand Canyon, USA" },
+
+    { src: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=400&q=80", alt: "Sahara Dunes" },
+    { src: "https://images.unsplash.com/photo-1491466424936-e304919aada7?w=400&q=80", alt: "Northern Lights" },
+    { src: "https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=400&q=80", alt: "Bali Terraces" },
+    { src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80", alt: "Seychelles Lagoon" },
+    { src: "https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=400&q=80", alt: "Swiss Alps" },
+    { src: "https://images.unsplash.com/photo-1528127269322-539801943592?w=400&q=80", alt: "Ha Long Bay, Vietnam" },
+
+    { src: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=400&q=80", alt: "Singapore Marina" },
+    { src: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=400&q=80", alt: "Krabi Cliffs" },
+    { src: "https://images.unsplash.com/photo-1546708973-b339540b5162?w=400&q=80", alt: "Sri Lanka Highlands" },
+    { src: "https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=400&q=80", alt: "Kashmir Dal Lake" },
+    { src: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=400&q=80", alt: "Kerala Backwaters" },
+    { src: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=400&q=80", alt: "Bora Bora Lagoon" }
+  ];
+
+  var BATCH_SIZE = 6;
+  var TOTAL_BATCHES = Math.floor(GALLERY_IMAGES.length / BATCH_SIZE);
+  var LS_BATCH = "travesia_footer_batch_v1";
+  var LS_VISITED = "travesia_footer_visited_v1";
+  var SS_SESSION = "travesia_footer_session_v1";
+  var SS_HARD = "travesia_footer_hard_reload_v1";
+  var SS_LEFT = "travesia_footer_left_site_v1";
+
+  window.addEventListener("keydown", function (e) {
+    var k = (e.key || "").toLowerCase();
+    var isHardR = (k === "r") && (e.ctrlKey || e.metaKey) && e.shiftKey;
+    var isHardF5 = (e.key === "F5") && (e.shiftKey || e.ctrlKey || e.metaKey);
+    if (isHardR || isHardF5) {
+      try { sessionStorage.setItem(SS_HARD, "1"); } catch (err) {}
+    }
+  }, true);
+
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = (a.getAttribute("href") || "").trim();
+    if (!href || href.charAt(0) === "#" || href.indexOf("javascript:") === 0) return;
+    if ((a.getAttribute("target") || "").toLowerCase() === "_blank") return;
+    try {
+      var u = new URL(href, window.location.href);
+      if (u.protocol.indexOf("http") === 0 && u.hostname !== window.location.hostname) {
+        sessionStorage.setItem(SS_LEFT, "1");
+      }
+    } catch (err) {}
+  }, true);
+
+  function getNavType() {
+    try {
+      var entries = performance.getEntriesByType && performance.getEntriesByType("navigation");
+      if (entries && entries.length && entries[0].type) return entries[0].type;
+    } catch (err) {}
+    try {
+      if (performance && performance.navigation) {
+        if (performance.navigation.type === 1) return "reload";
+        if (performance.navigation.type === 2) return "back_forward";
+      }
+    } catch (err) {}
+    return "navigate";
+  }
+
+  function isHardReloadDetected() {
+    try {
+      if (sessionStorage.getItem(SS_HARD) === "1") {
+        sessionStorage.removeItem(SS_HARD);
+        return true;
+      }
+    } catch (err) {}
+    try {
+      var res = performance.getEntriesByType && performance.getEntriesByType("resource");
+      if (res && res.length) {
+        for (var i = 0; i < res.length; i++) {
+          if (res[i].name && res[i].name.indexOf("font-awesome/6.5.1/css/all.min.css") !== -1) {
+            if (typeof res[i].transferSize === "number" && res[i].transferSize > 0) {
+              return true;
+            }
+          }
+        }
+      }
+    } catch (err) {}
+    return false;
+  }
+
+  function returnedFromOutside() {
+    try {
+      if (sessionStorage.getItem(SS_LEFT) === "1") {
+        sessionStorage.removeItem(SS_LEFT);
+        return true;
+      }
+    } catch (err) {}
+    try {
+      if (document.referrer) {
+        var refUrl = new URL(document.referrer);
+        if (refUrl.hostname && window.location.hostname && refUrl.hostname !== window.location.hostname) {
+          return true;
+        }
+      }
+    } catch (err) {}
+    return false;
+  }
+
+  function renderBatch(idx) {
+    var galleries = document.querySelectorAll(".travesia-footer .tf-gallery");
+    if (!galleries.length) return;
+    var start = ((idx % TOTAL_BATCHES) + TOTAL_BATCHES) % TOTAL_BATCHES * BATCH_SIZE;
+    var slice = GALLERY_IMAGES.slice(start, start + BATCH_SIZE);
+    galleries.forEach(function (gallery) {
+      var imgs = gallery.querySelectorAll("img");
+      for (var i = 0; i < slice.length; i++) {
+        var item = slice[i];
+        var img = imgs[i];
+        if (!img) {
+          img = document.createElement("img");
+          gallery.appendChild(img);
+        }
+        if (img.getAttribute("src") !== item.src) {
+          img.setAttribute("src", item.src);
+        }
+        img.setAttribute("alt", item.alt);
+        img.setAttribute("title", item.alt);
+        img.onerror = function () {
+          this.onerror = null;
+          this.src = GALLERY_IMAGES[0].src;
+        };
+      }
+    });
+  }
+
+  function resolveBatch() {
+    var currentBatch = 0;
+    var hasVisited = false;
+    var hasSession = false;
+    try {
+      var saved = parseInt(localStorage.getItem(LS_BATCH), 10);
+      if (!isNaN(saved) && saved >= 0 && saved < TOTAL_BATCHES) currentBatch = saved;
+      hasVisited = localStorage.getItem(LS_VISITED) === "1";
+      hasSession = sessionStorage.getItem(SS_SESSION) === "1";
+    } catch (err) {}
+
+    var navType = getNavType();
+    var shouldAdvance = false;
+
+    if (!hasSession) {
+      if (hasVisited) {
+        shouldAdvance = true;
+      }
+    } else if (navType === "reload") {
+      if (isHardReloadDetected()) {
+        shouldAdvance = true;
+      }
+    } else if (returnedFromOutside()) {
+      shouldAdvance = true;
+    }
+
+    if (shouldAdvance) {
+      currentBatch = (currentBatch + 1) % TOTAL_BATCHES;
+    }
+
+    try {
+      localStorage.setItem(LS_BATCH, String(currentBatch));
+      localStorage.setItem(LS_VISITED, "1");
+      sessionStorage.setItem(SS_SESSION, "1");
+    } catch (err) {}
+
+    renderBatch(currentBatch);
+  }
+
+  resolveBatch();
+
+  window.addEventListener("pageshow", function (e) {
+    if (e && e.persisted) {
+      try {
+        if (sessionStorage.getItem(SS_LEFT) === "1") {
+          sessionStorage.removeItem(SS_LEFT);
+          var cur = parseInt(localStorage.getItem(LS_BATCH), 10);
+          var next = (isNaN(cur) ? 0 : cur + 1) % TOTAL_BATCHES;
+          localStorage.setItem(LS_BATCH, String(next));
+          renderBatch(next);
+        }
+      } catch (err) {}
+    }
+  });
+})();
+</script>
+</footer>
+
+<script src="https://infinitytripplanners.com/assets/js/vendor/jquery-3.7.1.min.js"></script>
+<script src="https://infinitytripplanners.com/assets/js/bootstrap.min.js"></script>
+<script src="script.js" onerror="window.__tnScriptJsMissing=true"></script>
+
+<script id="travesia-header-runtime">
+(function () {
+  "use strict";
+  var CONFIG = {
+    email: "Admin@Travesia.in",
+    phone: "+91 84229 94807"
+  };
+
+  var hamburger = document.getElementById("hamburger");
+  var dropdown = document.getElementById("dropdownMenu");
+  var hasExternalScriptJs = !!document.querySelector('script[src*="script.js"]') && !window.__tnScriptJsMissing;
+  if (hamburger && dropdown && !hasExternalScriptJs) {
+    hamburger.addEventListener("click", function (e) {
+      e.stopPropagation();
+      dropdown.classList.toggle("active");
+      hamburger.classList.toggle("active");
+    });
+    document.addEventListener("click", function (e) {
+      if (!dropdown.contains(e.target) && !hamburger.contains(e.target)) {
+        dropdown.classList.remove("active");
+        hamburger.classList.remove("active");
+      }
+    });
+  }
+
+  var emailLink = document.getElementById("top-email-pill");
+  var phoneLink = document.getElementById("top-phone-pill");
+  if ((emailLink || phoneLink) && !document.querySelector(".travesia-contact-pop")) {
+    var pop = document.createElement("div");
+    pop.className = "travesia-contact-pop";
+    pop.innerHTML =
+      '<button type="button" class="tcp-close">&times;</button>' +
+      '<div class="tcp-head">' +
+        '<div class="tcp-icon" id="tcp-icon"><i class="fa-solid fa-envelope"></i></div>' +
+        '<div><p class="tcp-title" id="tcp-title">Email Us</p><p class="tcp-value" id="tcp-value"></p></div>' +
+      '</div>' +
+      '<div id="tcp-actions"></div>';
+    document.body.appendChild(pop);
+
+    function hidePop() { pop.style.display = "none"; }
+    function showPop(anchor, type) {
+      var rect = anchor.getBoundingClientRect();
+      var titleEl = document.getElementById("tcp-title");
+      var valueEl = document.getElementById("tcp-value");
+      var iconEl = document.getElementById("tcp-icon");
+      var actionsEl = document.getElementById("tcp-actions");
+      if (type === "email") {
+        titleEl.textContent = "Email Us";
+        valueEl.textContent = CONFIG.email;
+        iconEl.className = "tcp-icon";
+        iconEl.innerHTML = '<i class="fa-solid fa-envelope"></i>';
+        actionsEl.innerHTML =
+          '<button type="button" class="tcp-btn primary" id="tcp-main"><i class="fa-solid fa-paper-plane"></i> Send Email</button>' +
+          '<button type="button" class="tcp-btn ghost" id="tcp-copy"><i class="fa-solid fa-copy"></i> Copy Email</button>';
+        document.getElementById("tcp-main").onclick = function () {
+          var gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent("admin@travesia.in") +
+            "&su=" + encodeURIComponent("Visa Enquiry - Travesia") +
+            "&body=" + encodeURIComponent("Hi Travesia,\n\nI would like assistance with a visa application.\n\nCountry Name: \nVisa Category: \nIntended Travel Date: \nApplicant Name (as on Passport): \n\nThank you!");
+          window.open(gmailUrl, "_blank", "noopener");
+          hidePop();
+        };
+        document.getElementById("tcp-copy").onclick = function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(CONFIG.email);
+          this.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+        };
+      } else {
+        titleEl.textContent = "Call Us";
+        valueEl.textContent = CONFIG.phone;
+        iconEl.className = "tcp-icon red";
+        iconEl.innerHTML = '<i class="fa-solid fa-phone"></i>';
+        actionsEl.innerHTML =
+          '<button type="button" class="tcp-btn red" id="tcp-main"><i class="fa-solid fa-phone"></i> Call Now</button>' +
+          '<button type="button" class="tcp-btn ghost" id="tcp-copy"><i class="fa-solid fa-copy"></i> Copy Number</button>';
+        document.getElementById("tcp-main").onclick = function () {
+          window.location.href = "tel:+918422994807";
+          hidePop();
+        };
+        document.getElementById("tcp-copy").onclick = function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(CONFIG.phone);
+          this.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+        };
+      }
+      pop.style.display = "block";
+      pop.style.left = Math.max(10, Math.min(rect.left, window.innerWidth - 280)) + "px";
+      pop.style.top = (rect.bottom + 10) + "px";
+    }
+
+    if (emailLink) emailLink.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); showPop(emailLink, "email"); });
+    if (phoneLink) phoneLink.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); showPop(phoneLink, "phone"); });
+    pop.querySelector(".tcp-close").addEventListener("click", hidePop);
+    document.addEventListener("click", function (e) { if (!pop.contains(e.target)) hidePop(); });
+  }
+
+  function getLinkKey(el) {
+    var href = (el.getAttribute("href") || "").toLowerCase();
+    var txt = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+    if (href.indexOf("hotel-car") !== -1 || txt === "hotel & car") return "hotel-car";
+    if (href.indexOf("package") !== -1 || txt === "packages") return "packages";
+    if (href.indexOf("about") !== -1 || txt === "about us") return "about";
+    if (href.indexOf("ticket") !== -1 || txt === "tickets") return "tickets";
+    if (href.indexOf("visa") !== -1 || txt === "visa") return "visa";
+    if (href.indexOf("board") !== -1 || txt === "ok to board") return "ok-to-board";
+    if (href.indexOf("contact") !== -1 || txt === "contact" || txt === "support") return "contact";
+    if (href.indexOf("feedback") !== -1 || txt === "feedback") return "feedback";
+    return "home";
+  }
+  function detectPageKey() {
+    var seg = ((window.location.pathname || "").toLowerCase().replace(/\/+$/, "").split("/").pop() || "");
+    if (seg.indexOf("hotel-car") !== -1) return "hotel-car";
+    if (seg.indexOf("package") !== -1) return "packages";
+    if (seg.indexOf("feedback") !== -1) return "feedback";
+    if (seg.indexOf("contact") !== -1) return "contact";
+    if (seg.indexOf("about") !== -1) return "about";
+    if (seg.indexOf("ticket") !== -1) return "tickets";
+    if (seg.indexOf("visa") !== -1) return "visa";
+    if (seg.indexOf("board") !== -1) return "ok-to-board";
+    return "visa";
+  }
+  function clearAllMarkers() {
+    var header = document.querySelector(".tn-header");
+    if (header) header.classList.add("tn-markers-cleared");
+    document.querySelectorAll(".main-menu a, .main-menu li, #dropdownMenu a, .tn-header__top a, .tn-header__top button").forEach(function (el) {
+      el.classList.remove("active", "tn-nav-active", "current", "is-active");
+      el.removeAttribute("aria-current");
+    });
+  }
+  function applyActiveKey(key) {
+    if (!key || key === "feedback" || key === "contact") { clearAllMarkers(); return; }
+    clearAllMarkers();
+    var header = document.querySelector(".tn-header");
+    if (header) header.classList.remove("tn-markers-cleared");
+    document.querySelectorAll(".main-menu a, #dropdownMenu a").forEach(function (a) {
+      if (getLinkKey(a) === key) a.classList.add("tn-nav-active");
+    });
+  }
+  var PAGE_ROUTES = {
+    home: "index.html",
+    tickets: "tickets.html",
+    packages: "packages.html",
+    "hotel-car": "hotel-car.html",
+    visa: "visa.html",
+    "ok-to-board": "ok-to-board.html",
+    about: "about.html",
+    contact: "contact.html",
+    feedback: "feedback.html"
+  };
+  document.querySelectorAll(".main-menu a, #dropdownMenu a").forEach(function (a) {
+    var k = getLinkKey(a);
+    if (PAGE_ROUTES[k]) {
+      var curHref = (a.getAttribute("href") || "").trim();
+      if (!curHref || curHref === "#") a.setAttribute("href", PAGE_ROUTES[k]);
+    }
+    a.addEventListener("click", function () { applyActiveKey(getLinkKey(a)); });
+  });
+  document.querySelectorAll(".tn-header__top a, .tn-header__top button").forEach(function (el) {
+    el.addEventListener("click", clearAllMarkers, true);
+  });
+  if (!window.__tnHeaderNavBypassBound) {
+    window.__tnHeaderNavBypassBound = true;
+    window.addEventListener("click", function (e) {
+      var link = e.target && e.target.closest
+        ? e.target.closest(".main-menu a, #dropdownMenu a, .tn-header__logo a, .tn-header__top a, .travesia-footer a")
+        : null;
+      if (!link) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      if ((link.getAttribute("target") || "").toLowerCase() === "_blank") return;
+      var href = (link.getAttribute("href") || "").trim();
+      var key = getLinkKey(link);
+      var inHeader = !!link.closest(".tn-header, #dropdownMenu");
+      if ((!href || href === "#" || href.charAt(0) === "#") && inHeader && PAGE_ROUTES[key]) {
+        href = PAGE_ROUTES[key];
+      }
+      if (!href || href === "#" || href.charAt(0) === "#" || href.toLowerCase().indexOf("javascript:") === 0 || href.toLowerCase().indexOf("mailto:") === 0 || href.toLowerCase().indexOf("tel:") === 0) return;
+      if (!/\.html(?:[?#].*)?$/i.test(href)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      if (dropdown) dropdown.classList.remove("active");
+      if (hamburger) hamburger.classList.remove("active");
+      applyActiveKey(key);
+      window.location.href = href;
+    }, true);
+  }
+  applyActiveKey(detectPageKey());
+  window.addEventListener("pageshow", function () { applyActiveKey(detectPageKey()); });
+})();
+</script>
+
+<script id="travesia-visa-script">
+(function () {
+  "use strict";
+
+  var WA_NUMBER = "918422994807";
+  var VISA_DRAFT_KEY = "travesia_visa_draft_v1";
+
+  function toYmd(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  var todayStr = toYmd(new Date());
+
+  // ===========================================================================
+  // CRISP GEOMETRIC VECTOR FLAGS (CROSS-PLATFORM, ZERO BROKEN IMAGES)
+  // ===========================================================================
+  var FLAGS_SVG = {
+    AE: '<svg viewBox="0 0 36 24"><rect width="36" height="8" fill="#00732f"/><rect y="8" width="36" height="8" fill="#ffffff"/><rect y="16" width="36" height="8" fill="#111111"/><rect width="9" height="24" fill="#ff0000"/></svg>',
+    US: '<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#ffffff"/><g fill="#b22234"><rect y="0" width="36" height="2.4"/><rect y="4.8" width="36" height="2.4"/><rect y="9.6" width="36" height="2.4"/><rect y="14.4" width="36" height="2.4"/><rect y="19.2" width="36" height="2.4"/><rect y="22.4" width="36" height="1.6"/></g><rect width="15" height="12" fill="#3c3b6e"/><g fill="#ffffff"><circle cx="3" cy="3" r="0.7"/><circle cx="6.5" cy="3" r="0.7"/><circle cx="10" cy="3" r="0.7"/><circle cx="13" cy="3" r="0.7"/><circle cx="4.7" cy="6" r="0.7"/><circle cx="8.2" cy="6" r="0.7"/><circle cx="11.7" cy="6" r="0.7"/><circle cx="3" cy="9" r="0.7"/><circle cx="6.5" cy="9" r="0.7"/><circle cx="10" cy="9" r="0.7"/><circle cx="13" cy="9" r="0.7"/></g></svg>',
+    GB: '<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#012169"/><path d="M0 0L36 24M36 0L0 24" stroke="#ffffff" stroke-width="4.2"/><path d="M0 0L36 24M36 0L0 24" stroke="#c8102e" stroke-width="2"/><path d="M18 0V24M0 12H36" stroke="#ffffff" stroke-width="6.4"/><path d="M18 0V24M0 12H36" stroke="#c8102e" stroke-width="3.6"/></svg>',
+    SG: '<svg viewBox="0 0 36 24"><rect width="36" height="12" fill="#ef3340"/><rect y="12" width="36" height="12" fill="#ffffff"/><circle cx="7.5" cy="6" r="3.6" fill="#ffffff"/><circle cx="8.9" cy="6" r="3.1" fill="#ef3340"/><circle cx="10.4" cy="4.4" r="0.65" fill="#ffffff"/><circle cx="12.2" cy="5.8" r="0.65" fill="#ffffff"/><circle cx="11.5" cy="7.8" r="0.65" fill="#ffffff"/><circle cx="9.3" cy="7.8" r="0.65" fill="#ffffff"/><circle cx="8.7" cy="5.8" r="0.65" fill="#ffffff"/></svg>',
+    TH: '<svg viewBox="0 0 36 24"><rect width="36" height="4" fill="#a51931"/><rect y="4" width="36" height="4" fill="#f4f5f8"/><rect y="8" width="36" height="8" fill="#2d2a4a"/><rect y="16" width="36" height="4" fill="#f4f5f8"/><rect y="20" width="36" height="4" fill="#a51931"/></svg>',
+    MY: '<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#ffffff"/><g fill="#cc0001"><rect y="0" width="36" height="2.4"/><rect y="4.8" width="36" height="2.4"/><rect y="9.6" width="36" height="2.4"/><rect y="14.4" width="36" height="2.4"/><rect y="19.2" width="36" height="2.4"/></g><rect width="16" height="12" fill="#010066"/><circle cx="6.5" cy="6" r="3.4" fill="#ffcc00"/><circle cx="7.8" cy="6" r="2.8" fill="#010066"/><circle cx="10.8" cy="6" r="1.5" fill="#ffcc00"/></svg>',
+    QA: '<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#8d1b3d"/><path d="M0 0H11L13 1.5L11 3L13 4.5L11 6L13 7.5L11 9L13 10.5L11 12L13 13.5L11 15L13 16.5L11 18L13 19.5L11 21L13 22.5L11 24H0Z" fill="#ffffff"/></svg>',
+    OM: '<svg viewBox="0 0 36 24"><rect width="36" height="8" fill="#ffffff"/><rect y="8" width="36" height="8" fill="#db161b"/><rect y="16" width="36" height="8" fill="#008000"/><rect width="10" height="24" fill="#db161b"/><circle cx="5" cy="5.5" r="2.2" fill="none" stroke="#ffffff" stroke-width="1"/></svg>',
+    BH: '<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#ce1126"/><path d="M0 0H10L13 2.4L10 4.8L13 7.2L10 9.6L13 12L10 14.4L13 16.8L10 19.2L13 21.6L10 24H0Z" fill="#ffffff"/></svg>',
+    VN: '<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#da251d"/><polygon points="18,6 19.6,10.8 24.6,10.8 20.5,13.8 22,18.6 18,15.6 14,18.6 15.5,13.8 11.4,10.8 16.4,10.8" fill="#ffff00"/></svg>',
+    ID: '<svg viewBox="0 0 36 24"><rect width="36" height="12" fill="#ce1126"/><rect y="12" width="36" height="12" fill="#ffffff"/></svg>',
+    EG: '<svg viewBox="0 0 36 24"><rect width="36" height="8" fill="#ce1126"/><rect y="8" width="36" height="8" fill="#ffffff"/><rect y="16" width="36" height="8" fill="#111111"/><circle cx="18" cy="12" r="2.1" fill="#c09300"/></svg>',
+    AZ: '<svg viewBox="0 0 36 24"><rect width="36" height="8" fill="#00b5e2"/><rect y="8" width="36" height="8" fill="#ef3340"/><rect y="16" width="36" height="8" fill="#509e2f"/><circle cx="17.2" cy="12" r="2.6" fill="#ffffff"/><circle cx="18.2" cy="12" r="2.1" fill="#ef3340"/><circle cx="20" cy="12" r="0.9" fill="#ffffff"/></svg>',
+    CN: '<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#de2910"/><polygon points="6.5,3.8 7.3,6.2 9.8,6.2 7.8,7.6 8.5,10 6.5,8.5 4.5,10 5.2,7.6 3.2,6.2 5.7,6.2" fill="#ffde00"/><circle cx="11.5" cy="3.5" r="0.7" fill="#ffde00"/><circle cx="13" cy="5.5" r="0.7" fill="#ffde00"/><circle cx="13" cy="8.2" r="0.7" fill="#ffde00"/><circle cx="11.5" cy="10.2" r="0.7" fill="#ffde00"/></svg>',
+    AU: '<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#012169"/><rect width="18" height="12" fill="#012169"/><path d="M0 0L18 12M18 0L0 12" stroke="#ffffff" stroke-width="2.4"/><path d="M0 0L18 12M18 0L0 12" stroke="#c8102e" stroke-width="1.2"/><path d="M9 0V12M0 6H18" stroke="#ffffff" stroke-width="3.4"/><path d="M9 0V12M0 6H18" stroke="#c8102e" stroke-width="2"/><polygon points="9,14.5 9.8,16.5 12,16.5 10.3,17.8 11,19.9 9,18.7 7,19.9 7.7,17.8 6,16.5 8.2,16.5" fill="#ffffff"/><polygon points="27,3.2 27.5,4.4 28.8,4.4 27.8,5.2 28.2,6.4 27,5.7 25.8,6.4 26.2,5.2 25.2,4.4 26.5,4.4" fill="#ffffff"/><polygon points="22.5,9.2 23,10.4 24.3,10.4 23.3,11.2 23.7,12.4 22.5,11.7 21.3,12.4 21.7,11.2 20.7,10.4 22,10.4" fill="#ffffff"/><polygon points="31.5,8.2 32,9.4 33.3,9.4 32.3,10.2 32.7,11.4 31.5,10.7 30.3,11.4 30.7,10.2 29.7,9.4 31,9.4" fill="#ffffff"/><polygon points="29.4,13.6 29.8,14.4 30.7,14.4 30,15 30.3,15.8 29.4,15.3 28.5,15.8 28.8,15 28.1,14.4 29,14.4" fill="#ffffff"/><polygon points="27,17.2 27.5,18.4 28.8,18.4 27.8,19.2 28.2,20.4 27,19.7 25.8,20.4 26.2,19.2 25.2,18.4 26.5,18.4" fill="#ffffff"/></svg>',
+    NZ: '<svg viewBox="0 0 36 24"><rect width="36" height="24" fill="#012169"/><rect width="18" height="12" fill="#012169"/><path d="M0 0L18 12M18 0L0 12" stroke="#ffffff" stroke-width="2.4"/><path d="M0 0L18 12M18 0L0 12" stroke="#cc142b" stroke-width="1.2"/><path d="M9 0V12M0 6H18" stroke="#ffffff" stroke-width="3.4"/><path d="M9 0V12M0 6H18" stroke="#cc142b" stroke-width="2"/><polygon points="27,3.4 27.5,4.6 28.8,4.6 27.8,5.4 28.2,6.6 27,5.9 25.8,6.6 26.2,5.4 25.2,4.6 26.5,4.6" fill="#cc142b" stroke="#ffffff" stroke-width="0.65" stroke-linejoin="round"/><polygon points="22.8,8.8 23.3,10 24.6,10 23.6,10.8 24,12 22.8,11.3 21.6,12 22,10.8 21,10 22.3,10" fill="#cc142b" stroke="#ffffff" stroke-width="0.65" stroke-linejoin="round"/><polygon points="31.2,7.8 31.7,9 33,9 32,9.8 32.4,11 31.2,10.3 30,11 30.4,9.8 29.4,9 30.7,9" fill="#cc142b" stroke="#ffffff" stroke-width="0.65" stroke-linejoin="round"/><polygon points="27,16.8 27.6,18.1 29,18.1 27.9,19 28.3,20.3 27,19.5 25.7,20.3 26.1,19 25,18.1 26.4,18.1" fill="#cc142b" stroke="#ffffff" stroke-width="0.65" stroke-linejoin="round"/></svg>'
+  };
+
+  // ===========================================================================
+  // 14 VISA CORRIDOR SPECIFICATIONS (ZERO PRICES / AMOUNTS)
+  // ===========================================================================
+  var VISA_COUNTRIES = [
+    {
+      id: "uae",
+      name: "United Arab Emirates (UAE)",
+      shortName: "UAE",
+      iso: "AE",
+      region: "gulf",
+      format: "E-Visa",
+      turnaround: "2–4 Working Days",
+      corridor: "Dubai (GDRFA) & Abu Dhabi / Sharjah (ICP)",
+      summary: "Electronic 30-day and 60-day single or multiple-entry UAE tourist visas processed directly with verified UAE sponsor integration, ensuring smooth immigration and optional Ok To Board linkage.",
+      docs: [
+        "Passport front and back bio/address colour scan (minimum 6 months validity).",
+        "Recent passport-size colour photograph on clean white background.",
+        "Confirmed flight itinerary and hotel / host stay address details.",
+        "PAN card copy (applicable for select Indian adult applicants).",
+        "Birth certificate & parents' passport copies when children travel with family."
+      ],
+      processing: "Typically 2 to 4 working days (Friday afternoon & UAE weekends excluded).",
+      window: "Apply 7 to 14 days before departure; urgent 24–48 hour priority filing available on check.",
+      note: "For ECR passport holders flying on UAE visit visas, Travesia also handles airline Ok To Board PNR verification."
+    },
+    {
+      id: "us",
+      name: "United States (US)",
+      shortName: "United States",
+      iso: "US",
+      region: "west",
+      format: "Sticker & Interview",
+      turnaround: "DS-160 & Slot Advisory",
+      corridor: "Mumbai, New Delhi, Hyderabad, Chennai & Kolkata Consulates",
+      summary: "End-to-end B1/B2 tourist and business visa preparation covering precision DS-160 drafting, fee receipt coordination, OFC/consular interview scheduling, and profile mock readiness.",
+      docs: [
+        "Valid passport (6+ months validity) plus all previous passports with travel history.",
+        "Detailed personal, travel, family, and employment history for DS-160 verification.",
+        "Employment confirmation, salary slips, business registration, and recent 3-year ITRs.",
+        "Stamped 6-month bank statements showing healthy personal/business liquidity.",
+        "Invitation letter or conference details if applying under B1 business category."
+      ],
+      processing: "Consular interview outcome is typically informed immediately; passport returns in 5–10 days.",
+      window: "Start early as US OFC and consular slot availability varies significantly by Indian city.",
+      note: "Every DS-160 entry is cross-checked against your travel and employment timeline so interview answers align seamlessly."
+    },
+    {
+      id: "uk",
+      name: "United Kingdom (UK)",
+      shortName: "United Kingdom",
+      iso: "GB",
+      region: "west",
+      format: "VFS Biometric Sticker",
+      turnaround: "15–20 Working Days",
+      corridor: "UKVI Online Filing & VFS Global Centres",
+      summary: "Standard Visitor Visa (6-month, 2-year, or long-term) management with thorough financial audit, covering UKVI online portal submission, VFS document upload, and biometric scheduling.",
+      docs: [
+        "Valid current passport plus old passports demonstrating international travel history.",
+        "6-month stamped bank statements with clean explanations for all recent credits.",
+        "Last 3 years ITR acknowledgements alongside salary slips or business GST/incorporation proof.",
+        "Employer leave NOC on company letterhead (or student bonafide / sponsor affidavit).",
+        "Verifiable GDS flight itinerary, hotel bookings, or UK host invitation with BRP/passport."
+      ],
+      processing: "Standard UKVI processing is 15 to 20 working days post biometrics (Priority services faster).",
+      window: "Apply 4 to 8 weeks before your intended UK departure date.",
+      note: "UK visa officers closely examine bank inflows; Travesia audits every page of your statement prior to VFS upload."
+    },
+    {
+      id: "singapore",
+      name: "Singapore",
+      shortName: "Singapore",
+      iso: "SG",
+      region: "asia",
+      format: "Authorised Agent E-Visa",
+      turnaround: "4–6 Working Days",
+      corridor: "ICA Authorised Submission Desk",
+      summary: "Singapore short-term visit visa processed strictly via ICA-authorised channels with complete Form 14A preparation, strict matte photo verification, and SG Arrival Card guidance.",
+      docs: [
+        "Original valid passport (minimum 6 months validity from departure date).",
+        "Two recent 35mm × 45mm matte-finish photographs (white background, 80% face coverage).",
+        "Signed Form 14A visa application prepared cleanly by our desk.",
+        "Personal cover letter, employer NOC / business proof, and 3-month stamped bank statements.",
+        "Confirmed return flight reservation and hotel stay details."
+      ],
+      processing: "Usually 4 to 6 working days after submission to the consulate channel.",
+      window: "Apply 2 to 4 weeks prior to travel (Singapore e-visas cannot be applied more than 30 days ahead in select queues).",
+      note: "Singapore photo specifications are strictly enforced; gloss photos or improper cropping trigger immediate holds."
+    },
+    {
+      id: "thailand",
+      name: "Thailand",
+      shortName: "Thailand",
+      iso: "TH",
+      region: "asia",
+      format: "Digital / E-Visa & TDAC",
+      turnaround: "3–7 Working Days",
+      corridor: "Bangkok, Phuket, Chiang Mai & Business Corridors",
+      summary: "Advisory for Thailand Digital Arrival Card (TDAC), tourist e-visa filings, Non-Immigrant business permits, and passport/stay-proof compliance under current Indian entry rules.",
+      docs: [
+        "Passport bio and address page scan (minimum 6 months validity from arrival).",
+        "Recent white-background colour passport photograph.",
+        "Confirmed round-trip flight tickets and full-duration hotel reservation.",
+        "3-month bank statement showing sufficient travel funds where formal e-visa applies.",
+        "Company invitation & registration documents if applying under business visa."
+      ],
+      processing: "3 to 7 working days for formal e-visa / sticker categories; TDAC completed within 72 hours of flight.",
+      window: "Check policy updates 2 to 3 weeks ahead of travel for long-stay or multiple-entry itineraries.",
+      note: "Indian travellers carrying short-stay itineraries benefit from exact entry-card and return-proof preparation before airport check-in."
+    },
+    {
+      id: "malaysia",
+      name: "Malaysia",
+      shortName: "Malaysia",
+      iso: "MY",
+      region: "asia",
+      format: "MDAC & E-Visa",
+      turnaround: "3–5 Working Days",
+      corridor: "Kuala Lumpur, Langkawi & Penang Entry",
+      summary: "Seamless guidance covering mandatory Malaysia Digital Arrival Card (MDAC) registration alongside formal e-visa processing for non-exempt stays, work passes, or student categories.",
+      docs: [
+        "Passport bio page copy with minimum 6 months validity upon arrival in Malaysia.",
+        "Recent digital photograph meeting Malaysian immigration specifications.",
+        "Confirmed round-trip flight ticket PDF and verifiable accommodation booking.",
+        "3-month bank statement & cover letter when applying for formal e-visa categories.",
+        "Active MDAC submission confirmation prior to flight boarding."
+      ],
+      processing: "3 to 5 working days for formal e-visas; MDAC submission completed 3 days prior to arrival.",
+      window: "Initiate document checks 10 to 15 days before departure.",
+      note: "Even visa-exempt short visits require accurate MDAC digital filing prior to arrival immigration queues."
+    },
+    {
+      id: "qatar",
+      name: "Qatar",
+      shortName: "Qatar",
+      iso: "QA",
+      region: "gulf",
+      format: "Hayya / MOI E-Visa",
+      turnaround: "3–5 Working Days",
+      corridor: "Doha (DOH) Tourist, Family & Business Visit",
+      summary: "Qatar Hayya platform A1/A3 e-visa preparation and Ministry of Interior (MOI) entry permit coordination paired with Discover Qatar hotel alignment and arrival rules.",
+      docs: [
+        "Passport front and back scan (minimum 6 months remaining validity).",
+        "Recent white-background digital photo without shadows or eyewear.",
+        "Confirmed hotel reservation (or Discover Qatar stay voucher as required by category).",
+        "Round-trip confirmed flight itinerary matching exact Doha arrival/departure dates.",
+        "Active Schengen/UK/US visa scan if filing under Hayya A3 ETA category."
+      ],
+      processing: "Typically 3 to 5 working days via Hayya / MOI verification portal.",
+      window: "Recommended 10 to 14 days prior to flight departure.",
+      note: "Indian nationals often face specific hotel-voucher rules on arrival; pre-filing Hayya removes airport counter delays."
+    },
+    {
+      id: "oman",
+      name: "Oman",
+      shortName: "Oman",
+      iso: "OM",
+      region: "gulf",
+      format: "ROP E-Visa",
+      turnaround: "2–4 Working Days",
+      corridor: "Muscat (MCT) & Salalah (SLL) Tourist / Visit",
+      summary: "Royal Oman Police (ROP) 10-day and 30-day tourist e-visas and GCC-resident sponsored entry permits filed accurately with airline OTB coordination when needed.",
+      docs: [
+        "Clear colour scan of passport bio page (minimum 6 months validity).",
+        "Recent passport-size colour photo on plain white backdrop.",
+        "Confirmed round-trip airline booking and Oman hotel reservation.",
+        "GCC Resident Card / valid US, UK, or Schengen visa copy (if opting for 26A/26B category).",
+        "Supporting bank statement where requested under unsponsored 30-day visa."
+      ],
+      processing: "Usually 2 to 4 working days through ROP online immigration channels.",
+      window: "Apply 7 to 14 days before flight departure.",
+      note: "Once your Oman e-visa issues, we also verify if your carrier requires Ok To Board in your PNR."
+    },
+    {
+      id: "bahrain",
+      name: "Bahrain",
+      shortName: "Bahrain",
+      iso: "BH",
+      region: "gulf",
+      format: "NPRA E-Visa",
+      turnaround: "3–5 Working Days",
+      corridor: "Manama (BAH) Visit & Business Entry",
+      summary: "Nationality, Passports & Residence Affairs (NPRA) single and multiple-entry e-visas handled end-to-end with verified sponsor/hotel proof and GCC card checks.",
+      docs: [
+        "Passport front and back bio scan (minimum 6 months validity).",
+        "Confirmed return flight ticket and Bahrain accommodation booking.",
+        "Last 3 months bank statement confirming financial sufficiency (where required).",
+        "Valid UAE/Saudi/GCC residency or Schengen/US/UK visa copy if applicable.",
+        "Recent passport-size digital photograph."
+      ],
+      processing: "Typically 3 to 5 working days subject to NPRA immigration clearance.",
+      window: "Apply 10 to 15 days ahead of travel.",
+      note: "Legible scan quality and consistent return ticket dates prevent NPRA information hold requests."
+    },
+    {
+      id: "vietnam",
+      name: "Vietnam",
+      shortName: "Vietnam",
+      iso: "VN",
+      region: "asia",
+      format: "Portal E-Visa",
+      turnaround: "4–6 Working Days",
+      corridor: "Hanoi, Da Nang, Ho Chi Minh City & Phu Quoc",
+      summary: "Official Vietnam Immigration E-Visa (single or multiple-entry up to 90 days) prepared accurately with exact port-of-entry alignment to eliminate landing desk issues.",
+      docs: [
+        "High-resolution passport bio page scan (minimum 6 months validity from entry).",
+        "Portrait photograph (looking straight ahead, white background, no glasses).",
+        "Exact intended arrival/exit international airport or land border checkpoint.",
+        "Provisional Vietnam stay address and itinerary dates."
+      ],
+      processing: "4 to 6 working days through Vietnam National Immigration Portal.",
+      window: "Apply 12 to 20 days prior to departure (accounting for Vietnamese public holidays).",
+      note: "Port of entry printed on your Vietnam e-visa must match your arrival airport—our desk verifies this before lodging."
+    },
+    {
+      id: "indonesia",
+      name: "Indonesia",
+      shortName: "Indonesia",
+      iso: "ID",
+      region: "asia",
+      format: "E-VOA / E-Visa",
+      turnaround: "2–4 Working Days",
+      corridor: "Bali (DPS), Jakarta (CGK) & Archipelago Entry",
+      summary: "Pre-approved Electronic Visa on Arrival (e-VOA) and 60-day tourist/business e-visas plus Satusehat/customs declaration prep so you bypass Bali airport payment queues.",
+      docs: [
+        "Passport bio page scan in clear JPEG/PDF (minimum 6 months validity).",
+        "Recent colour digital portrait photograph on plain background.",
+        "Confirmed return or onward flight itinerary.",
+        "Hotel reservation and active contact details."
+      ],
+      processing: "Usually 2 to 4 working days for e-VOA; 5–7 working days for 60-day tourist visa.",
+      window: "Apply 7 to 14 days before flight departure.",
+      note: "Holding an approved e-VOA enables fast automated e-gate clearance at Jakarta and Bali terminals."
+    },
+    {
+      id: "egypt",
+      name: "Egypt",
+      shortName: "Egypt",
+      iso: "EG",
+      region: "gulf",
+      format: "E-Visa & Sticker",
+      turnaround: "5–7 Working Days",
+      corridor: "Cairo, Luxor, Sharm El Sheikh & Red Sea",
+      summary: "Complete filing for Egypt tourist e-visas and embassy sticker clearances including invitation/guarantee letter alignment for solo or group Indian passport holders.",
+      docs: [
+        "Passport bio and address scan (valid minimum 6 months beyond arrival).",
+        "Two recent 2×2 inch white-background photos (for embassy sticker filings).",
+        "Confirmed round-trip flight itinerary and full hotel stay confirmations.",
+        "6-month stamped bank statement, ITR copy, and employer NOC / business proof.",
+        "Local Egypt tour operator / host confirmation where required for Indian nationals."
+      ],
+      processing: "5 to 7 working days for standard tourist files (additional buffer during peak winter season).",
+      window: "Recommended 3 to 4 weeks prior to departure for smooth consulate approval.",
+      note: "Individual Indian travellers frequently require verified agency vouchers alongside consulate stickers—we structure both cleanly."
+    },
+    {
+      id: "azerbaijan",
+      name: "Azerbaijan",
+      shortName: "Azerbaijan",
+      iso: "AZ",
+      region: "asia",
+      format: "ASAN E-Visa",
+      turnaround: "3 Working Days",
+      corridor: "Baku (GYD) Standard & Express E-Visa",
+      summary: "Official ASAN Visa portal filing for Baku and Caucasus itineraries with exact passport number verification and same-day express filing options.",
+      docs: [
+        "Clear colour scan of passport bio page (at least 6 months validity).",
+        "Confirmed Baku accommodation address details.",
+        "Provisional flight dates matching single-entry 30-day validity window."
+      ],
+      processing: "Standard ASAN e-visa issues in 3 working days; Urgent mode clears faster.",
+      window: "Apply 7 to 14 days ahead of travel.",
+      note: "Even one transposed passport digit invalidates ASAN boarding at Delhi/Mumbai check-in; we double-verify every field."
+    },
+    {
+      id: "china",
+      name: "China",
+      shortName: "China",
+      iso: "CN",
+      region: "asia",
+      format: "Biometric Sticker Visa",
+      turnaround: "5–8 Working Days",
+      corridor: "Mumbai & New Delhi CVASC Sticker Filing",
+      summary: "Precision preparation for China L (Tourist) and M (Business/Canton Fair) visas covering COVA online form completion, verified invitation letters, and CVASC biometric scheduling.",
+      docs: [
+        "Original passport (minimum 6 months validity, two blank pages) + previous passports.",
+        "Two compliant 33mm × 48mm colour photos on white background (ears visible, no glasses).",
+        "Completed COVA application confirmation checked by our visa specialists.",
+        "Official Business Invitation Letter (PU/Company letter for M) or flight + hotel itinerary (for L).",
+        "Bank statement, ITR, and company covering letter on official letterhead."
+      ],
+      processing: "Typically 5 to 8 working days after CVASC document submission & fingerprints.",
+      window: "Start 3 to 5 weeks prior to travel, especially ahead of Canton Fair or Golden Week holidays.",
+      note: "China COVA forms reject incomplete employment history or unmatching photo borders; we audit your complete packet pre-CVASC."
+    },
+    {
+      id: "australia",
+      name: "Australia",
+      shortName: "Australia",
+      iso: "AU",
+      region: "west",
+      format: "ImmiAccount & Biometrics",
+      turnaround: "15–35 Working Days",
+      corridor: "Sydney, Melbourne, Brisbane & Perth (Subclass 600 Digital Grant)",
+      summary: "Australia Subclass 600 Tourist and Business Visitor visa lodgement via official ImmiAccount—covering financial capacity structuring, VFS Global Australian Biometric Collection Centre (ABCC) scheduling across India, and label-free electronic visa clearance.",
+      docs: [
+        "Clear colour scans of valid Indian passport bio-data, observation, and prior visa/travel stamp pages.",
+        "3 to 6 months stamped personal/business bank statements plus latest 2–3 years ITR acknowledgements.",
+        "Employer leave-sanction NOC & 3-month salary slips (or GST / company incorporation proof if self-employed).",
+        "Genuine-visitor cover letter, day-wise itinerary, hotel bookings, or Australian host invitation & PR/visa copy.",
+        "In-person fingerprints & facial biometrics via VFS Global (ABCC) after ImmiAccount Biometrics Requirement Letter."
+      ],
+      processing: "Typically 2 to 3 weeks for straightforward Tourist Stream files (30–45 days during peak volumes).",
+      window: "Apply 5 to 8 weeks ahead of departure and complete VFS ABCC biometrics promptly after ImmiAccount lodgement.",
+      note: "Australia issues electronic label-free visas linked digitally to your passport; never book non-refundable fares until your ImmiAccount grant arrives."
+    },
+    {
+      id: "new-zealand",
+      name: "New Zealand",
+      shortName: "New Zealand",
+      iso: "NZ",
+      region: "west",
+      format: "INZ RealMe eVisa",
+      turnaround: "15–25 Working Days",
+      corridor: "Auckland, Queenstown, Wellington & Christchurch (Immigration Online)",
+      summary: "Immigration New Zealand (INZ) Visitor Visa preparation via the RealMe Immigration Online portal—ensuring bona fide visitor documentation, certified English translation alignment where applicable, and passport-free digital eVisa approval.",
+      docs: [
+        "Valid Indian passport bio-page colour scan (minimum 3 months validity beyond planned departure from New Zealand).",
+        "Recent INZ-compliant white-background digital portrait photograph (crisp JPEG upload).",
+        "3 to 6 months stamped bank statements verifying sufficient funds (or formal New Zealand host sponsorship proof).",
+        "Employer leave NOC + 3-month salary slips, or business registration & 2-year ITRs demonstrating strong India ties.",
+        "Day-by-day travel itinerary, verifiable hotel reservations, and confirmed onward or return travel plans."
+      ],
+      processing: "80% of complete online files decide within 15 to 25 working days (6–8 weeks in Sep–Mar peak season).",
+      window: "Apply 6 to 8 weeks before travel (Indian passport holders require a formal Visitor Visa, not NZeTA).",
+      note: "INZ issues digital eVisas with no passport label required; all non-English supporting records must carry certified English translations before RealMe upload."
+    }
+  ];
+
+  // ===========================================================================
+  // STRICT VALIDATION HELPERS (MATCHING OTB GRAMMAR)
+  // ===========================================================================
+  var ALL_KNOWN_COUNTRIES_SET = {};
+  (
+    "afghanistan|albania|algeria|andorra|angola|argentina|armenia|australia|austria|azerbaijan|" +
+    "bahamas|bahrain|bangladesh|belarus|belgium|belize|bhutan|bolivia|bosnia|botswana|brazil|brunei|bulgaria|" +
+    "cambodia|cameroon|canada|chile|china|colombia|costa rica|croatia|cuba|cyprus|czech republic|czechia|" +
+    "denmark|dominican republic|ecuador|egypt|estonia|ethiopia|fiji|finland|france|georgia|germany|ghana|greece|" +
+    "hungary|iceland|india|indonesia|iran|iraq|ireland|israel|italy|jamaica|japan|jordan|" +
+    "kazakhstan|kenya|kuwait|kyrgyzstan|laos|latvia|lebanon|lithuania|luxembourg|" +
+    "malaysia|maldives|malta|mauritius|mexico|moldova|monaco|mongolia|montenegro|morocco|myanmar|" +
+    "namibia|nepal|netherlands|new zealand|nigeria|norway|oman|pakistan|panama|peru|philippines|poland|portugal|qatar|" +
+    "romania|russia|rwanda|saudi arabia|ksa|serbia|seychelles|singapore|slovakia|slovenia|south africa|south korea|spain|sri lanka|sweden|switzerland|" +
+    "taiwan|tajikistan|tanzania|thailand|tunisia|turkey|turkiye|uganda|ukraine|united arab emirates|uae|dubai|abu dhabi|" +
+    "united kingdom|uk|united states|us|usa|uzbekistan|vietnam|zambia|zimbabwe"
+  ).split("|").forEach(function (c) { ALL_KNOWN_COUNTRIES_SET[c] = true; });
+
+  function normalizeText(str) {
+    return (str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/\(.*?\)/g, " ")
+      .replace(/[^a-z\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function formatNice(raw) {
+    return (raw || "")
+      .trim()
+      .replace(/\s+/g, " ")
+      .split(" ")
+      .map(function (w) {
+        if (!w) return "";
+        if (/^(uae|\(uae\)|uk|\(uk\)|us|\(us\)|usa|ksa)$/i.test(w)) return w.toUpperCase();
+        return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+      })
+      .join(" ");
+  }
+
+  function getTextError(val, label, minLen) {
+    var trimmed = (val || "").trim();
+    if (!trimmed) return "Please enter " + label + ".";
+    if (/[^A-Za-z\s]/.test(trimmed)) {
+      return "Only letters (A-Z, a-z) and spaces are allowed in " + label + " - numbers and special characters are not accepted.";
+    }
+    var compact = trimmed.replace(/\s+/g, "");
+    if (compact.length < (minLen || 2)) {
+      return 'Could not verify "' + trimmed + '" - Enter a valid ' + label + ".";
+    }
+    if (/([a-z])\1{3,}/i.test(trimmed) || !/[aeiouy]/i.test(trimmed)) {
+      return 'Could not verify "' + trimmed + '" - Enter a valid ' + label + ".";
+    }
+    return null;
+  }
+
+  var NAME_SEGMENT_MAX = 15;
+  var NAME_SEGMENT_LIVE_ERR = "Maximum 15 letters allowed without a space \u2014 please add a space to continue.";
+  var NAME_SEGMENT_ERR = "Maximum 15 letters allowed without a space \u2014 please add a space between words.";
+
+  function clampNameSegmentsWithCaret(val, selPos) {
+    var out = "";
+    var newCaret = 0;
+    var runLen = 0;
+    var clamped = false;
+    var pos = typeof selPos === "number" ? selPos : val.length;
+    for (var i = 0; i < val.length; i++) {
+      var ch = val.charAt(i);
+      if (/\s/.test(ch)) {
+        runLen = 0;
+        out += ch;
+        if (i < pos) newCaret = out.length;
+      } else {
+        runLen++;
+        if (runLen <= NAME_SEGMENT_MAX) {
+          out += ch;
+          if (i < pos) newCaret = out.length;
+        } else {
+          clamped = true;
+        }
+      }
+    }
+    return { value: out, caret: newCaret, clamped: clamped };
+  }
+
+  function getNameSegmentError(val) {
+    var trimmed = (val || "").trim();
+    if (!trimmed) return "";
+    var words = trimmed.split(/\s+/);
+    for (var i = 0; i < words.length; i++) {
+      if (words[i].length > NAME_SEGMENT_MAX) {
+        return NAME_SEGMENT_ERR;
+      }
+    }
+    return "";
+  }
+
+  function attachNameSegmentGuard(inputEl, onErr, onUpdate) {
+    if (!inputEl) return;
+    inputEl.addEventListener("keydown", function (e) {
+      if (!e || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+      if (!e.key || e.key.length !== 1 || /\s/.test(e.key)) return;
+      var cur = inputEl.value || "";
+      var start = typeof inputEl.selectionStart === "number" ? inputEl.selectionStart : cur.length;
+      var end = typeof inputEl.selectionEnd === "number" ? inputEl.selectionEnd : start;
+      var proposed = cur.slice(0, start) + e.key + cur.slice(end);
+      if (/\S{16,}/.test(proposed)) {
+        e.preventDefault();
+        if (onErr) onErr(NAME_SEGMENT_LIVE_ERR);
+      }
+    });
+    inputEl.addEventListener("beforeinput", function (e) {
+      if (!e || !e.inputType || e.inputType.indexOf("insert") !== 0) return;
+      if (typeof e.data !== "string" || e.data.length !== 1 || /\s/.test(e.data)) return;
+      var cur = inputEl.value || "";
+      var start = typeof inputEl.selectionStart === "number" ? inputEl.selectionStart : cur.length;
+      var end = typeof inputEl.selectionEnd === "number" ? inputEl.selectionEnd : start;
+      var proposed = cur.slice(0, start) + e.data + cur.slice(end);
+      if (/\S{16,}/.test(proposed)) {
+        e.preventDefault();
+        if (onErr) onErr(NAME_SEGMENT_LIVE_ERR);
+      }
+    });
+    inputEl.addEventListener("input", function () {
+      var cur = inputEl.value || "";
+      var pos = typeof inputEl.selectionStart === "number" ? inputEl.selectionStart : cur.length;
+      var res = clampNameSegmentsWithCaret(cur, pos);
+      if (res.clamped) {
+        inputEl.value = res.value;
+        try { inputEl.setSelectionRange(res.caret, res.caret); } catch (_) {}
+        if (onUpdate) onUpdate();
+        if (onErr) onErr(NAME_SEGMENT_LIVE_ERR);
+      } else {
+        if (onErr) onErr("");
+        if (onUpdate) onUpdate();
+      }
+    });
+  }
+
+  function getApplicantNameError(val, label) {
+    var baseErr = getTextError(val, label, 2);
+    if (baseErr) {
+      if (/^Could not verify /.test(baseErr)) {
+        var segErr = getNameSegmentError(val);
+        if (segErr) return segErr;
+      }
+      return baseErr;
+    }
+    var segErr2 = getNameSegmentError(val);
+    if (segErr2) return segErr2;
+    return null;
+  }
+
+  function getCountryError(val) {
+    var trimmed = (val || "").trim();
+    if (!trimmed) return "Please enter destination country name.";
+    var strippedParens = trimmed.replace(/[()]/g, " ").trim();
+    if (/[^A-Za-z\s]/.test(strippedParens)) {
+      return "Only letters and spaces are allowed in country name - numbers and special characters are not accepted.";
+    }
+    var norm = normalizeText(trimmed);
+    if (ALL_KNOWN_COUNTRIES_SET[norm]) return null;
+    var matchedListed = VISA_COUNTRIES.some(function (c) {
+      return normalizeText(c.name) === norm || normalizeText(c.shortName) === norm;
+    });
+    if (matchedListed) return null;
+    return 'Could not verify "' + trimmed + '" - Enter a valid destination country (e.g. UAE, US, UK, Singapore, Thailand).';
+  }
+
+  function escHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // ===========================================================================
+  // VISA REQUEST FORM CONTROLLER + DRAFT PERSISTENCE
+  // ===========================================================================
+  var form = document.getElementById("visa-form");
+  var countryEl = document.getElementById("visa-country");
+  var categoryEl = document.getElementById("visa-category");
+  var travelDateEl = document.getElementById("visa-travel-date");
+  var paxNameEl = document.getElementById("visa-pax-name");
+  var applicantsEl = document.getElementById("visa-applicants");
+  var restoreBtn = document.getElementById("visa-restore-btn");
+  var restoreLabel = document.getElementById("visa-restore-label");
+
+  if (travelDateEl) travelDateEl.min = todayStr;
+
+  function readDraft() {
+    try {
+      var raw = localStorage.getItem(VISA_DRAFT_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : null;
+    } catch (e) { return null; }
+  }
+
+  function writeDraft(obj) {
+    try {
+      if (!obj) localStorage.removeItem(VISA_DRAFT_KEY);
+      else localStorage.setItem(VISA_DRAFT_KEY, JSON.stringify(obj));
+    } catch (e) {}
+  }
+
+  function hasAnyDraft(d) {
+    if (!d) return false;
+    return !!((d.country || "").trim() || (d.category || "").trim() || d.travelDate || (d.paxName || "").trim());
+  }
+
+  var baseline = readDraft();
+  if (!hasAnyDraft(baseline)) baseline = null;
+  var restored = false;
+
+  function snapshot() {
+    return {
+      country: countryEl ? countryEl.value : "",
+      category: categoryEl ? categoryEl.value : "",
+      travelDate: travelDateEl ? travelDateEl.value : "",
+      paxName: paxNameEl ? paxNameEl.value : "",
+      applicants: applicantsEl ? applicantsEl.value : "1 Applicant (Individual)"
+    };
+  }
+
+  function updateRestoreUI() {
+    var cur = snapshot();
+    if (hasAnyDraft(cur)) {
+      restoreBtn.style.setProperty("display", "none", "important");
+      writeDraft(cur);
+    } else {
+      writeDraft(baseline);
+      if (!restored && baseline) {
+        var hint = baseline.country ? " for " + baseline.country : "";
+        restoreLabel.textContent = "Continue your previous visa enquiry" + hint + "? Tap to restore.";
+        restoreBtn.style.setProperty("display", "flex", "important");
+      } else {
+        restoreBtn.style.setProperty("display", "none", "important");
+      }
+    }
+  }
+
+  function setError(id, msg) {
+    var input = document.getElementById(id);
+    var errBox = document.getElementById(id + "-err");
+    var errTxt = document.getElementById(id + "-err-txt");
+    if (input) {
+      if (msg) input.classList.add("visa-invalid");
+      else input.classList.remove("visa-invalid");
+    }
+    if (errBox && errTxt) {
+      if (msg) {
+        errTxt.textContent = msg;
+        errBox.style.display = "flex";
+      } else {
+        errTxt.textContent = "";
+        errBox.style.display = "none";
+      }
+    }
+  }
+
+  if (countryEl) {
+    countryEl.addEventListener("input", function () { setError("visa-country", null); updateRestoreUI(); });
+    countryEl.addEventListener("blur", function () {
+      if (!countryEl.value.trim()) return;
+      setError("visa-country", getCountryError(countryEl.value));
+    });
+  }
+  if (categoryEl) {
+    categoryEl.addEventListener("change", function () {
+      setError("visa-category", categoryEl.value ? null : "Please select a visa category.");
+      updateRestoreUI();
+    });
+  }
+  if (travelDateEl) {
+    travelDateEl.addEventListener("change", function () {
+      if (travelDateEl.value && travelDateEl.value < todayStr) {
+        setError("visa-travel-date", "Intended travel date must be today or a future date.");
+      } else {
+        setError("visa-travel-date", null);
+      }
+      updateRestoreUI();
+    });
+  }
+  if (paxNameEl) {
+    attachNameSegmentGuard(paxNameEl, function (errMsg) { setError("visa-pax-name", errMsg || null); }, updateRestoreUI);
+    paxNameEl.addEventListener("blur", function () {
+      if (!paxNameEl.value.trim()) return;
+      setError("visa-pax-name", getApplicantNameError(paxNameEl.value, "applicant name"));
+    });
+  }
+  if (applicantsEl) {
+    applicantsEl.addEventListener("change", updateRestoreUI);
+  }
+
+  if (restoreBtn) {
+    restoreBtn.addEventListener("click", function () {
+      var d = baseline || readDraft();
+      if (!hasAnyDraft(d)) return;
+      restored = true;
+      countryEl.value = d.country || "";
+      categoryEl.value = d.category || "";
+      travelDateEl.value = (d.travelDate && d.travelDate >= todayStr) ? d.travelDate : "";
+      paxNameEl.value = d.paxName || "";
+      if (d.applicants) applicantsEl.value = d.applicants;
+      setError("visa-country", null);
+      setError("visa-category", null);
+      setError("visa-travel-date", null);
+      setError("visa-pax-name", null);
+      restoreBtn.style.setProperty("display", "none", "important");
+      writeDraft(snapshot());
+    });
+  }
+
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ctryVal = countryEl.value;
+      var catVal = categoryEl.value;
+      var dateVal = travelDateEl.value;
+      var paxVal = paxNameEl.value;
+      var countVal = applicantsEl ? applicantsEl.value : "1 Applicant (Individual)";
+
+      var firstBad = null;
+      var ctryErr = getCountryError(ctryVal);
+      setError("visa-country", ctryErr);
+      if (ctryErr && !firstBad) firstBad = countryEl;
+
+      var catErr = catVal ? null : "Please select a visa category.";
+      setError("visa-category", catErr);
+      if (catErr && !firstBad) firstBad = categoryEl;
+
+      var dateErr = (!dateVal || dateVal < todayStr) ? "Intended travel date must be today or a future date." : null;
+      setError("visa-travel-date", dateErr);
+      if (dateErr && !firstBad) firstBad = travelDateEl;
+
+      var paxErr = getApplicantNameError(paxVal, "applicant name");
+      setError("visa-pax-name", paxErr);
+      if (paxErr && !firstBad) firstBad = paxNameEl;
+
+      if (firstBad) {
+        firstBad.focus();
+        return;
+      }
+
+      writeDraft(null);
+      baseline = null;
+      restored = false;
+      restoreBtn.style.setProperty("display", "none", "important");
+
+      var msg =
+        "*New Visa Assistance Request - Travesia*%0A%0A" +
+        "*Destination Country:* " + encodeURIComponent(formatNice(ctryVal)) + "%0A" +
+        "*Visa Category:* " + encodeURIComponent(catVal) + "%0A" +
+        "*Intended Travel Date:* " + encodeURIComponent(dateVal) + "%0A" +
+        "*Applicant Name (as on Passport):* " + encodeURIComponent(formatNice(paxVal)) + "%0A" +
+        "*Applicants:* " + encodeURIComponent(countVal) + "%0A%0A" +
+        "_Please share the exact document checklist, processing timeline, and fee details._";
+
+      window.open("https://wa.me/" + WA_NUMBER + "?text=" + msg, "_blank", "noopener");
+
+      form.reset();
+      updateRestoreUI();
+    });
+  }
+
+  updateRestoreUI();
+
+  // ===========================================================================
+  // 14-COUNTRY CARDS + SYNCHRONIZED EMBASSY DOSSIER
+  // ===========================================================================
+  var gridEl = document.getElementById("visa-country-grid");
+  var panelEl = document.getElementById("visa-detail-panel");
+  var activeRegion = "all";
+  var activeCountryId = VISA_COUNTRIES[0].id;
+
+  function renderCountryGrid() {
+    if (!gridEl) return;
+    var filtered = VISA_COUNTRIES.filter(function (c) {
+      return activeRegion === "all" || c.region === activeRegion;
+    });
+
+    if (!filtered.some(function (c) { return c.id === activeCountryId; }) && filtered.length) {
+      activeCountryId = filtered[0].id;
+    }
+
+    var cardsHtml = filtered.map(function (c) {
+      var isAct = c.id === activeCountryId;
+      return '<button type="button" role="tab" aria-selected="' + (isAct ? "true" : "false") + '" class="visa-country-card' + (isAct ? " is-active" : "") + '" data-country-id="' + escHtml(c.id) + '">' +
+        '<div class="visa-card-top">' +
+          '<span class="visa-flag-wrap" aria-hidden="true">' + (FLAGS_SVG[c.iso] || "") + '</span>' +
+          '<span class="visa-iso-code">' + escHtml(c.iso) + '</span>' +
+        '</div>' +
+        '<div>' +
+          '<h3 class="visa-country-name">' + escHtml(c.shortName) + '</h3>' +
+          '<p class="visa-country-meta">' + escHtml(c.format) + '<span class="visa-country-sep">&middot;</span>' + escHtml(c.turnaround) + '</p>' +
+        '</div>' +
+      '</button>';
+    }).join("");
+
+    // Keep desktop grid mathematically flush with a crisp WhatsApp Multi-Destination Desk card
+    var spanClass = (filtered.length % 4 === 0 || activeRegion !== "all") ? " is-full-row" : "";
+    var deskWaUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("Hi Travesia! I would like to enquire about a visa destination or multi-country itinerary.");
+    var deskCardHtml =
+      '<div class="visa-desk-card' + spanClass + '">' +
+        '<div>' +
+          '<p class="visa-desk-kicker">Custom &amp; Multi-Country Desk</p>' +
+          '<h3 class="visa-desk-title">Planning Schengen, Japan, or Multiple Borders?</h3>' +
+          '<p class="visa-desk-sub">Consult our visa desk directly on WhatsApp for tailored document checklists and appointment slots.</p>' +
+        '</div>' +
+        '<a href="' + deskWaUrl + '" target="_blank" rel="noopener" class="visa-desk-cta">' +
+          '<i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp' +
+        '</a>' +
+      '</div>';
+
+    gridEl.innerHTML = cardsHtml + deskCardHtml;
+
+    gridEl.querySelectorAll(".visa-country-card").forEach(function (card) {
+      card.addEventListener("click", function () {
+        activeCountryId = card.getAttribute("data-country-id");
+        renderCountryGrid();
+        renderCountryDetail();
+      });
+    });
+  }
+
+  function renderCountryDetail() {
+    if (!panelEl) return;
+    var country = VISA_COUNTRIES.find(function (c) { return c.id === activeCountryId; }) || VISA_COUNTRIES[0];
+    var docsHtml = country.docs.map(function (d, idx) {
+      return '<li><span class="visa-doc-num">' + String(idx + 1).padStart(2, "0") + '.</span><span>' + escHtml(d) + '</span></li>';
+    }).join("");
+
+    panelEl.innerHTML =
+      '<div class="visa-detail-top">' +
+        '<div class="visa-detail-identity">' +
+          '<span class="visa-detail-flag" aria-hidden="true">' + (FLAGS_SVG[country.iso] || "") + '</span>' +
+          '<div>' +
+            '<p class="visa-detail-corridor">' + escHtml(country.corridor) + '</p>' +
+            '<h3 class="visa-detail-name">' + escHtml(country.name) + ' &mdash; ' + escHtml(country.format) + '</h3>' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" id="visa-prefill-btn" class="visa-prefill-btn">' +
+          '<i class="fa-solid fa-arrow-down"></i> Apply for ' + escHtml(country.shortName) + ' Visa' +
+        '</button>' +
+      '</div>' +
+      '<p class="visa-policy-summary">' + escHtml(country.summary) + '</p>' +
+      '<div class="visa-detail-cols">' +
+        '<div>' +
+          '<p class="visa-detail-label">Mandatory Documents Checklist</p>' +
+          '<ul class="visa-doc-list">' + docsHtml + '</ul>' +
+        '</div>' +
+        '<div class="visa-timing-stack">' +
+          '<div class="visa-timing-block">' +
+            '<p class="visa-detail-label">Processing &amp; Lead Window</p>' +
+            '<h4>' + escHtml(country.processing) + '</h4>' +
+            '<p>' + escHtml(country.window) + '</p>' +
+          '</div>' +
+          '<div class="visa-timing-block">' +
+            '<p class="visa-detail-label">Travesia Pre-Filing Note</p>' +
+            '<p>' + escHtml(country.note) + '</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    var prefillBtn = document.getElementById("visa-prefill-btn");
+    if (prefillBtn && countryEl) {
+      prefillBtn.addEventListener("click", function () {
+        countryEl.value = country.name;
+        setError("visa-country", null);
+        updateRestoreUI();
+        var sec = document.getElementById("visa-request-section");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(function () {
+          if (categoryEl && !categoryEl.value) categoryEl.focus();
+          else if (travelDateEl) travelDateEl.focus();
+        }, 380);
+      });
+    }
+  }
+
+  document.querySelectorAll(".visa-filter-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeRegion = btn.getAttribute("data-region") || "all";
+      document.querySelectorAll(".visa-filter-btn").forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      renderCountryGrid();
+      renderCountryDetail();
+    });
+  });
+
+  renderCountryGrid();
+  renderCountryDetail();
+
+  // ===========================================================================
+  // VISA FAQ ACCORDION
+  // ===========================================================================
+  document.querySelectorAll("#visa-faq-list .visa-faq-trigger").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var item = btn.closest(".visa-faq-item");
+      if (!item) return;
+      var wasOpen = item.classList.contains("is-open");
+      document.querySelectorAll("#visa-faq-list .visa-faq-item").forEach(function (other) {
+        other.classList.remove("is-open");
+        var t = other.querySelector(".visa-faq-trigger");
+        if (t) t.setAttribute("aria-expanded", "false");
+      });
+      if (!wasOpen) {
+        item.classList.add("is-open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  window.addEventListener("beforeunload", function () {
+    var s = snapshot();
+    if (hasAnyDraft(s)) writeDraft(s);
+  });
+})();
+</script>
+<button type="button" id="tn-back-to-top" aria-label="Back to top" title="Back to top">
+  <svg class="tn-btt-glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 15.6V6.2" stroke="#ffffff" stroke-width="2.45" stroke-linecap="round"/>
+    <path d="M7 11.2L12 6L17 11.2" stroke="#ffffff" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="tn-btt-horizon" d="M8.2 19.2H15.8" stroke="#ff1a1a" stroke-width="2.35" stroke-linecap="round"/>
+  </svg>
+</button>
+<script id="tn-sitewide-ux-js">
+(function () {
+  var TOTAL_PRELOADER_MS = 2200;
+  var FLIGHT_DURATION_MS = 1780;
+  var PIN_DURATION_MS = 380;
+  var preloader = document.getElementById("tn-site-preloader");
+  var flightPath = document.getElementById("tn-flight-path");
+  var smokeGroup = document.getElementById("tn-smoke-trail");
+  var flightPlane = document.getElementById("tn-flight-plane");
+  var pinCover = document.getElementById("tn-pin-cover");
+  var pinMover = document.getElementById("tn-pin-mover");
+  var smokePuffs = [];
+  var preTimer = 0;
+  var preHideTimer = 0;
+  var flightRaf = 0;
+
+  if (smokeGroup) {
+    var ns = "http://www.w3.org/2000/svg";
+    for (var i = 0; i < 14; i++) {
+      var puff = document.createElementNS(ns, "circle");
+      puff.setAttribute("fill", "url(#tnSmokeBlackGrad)");
+      puff.setAttribute("opacity", "0");
+      smokeGroup.appendChild(puff);
+      smokePuffs.push(puff);
+    }
+  }
+
+  function easeInOutSine(t) {
+    return -(Math.cos(Math.PI * t) - 1) / 2;
+  }
+
+  function resetFlightVisuals() {
+    if (flightPlane) {
+      flightPlane.setAttribute("transform", "translate(286, 52) rotate(-24) scale(1.38)");
+      flightPlane.setAttribute("opacity", "1");
+    }
+    if (smokeGroup) {
+      smokeGroup.setAttribute("opacity", "0");
+    }
+    for (var i = 0; i < smokePuffs.length; i++) {
+      smokePuffs[i].setAttribute("opacity", "0");
+    }
+    if (pinCover) {
+      pinCover.style.opacity = "0";
+    }
+    if (pinMover) {
+      pinMover.style.opacity = "0";
+      pinMover.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
+      pinMover.style.filter = "";
+    }
+  }
+
+  function runFlightChoreography() {
+    if (flightRaf) cancelAnimationFrame(flightRaf);
+    if (!flightPath || !flightPlane || typeof flightPath.getTotalLength !== "function") return;
+
+    var totalLen = flightPath.getTotalLength();
+    if (!totalLen) return;
+
+    var startTs = performance.now();
+
+    function frame(now) {
+      if (!preloader || preloader.classList.contains("is-leaving") || preloader.classList.contains("is-done")) return;
+      var elapsed = now - startTs;
+
+      if (elapsed <= FLIGHT_DURATION_MS) {
+        var raw = Math.min(1, Math.max(0, elapsed / FLIGHT_DURATION_MS));
+        var eased = easeInOutSine(raw);
+        var dist = eased * totalLen;
+        var pt = flightPath.getPointAtLength(dist);
+        var backDist = Math.max(0, dist - 2.5);
+        var aheadDist = Math.min(totalLen, dist + 2.5);
+        var p0 = flightPath.getPointAtLength(backDist);
+        var p1 = flightPath.getPointAtLength(aheadDist);
+        var angleDeg = (raw > 0.985)
+          ? -24
+          : Math.atan2(p1.y - p0.y, p1.x - p0.x) * (180 / Math.PI);
+
+        var scaleVal = 1.38 + Math.sin(raw * Math.PI) * 0.14;
+        var planeOpacity = raw > 0.92 ? Math.max(0, 1 - (raw - 0.92) / 0.08) : 1;
+
+        flightPlane.setAttribute(
+          "transform",
+          "translate(" + pt.x.toFixed(2) + ", " + pt.y.toFixed(2) + ") rotate(" + angleDeg.toFixed(2) + ") scale(" + scaleVal.toFixed(3) + ")"
+        );
+        flightPlane.setAttribute("opacity", planeOpacity.toFixed(3));
+
+        if (smokeGroup && smokePuffs.length) {
+          var smokeFade = raw < 0.04 ? (raw / 0.04) : (raw > 0.88 ? Math.max(0, 1 - (raw - 0.88) / 0.12) : 1);
+          smokeGroup.setAttribute("opacity", smokeFade.toFixed(3));
+          for (var k = 0; k < smokePuffs.length; k++) {
+            var trailDist = dist - (26 + k * 15);
+            if (trailDist < 0) {
+              smokePuffs[k].setAttribute("opacity", "0");
+              continue;
+            }
+            var sp = flightPath.getPointAtLength(trailDist);
+            var drift = Math.sin(k * 1.65 + dist * 0.03) * (1.2 + k * 0.25);
+            var radius = Math.max(2.6, 11.5 - k * 0.62);
+            var alpha = Math.max(0.05, 0.88 * Math.pow(1 - k / smokePuffs.length, 1.35));
+            smokePuffs[k].setAttribute("cx", (sp.x + drift).toFixed(2));
+            smokePuffs[k].setAttribute("cy", (sp.y - drift * 0.7).toFixed(2));
+            smokePuffs[k].setAttribute("r", radius.toFixed(2));
+            smokePuffs[k].setAttribute("opacity", alpha.toFixed(3));
+          }
+        }
+      } else {
+        flightPlane.setAttribute("opacity", "0");
+        if (smokeGroup) smokeGroup.setAttribute("opacity", "0");
+
+        var pinElapsed = Math.min(PIN_DURATION_MS, Math.max(0, elapsed - FLIGHT_DURATION_MS));
+        var pinT = pinElapsed / PIN_DURATION_MS;
+        var arc = Math.sin(pinT * Math.PI);
+        var liftPx = -10.5 * arc;
+        var pushX = -1.6 * arc;
+        var tiltDeg = -11 * arc;
+        var pinScale = 1 + 0.08 * arc;
+
+        if (pinCover) {
+          pinCover.style.opacity = pinT < 1 ? "1" : "0";
+        }
+        if (pinMover) {
+          if (pinT < 1) {
+            pinMover.style.opacity = "1";
+            pinMover.style.transform = "translate3d(" + pushX.toFixed(2) + "px, " + liftPx.toFixed(2) + "px, 0) rotate(" + tiltDeg.toFixed(2) + "deg) scale(" + pinScale.toFixed(3) + ")";
+            pinMover.style.filter = "drop-shadow(0 " + (1.5 + 3.5 * arc).toFixed(1) + "px " + (2 + 4 * arc).toFixed(1) + "px rgba(11, 27, 54, 0.28))";
+          } else {
+            pinMover.style.opacity = "0";
+            pinMover.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
+            pinMover.style.filter = "";
+          }
+        }
+
+        if (pinT >= 1) {
+          return;
+        }
+      }
+
+      flightRaf = requestAnimationFrame(frame);
+    }
+
+    flightRaf = requestAnimationFrame(frame);
+  }
+
+  function clearPreloader() {
+    if (!preloader) return;
+    if (flightRaf) cancelAnimationFrame(flightRaf);
+    preloader.classList.add("is-leaving");
+    preHideTimer = window.setTimeout(function () {
+      preloader.classList.add("is-done");
+      try {
+        window.dispatchEvent(new CustomEvent("tn:preloaderDone"));
+      } catch (err) {}
+    }, 300);
+  }
+
+  function startPreloader() {
+    if (!preloader) return;
+    if (preTimer) window.clearTimeout(preTimer);
+    if (preHideTimer) window.clearTimeout(preHideTimer);
+    if (flightRaf) cancelAnimationFrame(flightRaf);
+    preloader.classList.remove("is-done", "is-leaving");
+    preloader.querySelectorAll(".tn-pre-medallion").forEach(function (el) {
+      el.style.animation = "none";
+      void el.offsetWidth;
+      el.style.animation = "";
+    });
+    resetFlightVisuals();
+    runFlightChoreography();
+    preTimer = window.setTimeout(clearPreloader, TOTAL_PRELOADER_MS);
+  }
+
+  startPreloader();
+
+  /* Outer-Text 0.1s Scroll Reveal (Reveals downward once, stays steady when scrolling back up) */
+  var TARGET_SELECTORS = [
+    ".travesia-hero-feedback-inner h1",
+    ".travesia-hero-feedback-inner p",
+    ".tn-hero__content .tn-hero__title--sub",
+    ".tn-hero__content .tn-hero__title--main",
+    ".tn-hero__content .tn-hero__desc",
+    ".tn-hero__content .tn-btn",
+    ".packages-header .packages-subtitle",
+    ".packages-header .packages-title",
+    ".packages-header .packages-desc",
+    ".packages-grid .package-card",
+    ".tn-packages-section .view-all-btn",
+    ".tn-testi-head .tn-testi-eyebrow",
+    ".tn-testi-head h2",
+    ".tn-testi-head p",
+    ".tn-testi-grid .tn-testi-card",
+    "main h1, main h2, main h3, section h1, section h2, section h3",
+    "main p, section p",
+    ".why-item, .feature-card, .mission-card, .info-card, .contact-info-card, .about-card",
+    ".visa-country-card, .visa-std-card, .visa-faq-item",
+    ".otb-step, .otb-carrier-pill, .otb-faq-item",
+    ".travesia-footer .tf-col"
+  ].join(", ");
+
+  var EXCLUDED_WRAP = [
+    ".tn-header",
+    "#dropdownMenu",
+    ".travesia-contact-pop",
+    "#tn-site-preloader",
+    "#tn-back-to-top",
+    "#package-form-modal",
+    "[role='dialog']",
+    "form",
+    "#about-us-section",
+    "#faq-section",
+    "#tickets-cover-section",
+    "#hotel-car-cover-section",
+    ".packages-grid-expanded",
+    ".package-card",
+    ".card-content"
+  ].join(", ");
+
+  var trackedEls = [];
+  var io = null;
+  var revealActive = false;
+
+  function collectOuterTexts() {
+    var seen = [];
+    document.querySelectorAll(TARGET_SELECTORS).forEach(function (el) {
+      if (!el || el.nodeType !== 1) return;
+      if (el.closest && el.closest(EXCLUDED_WRAP)) return;
+      if (el.hasAttribute("data-tn-stage") || el.hasAttribute("data-tn-cover-stage")) return;
+      var st = window.getComputedStyle ? window.getComputedStyle(el) : null;
+      if (st && (st.display === "none" || st.visibility === "hidden")) return;
+      if (el.getBoundingClientRect().height === 0) return;
+      seen.push(el);
+    });
+
+    /* Prevent nested double transitions if an ancestor is already in the list */
+    var set = new Set(seen);
+    trackedEls = seen.filter(function (el) {
+      var p = el.parentElement;
+      while (p) {
+        if (set.has(p)) return false;
+        p = p.parentElement;
+      }
+      return true;
+    });
+
+    trackedEls.forEach(function (el) {
+      el.setAttribute("data-tn-tx", "pending");
+      el.style.transitionDelay = "0.1s";
+    });
+    document.documentElement.classList.add("tn-tx-ready");
+  }
+
+  function revealBatch(entries) {
+    var queue = [];
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      if (el.getAttribute("data-tn-tx") !== "shown") {
+        queue.push(el);
+      }
+      if (io) io.unobserve(el);
+    });
+    queue.sort(function (a, b) {
+      return a.getBoundingClientRect().top - b.getBoundingClientRect().top;
+    });
+    queue.forEach(function (el, idx) {
+      var delayMs = 100 + Math.min(idx, 5) * 80;
+      el.style.transitionDelay = delayMs + "ms";
+      el.setAttribute("data-tn-tx", "shown");
+    });
+  }
+
+  function armScrollReveal() {
+    if (revealActive) return;
+    revealActive = true;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      trackedEls.forEach(function (el) { el.setAttribute("data-tn-tx", "shown"); });
+      return;
+    }
+
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    var initial = [];
+    trackedEls.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.96 && r.bottom > -20) {
+        initial.push(el);
+      }
+    });
+    requestAnimationFrame(function () {
+      initial.forEach(function (el, idx) {
+        var delayMs = 100 + Math.min(idx, 6) * 75;
+        el.style.transitionDelay = delayMs + "ms";
+        el.setAttribute("data-tn-tx", "shown");
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      if (io) io.disconnect();
+      io = new IntersectionObserver(revealBatch, {
+        threshold: 0.06,
+        rootMargin: "0px 0px -36px 0px"
+      });
+      trackedEls.forEach(function (el) {
+        if (el.getAttribute("data-tn-tx") !== "shown") {
+          io.observe(el);
+        }
+      });
+    } else {
+      trackedEls.forEach(function (el) { el.setAttribute("data-tn-tx", "shown"); });
+    }
+  }
+
+  collectOuterTexts();
+  window.addEventListener("tn:preloaderDone", armScrollReveal);
+
+  window.addEventListener("pageshow", function (e) {
+    if (e && e.persisted) {
+      revealActive = false;
+      if (io) { io.disconnect(); io = null; }
+      trackedEls.forEach(function (el) {
+        el.setAttribute("data-tn-tx", "pending");
+        el.style.transitionDelay = "0.1s";
+      });
+      startPreloader();
+    }
+  });
+
+  /* Bottom-Right Unbordered 3D Back-to-Top Button */
+  var bttBtn = document.getElementById("tn-back-to-top");
+  var bttPending = false;
+
+  function updateBackToTop() {
+    bttPending = false;
+    if (!bttBtn) return;
+    var scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (scrollY > 180) {
+      bttBtn.classList.add("is-visible");
+    } else {
+      bttBtn.classList.remove("is-visible");
+    }
+  }
+
+  function requestBttTick() {
+    if (bttPending) return;
+    bttPending = true;
+    requestAnimationFrame(updateBackToTop);
+  }
+
+  if (bttBtn) {
+    bttBtn.addEventListener("click", function () {
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      bttBtn.blur();
+    });
+    updateBackToTop();
+    window.addEventListener("scroll", requestBttTick, { passive: true });
+    window.addEventListener("resize", requestBttTick, { passive: true });
+  }
+
+  /* Soft hover pop-up tagging for all Get Instant Quote buttons */
+  function tagInstantQuoteButtons(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var candidates = scope.querySelectorAll("button, a, .submit-btn, .hc-submit-btn, .tk-submit-btn");
+    for (var i = 0; i < candidates.length; i++) {
+      var el = candidates[i];
+      if (!el || el.classList.contains("tn-iq-btn")) continue;
+      var txt = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (/get\s+instant\s+quotes?/i.test(txt)) {
+        el.classList.add("tn-iq-btn");
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { tagInstantQuoteButtons(document); });
+  } else {
+    tagInstantQuoteButtons(document);
+  }
+
+  if (typeof MutationObserver !== "undefined" && document.body) {
+    var iqObs = new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var nodes = muts[i].addedNodes;
+        for (var j = 0; j < nodes.length; j++) {
+          if (nodes[j] && nodes[j].nodeType === 1) tagInstantQuoteButtons(nodes[j]);
+        }
+      }
+    });
+    iqObs.observe(document.body, { childList: true, subtree: true });
+  }
+
+})();
+</script>
+<script id="tn-enterprise-resilience">
+(function () {
+  "use strict";
+  if (window.__tnResilienceArmed) return;
+  window.__tnResilienceArmed = true;
+
+  // 1. Fail-safe preloader & scroll-reveal recovery (never locks screen on stalled asset)
+  window.setTimeout(function () {
+    try {
+      var pre = document.getElementById("tn-site-preloader");
+      if (pre && pre.parentNode && !pre.classList.contains("is-hidden")) {
+        pre.classList.add("is-hidden");
+        window.dispatchEvent(new CustomEvent("tn:preloaderDone"));
+      }
+      document.querySelectorAll("[data-tn-tx='pending']").forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        if (r.top < vh * 1.15) el.setAttribute("data-tn-tx", "shown");
+      });
+    } catch (_) {}
+  }, 3400);
+
+  // 2. BFCache / back-navigation button unlock (prevents stuck Sending/Verifying buttons)
+  window.addEventListener("pageshow", function (e) {
+    if (!e || !e.persisted) return;
+    try {
+      document.querySelectorAll("button[disabled]").forEach(function (btn) {
+        if (btn.classList.contains("tk-lever-btn")) return;
+        btn.disabled = false;
+      });
+    } catch (_) {}
+  });
+
+  // 3. External API fetch timeout shield (10s cap on Nominatim/Photon/FormSubmit when no signal provided)
+  if (typeof window.fetch === "function" && typeof AbortController === "function") {
+    var origFetch = window.fetch;
+    window.fetch = function (input, init) {
+      try {
+        var url = typeof input === "string" ? input : (input && input.url ? input.url : "");
+        var isProtectedApi = /nominatim\.openstreetmap\.org|photon\.komoot\.io|formsubmit\.co/i.test(url);
+        if (isProtectedApi && (!init || !init.signal)) {
+          var ac = new AbortController();
+          var opts = Object.assign({}, init || {}, { signal: ac.signal });
+          var t = window.setTimeout(function () { try { ac.abort(); } catch (_) {} }, 10000);
+          return origFetch.call(window, input, opts).finally(function () {
+            window.clearTimeout(t);
+          });
+        }
+      } catch (_) {}
+      return origFetch.apply(window, arguments);
+    };
+  }
+
+  // 4. Security hardening for external target="_blank" links
+  function hardenExternalLinks(root) {
+    try {
+      (root || document).querySelectorAll('a[target="_blank"]').forEach(function (a) {
+        var rel = (a.getAttribute("rel") || "").toLowerCase();
+        if (rel.indexOf("noopener") === -1 || rel.indexOf("noreferrer") === -1) {
+          a.setAttribute("rel", "noopener noreferrer");
+        }
+      });
+    } catch (_) {}
+  }
+
+  // 5. Transient remote image retry-once under flaky mobile connections
+  document.addEventListener("error", function (ev) {
+    var img = ev && ev.target;
+    if (!img || img.tagName !== "IMG") return;
+    if (img.dataset.tnRetried === "1") return;
+    var src = img.getAttribute("src") || "";
+    if (!/^https?:\/\//i.test(src)) return;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+    img.dataset.tnRetried = "1";
+    window.setTimeout(function () {
+      try {
+        var sep = src.indexOf("?") === -1 ? "?" : "&";
+        img.src = src + sep + "tn_r=" + Date.now();
+      } catch (_) {}
+    }, 900);
+  }, true);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { hardenExternalLinks(document); });
+  } else {
+    hardenExternalLinks(document);
+  }
+
+  // 6. Silent global resilience shield for unhandled promise/script hiccups
+  window.addEventListener("unhandledrejection", function (ev) {
+    try { if (ev && typeof ev.preventDefault === "function") ev.preventDefault(); } catch (_) {}
+  });
+})();
+</script>
+</body>
+</html>

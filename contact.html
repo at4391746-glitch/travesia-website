@@ -1,0 +1,4422 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us - Travesia</title>
+
+  <!-- Google Fonts - SAME AS INDEX -->
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Just+Another+Hand&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- SAME AS INDEX -->
+  <link rel="stylesheet" href="https://infinitytripplanners.com/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://infinitytripplanners.com/assets/css/flaticon_tik.css">
+  <link rel="stylesheet" href="https://infinitytripplanners.com/assets/css/swiper-bundle.css">
+  <link rel="stylesheet" href="https://infinitytripplanners.com/assets/css/style.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+  .travesia-hero-feedback{
+    position:relative; width:100%; height:420px;
+    background-image:url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=2000&auto=format&fit=crop');
+    background-size:cover; background-position:center 30%; background-repeat:no-repeat;
+    display:flex; align-items:flex-end; overflow:hidden;
+  }
+  .travesia-hero-feedback::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(7,22,46,.72) 0%, rgba(7,22,46,.25) 45%, rgba(7,22,46,.10) 100%);
+  }
+  @media(max-width:768px){ .travesia-hero-feedback{ height:320px; } }
+</style>
+
+  <style>
+    /* =========================================================
+       CONTACT PAGE SPECIFIC STYLES
+       ========================================================= */
+    .contact-section {
+        background-color: #eef2f5;
+        padding: 80px 20px;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .contact-wrapper {
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .contact-header {
+        margin-bottom: 40px;
+    }
+
+    .contact-subtitle {
+        font-family: 'Inter', sans-serif;
+        font-size: 15px;
+        font-weight: 800;
+        color: #ff1a1a;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 16px;
+    }
+
+    .contact-subtitle::before {
+        content: "";
+        display: block;
+        width: 34px;
+        height: 2px;
+        background-color: #ff1a1a;
+    }
+
+    .contact-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 64px;
+        font-weight: 700;
+        color: #0b1b36;
+        margin-bottom: 15px;
+        line-height: 1.1;
+    }
+
+    .contact-desc {
+        font-family: 'Inter', sans-serif;
+        font-size: 16px;
+        color: #555;
+        line-height: 1.6;
+        max-width: 500px;
+    }
+
+    .contact-box {
+        background-color: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+        display: flex;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .contact-info-side {
+        width: 40%;
+        padding: 50px 40px;
+        border-right: 1px solid #eee;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        z-index: 2;
+    }
+
+    .info-item {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .info-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background-color: #0b1b36;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .info-text h4 {
+        font-family: 'Playfair Display', serif;
+        font-size: 18px;
+        color: #8b7355;
+        margin-bottom: 5px;
+    }
+
+    .info-text p {
+        font-family: 'Inter', sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        color: #0b1b36;
+        margin-bottom: 3px;
+    }
+
+    .info-text span {
+        font-family: 'Inter', sans-serif;
+        font-size: 13px;
+        color: #777;
+    }
+
+    .social-follow h4 {
+        font-family: 'Playfair Display', serif;
+        font-size: 18px;
+        color: #8b7355;
+        margin-bottom: 15px;
+    }
+
+    .social-follow-icons {
+        display: flex;
+        gap: 12px;
+    }
+
+    .social-follow-icons a {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background-color: #0b1b36;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .social-follow-icons a:hover {
+        background-color: #ff1a1a;
+    }
+
+    .contact-form-side {
+        width: 60%;
+        padding: 50px;
+        z-index: 2;
+    }
+
+    .form-group {
+        position: relative;
+        margin-bottom: 25px;
+    }
+
+    .form-group i {
+        position: absolute;
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #0b1b36;
+        font-size: 16px;
+    }
+
+    .form-group textarea + i {
+        top: 25px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 16px 20px 16px 50px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-family: 'Inter', sans-serif;
+        font-size: 15px;
+        color: #333;
+        outline: none;
+        transition: 0.3s;
+        background-color: #fff;
+    }
+
+    .form-control::placeholder {
+        color: #999;
+    }
+
+    .form-control:focus {
+        border-color: #0b1b36;
+        box-shadow: 0 0 0 3px rgba(11, 27, 54, 0.1);
+    }
+
+    textarea.form-control {
+        resize: none;
+        height: 120px;
+    }
+
+    select.form-control {
+        appearance: none;
+        cursor: pointer;
+    }
+
+    .btn-send {
+        background-color: #0b1b36;
+        color: #fff;
+        border: none;
+        padding: 16px 40px;
+        border-radius: 50px;
+        font-family: 'Inter', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: 0.3s;
+        margin-left: auto;
+    }
+
+    .btn-send:hover {
+        background-color: #ff1a1a;
+    }
+
+    @media (max-width: 900px) {
+        .contact-box { flex-direction: column; }
+        .contact-info-side { width: 100%; border-right: none; border-bottom: 1px solid #eee; padding: 30px; }
+        .contact-form-side { width: 100%; padding: 30px; }
+        .contact-title { font-size: 45px; }
+    }
+  </style>
+  <style id="travesia-zero-flicker-header">
+    /* ===== ZERO-FLICKER TRAVESIA HEADER (SYNCHRONIZED ACROSS ALL PAGES) ===== */
+    .tn-header {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      z-index: 9999 !important;
+      background: #fff !important;
+    }
+    .sticky-wrapper,
+    .sticky-active {
+      position: static !important;
+      top: auto !important;
+      transform: none !important;
+    }
+    body {
+      padding-top: 157px !important;
+      margin: 0 !important;
+    }
+    .tn-header .container--custom {
+      width: 100% !important;
+      max-width: 1490px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      padding-left: 20px !important;
+      padding-right: 20px !important;
+      box-sizing: border-box !important;
+    }
+    .tn-header__top {
+      background: linear-gradient(90deg, #07162e 0%, #0b1b36 45%, #122a52 100%) !important;
+      border-bottom: 2px solid #ff1a1a !important;
+      padding: 0 !important;
+      position: relative;
+      overflow: hidden;
+    }
+    .tn-header__top::before {
+      display: none !important;
+      content: none !important;
+    }
+    .tn-header__top::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+    }
+    .tn-header__top .d-flex {
+      display: flex !important;
+      align-items: center !important;
+    }
+    .tn-header__top .justify-content-between { justify-content: space-between !important; }
+    .tn-header__top .w-100 { width: 100% !important; }
+    .tn-header__top .gap-3 { gap: 1rem !important; }
+    .tn-header__top .gap-2 { gap: .5rem !important; }
+    .tn-header__top .ms-2 { margin-left: .5rem !important; }
+    .tn-header .sticky-active .row {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      flex-wrap: nowrap !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      margin-left: -12px !important;
+      margin-right: -12px !important;
+    }
+    .tn-header .sticky-active .col { flex: 1 0 0% !important; padding-left: 12px !important; padding-right: 12px !important; }
+    .tn-header .sticky-active .col-auto { flex: 0 0 auto !important; width: auto !important; padding-left: 12px !important; padding-right: 12px !important; }
+    .tn-header__logo img { display: block; max-height: 82px; width: auto; }
+    .my-magic-menu:not(.active) {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .main-menu > ul { list-style: none; margin: 0; padding: 0; }
+    .main-menu > ul > li { display: inline-block; list-style: none; }
+    .main-menu > ul > li > a { text-decoration: none; }
+    .tn-header__top .container--custom {
+      padding-top: 9px !important;
+      padding-bottom: 9px !important;
+    }
+    .tn-header__top .top-link {
+      color: #dbe6f5 !important;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      letter-spacing: .2px;
+      text-decoration: none !important;
+      transition: .25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tn-header__top .top-link:hover { color: #fff !important; }
+    .tn-header__top .top-link i { color: #ff1a1a !important; font-size: 13px; }
+    .tn-header__top .top-divider { color: rgba(255,255,255,.18) !important; margin: 0 2px; }
+    #top-email-pill, #top-phone-pill {
+      background: rgba(255,255,255,.08) !important;
+      border: 1px solid rgba(255,255,255,.18) !important;
+      padding: 6px 13px !important;
+      border-radius: 999px !important;
+      color: #fff !important;
+      font-weight: 600 !important;
+      cursor: pointer;
+      position: relative;
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+    }
+    #top-email-pill:hover, #top-phone-pill:hover {
+      background: #fff !important;
+      color: #0b1b36 !important;
+      border-color: #fff !important;
+    }
+    #top-email-pill:hover i, #top-phone-pill:hover i { color: #ff1a1a !important; }
+    #top-email-pill i, #top-phone-pill i { color: #ff1a1a !important; }
+    #top-feedback-btn, #top-support-btn {
+      background: rgba(255,255,255,.08) !important;
+      border: 1px solid rgba(255,255,255,.18) !important;
+      padding: 6px 14px !important;
+      border-radius: 999px !important;
+      color: #fff !important;
+      font-size: 12.5px !important;
+      font-weight: 600 !important;
+    }
+    #top-feedback-btn:hover { background: #fff !important; color: #0b1b36 !important; border-color: #fff !important; }
+    #top-support-btn {
+      background: #ff1a1a !important;
+      border-color: #ff1a1a !important;
+      box-shadow: 0 6px 16px rgba(255,26,26,.35);
+    }
+    #top-support-btn:hover { background: #fff !important; color: #ff1a1a !important; border-color: #fff !important; transform: translateY(-1px); }
+    #top-feedback-btn i, #top-support-btn i { color: inherit !important; }
+    .tn-header__top .top-social {
+      width: 30px !important;
+      height: 30px !important;
+      background: rgba(255,255,255,.08) !important;
+      border: 1px solid rgba(255,255,255,.18) !important;
+      border-radius: 50% !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      color: #fff !important;
+      font-size: 13px !important;
+      transition: .25s;
+      text-decoration: none !important;
+    }
+    .tn-header__top .top-social:hover { background: #ff1a1a !important; border-color: #ff1a1a !important; transform: translateY(-2px); }
+
+    @media (min-width: 992px) {
+      .tn-header .d-lg-none { display: none !important; }
+      .tn-header .d-none.d-lg-block { display: block !important; }
+    }
+    @media (max-width: 991px) {
+      .tn-header__top { display: none !important; }
+      .tn-header .d-none.d-lg-block { display: none !important; }
+      body { padding-top: 90px !important; }
+      .tn-header__top .top-link { font-size: 12px !important; }
+      #top-feedback-btn, #top-support-btn { padding: 5px 10px !important; font-size: 11.5px !important; }
+    }
+
+    /* Active Red + Red Line Only (nav spacing handled by style.css) */
+    .main-menu ul li a .tn-nav-inner { position: relative !important; display: inline-flex !important; align-items: center !important; }
+    .main-menu ul li a .tn-nav-inner::after {
+      content: "" !important; position: absolute !important; left: 0 !important; right: 0 !important;
+      bottom: -5px !important; height: 2px !important; border-radius: 2px !important;
+      background: #ff1a1a !important; transform: scaleX(0) !important;
+      transform-origin: center !important; transition: transform .2s ease !important;
+    }
+    .main-menu ul li a.tn-nav-active { color: #ff1a1a !important; font-weight: 700 !important; }
+    .main-menu ul li a.tn-nav-active .tn-nav-inner::after { transform: scaleX(1) !important; }
+
+    /* Hide markers on top-bar buttons & when cleared */
+    .tn-header__top a.tn-nav-active, .tn-header__top a.active,
+    .tn-header__top button.tn-nav-active, .tn-header__top button.active {
+      border-bottom: none !important; text-decoration: none !important;
+    }
+    .tn-header__top a::after, .tn-header__top a::before,
+    .tn-header__top button::after, .tn-header__top button::before {
+      display: none !important; opacity: 0 !important; transform: scaleX(0) !important;
+    }
+    .tn-header.tn-markers-cleared .main-menu a,
+    .tn-header.tn-markers-cleared .main-menu a.active,
+    .tn-header.tn-markers-cleared .main-menu a.tn-nav-active {
+      border-bottom: none !important; text-decoration: none !important;
+    }
+    .tn-header.tn-markers-cleared .main-menu a:not(:hover) { color: inherit !important; font-weight: 600 !important; }
+    .tn-header.tn-markers-cleared .main-menu a::after,
+    .tn-header.tn-markers-cleared .main-menu a::before,
+    .tn-header.tn-markers-cleared .main-menu .tn-nav-inner::after {
+      display: none !important; opacity: 0 !important; transform: scaleX(0) !important;
+    }
+
+    /* Contact Popup */
+    .travesia-contact-pop {
+      position: fixed; z-index: 99999; width: 260px;
+      background: #fff; border-radius: 16px; padding: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.25); border: 1px solid rgba(10,37,64,.08);
+      display: none; animation: travesiaPop .25s ease;
+    }
+    @keyframes travesiaPop { from { opacity: 0; transform: translateY(-8px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .travesia-contact-pop .tcp-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .travesia-contact-pop .tcp-icon {
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+      background: #0b1b36; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px;
+    }
+    .travesia-contact-pop .tcp-icon.red { background: #ff1a1a; }
+    .travesia-contact-pop .tcp-title { font-size: 13px; font-weight: 700; color: #0b1b36; margin: 0; line-height: 1.2; }
+    .travesia-contact-pop .tcp-value { font-size: 12.5px; color: #64748b; margin: 0; word-break: break-all; }
+    .travesia-contact-pop .tcp-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 10px; border-radius: 10px; border: none; cursor: pointer;
+      font-size: 13px; font-weight: 700; margin-top: 8px; transition: .2s;
+    }
+    .travesia-contact-pop .tcp-btn.primary { background: #0b1b36; color: #fff; }
+    .travesia-contact-pop .tcp-btn.primary:hover { background: #122a52; }
+    .travesia-contact-pop .tcp-btn.red { background: #ff1a1a; color: #fff; }
+    .travesia-contact-pop .tcp-btn.red:hover { background: #e60000; }
+    .travesia-contact-pop .tcp-btn.ghost { background: #f1f5f9; color: #0b1b36; }
+    .travesia-contact-pop .tcp-btn.ghost:hover { background: #e2e8f0; }
+    .travesia-contact-pop .tcp-close {
+      position: absolute; top: 10px; right: 12px; border: none; background: none;
+      font-size: 16px; color: #94a3b8; cursor: pointer; line-height: 1;
+    }
+    .travesia-contact-pop .tcp-close:hover { color: #0b1b36; }
+  </style>
+</head>
+<body>
+<!-- ADD ONLY - Travesia 2.5s 3D Flight Preloader, Unbordered Back-to-Top Arrow & Outer-Text 0.1s Reveal -->
+<style id="tn-sitewide-ux-css">
+  #tn-site-preloader {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2147483000 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #000000 !important;
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: auto;
+  }
+
+  #tn-site-preloader.is-leaving {
+    opacity: 0 !important;
+    transform: scale(1.015) !important;
+    pointer-events: none !important;
+  }
+
+  #tn-site-preloader.is-done {
+    display: none !important;
+  }
+
+  .tn-pre-stage {
+    position: relative;
+    width: 248px;
+    height: 174px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1100px;
+  }
+
+  .tn-pre-shadow {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    width: 176px;
+    height: 18px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.08) 0%, transparent 72%);
+    filter: blur(7px);
+    pointer-events: none;
+  }
+
+  .tn-pre-medallion {
+    position: relative;
+    z-index: 2;
+    width: 222px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(125% 110% at 32% 22%, #ffffff 0%, #ffffff 78%, #f1f5fa 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    box-shadow:
+      0 2px 0 #e2e8f0,
+      0 4px 0 #cbd5e1,
+      0 22px 46px rgba(0, 0, 0, 0.85),
+      0 0 28px rgba(255, 255, 255, 0.14),
+      inset 0 2px 3px rgba(255, 255, 255, 1),
+      inset 0 -2px 5px rgba(11, 27, 54, 0.06);
+    transform: translate3d(0, 0, 0);
+    animation: tnPreOvalLift 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes tnPreOvalLift {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0) rotateX(10deg) scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    }
+  }
+
+  .tn-pre-logo-box {
+    position: relative;
+    width: 196px;
+    aspect-ratio: 3 / 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tn-pre-logo {
+    position: relative;
+    z-index: 2;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .tn-pre-fallback {
+    position: relative;
+    z-index: 2;
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+  }
+
+  .tn-pre-pin-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: #ffffff;
+    pointer-events: none;
+    opacity: 0;
+    clip-path: polygon(76.8% 40.8%, 85.0% 40.8%, 85.0% 48.6%, 82.6% 52.0%, 80.7% 53.9%, 78.8% 52.0%, 76.8% 48.6%);
+    -webkit-clip-path: polygon(76.8% 40.8%, 85.0% 40.8%, 85.0% 48.6%, 82.6% 52.0%, 80.7% 53.9%, 78.8% 52.0%, 76.8% 48.6%);
+  }
+
+  .tn-pre-pin-mover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 4;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0;
+    transform-origin: 80.7% 53.5%;
+    will-change: transform, opacity;
+    clip-path: polygon(77.4% 41.6%, 84.4% 41.6%, 84.5% 48.2%, 82.4% 52.0%, 80.7% 54.1%, 79.1% 52.0%, 77.3% 48.2%);
+    -webkit-clip-path: polygon(77.4% 41.6%, 84.4% 41.6%, 84.5% 48.2%, 82.4% 52.0%, 80.7% 54.1%, 79.1% 52.0%, 77.3% 48.2%);
+  }
+
+  .tn-pre-flight-svg {
+    position: absolute;
+    left: -11.1111%;
+    top: -13.3333%;
+    width: 122.2222%;
+    height: 126.6667%;
+    z-index: 5;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  @media (max-width: 480px) {
+    .tn-pre-stage { width: 216px; height: 152px; }
+    .tn-pre-medallion { width: 194px; height: 132px; }
+    .tn-pre-logo-box { width: 170px; }
+    .tn-pre-shadow { width: 150px; height: 14px; }
+  }
+
+  /* Outer-Text 0.1s Scroll Reveal (Reveals downward once, stays steady when scrolling back up) */
+  .tn-tx-ready [data-tn-tx="pending"] {
+    opacity: 0 !important;
+    transform: translate3d(0, 20px, 0) !important;
+    filter: blur(2px) !important;
+  }
+
+  .tn-tx-ready [data-tn-tx] {
+    transition:
+      opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .tn-tx-ready [data-tn-tx="shown"] {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) !important;
+    filter: blur(0) !important;
+  }
+
+  /* Bottom-Right Unbordered 3D Brand-Navy Back-to-Top Arrow */
+  #tn-back-to-top {
+    position: fixed !important;
+    right: 22px !important;
+    bottom: 22px !important;
+    z-index: 99990 !important;
+    width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    outline: none !important;
+    border-radius: 12px !important;
+    background: linear-gradient(155deg, #163669 0%, #0b1b36 58%, #061022 100%) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    box-shadow:
+      0 10px 24px rgba(7, 22, 46, 0.34),
+      0 3px 8px rgba(7, 22, 46, 0.22),
+      inset 0 1px 1px rgba(255, 255, 255, 0.18) !important;
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.88);
+    pointer-events: none;
+    transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                background 0.2s ease,
+                box-shadow 0.2s ease !important;
+  }
+
+  #tn-back-to-top.is-visible {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) scale(1) !important;
+    pointer-events: auto !important;
+  }
+
+  #tn-back-to-top:hover {
+    background: linear-gradient(155deg, #ff3838 0%, #ff1a1a 56%, #c80b0b 100%) !important;
+    transform: translate3d(0, -3px, 0) scale(1.04) !important;
+    box-shadow:
+      0 14px 28px rgba(255, 26, 26, 0.34),
+      0 5px 12px rgba(7, 22, 46, 0.22),
+      inset 0 1px 1px rgba(255, 255, 255, 0.24) !important;
+  }
+
+  #tn-back-to-top:active {
+    transform: translate3d(0, 1px, 0) scale(0.97) !important;
+    box-shadow:
+      0 6px 14px rgba(7, 22, 46, 0.28),
+      inset 0 1px 1px rgba(255, 255, 255, 0.16) !important;
+  }
+
+  #tn-back-to-top:focus-visible {
+    outline: 2px solid #ff1a1a !important;
+    outline-offset: 3px !important;
+  }
+
+  .tn-btt-glyph {
+    width: 20px;
+    height: 20px;
+    display: block;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tn-btt-horizon {
+    transition: stroke 0.2s ease;
+  }
+
+  #tn-back-to-top:hover .tn-btt-glyph {
+    transform: translateY(-2px);
+  }
+
+  #tn-back-to-top:hover .tn-btt-horizon {
+    stroke: #ffffff;
+  }
+
+  @media (max-width: 640px) {
+    #tn-back-to-top {
+      right: 16px !important;
+      bottom: 16px !important;
+      width: 39px !important;
+      height: 39px !important;
+      border-radius: 11px !important;
+    }
+
+    .tn-btt-glyph {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tn-pre-medallion {
+      animation: none !important;
+    }
+
+    .tn-tx-ready [data-tn-tx] {
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+  }
+
+  .tn-iq-btn,
+  .custom-form-container .submit-btn,
+  .hc-submit-btn,
+  .tk-submit-btn {
+    transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease !important;
+  }
+
+  .tn-iq-btn:hover:not(:disabled),
+  .tn-iq-btn:focus-visible:not(:disabled),
+  .custom-form-container .submit-btn:hover:not(:disabled),
+  .custom-form-container .submit-btn:focus-visible:not(:disabled),
+  .hc-submit-btn:hover:not(:disabled),
+  .hc-submit-btn:focus-visible:not(:disabled) {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 18px -6px rgba(11, 27, 54, 0.30) !important;
+  }
+
+  .custom-form-container .submit-btn:hover:not(:disabled),
+  .custom-form-container .submit-btn:focus-visible:not(:disabled),
+  .hc-submit-btn:hover:not(:disabled),
+  .hc-submit-btn:focus-visible:not(:disabled) {
+    background-color: #004494 !important;
+  }
+
+  .tk-submit-btn:hover:not(:disabled),
+  .tk-submit-btn:focus-visible:not(:disabled) {
+    background-color: #d90f0f !important;
+    transform: scale(1.018) !important;
+    box-shadow: 0 8px 18px -6px rgba(217, 15, 15, 0.38) !important;
+  }
+
+  .tn-iq-btn:active:not(:disabled),
+  .custom-form-container .submit-btn:active:not(:disabled),
+  .hc-submit-btn:active:not(:disabled),
+  .tk-submit-btn:active:not(:disabled) {
+    transform: translateY(1px) !important;
+    box-shadow: none !important;
+  }
+</style>
+<div id="tn-site-preloader" role="status" aria-live="polite" aria-label="Loading Travesia">
+  <div class="tn-pre-stage">
+    <div class="tn-pre-shadow" aria-hidden="true"></div>
+    <div class="tn-pre-medallion">
+      <div class="tn-pre-logo-box">
+        <img src="logo.png" alt="Travesia" class="tn-pre-logo" onerror="this.style.display='none';var c=document.getElementById('tn-pin-cover'),m=document.getElementById('tn-pin-mover'),f=this.parentNode&&this.parentNode.querySelector('.tn-pre-fallback');if(c)c.style.display='none';if(m)m.style.display='none';if(f)f.style.display='flex';">
+        <div id="tn-pin-cover" class="tn-pre-pin-cover" aria-hidden="true"></div>
+        <img src="logo.png" alt="" id="tn-pin-mover" class="tn-pre-pin-mover" aria-hidden="true">
+        <div class="tn-pre-fallback" aria-hidden="true">
+          <svg viewBox="0 0 360 240" width="100%" height="100%" fill="none">
+            <circle cx="164" cy="70" r="54" fill="url(#tnFbGlobe)"/>
+            <path d="M22 142 C44 102, 232 94, 286 52" stroke="#eab308" stroke-width="8" stroke-linecap="round"/>
+            <text x="190" y="160" text-anchor="middle" font-family="Playfair Display, serif" font-size="52" font-weight="800" fill="#0b1b36">Travesia</text>
+            <path d="M308.5 92 C301 92 296 97.5 296 104 C296 112 308.5 126 308.5 126 C308.5 126 321 112 321 104 C321 97.5 316 92 308.5 92 Z" fill="#eab308"/>
+            <circle cx="308.5" cy="103" r="4.5" fill="#ffffff"/>
+            <text x="180" y="196" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="14" font-weight="700" fill="#0b1b36">Your Journey, Our Priority</text>
+            <g transform="translate(286,52) rotate(-24)">
+              <path d="M-24 -2.2 L10 -3.4 L26 0 L10 3.4 L-24 2.2 Z" fill="#0a449b"/>
+              <path d="M-6 -2.5 L-17 -18 L-9 -18 L7 -2.5 Z" fill="#072c6b"/>
+              <path d="M-4 2.5 L-14 17 L-6 17 L8 2.5 Z" fill="#0a449b"/>
+              <path d="M-19 -2 L-27 -11 L-22 -11 L-13 -2 Z" fill="#072c6b"/>
+              <path d="M-20 1.4 L10 2.4 L24 0.3 L10 4.2 L-20 3 Z" fill="#eab308"/>
+            </g>
+            <defs>
+              <linearGradient id="tnFbGlobe" x1="120" y1="20" x2="210" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#073b8c"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <svg class="tn-pre-flight-svg" viewBox="-40 -32 440 304" aria-hidden="true">
+          <defs>
+            <radialGradient id="tnSmokeBlackGrad" cx="46%" cy="46%" r="54%">
+              <stop offset="0%" stop-color="#090b10" stop-opacity="0.96"/>
+              <stop offset="48%" stop-color="#1e222d" stop-opacity="0.72"/>
+              <stop offset="78%" stop-color="#4b5563" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#6b7280" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="tnJetBodyGrad" x1="-26" y1="-6" x2="28" y2="6" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#011238"/>
+              <stop offset="48%" stop-color="#021f54"/>
+              <stop offset="84%" stop-color="#083678"/>
+              <stop offset="100%" stop-color="#124f9e"/>
+            </linearGradient>
+            <linearGradient id="tnJetGoldGrad" x1="-22" y1="0" x2="26" y2="5" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#9a6510"/>
+              <stop offset="52%" stop-color="#d69e26"/>
+              <stop offset="100%" stop-color="#f5cc58"/>
+            </linearGradient>
+            <filter id="tnPlane3DShadow" x="-40%" y="-40%" width="180%" height="180%">
+              <feDropShadow dx="1.5" dy="3.5" stdDeviation="2.4" flood-color="#000000" flood-opacity="0.52"/>
+            </filter>
+            <filter id="tnSmokeBlur" x="-45%" y="-45%" width="190%" height="190%">
+              <feGaussianBlur stdDeviation="2.1"/>
+            </filter>
+          </defs>
+
+          <!-- Continuous flight path barely running on the white border edge (no drawn red line) -->
+          <path id="tn-flight-path"
+                d="M 286 52 C 330 33, 385 48, 385 120 A 205 139 0 0 1 180 259 A 205 139 0 0 1 -25 120 A 205 139 0 0 1 180 -19 A 205 139 0 0 1 385 120 A 205 139 0 0 1 180 259 C 56 259, -22 212, -20 142 C -17 104, 16 118, 72 114 C 142 108, 222 81, 286 52"
+                fill="none" stroke="none"/>
+
+          <!-- 3D graduated soft-black exhaust smoke plumes behind airplane tail -->
+          <g id="tn-smoke-trail" filter="url(#tnSmokeBlur)" opacity="0"></g>
+
+          <!-- Duplicate 3D Travesia Jetliner matched to exact original dark midnight-navy logo colors -->
+          <g id="tn-flight-plane" transform="translate(286, 52) rotate(-24) scale(1.38)" filter="url(#tnPlane3DShadow)" opacity="1">
+            <path d="M-4 -2.2 L-19 -20 L-10.5 -20 L7.5 -2.2 Z" fill="#011134"/>
+            <path d="M-4 -2.2 L-17.5 -18.5 L-11 -18.5 L6.5 -2.2 Z" fill="#021d52"/>
+            <path d="M-19.5 -2 L-28.5 -12.5 L-22.8 -12.5 L-12.5 -2 Z" fill="#011238"/>
+            <path d="M-20.5 2 L-27 8.5 L-22 8.5 L-15 2 Z" fill="#021a49"/>
+            <path d="M-25.5 -1.8 L11 -3.6 C19 -3.6 26.5 -1.8 29.5 0 C26.5 1.8 19 3.6 11 3.6 L-25.5 2 Z" fill="url(#tnJetBodyGrad)"/>
+            <path d="M-18 -2.3 L12 -3.3 C18 -3.1 24 -2.0 27.2 -0.6 L13 -2.2 Z" fill="#7dd3fc" opacity="0.72"/>
+            <path d="M-23 1.4 L10.5 2.4 C18 2.4 25.5 1.2 28.5 0.1 C25 2.4 17.5 4.2 10 4.2 L-23 2.8 Z" fill="url(#tnJetGoldGrad)"/>
+            <path d="M-2 2.2 L-14.5 19.2 L-5.5 19.2 L9.5 2.2 Z" fill="#01163f"/>
+            <path d="M-1.5 2.2 L-13.2 17.6 L-6.2 17.6 L8.5 2.2 Z" fill="#042663"/>
+            <ellipse cx="0.5" cy="9.2" rx="4.4" ry="2.2" fill="#01102e"/>
+            <ellipse cx="3.2" cy="9.2" rx="1.6" ry="1.8" fill="#d69e26"/>
+            <path d="M16.5 -2.1 C20.5 -1.9 23.8 -1.2 25.2 -0.4 L18.5 -0.4 Z" fill="#c3e9ff" opacity="0.9"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="tn-header tn-markers-cleared">
+    <div class="tn-header__top">
+      <div class="container container--custom">
+        <div class="d-flex justify-content-between align-items-center w-100">
+          <div class="d-flex align-items-center gap-3">
+            <a href="javascript:void(0)" class="top-link" id="top-email-pill"><i class="fa-regular fa-envelope me-1"></i> Admin@Travesia.in</a>
+            <span class="top-divider">|</span>
+            <a href="javascript:void(0)" class="top-link" id="top-phone-pill"><i class="fa-solid fa-phone me-1"></i> +91 84229 94807</a>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <a href="feedback.html" class="top-link" id="top-feedback-btn"><i class="fa-regular fa-comment-dots me-1"></i> Feedback</a>
+            <span class="top-divider">|</span>
+            <a href="contact.html" class="top-link" id="top-support-btn"><i class="fa-solid fa-headset me-1"></i> Support</a>
+            <span class="top-divider">|</span>
+            <div class="d-flex gap-3 ms-2">
+              <a href="https://www.facebook.com/profile.php?id=61597376991926" target="_blank" rel="noopener" class="top-social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="https://www.instagram.com/travesia.in/?fbclid=IwY2xjawV-YONleHRuA2FlbQIxMQBwZG9mBGJyaWQRMDNtU3hiWEthMzJ0ekJ5NTVzcnRjBmFwcF9pZAEwAAEfbWYRjz1F1TVmSKMLDEAYLgBzLBI-LMYP_vavu_K5rkkAltT13MY4-mASblo_aem_FdrzVgPm5hcgG6wYA-lhhw" target="_blank" rel="noopener" class="top-social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="https://wa.me/918422994807?text=Hi%20Travesia!%20I%20want%20to%20plan%20a%20trip." target="_blank" rel="noopener" class="top-social" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sticky-wrapper">
+      <div class="sticky-active">
+        <div class="container container--custom">
+          <div class="row justify-content-between align-items-center">
+            <div class="col">
+              <div class="tn-header__logo">
+                <a href="index.html"><img src="logo.png" alt="Travesia" class="logo"></a>
+              </div>
+            </div>
+            <div class="col-auto d-none d-lg-block">
+              <nav class="main-menu">
+                <ul>
+                  <li><a href="index.html"><span class="tn-nav-inner">Home</span></a></li>
+                  <li><a href="tickets.html"><span class="tn-nav-inner">Tickets</span></a></li>
+                  <li><a href="packages.html" id="nav-packages"><span class="tn-nav-inner">Packages</span></a></li>
+                  <li><a href="hotel-car.html" id="nav-hotel-car"><span class="tn-nav-inner">Hotel &amp; Car</span></a></li>
+                  <li><a href="visa.html"><span class="tn-nav-inner">Visa</span></a></li>
+                <li><a href="ok-to-board.html" class="tn-nav-active"><span class="tn-nav-inner">Ok to Board</span></a></li>
+                                  <li><a href="about.html"><span class="tn-nav-inner">About us</span></a></li>
+                </ul>
+              </nav>
+            </div>
+            <div class="col-auto d-lg-none">
+              <div class="tn-header__action">
+                <button class="hamburger" id="hamburger" type="button" aria-label="Menu">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="my-magic-menu" id="dropdownMenu">
+    <div class="menu-logo">
+      <a href="index.html"><img src="logo.png" alt="Travesia"></a>
+    </div>
+    <a href="index.html">Home</a>
+    <a href="tickets.html">Tickets</a>
+    <a href="packages.html" id="mobile-nav-packages">Packages</a>
+    <a href="hotel-car.html" id="mobile-nav-hotel-car">Hotel &amp; Car</a>
+    <a href="visa.html">Visa</a>
+  <a href="ok-to-board.html" class="tn-nav-active">Ok to Board</a>
+      <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+    <a href="feedback.html">Feedback</a>
+    <div class="menu-contact">
+      <p><i class="fa-solid fa-phone"></i> +91 84229 94807</p>
+      <p><i class="fa-solid fa-envelope"></i> Admin@Travesia.in</p>
+    </div>
+  </nav>
+
+<section class="travesia-hero-feedback"></section>
+
+  <section class="contact-section">
+    <div class="contact-wrapper">
+      <div class="contact-header">
+        <div class="contact-subtitle">Get In Touch</div>
+        <h1 class="contact-title">Let's talk</h1>
+        <p class="contact-desc">
+            Have a question, need help, or just want to plan your next trip? <br>
+            We're here for you — anytime, anywhere.
+        </p>
+      </div>
+      <div class="contact-box">
+        <div class="contact-info-side">
+          <div class="info-item">
+            <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="info-text">
+              <h4>Call Us</h4>
+              <p>+91 84229 94807</p>
+              <span>Mon – Sat, 11 AM – 7 PM (IST)</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="info-text">
+              <h4>Email Us</h4>
+              <p>admin@travesia.in</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="info-text">
+              <h4>Our Office</h4>
+              <p>Office No. 11, Ground Floor, Shree Aarti CHS, Bldg No. A-19, Shanti Dham, Mira Road East,<br>Thane – 401107, India</p>
+            </div>
+          </div>
+          <div class="social-follow">
+            <h4>Follow Us</h4>
+            <div class="social-follow-icons">
+              <a href="#"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+              <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-side">
+          <button type="button" id="lt-restore-btn" class="lt-restore-btn" style="display:none;">
+            <span id="lt-restore-label">Continue your previous enquiry? Tap to restore.</span>
+            <span class="lt-restore-cta">Restore <i class="fa-solid fa-rotate-left"></i></span>
+          </button>
+          <form action="#" method="POST">
+            <div class="form-group">
+              <i class="fa-regular fa-user"></i>
+              <input type="text" class="form-control" placeholder="Your Name *" required>
+            </div>
+            <div class="form-group">
+              <i class="fa-solid fa-list"></i>
+              <select class="form-control" required>
+                <option value="" disabled selected>Subject *</option>
+                <option value="flight">Flight Booking</option>
+                <option value="package">Tour Package</option>
+                <option value="hotel">Hotel Booking</option>
+                <option value="car">Car Hiring</option>
+                <option value="visa">Visa Assistance</option>
+                <option value="ok-to-board">Ok to Board</option>
+                <option value="other">Other Inquiry</option>
+              </select>
+              <i class="fa-solid fa-chevron-down" style="left: auto; right: 20px; color: #999; pointer-events: none;"></i>
+            </div>
+            <div class="form-group">
+              <i class="fa-regular fa-envelope"></i>
+              <input type="email" class="form-control" placeholder="Email (Optional)">
+            </div>
+            <div class="form-group lt-phone-group">
+              <div class="lt-cc-wrap" title="Country Code">
+                <div class="lt-cc-display" id="lt-cc-display" aria-hidden="true">
+                  <span class="lt-cc-iso" id="lt-cc-iso">IN</span>
+                  <span class="lt-cc-dial" id="lt-cc-dial">+91</span>
+                  <i class="fa-solid fa-chevron-down lt-cc-arrow"></i>
+                </div>
+                <select id="lt-country-code" class="lt-cc-select" aria-label="Country code">
+                  <option value="+91" data-iso="IN" selected>India (+91)</option>
+                  <option value="+971" data-iso="AE">United Arab Emirates (+971)</option>
+                  <option value="+1" data-iso="US">United States / Canada (+1)</option>
+                  <option value="+44" data-iso="GB">United Kingdom (+44)</option>
+                  <option value="+966" data-iso="SA">Saudi Arabia (+966)</option>
+                  <option value="+974" data-iso="QA">Qatar (+974)</option>
+                  <option value="+968" data-iso="OM">Oman (+968)</option>
+                  <option value="+965" data-iso="KW">Kuwait (+965)</option>
+                  <option value="+973" data-iso="BH">Bahrain (+973)</option>
+                  <option value="+65" data-iso="SG">Singapore (+65)</option>
+                  <option value="+60" data-iso="MY">Malaysia (+60)</option>
+                  <option value="+66" data-iso="TH">Thailand (+66)</option>
+                  <option value="+62" data-iso="ID">Indonesia (+62)</option>
+                  <option value="+81" data-iso="JP">Japan (+81)</option>
+                  <option value="+61" data-iso="AU">Australia (+61)</option>
+                  <option value="+64" data-iso="NZ">New Zealand (+64)</option>
+                  <option value="+49" data-iso="DE">Germany (+49)</option>
+                  <option value="+33" data-iso="FR">France (+33)</option>
+                  <option value="+39" data-iso="IT">Italy (+39)</option>
+                  <option value="+34" data-iso="ES">Spain (+34)</option>
+                  <option value="+41" data-iso="CH">Switzerland (+41)</option>
+                  <option value="+31" data-iso="NL">Netherlands (+31)</option>
+                  <option value="+90" data-iso="TR">Turkey (+90)</option>
+                  <option value="+84" data-iso="VN">Vietnam (+84)</option>
+                  <option value="+94" data-iso="LK">Sri Lanka (+94)</option>
+                  <option value="+977" data-iso="NP">Nepal (+977)</option>
+                  <option value="+975" data-iso="BT">Bhutan (+975)</option>
+                  <option value="+880" data-iso="BD">Bangladesh (+880)</option>
+                  <option value="+960" data-iso="MV">Maldives (+960)</option>
+                  <option value="+230" data-iso="MU">Mauritius (+230)</option>
+                  <option value="+82" data-iso="KR">South Korea (+82)</option>
+                  <option value="+852" data-iso="HK">Hong Kong (+852)</option>
+                  <option value="+86" data-iso="CN">China (+86)</option>
+                  <option value="+63" data-iso="PH">Philippines (+63)</option>
+                  <option value="+27" data-iso="ZA">South Africa (+27)</option>
+                  <option value="+20" data-iso="EG">Egypt (+20)</option>
+                  <option value="+254" data-iso="KE">Kenya (+254)</option>
+                  <option value="+234" data-iso="NG">Nigeria (+234)</option>
+                  <option value="+353" data-iso="IE">Ireland (+353)</option>
+                  <option value="+351" data-iso="PT">Portugal (+351)</option>
+                  <option value="+30" data-iso="GR">Greece (+30)</option>
+                  <option value="+43" data-iso="AT">Austria (+43)</option>
+                  <option value="+32" data-iso="BE">Belgium (+32)</option>
+                  <option value="+46" data-iso="SE">Sweden (+46)</option>
+                  <option value="+47" data-iso="NO">Norway (+47)</option>
+                  <option value="+45" data-iso="DK">Denmark (+45)</option>
+                  <option value="+48" data-iso="PL">Poland (+48)</option>
+                  <option value="+7" data-iso="RU">Russia (+7)</option>
+                  <option value="+55" data-iso="BR">Brazil (+55)</option>
+                  <option value="+52" data-iso="MX">Mexico (+52)</option>
+                  <option value="+92" data-iso="PK">Pakistan (+92)</option>
+                </select>
+              </div>
+              <div class="lt-phone-input-wrap">
+                <i class="fa-solid fa-phone lt-phone-icon"></i>
+                <input type="tel" class="form-control" placeholder="Phone *" required>
+              </div>
+            </div>
+            <div class="form-group lt-msg-group">
+              <i class="fa-regular fa-comment"></i>
+              <textarea class="form-control" placeholder="Message *" maxlength="1500" required></textarea>
+              <div id="lt-msg-count" class="lt-msg-count" aria-live="polite">0 / 1500</div>
+              <div id="lt-msg-limit-pop" class="tn-char-limit-pop" role="status" aria-live="polite"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span>Looks like maximum characters exceeded</span></div>
+            </div>
+            <button type="submit" class="btn-send">
+              Send Message <i class="fa-solid fa-chevron-right" style="font-size: 12px;"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- ADD ONLY - Contact Page Fix All - Message Icon + X + 3 Socials + Email/Phone -->
+<style>
+textarea{ padding-left:42px !important; }
+</style>
+
+<script>
+(function(){
+  var CONFIG = {
+    facebookUrl:  'https://www.facebook.com/profile.php?id=61597376991926',
+    instagramUrl: 'https://www.instagram.com/travesia.in/?fbclid=IwY2xjawV-YONleHRuA2FlbQIxMQBwZG9mBGJyaWQRMDNtU3hiWEthMzJ0ekJ5NTVzcnRjBmFwcF9pZAEwAAEfbWYRjz1F1TVmSKMLDEAYLgBzLBI-LMYP_vavu_K5rkkAltT13MY4-mASblo_aem_FdrzVgPm5hcgG6wYA-lhhw',
+    whatsappNumber: '918422994807',
+    email: 'admin@travesia.in',
+    phone: '+91 84229 94807'
+  };
+  function fixMsgIcon(){
+    var ta = document.querySelector('textarea');
+    if(!ta) return;
+    var tRect = ta.getBoundingClientRect();
+    var msgIcon = null;
+    document.querySelectorAll('i, svg').forEach(function(el){
+      var cls = (typeof el.className === 'string' ? el.className : '').toLowerCase();
+      if(cls.indexOf('comment')===-1 && cls.indexOf('message')===-1) return;
+      var r = el.getBoundingClientRect();
+      if(r.left >= tRect.left - 5 && r.left <= tRect.left + 55 && r.top >= tRect.top - 5 && r.top <= tRect.bottom) msgIcon = el;
+    });
+    if(!msgIcon) return;
+    var parent = ta.parentElement;
+    if(msgIcon.parentElement !== parent) parent.appendChild(msgIcon);
+    parent.style.position = 'relative';
+    msgIcon.style.setProperty('position','absolute','important');
+    msgIcon.style.setProperty('left','14px','important');
+    msgIcon.style.setProperty('top','19px','important');
+    msgIcon.style.setProperty('bottom','auto','important');
+    msgIcon.style.setProperty('transform','none','important');
+    msgIcon.style.setProperty('margin','0','important');
+    msgIcon.style.setProperty('line-height','1','important');
+    ta.style.setProperty('padding-left','42px','important');
+  }
+  fixMsgIcon(); setTimeout(fixMsgIcon,300); setTimeout(fixMsgIcon,800); window.addEventListener('load',fixMsgIcon);
+  if(!document.getElementById('contact-page-x')){
+    var x = document.createElement('button');
+    x.type = 'button'; x.id = 'contact-page-x'; x.setAttribute('aria-label','Close');
+    x.innerHTML = '&times;';
+    x.style.cssText = 'position:fixed !important; top:16px !important; right:16px !important; width:36px !important; height:36px !important; border-radius:50% !important; background:#fff !important; color:#0b1b36 !important; border:none !important; font-size:22px !important; line-height:1 !important; display:flex !important; align-items:center !important; justify-content:center !important; cursor:pointer !important; z-index:99999 !important; box-shadow:0 6px 18px rgba(0,0,0,.18) !important;';
+    x.onmouseover = function(){ x.style.background='#ff1a1a'; x.style.color='#fff'; };
+    x.onmouseout = function(){ x.style.background='#fff'; x.style.color='#0b1b36'; };
+    x.onclick = function(){ window.location.href='index.html'; };
+    document.body.appendChild(x);
+  }
+  var followHeading = null;
+  document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,div,span').forEach(function(el){
+    if((el.textContent||'').trim().toLowerCase() === 'follow us') followHeading = el;
+  });
+  if(followHeading){
+    var container = followHeading.parentElement;
+    var socialLinks = container.querySelectorAll('a');
+    if(socialLinks.length){
+      var waUrl = 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent('Hi Travesia! I want to plan a trip.');
+      var newHtml =
+        '<a href="'+CONFIG.facebookUrl+'" target="_blank" rel="noopener" aria-label="Facebook" style="width:36px;height:36px;border-radius:50%;background:#0b1b36;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;margin-right:8px;text-decoration:none;"><i class="fa-brands fa-facebook-f"></i></a>' +
+        '<a href="'+CONFIG.instagramUrl+'" target="_blank" rel="noopener" aria-label="Instagram" style="width:36px;height:36px;border-radius:50%;background:#0b1b36;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;margin-right:8px;text-decoration:none;"><i class="fa-brands fa-instagram"></i></a>' +
+        '<a href="'+waUrl+'" target="_blank" rel="noopener" aria-label="WhatsApp" style="width:36px;height:36px;border-radius:50%;background:#0b1b36;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;text-decoration:none;"><i class="fa-brands fa-whatsapp"></i></a>';
+      var firstLink = socialLinks[0];
+      var wrapper = firstLink.parentElement;
+      wrapper.innerHTML = newHtml;
+      if(!wrapper.textContent.toLowerCase().includes('follow us')){
+        wrapper.insertAdjacentHTML('afterbegin','<div>Follow Us</div>');
+      }
+    }
+  }
+  var gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(CONFIG.email)
+    + '&su=' + encodeURIComponent('Trip Enquiry - Travesia')
+    + '&body=' + encodeURIComponent('Hi Travesia,\n\nI want to plan a trip.\n\nDestination: \nTravel Date: \nGuests: ');
+  document.querySelectorAll('a, p, div, span').forEach(function(el){
+    if(el.closest && (el.closest('.tn-header') || el.closest('#dropdownMenu'))) return;
+    var txt = (el.textContent||'').trim();
+    if(txt === CONFIG.email || txt === 'info@yourtravel.com'){
+      if(el.tagName !== 'A'){
+        var a = document.createElement('a');
+        a.href = gmailUrl; a.target='_blank'; a.rel='noopener';
+        a.style.cssText='color:inherit;text-decoration:none;cursor:pointer;';
+        a.innerHTML = el.innerHTML;
+        el.innerHTML=''; el.appendChild(a);
+        el = a;
+      } else {
+        el.href = gmailUrl; el.target='_blank'; el.rel='noopener';
+        el.textContent = CONFIG.email;
+      }
+      el.addEventListener('click', function(e){ e.preventDefault(); window.open(gmailUrl,'_blank','noopener'); }, true);
+    }
+    if(txt.replace(/[\s-]/g,'') === CONFIG.phone.replace(/[\s-]/g,'') || txt === '+91 98765 43210'){
+      if(el.tagName !== 'A'){
+        var a2 = document.createElement('a');
+        a2.href = 'tel:' + CONFIG.phone;
+        a2.style.cssText='color:inherit;text-decoration:none;cursor:pointer;';
+        a2.innerHTML = el.innerHTML;
+        el.innerHTML=''; el.appendChild(a2);
+      } else {
+        el.href = 'tel:' + CONFIG.phone;
+        el.textContent = CONFIG.phone;
+      }
+    }
+  });
+})();
+</script>
+<!-- END ADD ONLY -->
+<!-- ADD ONLY - X Button Spin On Hover - Same As Packages Modal -->
+<style>
+#contact-page-x{
+  transition: transform .35s ease, background .25s ease, color .25s ease !important;
+  transform: rotate(0deg) !important;
+}
+#contact-page-x:hover{
+  transform: rotate(90deg) scale(1.05) !important;
+  background:#ff1a1a !important;
+  color:#fff !important;
+}
+</style>
+
+<script>
+(function(){
+  var x = document.getElementById('contact-page-x');
+  if(!x) return;
+  x.onmouseover = null;
+  x.onmouseout = null;
+})();
+</script>
+<!-- END ADD ONLY -->
+<!-- ADD ONLY - X Button Red Always, White Softly On Hover + Same Spin -->
+<style>
+#contact-page-x{
+  background:#ff1a1a !important;
+  color:#fff !important;
+  transition: transform .35s ease, background .35s ease, color .35s ease !important;
+  transform: rotate(0deg) !important;
+}
+#contact-page-x:hover{
+  background:#fff !important;
+  color:#ff1a1a !important;
+  transform: rotate(90deg) scale(1.05) !important;
+}
+</style>
+<!-- END ADD ONLY -->
+<!-- ADD ONLY - Force X Button Soft Glowy Red, White On Hover -->
+<script>
+(function(){
+  var x = document.getElementById('contact-page-x');
+  if(!x) return;
+  x.onmouseover = null;
+  x.onmouseout = null;
+  x.style.setProperty('background','#ff1a1a','important');
+  x.style.setProperty('color','#fff','important');
+  x.style.setProperty('box-shadow','0 0 20px rgba(255,26,26,.45), 0 6px 18px rgba(255,26,26,.30)','important');
+  x.style.setProperty('transition','transform .35s ease, background .35s ease, color .35s ease, box-shadow .35s ease','important');
+  x.style.setProperty('transform','rotate(0deg)','important');
+  x.addEventListener('mouseenter', function(){
+    x.style.setProperty('background','#fff','important');
+    x.style.setProperty('color','#ff1a1a','important');
+    x.style.setProperty('box-shadow','0 0 0 rgba(255,26,26,0), 0 6px 18px rgba(0,0,0,.18)','important');
+    x.style.setProperty('transform','rotate(90deg) scale(1.05)','important');
+  });
+  x.addEventListener('mouseleave', function(){
+    x.style.setProperty('background','#ff1a1a','important');
+    x.style.setProperty('color','#fff','important');
+    x.style.setProperty('box-shadow','0 0 20px rgba(255,26,26,.45), 0 6px 18px rgba(255,26,26,.30)','important');
+    x.style.setProperty('transform','rotate(0deg)','important');
+  });
+})();
+</script>
+<!-- END ADD ONLY -->
+<!-- ADD ONLY - Remove Glow From X Button -->
+<script>
+(function(){
+  var x = document.getElementById('contact-page-x');
+  if(!x) return;
+  x.style.setProperty('box-shadow','0 6px 18px rgba(0,0,0,.18)','important');
+  x.addEventListener('mouseenter', function(){
+    x.style.setProperty('box-shadow','0 6px 18px rgba(0,0,0,.18)','important');
+  });
+  x.addEventListener('mouseleave', function(){
+    x.style.setProperty('box-shadow','0 6px 18px rgba(0,0,0,.18)','important');
+  });
+})();
+</script>
+<!-- END ADD ONLY -->
+<!-- ADD ONLY - X Stays Red, Glow Only On Hover + Spin -->
+<script>
+(function(){
+  var x = document.getElementById('contact-page-x');
+  if(!x) return;
+  x.style.setProperty('background','#ff1a1a','important');
+  x.style.setProperty('color','#fff','important');
+  x.style.setProperty('box-shadow','0 6px 18px rgba(0,0,0,.18)','important');
+  x.style.setProperty('transition','transform .35s ease, box-shadow .35s ease','important');
+  x.style.setProperty('transform','rotate(0deg)','important');
+  x.addEventListener('mouseenter', function(){
+    x.style.setProperty('background','#ff1a1a','important');
+    x.style.setProperty('color','#fff','important');
+    x.style.setProperty('box-shadow','0 0 20px rgba(255,26,26,.45), 0 6px 18px rgba(255,26,26,.30)','important');
+    x.style.setProperty('transform','rotate(90deg) scale(1.05)','important');
+  });
+  x.addEventListener('mouseleave', function(){
+    x.style.setProperty('background','#ff1a1a','important');
+    x.style.setProperty('color','#fff','important');
+    x.style.setProperty('box-shadow','0 6px 18px rgba(0,0,0,.18)','important');
+    x.style.setProperty('transform','rotate(0deg)','important');
+  });
+})();
+</script>
+<!-- END ADD ONLY -->
+<!-- ADD ONLY - Premium Live Map After Let's Talk - Accurate Office Location -->
+<style>
+  .travesia-map-section{
+    padding: 70px 0 0 0;
+    background: #eef2f6;
+    width: 100%;
+  }
+  .travesia-map-wrap{
+    max-width: 100% !important;
+    width: 100%;
+    margin: 0;
+    background: #fff;
+    border-radius: 0 !important;
+    overflow: hidden;
+    box-shadow: none;
+    border: none;
+    border-top: 1px solid rgba(11,27,54,.06);
+  }
+  .travesia-map-head{
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 20px; flex-wrap: wrap;
+    padding: 28px 40px 22px;
+    max-width: 1280px; margin: 0 auto;
+  }
+  .travesia-map-head h2{
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; color: #0b1b36; margin: 0 0 6px;
+  }
+  .travesia-map-head p{
+    color: #64748b; font-size: 14px; margin: 0;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .travesia-map-head p i{ color: #ff1a1a; }
+  .travesia-map-actions{ display: flex; gap: 10px; flex-wrap: wrap; }
+  .travesia-map-btn{
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 20px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; text-decoration: none !important;
+    transition: .25s; cursor: pointer; border: none;
+  }
+  .travesia-map-btn.dark{ background: #0b1b36; color: #fff !important; }
+  .travesia-map-btn.dark:hover{ background: #ff1a1a; transform: translateY(-1px); }
+  .travesia-map-btn.light{ background: #f1f5f9; color: #0b1b36 !important; }
+  .travesia-map-btn.light:hover{ background: #0b1b36; color: #fff !important; }
+  .travesia-map-frame{
+    position: relative; width: 100%; height: 520px;
+  }
+  .travesia-map-frame iframe{
+    width: 100%; height: 100%; border: 0; display: block;
+  }
+  .travesia-map-badge{
+    position: absolute; top: 16px; left: 16px; z-index: 2;
+    background: #fff; padding: 12px 16px; border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+    display: flex; align-items: center; gap: 10px;
+    max-width: calc(100% - 32px); pointer-events: none;
+  }
+  .travesia-map-badge .pin{
+    width: 38px; height: 38px; border-radius: 50%;
+    background: #ff1a1a; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 16px;
+  }
+  .travesia-map-badge b{ font-size: 13px; color: #0b1b36; display: block; line-height: 1.2; }
+  .travesia-map-badge span{ font-size: 12px; color: #64748b; }
+  @media(max-width: 768px){
+    .travesia-map-section{ padding-top: 45px; }
+    .travesia-map-head{ padding: 22px 18px; }
+    .travesia-map-frame{ height: 400px; }
+  }
+</style>
+
+<section class="travesia-map-section">
+  <button type="button" class="travesia-map-btn light" id="travesia-street-btn"><i class="fa-solid fa-street-view"></i> View Street Photo</button>
+  <div class="travesia-map-wrap">
+    <div class="travesia-map-head">
+      <div>
+        <h2>Visit Our Office</h2>
+        <p><i class="fa-solid fa-location-dot"></i> Office No. 11, Ground Floor, Shree Aarti CHS, A-19, Shanti Dham, Mira Road Station East</p>
+      </div>
+      <div class="travesia-map-actions">
+        <button type="button" class="travesia-map-btn dark" id="travesia-directions-btn"><i class="fa-solid fa-diamond-turn-right"></i> Get Directions</button>
+        <a class="travesia-map-btn light" href="tel:+918422994807"><i class="fa-solid fa-phone"></i> +91 84229 94807</a>
+      </div>
+    </div>
+    <div class="travesia-map-frame">
+      <div class="travesia-map-badge">
+        <div class="pin"><i class="fa-solid fa-location-dot"></i></div>
+        <div><b>Travesia - A-19, Shanti Dham</b><span>Mira Road Station East</span></div>
+      </div>
+      <iframe
+        title="Travesia Office - A-19 Shanti Dham, Mira Road"
+        src="https://maps.google.com/maps?q=19.2712076,72.873406&t=&z=18&ie=UTF8&iwloc=&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var btn = document.getElementById('travesia-directions-btn');
+  if(!btn) return;
+  btn.addEventListener('click', function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham+Shanti+Gardens+Rd+Mira+Road+East+Thane+Maharashtra+401107', '_blank', 'noopener');  }, true);
+})();
+</script>
+<!-- ADD ONLY - Fix Map Without Touching Any Old Line -->
+<style>
+  .travesia-map-badge{ display:none !important; }
+</style>
+<script>
+(function(){
+  var newAddress = 'Office No. 11, Ground Floor, Shree Aarti CHS, Bldg No. A-19, Shanti Dham, Mira Road East';
+  var headP = document.querySelector('.travesia-map-head p');
+  if(headP){
+    headP.innerHTML = '<i class="fa-solid fa-location-dot"></i> ' + newAddress;
+  }
+  if(headP && !document.getElementById('travesia-inside-note')){
+    var note = document.createElement('p');
+    note.id = 'travesia-inside-note';
+    note.style.cssText = 'margin-top:6px !important; display:inline-flex !important; align-items:center !important; gap:6px !important; background:#fffbeb !important; border:1px solid #fde68a !important; color:#92400e !important; font-size:12px !important; font-weight:600 !important; padding:6px 10px !important; border-radius:999px !important;';
+    headP.insertAdjacentElement('afterend', note);
+  }
+  var iframe = document.querySelector('.travesia-map-frame iframe');
+  if(iframe && iframe.src.indexOf('19.2712076') === -1){
+    iframe.src = 'https://maps.google.com/maps?q=19.2712076,72.873406&t=&z=18&ie=UTF8&iwloc=&output=embed';
+  }
+  var dirBtn = document.getElementById('travesia-directions-btn');
+  if(dirBtn){
+    dirBtn.onclick = function(e){
+      e.preventDefault(); e.stopPropagation();
+      window.open('https://www.google.com/maps/dir/?api=1&destination=Office+No.+11+Ground+Floor+Shree+Aarti+CHS+Bldg+No.+A-19+Shanti+Dham+Mira+Road+East', '_blank', 'noopener');
+    };
+  }
+})();
+</script>
+<!-- ADD ONLY - Fix Directions + Pin + Remove Heading + Remove Yellow + Shift Up -->
+<style>
+  .travesia-map-section{ padding-top: 28px !important; margin-top: -10px !important; }
+  .travesia-map-head{ padding-left: 20px !important; padding-top: 18px !important; padding-bottom: 12px !important; }
+  .travesia-map-head h2{ display: none !important; }
+  .travesia-map-head p{
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    color: #0b1b36 !important;
+    margin: 0 !important;
+  }
+  #travesia-inside-note{ display: none !important; }
+</style>
+
+<script>
+(function(){
+  var oldBtn = document.getElementById('travesia-directions-btn');
+  if(oldBtn){
+    var newBtn = oldBtn.cloneNode(true);
+    oldBtn.parentNode.replaceChild(newBtn, oldBtn);
+    newBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham+Shanti+Gardens+Rd+Mira+Road+East+Thane+Maharashtra+401107', '_blank', 'noopener');
+    });
+  }
+  var iframe = document.querySelector('.travesia-map-frame iframe');
+  if(iframe){
+    var goodSrc = 'https://maps.google.com/maps?q=19.2712076,72.873406&t=&z=18&ie=UTF8&iwloc=&output=embed';
+    if(iframe.src !== goodSrc) iframe.src = goodSrc;
+  }
+  var headP = document.querySelector('.travesia-map-head p');
+  if(headP){
+    headP.innerHTML = '<i class="fa-solid fa-location-dot" style="color:#ff1a1a"></i> Office No. 11, Ground Floor, Shree Aarti CHS, Bldg No. A-19, Shanti Dham, Mira Road East';
+  }
+})();
+</script>
+<!-- ADD ONLY - No Address Popup + Fix Street Photo + Address Dead Center -->
+<style>
+  .travesia-map-head{
+    display: flex !important;
+    align-items: center !important;
+    min-height: 64px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .travesia-map-head > div:first-child{
+    display: flex !important;
+    align-items: center !important;
+    min-height: 64px !important;
+  }
+  .travesia-map-head p{
+    margin: 0 !important;
+    line-height: 1.4 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  .travesia-map-head{ padding-left: 18px !important; }
+</style>
+
+<script>
+(function(){
+  var iframe = document.querySelector('.travesia-map-frame iframe');
+  if(iframe){
+    iframe.src = 'https://maps.google.com/maps?q=19.2712076,72.873406&t=&z=18&ie=UTF8&iwloc=&output=embed';
+  }
+  var oldDir = document.getElementById('travesia-directions-btn');
+  if(oldDir && !oldDir.dataset.fixed){
+    var newDir = oldDir.cloneNode(true);
+    newDir.dataset.fixed = '1';
+    oldDir.parentNode.replaceChild(newDir, oldDir);
+    newDir.addEventListener('click', function(e){
+      e.preventDefault();
+      window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham+Shanti+Gardens+Rd+Mira+Road+East+Thane+Maharashtra+401107', '_blank', 'noopener');
+    });
+  }
+  var headP = document.querySelector('.travesia-map-head p');
+  if(headP){
+    headP.innerHTML = '<i class="fa-solid fa-location-dot" style="color:#ff1a1a"></i> Office No. 11, Ground Floor, Shree Aarti CHS, Bldg No. A-19, Shanti Dham, Mira Road East';
+  }
+})();
+</script>
+<!-- ADD ONLY - FINAL FIX - Red Dot Alignment + Pin Locked Forever -->
+<style>
+    #travesia-inside-note{ display:none !important; }
+  .travesia-map-head{
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 20px !important;
+    padding-left: 48px !important;
+    padding-right: 48px !important;
+    padding-top: 8px !important;
+    padding-bottom: 5px !important;
+  }
+  .travesia-map-head > div:first-child{ margin-left: 0 !important; margin-right: auto !important; flex-shrink: 1 !important; }
+  .travesia-map-actions{ margin-left: auto !important; margin-right: 0 !important; display: flex !important; gap: 10px !important; flex-shrink: 0 !important; white-space: nowrap !important; }
+  .travesia-map-frame{ margin-left: 16px !important; margin-right: 16px !important; width: calc(100% - 32px) !important; }
+</style>
+
+<script>
+(function(){
+  var GOOD_MAP = 'https://maps.google.com/maps?q=19.2712076,72.873406&t=&z=18&ie=UTF8&iwloc=&output=embed';
+  var GOOD_DIR = 'https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham+Shanti+Gardens+Rd+Mira+Road+East+Thane+Maharashtra+401107';
+  function lockPin(){
+    var iframe = document.querySelector('.travesia-map-frame iframe');
+    if(iframe && iframe.src !== GOOD_MAP) iframe.src = GOOD_MAP;
+    var headP = document.querySelector('.travesia-map-head p');
+    if(headP) headP.innerHTML = '<i class="fa-solid fa-location-dot" style="color:#ff1a1a"></i> Office No. 11, Ground Floor, Shree Aarti CHS, Bldg No. A-19, Shanti Dham, Mira Road East';
+  }
+  lockPin();
+  setTimeout(lockPin, 800);
+  setTimeout(lockPin, 2000);
+  var oldDir = document.getElementById('travesia-directions-btn');
+  if(oldDir){
+    var newDir = oldDir.cloneNode(true);
+    oldDir.parentNode.replaceChild(newDir, oldDir);
+    newDir.addEventListener('click', function(e){ e.preventDefault(); window.open(GOOD_DIR, '_blank', 'noopener'); });
+  }
+})();
+</script>
+<!-- ADD ONLY - Kill Yellow Pill Forever -->
+<style>
+  #travesia-inside-note, div#travesia-inside-note, .travesia-inside-note{ display:none !important; visibility:hidden !important; opacity:0 !important; height:0 !important; padding:0 !important; margin:0 !important; }
+</style>
+<script>
+(function(){
+  function killPill(){
+    var p = document.getElementById('travesia-inside-note');
+    if(p) p.remove();
+    document.querySelectorAll('div, span, p').forEach(function(el){
+      if(el.textContent && el.textContent.includes('Location marked Inside Shanti Dham')) el.remove();
+    });
+  }
+  killPill();
+  setInterval(killPill, 500);
+  var obs = new MutationObserver(killPill);
+  obs.observe(document.body, { childList:true, subtree:true });
+})();
+</script>
+<!-- ADD ONLY - Force Map to Touch Edges, Head stays 48px -->
+<style>
+  .travesia-map-section{ padding-left:0 !important; padding-right:0 !important; margin-left:0 !important; margin-right:0 !important; max-width:100% !important; width:100% !important; overflow:hidden !important; }
+  .travesia-map-head{ padding-left:48px !important; padding-right:48px !important; max-width:100% !important; width:100% !important; box-sizing:border-box !important; }
+  .travesia-map-frame{ margin-left:0 !important; margin-right:0 !important; padding:0 !important; width:100vw !important; max-width:100vw !important; position:relative !important; left:50% !important; transform:translateX(-50%) !important; border-radius:0 !important; }
+</style>
+<!-- ADD ONLY - Break Map Out Of Parent, Force Edge-To-Edge -->
+<style>
+  body{ overflow-x:hidden !important; }
+  .travesia-map-section{
+    width:100vw !important;
+    max-width:100vw !important;
+    margin-left:calc(50% - 50vw) !important;
+    margin-right:calc(50% - 50vw) !important;
+    padding-left:0 !important;
+    padding-right:0 !important;
+    box-sizing:border-box !important;
+  }
+  .travesia-map-head{
+    padding-left:48px !important;
+    padding-right:48px !important;
+    width:100% !important;
+    max-width:100% !important;
+    box-sizing:border-box !important;
+  }
+  .travesia-map-frame{
+    width:100vw !important;
+    max-width:100vw !important;
+    margin-left:calc(50% - 50vw) !important;
+    margin-right:calc(50% - 50vw) !important;
+    padding:0 !important;
+    border-radius:0 !important;
+    border-left:0 !important;
+    border-right:0 !important;
+  }
+  .travesia-map-frame iframe{
+    width:100% !important;
+    max-width:100% !important;
+    display:block !important;
+    border:0 !important;
+    border-radius:0 !important;
+  }
+</style>
+<!-- ADD ONLY - FINAL STREET PHOTO BLOCK - Keep Only This One -->
+<style>
+  #street-modal{ display:none; position:fixed; inset:0; z-index:99999; background:rgba(0,0,0,0.85); align-items:center; justify-content:center; padding:16px; }
+  #street-modal.open{ display:flex !important; }
+  #street-modal .box{ width:min(900px,95vw); background:#fff; border-radius:16px; overflow:hidden; }
+  #street-modal .top{ display:flex; justify-content:space-between; align-items:center; padding:12px 16px; font-weight:700; color:#0b1b36; }
+  #street-modal .close{ border:0; background:#000; color:#fff; border-radius:999px; width:32px; height:32px; cursor:pointer; }
+  #street-modal iframe{ width:100% !important; height:70vh !important; border:0; display:block; }
+</style>
+
+<div id="street-modal">
+  <div class="box">
+    <div class="top">
+      <span>A-19, Shanti Dham - Street View</span>
+      <button class="close" type="button" onclick="document.getElementById('street-modal').classList.remove('open')">✕</button>
+    </div>
+    <div id="street-view-holder"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var GOOD_STREET_IFRAME = '<iframe src="https://www.google.com/maps/embed?pb=!4v1795520750855!6m8!1m7!1sAVgXSazO3O8SYH_6qEI4sQ!2m2!1d19.27109402235547!2d72.87312595195579!3f61.728504263322094!4f0.7999812746863029!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  var oldBtn = document.getElementById('travesia-street-btn');
+  if(oldBtn){
+    var newBtn = oldBtn.cloneNode(true);
+    oldBtn.parentNode.replaceChild(newBtn, oldBtn);
+    newBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      document.getElementById('street-view-holder').innerHTML = GOOD_STREET_IFRAME;
+      document.getElementById('street-modal').classList.add('open');
+    });
+  }
+  var modal = document.getElementById('street-modal');
+  modal.addEventListener('click', function(e){
+    if(e.target.id === 'street-modal') modal.classList.remove('open');
+  });
+})();
+</script>
+<!-- ADD ONLY - Street Btn Left of Directions + Premium Office Marker -->
+<style>
+  .travesia-map-actions{ display:flex !important; align-items:center !important; gap:10px !important; flex-wrap:wrap !important; }
+  #street-modal .box{ position:relative !important; }
+  .travesia-office-marker{
+    position:absolute !important;
+    left:43% !important;
+    top:55% !important;
+    transform:translate(-50%,-100%) !important;
+    z-index:10 !important;
+    pointer-events:none !important;
+    display:flex !important; flex-direction:column !important; align-items:center !important;
+    animation: travesia-bob 2s ease-in-out infinite !important;
+  }
+  .travesia-office-marker .tag{
+    background:#0b1b36 !important; color:#fff !important;
+    font-size:12px !important; font-weight:700 !important;
+    padding:7px 12px !important; border-radius:999px !important;
+    box-shadow:0 10px 25px rgba(0,0,0,.35) !important;
+    white-space:nowrap !important; display:flex !important; align-items:center !important; gap:6px !important;
+  }
+  .travesia-office-marker .tag i{ color:#ff1a1a !important; }
+  .travesia-office-marker .tag small{ font-weight:500 !important; opacity:.85 !important; }
+  .travesia-office-marker .pin{
+    width:14px !important; height:14px !important; background:#ff1a1a !important;
+    border:3px solid #fff !important; border-radius:50% !important;
+    margin-top:6px !important; box-shadow:0 0 0 6px rgba(255,26,26,.25) !important;
+  }
+  .travesia-office-marker .line{
+    width:2px !important; height:22px !important; background:#ff1a1a !important; margin-top:-2px !important;
+  }
+  @keyframes travesia-bob{ 0%,100%{ margin-top:0; } 50%{ margin-top:-6px; } }
+  @media(max-width:768px){
+    .travesia-office-marker{ left:43% !important; top:54% !important; }
+    .travesia-office-marker .tag{ font-size:11px !important; padding:6px 10px !important; }
+  }
+</style>
+
+<script>
+(function(){
+  var streetBtn = document.getElementById('travesia-street-btn');
+  var actions = document.querySelector('.travesia-map-actions');
+  var dirBtn = document.getElementById('travesia-directions-btn');
+  if(streetBtn && actions && dirBtn && streetBtn.parentElement !== actions){
+    actions.insertBefore(streetBtn, dirBtn);
+  }
+  if(streetBtn && actions && streetBtn.parentElement !== actions){
+    actions.insertBefore(streetBtn, actions.firstChild);
+  }
+  var modalBox = document.querySelector('#street-modal .box');
+  if(modalBox && !document.getElementById('travesia-office-marker')){
+    var marker = document.createElement('div');
+    marker.id = 'travesia-office-marker';
+    marker.className = 'travesia-office-marker';
+    marker.innerHTML = '<div class="tag"><i class="fa-solid fa-location-dot"></i> This Is Our Office <small>• Office No. 11</small></div><div class="line"></div><div class="pin"></div>';
+    modalBox.appendChild(marker);
+  }
+})();
+</script>
+<!-- ADD ONLY - Footer Ditto Below Map, 0 Gap, Bigger Logo, 3 Socials -->
+<style>
+  .travesia-map-section{ margin-bottom:0 !important; padding-bottom:0 !important; }
+  .travesia-map-frame{ margin-bottom:0 !important; }
+  .travesia-footer{ margin-top:0 !important; }
+</style>
+
+<footer class="travesia-footer">
+  <div class="tf-inner">
+    <div class="tf-col tf-brand">
+      <img src="logo.png" alt="Travesia" class="tf-logo">
+      <p>Bespoke Journeys, Seamless Flights, Swift Visas & Luxury Stays
+Around The World — Made Effortless.
+</p>
+      <div class="tf-follow">
+        <b>Follow Us :</b>
+        <a href="https://www.facebook.com/profile.php?id=61597376991926" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/travesia.in/?fbclid=IwY2xjawV-YONleHRuA2FlbQIxMQBwZG9mBGJyaWQRMDNtU3hiWEthMzJ0ekJ5NTVzcnRjBmFwcF9pZAEwAAEfbWYRjz1F1TVmSKMLDEAYLgBzLBI-LMYP_vavu_K5rkkAltT13MY4-mASblo_aem_FdrzVgPm5hcgG6wYA-lhhw" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://wa.me/918422994807?text=Hi%20Travesia!%20I%20want%20to%20plan%20a%20trip." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="tf-col">
+      <h3>Quick Links</h3>
+      <a href="index.html">→ Home</a>
+      <a href="about.html">→ About Us</a>
+      <a href="packages.html">→ Tour Packages</a>
+      <a href="contact.html">→ Contact Us</a>
+      <a href="feedback.html">→ Feedback</a>
+    </div>
+    <div class="tf-col">
+      <h3>Our Services</h3>
+      <a href="tickets.html">→ Flight Booking</a>
+      <a href="packages.html">→ Tour Packages</a>
+      <a href="visa.html">→ Visa Assistance</a>
+      <a href="hotel-car.html">→ Hotel Booking</a>
+      <a href="ok-to-board.html">→ Ok To Board</a>
+    </div>
+    <div class="tf-col">
+      <h3>Gallery</h3>
+      <div class="tf-gallery">
+        <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=400&q=80" alt="Taj Mahal">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&q=80" alt="Dubai">
+        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&q=80" alt="London">
+        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400&q=80" alt="Kyoto">
+        <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=400&q=80" alt="Venice">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&q=80" alt="Paris">
+      </div>
+    </div>
+  </div>
+  <div class="tf-bottom">© 2026 Travesia. All Rights Reserved.</div>
+<script id="travesia-footer-gallery-rotator">
+(function () {
+  var GALLERY_IMAGES = [
+    { src: "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=400&q=80", alt: "Taj Mahal" },
+    { src: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&q=80", alt: "Dubai" },
+    { src: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&q=80", alt: "London" },
+    { src: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400&q=80", alt: "Kyoto" },
+    { src: "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=400&q=80", alt: "Venice" },
+    { src: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&q=80", alt: "Paris" },
+
+    { src: "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=400&q=80", alt: "Santorini, Greece" },
+    { src: "https://images.unsplash.com/photo-1687681188708-19ee3ce122fb?w=400&q=80", alt: "Cappadocia, Turkey" },
+    { src: "https://images.unsplash.com/photo-1521401830884-6c03c1c87ebb?w=400&q=80", alt: "Banff Rockies, Canada" },
+    { src: "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=400&q=80", alt: "Machu Picchu, Peru" },
+    { src: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=400&q=80", alt: "Maldives Atoll" },
+    { src: "https://images.unsplash.com/photo-1528155124528-06c125d81e89?w=400&q=80", alt: "Lapland Aurora" },
+
+    { src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&q=80", alt: "Petra, Jordan" },
+    { src: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=400&q=80", alt: "Amalfi Coast, Italy" },
+    { src: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=400&q=80", alt: "Chefchaouen, Morocco" },
+    { src: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&q=80", alt: "Patagonia, Chile" },
+    { src: "https://images.unsplash.com/photo-1528837516156-0a7225a43641?w=400&q=80", alt: "Iceland Highlands" },
+    { src: "https://images.unsplash.com/photo-1474044159687-1ee9f3a51722?w=400&q=80", alt: "Grand Canyon, USA" },
+
+    { src: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=400&q=80", alt: "Sahara Dunes" },
+    { src: "https://images.unsplash.com/photo-1491466424936-e304919aada7?w=400&q=80", alt: "Northern Lights" },
+    { src: "https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=400&q=80", alt: "Bali Terraces" },
+    { src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80", alt: "Seychelles Lagoon" },
+    { src: "https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=400&q=80", alt: "Swiss Alps" },
+    { src: "https://images.unsplash.com/photo-1528127269322-539801943592?w=400&q=80", alt: "Ha Long Bay, Vietnam" },
+
+    { src: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=400&q=80", alt: "Singapore Marina" },
+    { src: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=400&q=80", alt: "Krabi Cliffs" },
+    { src: "https://images.unsplash.com/photo-1546708973-b339540b5162?w=400&q=80", alt: "Sri Lanka Highlands" },
+    { src: "https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=400&q=80", alt: "Kashmir Dal Lake" },
+    { src: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=400&q=80", alt: "Kerala Backwaters" },
+    { src: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=400&q=80", alt: "Bora Bora Lagoon" }
+  ];
+
+  var BATCH_SIZE = 6;
+  var TOTAL_BATCHES = Math.floor(GALLERY_IMAGES.length / BATCH_SIZE);
+  var LS_BATCH = "travesia_footer_batch_v1";
+  var LS_VISITED = "travesia_footer_visited_v1";
+  var SS_SESSION = "travesia_footer_session_v1";
+  var SS_HARD = "travesia_footer_hard_reload_v1";
+  var SS_LEFT = "travesia_footer_left_site_v1";
+
+  window.addEventListener("keydown", function (e) {
+    var k = (e.key || "").toLowerCase();
+    var isHardR = (k === "r") && (e.ctrlKey || e.metaKey) && e.shiftKey;
+    var isHardF5 = (e.key === "F5") && (e.shiftKey || e.ctrlKey || e.metaKey);
+    if (isHardR || isHardF5) {
+      try { sessionStorage.setItem(SS_HARD, "1"); } catch (err) {}
+    }
+  }, true);
+
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var href = (a.getAttribute("href") || "").trim();
+    if (!href || href.charAt(0) === "#" || href.indexOf("javascript:") === 0) return;
+    if ((a.getAttribute("target") || "").toLowerCase() === "_blank") return;
+    try {
+      var u = new URL(href, window.location.href);
+      if (u.protocol.indexOf("http") === 0 && u.hostname !== window.location.hostname) {
+        sessionStorage.setItem(SS_LEFT, "1");
+      }
+    } catch (err) {}
+  }, true);
+
+  function getNavType() {
+    try {
+      var entries = performance.getEntriesByType && performance.getEntriesByType("navigation");
+      if (entries && entries.length && entries[0].type) return entries[0].type;
+    } catch (err) {}
+    try {
+      if (performance && performance.navigation) {
+        if (performance.navigation.type === 1) return "reload";
+        if (performance.navigation.type === 2) return "back_forward";
+      }
+    } catch (err) {}
+    return "navigate";
+  }
+
+  function isHardReloadDetected() {
+    try {
+      if (sessionStorage.getItem(SS_HARD) === "1") {
+        sessionStorage.removeItem(SS_HARD);
+        return true;
+      }
+    } catch (err) {}
+    try {
+      var res = performance.getEntriesByType && performance.getEntriesByType("resource");
+      if (res && res.length) {
+        for (var i = 0; i < res.length; i++) {
+          if (res[i].name && res[i].name.indexOf("font-awesome/6.5.1/css/all.min.css") !== -1) {
+            if (typeof res[i].transferSize === "number" && res[i].transferSize > 0) {
+              return true;
+            }
+          }
+        }
+      }
+    } catch (err) {}
+    return false;
+  }
+
+  function returnedFromOutside() {
+    try {
+      if (sessionStorage.getItem(SS_LEFT) === "1") {
+        sessionStorage.removeItem(SS_LEFT);
+        return true;
+      }
+    } catch (err) {}
+    try {
+      if (document.referrer) {
+        var refUrl = new URL(document.referrer);
+        if (refUrl.hostname && window.location.hostname && refUrl.hostname !== window.location.hostname) {
+          return true;
+        }
+      }
+    } catch (err) {}
+    return false;
+  }
+
+  function renderBatch(idx) {
+    var galleries = document.querySelectorAll(".travesia-footer .tf-gallery");
+    if (!galleries.length) return;
+    var start = ((idx % TOTAL_BATCHES) + TOTAL_BATCHES) % TOTAL_BATCHES * BATCH_SIZE;
+    var slice = GALLERY_IMAGES.slice(start, start + BATCH_SIZE);
+    galleries.forEach(function (gallery) {
+      var imgs = gallery.querySelectorAll("img");
+      for (var i = 0; i < slice.length; i++) {
+        var item = slice[i];
+        var img = imgs[i];
+        if (!img) {
+          img = document.createElement("img");
+          gallery.appendChild(img);
+        }
+        if (img.getAttribute("src") !== item.src) {
+          img.setAttribute("src", item.src);
+        }
+        img.setAttribute("alt", item.alt);
+        img.setAttribute("title", item.alt);
+        img.onerror = function () {
+          this.onerror = null;
+          this.src = GALLERY_IMAGES[0].src;
+        };
+      }
+    });
+  }
+
+  function resolveBatch() {
+    var currentBatch = 0;
+    var hasVisited = false;
+    var hasSession = false;
+    try {
+      var saved = parseInt(localStorage.getItem(LS_BATCH), 10);
+      if (!isNaN(saved) && saved >= 0 && saved < TOTAL_BATCHES) currentBatch = saved;
+      hasVisited = localStorage.getItem(LS_VISITED) === "1";
+      hasSession = sessionStorage.getItem(SS_SESSION) === "1";
+    } catch (err) {}
+
+    var navType = getNavType();
+    var shouldAdvance = false;
+
+    if (!hasSession) {
+      if (hasVisited) {
+        shouldAdvance = true;
+      }
+    } else if (navType === "reload") {
+      if (isHardReloadDetected()) {
+        shouldAdvance = true;
+      }
+    } else if (returnedFromOutside()) {
+      shouldAdvance = true;
+    }
+
+    if (shouldAdvance) {
+      currentBatch = (currentBatch + 1) % TOTAL_BATCHES;
+    }
+
+    try {
+      localStorage.setItem(LS_BATCH, String(currentBatch));
+      localStorage.setItem(LS_VISITED, "1");
+      sessionStorage.setItem(SS_SESSION, "1");
+    } catch (err) {}
+
+    renderBatch(currentBatch);
+  }
+
+  resolveBatch();
+
+  window.addEventListener("pageshow", function (e) {
+    if (e && e.persisted) {
+      try {
+        if (sessionStorage.getItem(SS_LEFT) === "1") {
+          sessionStorage.removeItem(SS_LEFT);
+          var cur = parseInt(localStorage.getItem(LS_BATCH), 10);
+          var next = (isNaN(cur) ? 0 : cur + 1) % TOTAL_BATCHES;
+          localStorage.setItem(LS_BATCH, String(next));
+          renderBatch(next);
+        }
+      } catch (err) {}
+    }
+  });
+})();
+</script>
+</footer>
+
+<style>
+  .travesia-footer{ background:#050a12; color:#fff; padding:60px 0 0; font-family:'Inter',sans-serif; }
+  .tf-inner{ max-width:1200px; margin:0 auto; padding:0 20px 50px; display:grid; grid-template-columns:1.2fr 0.8fr 0.8fr 1fr; gap:40px; }
+  .tf-logo{ width:170px !important; height:auto !important; border-radius:8px !important; background:#fff !important; padding:8px !important; display:block !important; }
+  .tf-brand p{ color:#d1d5db; font-size:14px; line-height:1.7; margin:20px 0 22px; max-width:340px; }
+  .tf-follow{ display:flex; align-items:center; gap:10px; }
+  .tf-follow b{ font-size:14px; }
+  .tf-follow a{ width:36px; height:36px; border-radius:50%; background:#2a2f3a; color:#fff; display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:14px; }
+  .tf-follow a:hover{ background:#ff1a1a; }
+  .tf-col h3{ font-family:'Playfair Display',serif; font-size:20px; margin:0 0 22px; }
+  .tf-col a{ display:block; color:#d1d5db; text-decoration:none; font-size:14px; margin-bottom:14px; }
+  .tf-col a:hover{ color:#fff; }
+  .tf-gallery{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .tf-gallery img{ width:100%; height:68px; object-fit:cover; border-radius:8px; display:block; }
+  .tf-bottom{ border-top:1px solid rgba(255,255,255,.08); text-align:center; padding:22px 15px; font-size:13px; color:#6b7280; }
+  .tf-bottom span{ color:#ff1a1a; }
+  @media(max-width:900px){ .tf-inner{ grid-template-columns:1fr 1fr; } }
+  @media(max-width:550px){ .tf-inner{ grid-template-columns:1fr; } .tf-logo{ width:150px !important; } }
+</style>
+
+<script>
+(function(){
+  var footer = document.querySelector('.travesia-footer');
+  var mapSec = document.querySelector('.travesia-map-section');
+  if(footer && mapSec && footer.previousElementSibling !== mapSec){
+    mapSec.insertAdjacentElement('afterend', footer);
+  }
+  var FB = 'https://www.facebook.com/profile.php?id=61597376991926';
+  var IG = 'https://www.instagram.com/travesia.in/?fbclid=IwY2xjawV-YONleHRuA2FlbQIxMQBwZG9mBGJyaWQRMDNtU3hiWEthMzJ0ekJ5NTVzcnRjBmFwcF9pZAEwAAEfbWYRjz1F1TVmSKMLDEAYLgBzLBI-LMYP_vavu_K5rkkAltT13MY4-mASblo_aem_FdrzVgPm5hcgG6wYA-lhhw';
+  var links = document.querySelectorAll('.travesia-footer .tf-follow a');
+  if(links[0]) links[0].href = FB;
+  if(links[1]) links[1].href = IG;
+})();
+</script>
+<style>
+.tf-follow, .social-follow-icons{
+  overflow:visible !important;
+  padding-top:6px !important;
+  display:flex !important;
+  align-items:center !important;
+}
+.tf-follow a, .social-follow-icons a{
+  overflow:visible !important;
+  line-height:1 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+</style>
+<!-- ADD ONLY - Hide X For Real - Kill JS-Created X -->
+<style>
+  #contact-page-x{ display:none !important; visibility:hidden !important; opacity:0 !important; pointer-events:none !important; }
+</style>
+<script>
+(function(){
+  function killX(){
+    var x = document.getElementById('contact-page-x');
+    if(x) x.remove();
+  }
+  killX();
+  setTimeout(killX, 100);
+  setTimeout(killX, 500);
+  setTimeout(killX, 1000);
+  // If any old script re-creates it, remove it instantly
+  var obs = new MutationObserver(killX);
+  obs.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+<!-- ADD ONLY - Footer Headings = Follow Us White + Logo Locked -->
+<style>
+  /* 1. Quick Links / Our Services / Gallery = EXACT Follow Us color */
+  .travesia-footer .tf-col h3{
+    color:#fff !important;
+    font-weight:700 !important;
+    font-family:'Playfair Display',serif !important;
+  }
+  /* 2. Lock logo - will NEVER drift again */
+  .travesia-footer .tf-brand{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:flex-start !important;
+  }
+  .travesia-footer .tf-logo{
+    display:block !important;
+    width:170px !important;
+    height:auto !important;
+    margin:0 !important;
+    padding:8px !important;
+    background:#fff !important;
+    border-radius:8px !important;
+    object-fit:contain !important;
+    object-position:center center !important;
+  }
+</style>
+<!-- ADD ONLY - Lock Marker Dead Stable - NO REPLACEMENT, PASTE AFTER OLD CODE -->
+<style>
+  #street-modal .box{
+    position:relative !important;
+    overflow:hidden !important;
+  }
+  .travesia-office-marker{
+    position:absolute !important;
+    left:43% !important;
+    top:55% !important;
+    transform:translate(-50%,-100%) !important;
+    animation:none !important;
+    margin-top:0 !important;
+    pointer-events:none !important;
+    z-index:10 !important;
+  }
+  /* Kill the bob animation that was making it move on its own */
+  @keyframes travesia-bob{
+    0%,100%{ margin-top:0 !important; }
+    50%{ margin-top:0 !important; }
+  }
+  @media(max-width:768px){
+    .travesia-office-marker{ left:43% !important; top:54% !important; }
+  }
+</style>
+<script>
+(function(){
+  // Force-stop bob even if old CSS loads after
+  setInterval(function(){
+    var m = document.getElementById('travesia-office-marker');
+    if(m){ m.style.animation = 'none'; m.style.marginTop = '0px'; }
+  }, 500);
+})();
+</script>
+
+<!-- ADD ONLY - Dead-Stable Street View Marker Lock + 360 Toggle -->
+<style>
+  #street-modal .top {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+  #street-modal .top-actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  #street-pan-toggle {
+    border: 1px solid #cbd5e1 !important;
+    background: #f1f5f9 !important;
+    color: #0b1b36 !important;
+    border-radius: 999px !important;
+    padding: 6px 12px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+  }
+  #street-pan-toggle:hover {
+    background: #0b1b36 !important;
+    color: #ffffff !important;
+    border-color: #0b1b36 !important;
+  }
+  #street-view-holder {
+    position: relative !important;
+    width: 100% !important;
+    aspect-ratio: 900 / 630 !important;
+    max-height: 75vh !important;
+    overflow: hidden !important;
+  }
+  #street-view-holder iframe {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    border: 0 !important;
+  }
+  #street-lock-shield {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 5 !important;
+    background: transparent !important;
+    cursor: default !important;
+  }
+  #street-view-holder #travesia-office-marker {
+    position: absolute !important;
+    left: 43% !important;
+    top: 52% !important;
+    transform: translate(-50%, -100%) !important;
+    animation: none !important;
+    margin-top: 0 !important;
+    z-index: 10 !important;
+    pointer-events: none !important;
+  }
+</style>
+
+<script>
+(function () {
+  var STREET_SRC = 'https://www.google.com/maps/embed?pb=!4v1795520750855!6m8!1m7!1sAVgXSazO3O8SYH_6qEI4sQ!2m2!1d19.27109402235547!2d72.87312595195579!3f61.728504263322094!4f0.7999812746863029!5f0.7820865974627469';
+  var holder = document.getElementById('street-view-holder');
+  var marker = document.getElementById('travesia-office-marker');
+  var topBar = document.querySelector('#street-modal .top');
+  var closeBtn = topBar ? topBar.querySelector('.close') : null;
+  var streetBtn = document.getElementById('travesia-street-btn');
+  if (!holder || !marker || !topBar || !closeBtn) return;
+
+  // Move marker inside #street-view-holder so it never drifts with header height or screen resize
+  if (marker.parentElement !== holder) {
+    holder.appendChild(marker);
+  }
+
+  // Create transparent shield to lock panorama on Office No. 11 by default
+  var shield = document.getElementById('street-lock-shield');
+  if (!shield) {
+    shield = document.createElement('div');
+    shield.id = 'street-lock-shield';
+    holder.appendChild(shield);
+  }
+
+  // Add Explore 360 / Center on Office toggle next to the close button
+  var panBtn = document.getElementById('street-pan-toggle');
+  if (!panBtn) {
+    var actionsWrap = document.createElement('div');
+    actionsWrap.className = 'top-actions';
+    panBtn = document.createElement('button');
+    panBtn.type = 'button';
+    panBtn.id = 'street-pan-toggle';
+    panBtn.textContent = 'Explore 360°';
+    topBar.insertBefore(actionsWrap, closeBtn);
+    actionsWrap.appendChild(panBtn);
+    actionsWrap.appendChild(closeBtn);
+  }
+
+  var isLocked = true;
+
+  function applyState(resetIframe) {
+    if (marker.parentElement !== holder) holder.appendChild(marker);
+    if (shield.parentElement !== holder) holder.appendChild(shield);
+    if (resetIframe) {
+      var iframe = holder.querySelector('iframe');
+      if (iframe) iframe.src = STREET_SRC;
+    }
+    if (isLocked) {
+      shield.style.display = 'block';
+      marker.style.setProperty('display', 'flex', 'important');
+      marker.style.animation = 'none';
+      marker.style.marginTop = '0px';
+      panBtn.textContent = 'Explore 360°';
+    } else {
+      shield.style.display = 'none';
+      marker.style.setProperty('display', 'none', 'important');
+      panBtn.textContent = 'Center on Office';
+    }
+  }
+
+  panBtn.addEventListener('click', function () {
+    isLocked = !isLocked;
+    applyState(isLocked);
+  });
+
+  if (streetBtn) {
+    streetBtn.addEventListener('click', function () {
+      isLocked = true;
+      setTimeout(function () { applyState(false); }, 0);
+    });
+  }
+
+  applyState(false);
+})();
+</script>
+<!-- ADD ONLY - Restore Soft Up/Down Floating Marker Animation -->
+<style>
+  @keyframes travesia-soft-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  #travesia-office-marker .travesia-bob-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    animation: travesia-soft-bob 2s ease-in-out infinite !important;
+  }
+</style>
+
+<script>
+(function () {
+  function enableSoftBob() {
+    var marker = document.getElementById('travesia-office-marker');
+    if (!marker || marker.querySelector('.travesia-bob-wrap')) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'travesia-bob-wrap';
+    while (marker.firstChild) {
+      wrap.appendChild(marker.firstChild);
+    }
+    marker.appendChild(wrap);
+  }
+  enableSoftBob();
+  setTimeout(enableSoftBob, 200);
+})();
+</script>
+<script id="travesia-header-runtime">
+(function () {
+  "use strict";
+  var CONFIG = {
+    email: "Admin@Travesia.in",
+    phone: "+91 84229 94807"
+  };
+
+  // Mobile Menu (bind only when external script.js is absent so it never double-toggles)
+  var hamburger = document.getElementById("hamburger");
+  var dropdown = document.getElementById("dropdownMenu");
+  var hasExternalScriptJs = !!document.querySelector("script[src*=\"script.js\"]");
+  if (hamburger && dropdown && !hasExternalScriptJs && !hamburger.dataset.tnBound) {
+    hamburger.dataset.tnBound = "1";
+    hamburger.addEventListener("click", function (e) {
+      e.stopPropagation();
+      dropdown.classList.toggle("active");
+      hamburger.classList.toggle("active");
+    });
+    document.addEventListener("click", function (e) {
+      if (!dropdown.contains(e.target) && !hamburger.contains(e.target)) {
+        dropdown.classList.remove("active");
+        hamburger.classList.remove("active");
+      }
+    });
+  }
+
+  // Contact Popup (Email & Phone)
+  var emailLink = document.getElementById("top-email-pill");
+  var phoneLink = document.getElementById("top-phone-pill");
+  if ((emailLink || phoneLink) && !document.querySelector(".travesia-contact-pop")) {
+    var pop = document.createElement("div");
+    pop.className = "travesia-contact-pop";
+    pop.innerHTML =
+      "<button type=\"button\" class=\"tcp-close\">&times;</button>" +
+      "<div class=\"tcp-head\">" +
+        "<div class=\"tcp-icon\" id=\"tcp-icon\"><i class=\"fa-solid fa-envelope\"></i></div>" +
+        "<div><p class=\"tcp-title\" id=\"tcp-title\">Email Us</p><p class=\"tcp-value\" id=\"tcp-value\"></p></div>" +
+      "</div>" +
+      "<div id=\"tcp-actions\"></div>";
+    document.body.appendChild(pop);
+
+    function hidePop() { pop.style.display = "none"; }
+    function showPop(anchor, type) {
+      var rect = anchor.getBoundingClientRect();
+      var titleEl = document.getElementById("tcp-title");
+      var valueEl = document.getElementById("tcp-value");
+      var iconEl = document.getElementById("tcp-icon");
+      var actionsEl = document.getElementById("tcp-actions");
+      if (type === "email") {
+        titleEl.textContent = "Email Us";
+        valueEl.textContent = CONFIG.email;
+        iconEl.className = "tcp-icon";
+        iconEl.innerHTML = "<i class=\"fa-solid fa-envelope\"></i>";
+        actionsEl.innerHTML =
+          "<button type=\"button\" class=\"tcp-btn primary\" id=\"tcp-main\"><i class=\"fa-solid fa-paper-plane\"></i> Send Email</button>" +
+          "<button type=\"button\" class=\"tcp-btn ghost\" id=\"tcp-copy\"><i class=\"fa-solid fa-copy\"></i> Copy Email</button>";
+        document.getElementById("tcp-main").onclick = function () {
+          var gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent("admin@travesia.in") +
+            "&su=" + encodeURIComponent("Trip Enquiry - Travesia") +
+            "&body=" + encodeURIComponent("Hi Travesia,\n\nI want to plan a trip.\n\nDestination: \nTravel Date: \nGuests: \n\nThank you!");
+          window.open(gmailUrl, "_blank", "noopener");
+          hidePop();
+        };
+        document.getElementById("tcp-copy").onclick = function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(CONFIG.email);
+          this.innerHTML = "<i class=\"fa-solid fa-check\"></i> Copied!";
+        };
+      } else {
+        titleEl.textContent = "Call Us";
+        valueEl.textContent = CONFIG.phone;
+        iconEl.className = "tcp-icon red";
+        iconEl.innerHTML = "<i class=\"fa-solid fa-phone\"></i>";
+        actionsEl.innerHTML =
+          "<button type=\"button\" class=\"tcp-btn red\" id=\"tcp-main\"><i class=\"fa-solid fa-phone\"></i> Call Now</button>" +
+          "<button type=\"button\" class=\"tcp-btn ghost\" id=\"tcp-copy\"><i class=\"fa-solid fa-copy\"></i> Copy Number</button>";
+        document.getElementById("tcp-main").onclick = function () {
+          window.location.href = "tel:+918422994807";
+          hidePop();
+        };
+        document.getElementById("tcp-copy").onclick = function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(CONFIG.phone);
+          this.innerHTML = "<i class=\"fa-solid fa-check\"></i> Copied!";
+        };
+      }
+      pop.style.display = "block";
+      pop.style.left = Math.max(10, Math.min(rect.left, window.innerWidth - 280)) + "px";
+      pop.style.top = (rect.bottom + 10) + "px";
+    }
+
+    if (emailLink) emailLink.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); showPop(emailLink, "email"); });
+    if (phoneLink) phoneLink.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); showPop(phoneLink, "phone"); });
+    pop.querySelector(".tcp-close").addEventListener("click", hidePop);
+    document.addEventListener("click", function (e) { if (!pop.contains(e.target)) hidePop(); });
+  }
+
+  // Nav Active Marker + Clear All Markers on Top-Bar Click
+  function getLinkKey(el) {
+    var href = (el.getAttribute("href") || "").toLowerCase();
+    var txt = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+    if (href.indexOf("hotel-car") !== -1 || txt === "hotel & car") return "hotel-car";
+    if (href.indexOf("package") !== -1 || txt === "packages") return "packages";
+    if (href.indexOf("about") !== -1 || txt === "about us") return "about";
+    if (href.indexOf("ticket") !== -1 || txt === "tickets") return "tickets";
+    if (href.indexOf("visa") !== -1 || txt === "visa") return "visa";
+    if (href.indexOf("board") !== -1 || txt === "ok to board") return "ok-to-board";
+    if (href.indexOf("contact") !== -1 || txt === "contact" || txt === "support") return "contact";
+    if (href.indexOf("feedback") !== -1 || txt === "feedback") return "feedback";
+    return "home";
+  }
+  function detectPageKey() {
+    var seg = ((window.location.pathname || "").toLowerCase().replace(/\/+$/, "").split("/").pop() || "");
+    if (seg.indexOf("hotel-car") !== -1) return "hotel-car";
+    if (seg.indexOf("package") !== -1) return "packages";
+    if (seg.indexOf("ticket") !== -1) return "tickets";
+    if (seg.indexOf("feedback") !== -1) return "feedback";
+    if (seg.indexOf("contact") !== -1) {
+      if ((window.location.search || "").toLowerCase().indexOf("subject=flight") !== -1) return "tickets";
+      return "contact";
+    }
+    if (seg.indexOf("about") !== -1) return "about";
+    return "home";
+  }
+  function clearAllMarkers() {
+    var header = document.querySelector(".tn-header");
+    if (header) header.classList.add("tn-markers-cleared");
+    document.querySelectorAll(".main-menu a, .main-menu li, #dropdownMenu a, .tn-header__top a, .tn-header__top button").forEach(function (el) {
+      el.classList.remove("active", "tn-nav-active", "current", "is-active");
+      el.removeAttribute("aria-current");
+    });
+  }
+  function applyActiveKey(key) {
+    if (!key || key === "feedback" || key === "contact") { clearAllMarkers(); return; }
+    clearAllMarkers();
+    var header = document.querySelector(".tn-header");
+    if (header) header.classList.remove("tn-markers-cleared");
+    document.querySelectorAll(".main-menu a, #dropdownMenu a").forEach(function (a) {
+      if (getLinkKey(a) === key) a.classList.add("tn-nav-active");
+    });
+  }
+  document.querySelectorAll(".main-menu a, #dropdownMenu a").forEach(function (a) {
+    a.addEventListener("click", function () { applyActiveKey(getLinkKey(a)); });
+  });
+  document.querySelectorAll(".tn-header__top a, .tn-header__top button").forEach(function (el) {
+    el.addEventListener("click", clearAllMarkers, true);
+  });
+  if (!window.__tnHeaderNavBypassBound) {
+    window.__tnHeaderNavBypassBound = true;
+    window.addEventListener("click", function (e) {
+      var link = e.target && e.target.closest
+        ? e.target.closest(".main-menu a, #dropdownMenu a, .tn-header__logo a, .tn-header__top a, .travesia-footer a")
+        : null;
+      if (!link) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      if ((link.getAttribute("target") || "").toLowerCase() === "_blank") return;
+      var href = (link.getAttribute("href") || "").trim();
+      if (!href || href === "#" || href.charAt(0) === "#" || href.toLowerCase().indexOf("javascript:") === 0 || href.toLowerCase().indexOf("mailto:") === 0 || href.toLowerCase().indexOf("tel:") === 0) return;
+      if (!/\.html(?:[?#].*)?$/i.test(href)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      if (dropdown) dropdown.classList.remove("active");
+      if (hamburger) hamburger.classList.remove("active");
+      applyActiveKey(getLinkKey(link));
+      window.location.href = href;
+    }, true);
+  }
+  applyActiveKey(detectPageKey());
+  window.addEventListener("pageshow", function () { applyActiveKey(detectPageKey()); });
+})();
+</script>
+<!-- ADD ONLY - Soft Red Hover/Click for Phone, Email & Follow Us Logos (Excludes Address) -->
+<style id="tn-contact-red-hover">
+  .contact-info-side .info-item:nth-child(1) .info-icon,
+  .contact-info-side .info-item:nth-child(2) .info-icon {
+    transition: background-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease !important;
+  }
+  .contact-info-side .info-item:nth-child(1) .info-text p,
+  .contact-info-side .info-item:nth-child(1) .info-text p a,
+  .contact-info-side .info-item:nth-child(2) .info-text p,
+  .contact-info-side .info-item:nth-child(2) .info-text p a {
+    transition: color 0.28s ease !important;
+  }
+  .contact-info-side .info-item:nth-child(1):hover .info-icon,
+  .contact-info-side .info-item:nth-child(1):focus-within .info-icon,
+  .contact-info-side .info-item:nth-child(1):active .info-icon,
+  .contact-info-side .info-item:nth-child(2):hover .info-icon,
+  .contact-info-side .info-item:nth-child(2):focus-within .info-icon,
+  .contact-info-side .info-item:nth-child(2):active .info-icon {
+    background-color: #ff1a1a !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(255, 26, 26, 0.26);
+  }
+  .contact-info-side .info-item:nth-child(1):hover .info-text p,
+  .contact-info-side .info-item:nth-child(1):hover .info-text p a,
+  .contact-info-side .info-item:nth-child(1):focus-within .info-text p,
+  .contact-info-side .info-item:nth-child(1):focus-within .info-text p a,
+  .contact-info-side .info-item:nth-child(1):active .info-text p,
+  .contact-info-side .info-item:nth-child(1):active .info-text p a,
+  .contact-info-side .info-item:nth-child(2):hover .info-text p,
+  .contact-info-side .info-item:nth-child(2):hover .info-text p a,
+  .contact-info-side .info-item:nth-child(2):focus-within .info-text p,
+  .contact-info-side .info-item:nth-child(2):focus-within .info-text p a,
+  .contact-info-side .info-item:nth-child(2):active .info-text p,
+  .contact-info-side .info-item:nth-child(2):active .info-text p a {
+    color: #ff1a1a !important;
+  }
+  .contact-info-side .social-follow-icons a {
+    transition: background-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease !important;
+  }
+  .contact-info-side .social-follow-icons a:hover,
+  .contact-info-side .social-follow-icons a:focus-visible,
+  .contact-info-side .social-follow-icons a:active {
+    background-color: #ff1a1a !important;
+    background: #ff1a1a !important;
+    color: #fff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 26, 26, 0.28);
+  }
+</style>
+<script>
+(function(){
+  try {
+    var subj = new URLSearchParams(window.location.search).get('subject');
+    if (subj) {
+      var sel = document.querySelector('.contact-form-side select.form-control');
+      if (sel && sel.querySelector('option[value="' + subj + '"]')) sel.value = subj;
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- ADD ONLY - Connect Lets Talk Form To Domain Mail (admin@travesia.in) & WhatsApp -->
+<style id="tn-lets-talk-connect-style">
+  .lt-restore-btn {
+    width: 100%;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    border: 1px solid #bfdbfe;
+    background: #eff6ff;
+    color: #0b1b36;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .lt-restore-btn:hover {
+    background: #e1effe;
+    border-color: #93c5fd;
+  }
+  .lt-restore-cta {
+    font-weight: 700;
+    color: #0b5ed7;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .contact-form-side .lt-phone-group {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .contact-form-side .lt-cc-wrap {
+    position: relative;
+    flex: 0 0 118px;
+  }
+  .contact-form-side .lt-cc-display {
+    width: 100%;
+    height: 100%;
+    min-height: 56px;
+    padding: 0 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    color: #333;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+  }
+  .contact-form-side .lt-cc-wrap:focus-within .lt-cc-display {
+    border-color: #0b1b36;
+    box-shadow: 0 0 0 3px rgba(11, 27, 54, 0.1);
+  }
+  .contact-form-side .lt-cc-iso {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #0b1b36;
+    background: #f1f5f9;
+    padding: 3px 6px;
+    border-radius: 4px;
+    line-height: 1;
+  }
+  .contact-form-side .lt-cc-dial {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0b1b36;
+    font-variant-numeric: tabular-nums;
+  }
+  .contact-form-side .lt-cc-wrap .lt-cc-arrow {
+    position: static;
+    transform: none;
+    left: auto;
+    top: auto;
+    font-size: 11px;
+    color: #64748b;
+    pointer-events: none;
+  }
+  .contact-form-side .lt-cc-select {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    background: #ffffff;
+    color: #0b1b36;
+  }
+  .contact-form-side .lt-phone-input-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+  .contact-form-side .lt-phone-input-wrap .lt-phone-icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #0b1b36;
+    font-size: 16px;
+    pointer-events: none;
+  }
+  .contact-form-side .form-control.lt-invalid {
+    border-color: #ff1a1a !important;
+    background-color: #fff9f9 !important;
+    box-shadow: 0 0 0 3px rgba(255, 26, 26, 0.12) !important;
+  }
+  .contact-form-side .lt-field-error {
+    color: #dc2626;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    margin: -18px 0 18px 4px;
+    line-height: 1.4;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .contact-form-side .lt-field-error i {
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .contact-form-side .lt-msg-group {
+    margin-bottom: 16px;
+  }
+  .contact-form-side .lt-msg-count {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: #9CA3AF;
+    text-align: right;
+    margin: 6px 2px 0 0;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.18s ease;
+  }
+  .contact-form-side .lt-msg-count.is-limit {
+    color: #c1272d;
+    font-weight: 600;
+  }
+  .contact-form-side .tn-char-limit-pop {
+    position: absolute;
+    left: 0;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.98);
+    border: 1px solid rgba(193, 39, 45, 0.24);
+    border-left: 3px solid #c1272d;
+    box-shadow: 0 10px 24px -10px rgba(11, 27, 54, 0.24);
+    color: #0b1b36;
+    font-family: 'Inter', sans-serif;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+    text-align: left;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(0, 5px, 0) scale(0.98);
+    transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+  }
+  .contact-form-side .tn-char-limit-pop.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  .contact-form-side .tn-char-limit-pop i {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    color: #c1272d !important;
+    font-size: 12px !important;
+    flex-shrink: 0;
+  }
+  @media (max-width: 480px) {
+    .contact-form-side .tn-char-limit-pop {
+      white-space: normal;
+      font-size: 11px;
+      padding: 4px 9px;
+    }
+  }
+  .contact-form-side .lt-msg-group + .lt-field-error {
+    margin: -8px 0 18px 4px;
+  }
+  .contact-form-side .btn-send[disabled] {
+    opacity: 0.72;
+    cursor: wait;
+  }
+  .lt-status-card {
+    margin-top: 22px;
+    padding: 20px 22px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    border-left: 3.5px solid #16a34a;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    box-shadow: 0 12px 28px -18px rgba(11, 27, 54, 0.22);
+    font-family: 'Inter', sans-serif;
+    color: #0b1b36;
+    animation: ltCardIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .lt-status-card.lt-note {
+    border-left-color: #0b1b36;
+  }
+  @keyframes ltCardIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .lt-status-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #15803d;
+    margin-bottom: 6px;
+  }
+  .lt-status-card.lt-note .lt-status-kicker {
+    color: #0b1b36;
+  }
+  .lt-status-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #0b1b36;
+    margin: 0 0 6px;
+  }
+  .lt-status-sub {
+    margin: 0 0 16px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #475569;
+  }
+  .lt-status-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #eef2f7;
+  }
+  .lt-status-meta {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+  }
+  .lt-action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none !important;
+    transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .lt-action-link.lt-wa {
+    background: #16a34a;
+    color: #ffffff !important;
+  }
+  .lt-action-link.lt-wa:hover {
+    background: #15803d;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px -6px rgba(22, 163, 74, 0.45);
+  }
+  .lt-action-link.lt-wa:active {
+    transform: translateY(1px);
+    box-shadow: none;
+  }
+</style>
+<script id="tn-lets-talk-connect-script">
+(function () {
+  "use strict";
+  var DOMAIN_EMAIL = "admin@travesia.in";
+  var WHATSAPP_NUMBER = "918422994807";
+  var FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/" + DOMAIN_EMAIL;
+  var DRAFT_KEY = "travesia_lets_talk_draft_v1";
+
+  var form = document.querySelector(".contact-form-side form");
+  if (!form || form.dataset.ltConnected === "1") return;
+  form.dataset.ltConnected = "1";
+  form.setAttribute("novalidate", "novalidate");
+
+  var nameInput = form.querySelector("input[type=\"text\"]");
+  var subjectSelect = form.querySelector("select.form-control");
+  var emailInput = form.querySelector("input[type=\"email\"]");
+  var countryCodeSelect = document.getElementById("lt-country-code");
+  var ccIsoEl = document.getElementById("lt-cc-iso");
+  var ccDialEl = document.getElementById("lt-cc-dial");
+  var phoneInput = form.querySelector("input[type=\"tel\"]");
+  var messageInput = form.querySelector("textarea.form-control");
+  var msgCountEl = document.getElementById("lt-msg-count");
+  var msgLimitPopEl = document.getElementById("lt-msg-limit-pop");
+  var submitBtn = form.querySelector("button[type=\"submit\"]");
+  var restoreBtn = document.getElementById("lt-restore-btn");
+  var restoreLabel = document.getElementById("lt-restore-label");
+  var MAX_MESSAGE_CHARS = 1500;
+  var msgLimitTimer = 0;
+  var lastLimitTriggerAt = 0;
+
+  var COUNTRY_PHONE_RULES = {
+    "+91":  { min: 10, max: 10, label: "India (+91)" },
+    "+971": { min: 9,  max: 9,  label: "UAE (+971)" },
+    "+1":   { min: 10, max: 10, label: "US / Canada (+1)" },
+    "+44":  { min: 10, max: 10, label: "United Kingdom (+44)" },
+    "+966": { min: 9,  max: 9,  label: "Saudi Arabia (+966)" },
+    "+974": { min: 8,  max: 8,  label: "Qatar (+974)" },
+    "+968": { min: 8,  max: 8,  label: "Oman (+968)" },
+    "+965": { min: 8,  max: 8,  label: "Kuwait (+965)" },
+    "+973": { min: 8,  max: 8,  label: "Bahrain (+973)" },
+    "+65":  { min: 8,  max: 8,  label: "Singapore (+65)" },
+    "+60":  { min: 9,  max: 10, label: "Malaysia (+60)" },
+    "+66":  { min: 9,  max: 9,  label: "Thailand (+66)" },
+    "+62":  { min: 9,  max: 12, label: "Indonesia (+62)" },
+    "+81":  { min: 10, max: 10, label: "Japan (+81)" },
+    "+61":  { min: 9,  max: 9,  label: "Australia (+61)" },
+    "+64":  { min: 8,  max: 10, label: "New Zealand (+64)" },
+    "+49":  { min: 10, max: 11, label: "Germany (+49)" },
+    "+33":  { min: 9,  max: 9,  label: "France (+33)" },
+    "+39":  { min: 9,  max: 10, label: "Italy (+39)" },
+    "+34":  { min: 9,  max: 9,  label: "Spain (+34)" },
+    "+41":  { min: 9,  max: 9,  label: "Switzerland (+41)" },
+    "+31":  { min: 9,  max: 9,  label: "Netherlands (+31)" },
+    "+90":  { min: 10, max: 10, label: "Turkey (+90)" },
+    "+84":  { min: 9,  max: 10, label: "Vietnam (+84)" },
+    "+94":  { min: 9,  max: 9,  label: "Sri Lanka (+94)" },
+    "+977": { min: 8,  max: 10, label: "Nepal (+977)" },
+    "+975": { min: 8,  max: 8,  label: "Bhutan (+975)" },
+    "+880": { min: 10, max: 10, label: "Bangladesh (+880)" },
+    "+960": { min: 7,  max: 7,  label: "Maldives (+960)" },
+    "+230": { min: 7,  max: 8,  label: "Mauritius (+230)" },
+    "+82":  { min: 9,  max: 10, label: "South Korea (+82)" },
+    "+852": { min: 8,  max: 8,  label: "Hong Kong (+852)" },
+    "+86":  { min: 11, max: 11, label: "China (+86)" },
+    "+63":  { min: 10, max: 10, label: "Philippines (+63)" },
+    "+27":  { min: 9,  max: 9,  label: "South Africa (+27)" },
+    "+20":  { min: 10, max: 10, label: "Egypt (+20)" },
+    "+254": { min: 9,  max: 9,  label: "Kenya (+254)" },
+    "+234": { min: 10, max: 10, label: "Nigeria (+234)" },
+    "+353": { min: 9,  max: 9,  label: "Ireland (+353)" },
+    "+351": { min: 9,  max: 9,  label: "Portugal (+351)" },
+    "+30":  { min: 10, max: 10, label: "Greece (+30)" },
+    "+43":  { min: 10, max: 11, label: "Austria (+43)" },
+    "+32":  { min: 8,  max: 9,  label: "Belgium (+32)" },
+    "+46":  { min: 7,  max: 10, label: "Sweden (+46)" },
+    "+47":  { min: 8,  max: 8,  label: "Norway (+47)" },
+    "+45":  { min: 8,  max: 8,  label: "Denmark (+45)" },
+    "+48":  { min: 9,  max: 9,  label: "Poland (+48)" },
+    "+7":   { min: 10, max: 10, label: "Russia (+7)" },
+    "+55":  { min: 10, max: 11, label: "Brazil (+55)" },
+    "+52":  { min: 10, max: 10, label: "Mexico (+52)" },
+    "+92":  { min: 10, max: 10, label: "Pakistan (+92)" }
+  };
+
+  var DIAL_CODES_DESC = Object.keys(COUNTRY_PHONE_RULES).sort(function (a, b) {
+    return b.length - a.length;
+  });
+
+  if (!nameInput || !subjectSelect || !emailInput || !phoneInput || !messageInput || !submitBtn) return;
+
+  if (!nameInput.name) nameInput.name = "name";
+  if (!subjectSelect.name) subjectSelect.name = "subject";
+  if (!emailInput.name) emailInput.name = "email";
+  if (countryCodeSelect && !countryCodeSelect.name) countryCodeSelect.name = "country_code";
+  if (!phoneInput.name) phoneInput.name = "phone";
+  if (!messageInput.name) messageInput.name = "message";
+
+  emailInput.removeAttribute("required");
+  messageInput.setAttribute("maxlength", String(MAX_MESSAGE_CHARS));
+  phoneInput.setAttribute("inputmode", "tel");
+
+  var originalBtnHtml = submitBtn.innerHTML;
+
+  function getActiveDialCode() {
+    return countryCodeSelect ? (countryCodeSelect.value || "+91").trim() : "+91";
+  }
+
+  function getPhoneRule(dialCode) {
+    var code = (dialCode || getActiveDialCode()).trim();
+    return COUNTRY_PHONE_RULES[code] || { min: 7, max: 15, label: "selected country (" + code + ")" };
+  }
+
+  function syncCountryCodeDisplay() {
+    if (!countryCodeSelect) return;
+    var opt = countryCodeSelect.options[countryCodeSelect.selectedIndex];
+    var dial = (countryCodeSelect.value || "+91").trim();
+    var iso = opt ? (opt.getAttribute("data-iso") || "IN") : "IN";
+    if (ccIsoEl) ccIsoEl.textContent = iso;
+    if (ccDialEl) ccDialEl.textContent = dial;
+  }
+
+  function clampPhoneDigits(val, maxDigits) {
+    var out = "";
+    var count = 0;
+    for (var i = 0; i < val.length; i++) {
+      var ch = val.charAt(i);
+      if (ch >= "0" && ch <= "9") {
+        if (count >= maxDigits) continue;
+        count++;
+      }
+      out += ch;
+    }
+    return out;
+  }
+
+  function detectDialPrefixAndClamp() {
+    var raw = phoneInput.value || "";
+    var lead = raw.replace(/^\s+/, "");
+    if (lead.charAt(0) === "+") {
+      var matchedCode = "";
+      for (var i = 0; i < DIAL_CODES_DESC.length; i++) {
+        var dc = DIAL_CODES_DESC[i];
+        if (lead.indexOf(dc) === 0) {
+          matchedCode = dc;
+          break;
+        }
+      }
+      if (matchedCode) {
+        if (countryCodeSelect && countryCodeSelect.value !== matchedCode) {
+          countryCodeSelect.value = matchedCode;
+          syncCountryCodeDisplay();
+        }
+        var remainder = lead.slice(matchedCode.length).replace(/^[\s\-()]+/, "");
+        var matchedRule = getPhoneRule(matchedCode);
+        phoneInput.value = clampPhoneDigits(remainder, matchedRule.max);
+        return;
+      }
+      var leadDigits = lead.replace(/\D/g, "");
+      if (leadDigits.length <= 3 && !/[^0-9+\s]/.test(lead)) {
+        return;
+      }
+    }
+    var activeRule = getPhoneRule();
+    var clamped = clampPhoneDigits(raw, activeRule.max);
+    if (clamped !== raw) {
+      phoneInput.value = clamped;
+    }
+  }
+
+  function applyCountryPhoneConstraint(revalidateExisting) {
+    var dial = getActiveDialCode();
+    var rule = getPhoneRule(dial);
+    phoneInput.dataset.minDigits = String(rule.min);
+    phoneInput.dataset.maxDigits = String(rule.max);
+    if (phoneInput.value) {
+      var clamped = clampPhoneDigits(phoneInput.value, rule.max);
+      if (clamped !== phoneInput.value) {
+        phoneInput.value = clamped;
+      }
+    }
+    if (revalidateExisting && phoneInput.value.trim()) {
+      setFieldError(phoneInput, validatePhone(phoneInput.value, dial));
+    } else if (!phoneInput.value.trim()) {
+      setFieldError(phoneInput, "");
+    }
+  }
+
+  function hideMsgLimitPop() {
+    if (msgLimitTimer) {
+      window.clearTimeout(msgLimitTimer);
+      msgLimitTimer = 0;
+    }
+    if (msgLimitPopEl) msgLimitPopEl.classList.remove("is-visible");
+  }
+
+  function showMsgLimitPop() {
+    if (!msgLimitPopEl || !messageInput) return;
+    var now = Date.now();
+    if (now - lastLimitTriggerAt < 35 && msgLimitPopEl.classList.contains("is-visible")) return;
+    lastLimitTriggerAt = now;
+    if (messageInput.offsetHeight) {
+      msgLimitPopEl.style.top = (messageInput.offsetTop + messageInput.offsetHeight + 4) + "px";
+      msgLimitPopEl.style.maxWidth = Math.max(170, messageInput.offsetWidth - 78) + "px";
+    }
+    msgLimitPopEl.classList.add("is-visible");
+    if (msgLimitTimer) window.clearTimeout(msgLimitTimer);
+    msgLimitTimer = window.setTimeout(function () {
+      if (msgLimitPopEl) msgLimitPopEl.classList.remove("is-visible");
+      msgLimitTimer = 0;
+    }, 3200);
+  }
+
+  function updateMsgCounter() {
+    if (!messageInput) return;
+    if (messageInput.value.length > MAX_MESSAGE_CHARS) {
+      messageInput.value = messageInput.value.slice(0, MAX_MESSAGE_CHARS);
+      showMsgLimitPop();
+    } else if (messageInput.value.length < MAX_MESSAGE_CHARS) {
+      hideMsgLimitPop();
+    }
+    if (msgCountEl) {
+      msgCountEl.textContent = messageInput.value.length + " / " + MAX_MESSAGE_CHARS;
+      if (messageInput.value.length >= MAX_MESSAGE_CHARS) {
+        msgCountEl.classList.add("is-limit");
+      } else {
+        msgCountEl.classList.remove("is-limit");
+      }
+    }
+  }
+
+  function formatFullPhone(dialCode, rawPhone) {
+    var dial = (dialCode || "+91").trim();
+    var local = (rawPhone || "").trim().replace(/\s+/g, " ");
+    if (!local) return dial;
+    if (local.charAt(0) === "+") return local;
+    return dial + " " + local;
+  }
+
+  function readDraft() {
+    try {
+      var raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : null;
+    } catch (e) { return null; }
+  }
+
+  function writeDraft(obj) {
+    try {
+      if (!obj) localStorage.removeItem(DRAFT_KEY);
+      else localStorage.setItem(DRAFT_KEY, JSON.stringify(obj));
+    } catch (e) {}
+  }
+
+  function hasAnyDraft(d) {
+    if (!d) return false;
+    return !!(
+      (d.name || "").trim() ||
+      (d.subject || "").trim() ||
+      (d.email || "").trim() ||
+      (d.phone || "").trim() ||
+      (d.message || "").trim()
+    );
+  }
+
+  function snapshot() {
+    return {
+      name: nameInput.value || "",
+      subject: subjectSelect.value || "",
+      email: emailInput.value || "",
+      countryCode: countryCodeSelect ? countryCodeSelect.value : "+91",
+      phone: phoneInput.value || "",
+      message: messageInput.value || ""
+    };
+  }
+
+  var baseline = readDraft();
+  if (!hasAnyDraft(baseline)) baseline = null;
+  var restored = false;
+  var isSubmitting = false;
+
+  function clearSavedDraftNow() {
+    writeDraft(null);
+    baseline = null;
+    restored = false;
+    if (restoreBtn) restoreBtn.style.setProperty("display", "none", "important");
+  }
+
+  function updateRestoreUI() {
+    if (!restoreBtn || !restoreLabel) return;
+    if (isSubmitting) {
+      writeDraft(null);
+      restoreBtn.style.setProperty("display", "none", "important");
+      return;
+    }
+    var cur = snapshot();
+    if (hasAnyDraft(cur)) {
+      restoreBtn.style.setProperty("display", "none", "important");
+      writeDraft(cur);
+    } else {
+      writeDraft(baseline);
+      if (!restored && baseline) {
+        var who = (baseline.name || "").trim();
+        var hint = who ? " (" + who + ")" : "";
+        restoreLabel.textContent = "Continue your previous enquiry" + hint + "? Tap to restore.";
+        restoreBtn.style.setProperty("display", "flex", "important");
+      } else {
+        restoreBtn.style.setProperty("display", "none", "important");
+      }
+    }
+  }
+
+  function setFieldError(field, msg) {
+    var group = field.closest(".form-group");
+    if (!group) return;
+    var next = group.nextElementSibling;
+    var errEl = next && next.classList.contains("lt-field-error") ? next : null;
+    if (msg) {
+      field.classList.add("lt-invalid");
+      if (!errEl) {
+        errEl = document.createElement("div");
+        errEl.className = "lt-field-error";
+        group.insertAdjacentElement("afterend", errEl);
+      }
+      errEl.innerHTML = "";
+      var ic = document.createElement("i");
+      ic.className = "fa-solid fa-circle-exclamation";
+      var sp = document.createElement("span");
+      sp.textContent = msg;
+      errEl.appendChild(ic);
+      errEl.appendChild(sp);
+    } else {
+      field.classList.remove("lt-invalid");
+      if (errEl) errEl.remove();
+    }
+  }
+
+  var KEYBOARD_MASH_RE = /(qwerty|qwertz|azerty|asdfg|zxcvb|qazwsx|wasdzx|poiuyt|lkjhgf|mnbvcx|hjkl)/i;
+  var TRAVEL_ABBR_SET = {
+    uae: 1, uk: 1, usa: 1, ksa: 1, pnr: 1, otb: 1, ist: 1, gcc: 1, vfs: 1,
+    dxb: 1, bom: 1, del: 1, bkk: 1, sin: 1, kul: 1, hyd: 1, blr: 1, maa: 1,
+    ccu: 1, goi: 1, inr: 1, usd: 1, aed: 1, pax: 1, eta: 1, etd: 1, hrs: 1,
+    vip: 1, txt: 1, msg: 1, pkg: 1, pls: 1, plz: 1, thx: 1, btw: 1, etc: 1
+  };
+
+  function isGibberishWord(w) {
+    if (!w) return false;
+    var low = w.toLowerCase();
+    if (TRAVEL_ABBR_SET[low]) return false;
+    if (/([a-z])\1{3,}/i.test(low)) return true;
+    if (KEYBOARD_MASH_RE.test(low)) return true;
+    if (/[bcdfghjklmnpqrstvwxz]{5,}/i.test(low)) return true;
+    if (low.length >= 4 && !/[aeiouy]/i.test(low)) return true;
+    return false;
+  }
+
+  var KEYBOARD_MASH_5_RE = /(qwert|werty|ertyu|rtyui|tyuio|yuiop|poiuy|oiuyt|iuytr|uytre|ytrew|trewq|asdfg|sdfgh|dfghj|fghjk|ghjkl|lkjhg|kjhgf|jhgfd|hgfds|gfdsa|zxcvb|xcvbn|cvbnm|mnbvc|nbvcx|bvcxz|qwertz|azerty|qazws|wsxed|edcrf|rfvtg|tgbyn|yhnuj|ujmik|zaqxs|xswcd|cdevf|vfrbg|bgthn|nhymu|plokm|okmij|ijnuh|uhbvg|ygvfc|tfcdx|rdxsz|plmok|mokni|oknij|knijb)/i;
+  var KEYBOARD_MASH_EXACT4_RE = /^(qwer|wert|erty|asdf|sdfg|dfgh|fghj|ghjk|hjkl|zxcv|xcvb|cvbn|vbnm|lkjh|kjhg|jhgf|hgfd|gfds|fdsa|mnbv|nbvc|bvcx|vcxz|poiuy|uiop|yuio|tyui|qazw|wsxe|edcr|rfvt|tgby|zaqx|plok|plmo|mokn)$/i;
+  var MSG_SAFE_WORDS = {
+    uae: 1, uk: 1, usa: 1, ksa: 1, pnr: 1, otb: 1, ist: 1, gcc: 1, vfs: 1, ecnr: 1, ecr: 1, dob: 1,
+    dxb: 1, auh: 1, shj: 1, doh: 1, ruh: 1, jed: 1, bom: 1, del: 1, bkk: 1, hkt: 1, sin: 1, kul: 1,
+    dps: 1, lhr: 1, cdg: 1, fra: 1, jfk: 1, yyz: 1, syd: 1, hyd: 1, blr: 1, maa: 1, ccu: 1, cok: 1,
+    goi: 1, amd: 1, pnq: 1, jai: 1, inr: 1, usd: 1, aed: 1, gbp: 1, eur: 1, sgd: 1, thb: 1, myr: 1,
+    pax: 1, eta: 1, etd: 1, hrs: 1, hr: 1, vip: 1, txt: 1, msg: 1, pkg: 1, pls: 1, plz: 1, thx: 1,
+    tnx: 1, tq: 1, ty: 1, btw: 1, etc: 1, ok: 1, id: 1, tv: 1, ac: 1, sim: 1, gps: 1, sms: 1, otp: 1,
+    pdf: 1, fyi: 1, asap: 1, wfh: 1, omg: 1, mr: 1, mrs: 1, ms: 1, dr: 1, st: 1, rd: 1, nd: 1, th: 1,
+    km: 1, kg: 1, rs: 1, am: 1, pm: 1, www: 1, chs: 1, bldg: 1, opp: 1, nr: 1, intl: 1, dom: 1,
+    travesia: 1, rhythm: 1, rhythms: 1, strength: 1, strengths: 1, length: 1, lengths: 1,
+    twelfth: 1, twelfths: 1, burj: 1, mc: 1, mcleodganj: 1, jodhpur: 1, kanchenjunga: 1
+  };
+  var COMMON_BIGRAM_RE = /(th|he|in|er|an|re|on|at|en|nd|ti|es|or|te|of|ed|is|it|al|ar|st|to|nt|ng|se|ha|as|ou|io|le|ve|co|me|de|hi|ri|ro|ic|ne|ea|ra|ce|li|ch|ll|be|ma|si|om|ur|ca|el|ta|la|ns|di|fo|ho|pe|ec|pr|no|ct|us|ac|ot|il|tr|ly|nc|et|ut|ss|so|rs|un|lo|wa|ge|ie|wh|ee|wi|em|ad|ol|rt|po|we|na|ai|ka|ki|ba|sa|sh|bh|kh|dh|gh|ph|ja|pa|ra|ya|va|ga|da|ni|mi|pi|vi|oo|aa|gr|br|cr|dr|fr|pl|cl|bl|fl|sl|sp|sm|sn|sw|sc|sk)/gi;
+
+  function isRandomMessageToken(w) {
+    if (!w) return false;
+    var low = w.toLowerCase();
+    if (MSG_SAFE_WORDS[low]) return false;
+    if (low.length <= 1) return false;
+    if (/([a-z])\1{3,}/i.test(low)) return true;
+    if (KEYBOARD_MASH_EXACT4_RE.test(low) || KEYBOARD_MASH_5_RE.test(low)) return true;
+    if (low.length <= 3) {
+      if (/[aeiouy]/i.test(low)) return false;
+      return /^[bcdfghjklmnpqrstvwxz]{3}$/i.test(low);
+    }
+    if (/[bcdfghjklmnpqrstvwxz]{6,}/i.test(low)) return true;
+    if (/[bcdfghjklmnpqrstvwxz]{5,}/i.test(low) && !/(str|nth|ngh|sch|thm)/i.test(low)) return true;
+    if (!/[aeiouy]/i.test(low)) return true;
+    if (/[jqvxz]{3,}/i.test(low)) return true;
+    if (!/^(ha|he|ho)+h?$/i.test(low) && /^([a-z]{2,3})\1{2,}[a-z]{0,2}$/i.test(low)) return true;
+    if (low.length >= 6) {
+      var vowels = (low.match(/[aeiouy]/g) || []).length;
+      if (vowels / low.length < 0.17) return true;
+      if (/[bcdfghjklmnpqrstvwxz]{4,}.*[bcdfghjklmnpqrstvwxz]{4,}/i.test(low)) return true;
+      var bg = low.match(COMMON_BIGRAM_RE) || [];
+      if (bg.length === 0) return true;
+    }
+    return false;
+  }
+
+  var MSG_SEGMENT_MAX = 22;
+  var MSG_SEGMENT_LIVE_ERR = "Maximum 22 letters allowed without a space \u2014 please add a space to continue.";
+  var MSG_SEGMENT_ERR = "Maximum 22 letters allowed without a space \u2014 please add a space between words.";
+
+  function clampMsgSegmentsWithCaret(val, selPos) {
+    var out = "";
+    var newCaret = 0;
+    var runLen = 0;
+    var clamped = false;
+    var pos = typeof selPos === "number" ? selPos : val.length;
+    for (var i = 0; i < val.length; i++) {
+      var ch = val.charAt(i);
+      if (/\s/.test(ch)) {
+        runLen = 0;
+        out += ch;
+        if (i < pos) newCaret = out.length;
+      } else {
+        runLen++;
+        if (runLen <= MSG_SEGMENT_MAX) {
+          out += ch;
+          if (i < pos) newCaret = out.length;
+        } else {
+          clamped = true;
+        }
+      }
+    }
+    return { value: out, caret: newCaret, clamped: clamped };
+  }
+
+  function getMsgSegmentError(val) {
+    var trimmed = (val || "").trim();
+    if (!trimmed) return "";
+    var segs = trimmed.split(/\s+/);
+    for (var i = 0; i < segs.length; i++) {
+      if (segs[i].length > MSG_SEGMENT_MAX) {
+        return MSG_SEGMENT_ERR;
+      }
+    }
+    return "";
+  }
+
+  var NAME_SEGMENT_MAX = 15;
+  var NAME_SEGMENT_LIVE_ERR = "Maximum 15 letters allowed without a space \u2014 please add a space to continue.";
+  var NAME_SEGMENT_ERR = "Maximum 15 letters allowed without a space \u2014 please add a space between words.";
+
+  function clampNameSegmentsWithCaret(val, selPos) {
+    var out = "";
+    var newCaret = 0;
+    var runLen = 0;
+    var clamped = false;
+    var pos = typeof selPos === "number" ? selPos : val.length;
+    for (var i = 0; i < val.length; i++) {
+      var ch = val.charAt(i);
+      if (/\s/.test(ch)) {
+        runLen = 0;
+        out += ch;
+        if (i < pos) newCaret = out.length;
+      } else {
+        runLen++;
+        if (runLen <= NAME_SEGMENT_MAX) {
+          out += ch;
+          if (i < pos) newCaret = out.length;
+        } else {
+          clamped = true;
+        }
+      }
+    }
+    return { value: out, caret: newCaret, clamped: clamped };
+  }
+
+  function getNameSegmentError(val) {
+    var trimmed = (val || "").trim();
+    if (!trimmed) return "";
+    var words = trimmed.split(/\s+/);
+    for (var i = 0; i < words.length; i++) {
+      if (words[i].length > NAME_SEGMENT_MAX) {
+        return NAME_SEGMENT_ERR;
+      }
+    }
+    return "";
+  }
+
+  function attachNameSegmentGuard(inputEl, onErr, onUpdate) {
+    if (!inputEl) return;
+    inputEl.addEventListener("keydown", function (e) {
+      if (!e || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+      if (!e.key || e.key.length !== 1 || /\s/.test(e.key)) return;
+      var cur = inputEl.value || "";
+      var start = typeof inputEl.selectionStart === "number" ? inputEl.selectionStart : cur.length;
+      var end = typeof inputEl.selectionEnd === "number" ? inputEl.selectionEnd : start;
+      var proposed = cur.slice(0, start) + e.key + cur.slice(end);
+      if (/\S{16,}/.test(proposed)) {
+        e.preventDefault();
+        if (onErr) onErr(NAME_SEGMENT_LIVE_ERR);
+      }
+    });
+    inputEl.addEventListener("beforeinput", function (e) {
+      if (!e || !e.inputType || e.inputType.indexOf("insert") !== 0) return;
+      if (typeof e.data !== "string" || e.data.length !== 1 || /\s/.test(e.data)) return;
+      var cur = inputEl.value || "";
+      var start = typeof inputEl.selectionStart === "number" ? inputEl.selectionStart : cur.length;
+      var end = typeof inputEl.selectionEnd === "number" ? inputEl.selectionEnd : start;
+      var proposed = cur.slice(0, start) + e.data + cur.slice(end);
+      if (/\S{16,}/.test(proposed)) {
+        e.preventDefault();
+        if (onErr) onErr(NAME_SEGMENT_LIVE_ERR);
+      }
+    });
+    inputEl.addEventListener("input", function () {
+      var cur = inputEl.value || "";
+      var pos = typeof inputEl.selectionStart === "number" ? inputEl.selectionStart : cur.length;
+      var res = clampNameSegmentsWithCaret(cur, pos);
+      if (res.clamped) {
+        inputEl.value = res.value;
+        try { inputEl.setSelectionRange(res.caret, res.caret); } catch (_) {}
+        if (onUpdate) onUpdate();
+        if (onErr) onErr(NAME_SEGMENT_LIVE_ERR);
+      } else {
+        if (onErr) onErr("");
+        if (onUpdate) onUpdate();
+      }
+    });
+  }
+
+  function validateName(val) {
+    var trimmed = (val || "").trim();
+    if (!trimmed) return "Please enter your name.";
+    if (/[^A-Za-z\s]/.test(trimmed)) {
+      return "Only letters (A-Z, a-z) and spaces are allowed in your name — numbers and special characters are not accepted.";
+    }
+    var segErr = getNameSegmentError(trimmed);
+    if (segErr) return segErr;
+    var compact = trimmed.replace(/\s+/g, "");
+    if (compact.length < 2) {
+      return 'Could not verify "' + trimmed + '" — please enter a valid name.';
+    }
+    if (/([a-z])\1{3,}/i.test(compact) || !/[aeiouy]/i.test(compact) || KEYBOARD_MASH_RE.test(compact)) {
+      return 'Could not verify "' + trimmed + '" — please enter a valid name.';
+    }
+    var words = trimmed.split(/\s+/);
+    for (var i = 0; i < words.length; i++) {
+      if (isGibberishWord(words[i])) {
+        return 'Could not verify "' + trimmed + '" — please enter a valid name.';
+      }
+    }
+    return "";
+  }
+
+  function validateEmailOptional(val) {
+    var trimmed = (val || "").trim();
+    if (!trimmed) return "";
+    if (/[^A-Za-z0-9._%+\-@]/.test(trimmed) || /\.\./.test(trimmed)) {
+      return "Please enter a valid email address without invalid special characters (or leave blank).";
+    }
+    if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(trimmed)) {
+      return "Please enter a valid email address (or leave it blank).";
+    }
+    var parts = trimmed.split("@");
+    var local = parts[0].replace(/[^A-Za-z]/g, "");
+    var domainBase = (parts[1].split(".")[0] || "").replace(/[^A-Za-z]/g, "");
+    if ((local.length >= 4 && /([a-z])\1{3,}/i.test(local)) || (domainBase.length >= 5 && (/([a-z])\1{3,}/i.test(domainBase) || !/[aeiouy]/i.test(domainBase)))) {
+      return "Please enter a genuine email address (or leave it blank).";
+    }
+    return "";
+  }
+
+  function validatePhone(val, dialCode) {
+    var trimmed = (val || "").trim();
+    if (!trimmed) return "Please enter your phone number.";
+    if (/[^0-9+\-\s()]/.test(trimmed)) {
+      return "Special characters and letters are not allowed in phone number — enter digits only.";
+    }
+    var plusIdx = trimmed.indexOf("+");
+    if (plusIdx > 0 || (plusIdx === 0 && trimmed.indexOf("+", 1) !== -1)) {
+      return "Special characters and letters are not allowed in phone number — enter digits only.";
+    }
+    if (plusIdx === 0) {
+      return "Please select a valid country code from the dropdown and enter your local digits.";
+    }
+    var rule = getPhoneRule(dialCode);
+    var digits = trimmed.replace(/\D/g, "");
+    if (digits.length < rule.min || digits.length > rule.max) {
+      if (rule.min === rule.max) {
+        return "Please enter a valid " + rule.label + " phone number (" + rule.min + " digits).";
+      }
+      return "Please enter a valid " + rule.label + " phone number (" + rule.min + " to " + rule.max + " digits).";
+    }
+    if (/^(\d)\1+$/.test(digits) || /^(0123456789|1234567890|9876543210|012345678|123456789|987654321|01234567|12345678|87654321)$/.test(digits)) {
+      return "Please enter a valid reachable phone number.";
+    }
+    return "";
+  }
+
+  function validateMessage(val) {
+    var raw = val || "";
+    if (raw.length > MAX_MESSAGE_CHARS) {
+      return "Message cannot exceed " + MAX_MESSAGE_CHARS + " characters.";
+    }
+    var trimmed = raw.trim();
+    if (!trimmed) return "Please enter your message.";
+    if (/[^A-Za-z0-9\s.,!?'"\-\/():;&+$%@]/.test(trimmed)) {
+      return "Special symbols like ^, *, _, <, >, {, } are not accepted — please write a clean message.";
+    }
+    var msgSegErr = getMsgSegmentError(trimmed);
+    if (msgSegErr) return msgSegErr;
+    var compact = trimmed.replace(/\s+/g, "");
+    if (compact.length < 5) {
+      return "Please enter a slightly longer message (at least 5 characters).";
+    }
+    var words = trimmed.match(/[A-Za-z]+/g) || [];
+    if (words.length === 0) {
+      return "Please describe your inquiry using words — numbers or symbols alone are not accepted.";
+    }
+    if (/([a-z])\1{3,}/i.test(compact)) {
+      return "Could not verify random repeated letters — please write a clear message.";
+    }
+    var gibCount = 0;
+    for (var i = 0; i < words.length; i++) {
+      if (isRandomMessageToken(words[i])) gibCount++;
+    }
+    if (gibCount > 0 && (words.length <= 2 || gibCount / words.length >= 0.4)) {
+      return "Could not verify random letters — please write a genuine travel message.";
+    }
+    if (words.length === 1 && words[0].length >= 4 && !/[aeiouy]/i.test(words[0])) {
+      return "Please write a clear, readable message.";
+    }
+    return "";
+  }
+
+  attachNameSegmentGuard(nameInput, function (errMsg) { setFieldError(nameInput, errMsg); }, updateRestoreUI);
+  nameInput.addEventListener("blur", function () {
+    if (!nameInput.value.trim()) return;
+    setFieldError(nameInput, validateName(nameInput.value));
+  });
+
+  subjectSelect.addEventListener("change", function () {
+    setFieldError(subjectSelect, subjectSelect.value ? "" : "Please select a subject.");
+    updateRestoreUI();
+  });
+
+  emailInput.addEventListener("input", function () { setFieldError(emailInput, ""); updateRestoreUI(); });
+  emailInput.addEventListener("blur", function () {
+    if (!emailInput.value.trim()) { setFieldError(emailInput, ""); return; }
+    setFieldError(emailInput, validateEmailOptional(emailInput.value));
+  });
+
+  if (countryCodeSelect) {
+    countryCodeSelect.addEventListener("change", function () {
+      syncCountryCodeDisplay();
+      applyCountryPhoneConstraint(true);
+      updateRestoreUI();
+    });
+  }
+
+  phoneInput.addEventListener("input", function () {
+    detectDialPrefixAndClamp();
+    var hadError = phoneInput.classList.contains("lt-invalid");
+    if (/[^0-9+\-\s()]/.test(phoneInput.value)) {
+      setFieldError(phoneInput, validatePhone(phoneInput.value, getActiveDialCode()));
+    } else if (hadError) {
+      setFieldError(phoneInput, validatePhone(phoneInput.value, getActiveDialCode()));
+    } else {
+      setFieldError(phoneInput, "");
+    }
+    updateRestoreUI();
+  });
+  phoneInput.addEventListener("blur", function () {
+    if (!phoneInput.value.trim()) { setFieldError(phoneInput, ""); return; }
+    setFieldError(phoneInput, validatePhone(phoneInput.value, getActiveDialCode()));
+  });
+
+  messageInput.addEventListener("beforeinput", function (e) {
+    if (!e || !e.inputType || e.inputType.indexOf("insert") !== 0) return;
+    var sel = Math.abs((messageInput.selectionEnd || 0) - (messageInput.selectionStart || 0));
+    var room = Math.max(0, MAX_MESSAGE_CHARS - (messageInput.value.length - sel));
+    var incoming = typeof e.data === "string" ? e.data.length : (e.inputType === "insertLineBreak" || e.inputType === "insertParagraph" ? 1 : 0);
+    if (incoming > room) {
+      showMsgLimitPop();
+      return;
+    }
+    if (typeof e.data === "string" && e.data.length === 1 && !/\s/.test(e.data)) {
+      var cur = messageInput.value || "";
+      var start = typeof messageInput.selectionStart === "number" ? messageInput.selectionStart : cur.length;
+      var end = typeof messageInput.selectionEnd === "number" ? messageInput.selectionEnd : start;
+      var proposed = cur.slice(0, start) + e.data + cur.slice(end);
+      if (/\S{23,}/.test(proposed)) {
+        e.preventDefault();
+        setFieldError(messageInput, MSG_SEGMENT_LIVE_ERR);
+      }
+    }
+  });
+  messageInput.addEventListener("paste", function (e) {
+    var cd = e && (e.clipboardData || window.clipboardData);
+    var text = cd && typeof cd.getData === "function" ? (cd.getData("text") || "") : "";
+    if (!text) return;
+    var sel = Math.abs((messageInput.selectionEnd || 0) - (messageInput.selectionStart || 0));
+    var room = Math.max(0, MAX_MESSAGE_CHARS - (messageInput.value.length - sel));
+    if (text.length > room) {
+      showMsgLimitPop();
+    }
+  });
+  messageInput.addEventListener("keydown", function (e) {
+    if (!e || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    var isChar = (e.key && e.key.length === 1) || e.key === "Enter";
+    if (!isChar) return;
+    var sel = Math.abs((messageInput.selectionEnd || 0) - (messageInput.selectionStart || 0));
+    if ((messageInput.value.length - sel) >= MAX_MESSAGE_CHARS) {
+      showMsgLimitPop();
+      return;
+    }
+    if (e.key && e.key.length === 1 && !/\s/.test(e.key)) {
+      var cur = messageInput.value || "";
+      var start = typeof messageInput.selectionStart === "number" ? messageInput.selectionStart : cur.length;
+      var end = typeof messageInput.selectionEnd === "number" ? messageInput.selectionEnd : start;
+      var proposed = cur.slice(0, start) + e.key + cur.slice(end);
+      if (/\S{23,}/.test(proposed)) {
+        e.preventDefault();
+        setFieldError(messageInput, MSG_SEGMENT_LIVE_ERR);
+      }
+    }
+  });
+  messageInput.addEventListener("input", function () {
+    var cur = messageInput.value || "";
+    var pos = typeof messageInput.selectionStart === "number" ? messageInput.selectionStart : cur.length;
+    var res = clampMsgSegmentsWithCaret(cur, pos);
+    if (res.clamped) {
+      messageInput.value = res.value;
+      try { messageInput.setSelectionRange(res.caret, res.caret); } catch (_) {}
+      updateMsgCounter();
+      setFieldError(messageInput, MSG_SEGMENT_LIVE_ERR);
+      updateRestoreUI();
+    } else {
+      updateMsgCounter();
+      setFieldError(messageInput, "");
+      updateRestoreUI();
+    }
+  });
+  messageInput.addEventListener("blur", function () {
+    if (!messageInput.value.trim()) return;
+    setFieldError(messageInput, validateMessage(messageInput.value));
+  });
+
+  if (restoreBtn) {
+    restoreBtn.addEventListener("click", function () {
+      var d = baseline || readDraft();
+      if (!hasAnyDraft(d)) return;
+      restored = true;
+      nameInput.value = d.name || "";
+      subjectSelect.value = d.subject || "";
+      emailInput.value = d.email || "";
+      if (countryCodeSelect && d.countryCode && countryCodeSelect.querySelector('option[value="' + d.countryCode + '"]')) {
+        countryCodeSelect.value = d.countryCode;
+      }
+      syncCountryCodeDisplay();
+      phoneInput.value = d.phone || "";
+      applyCountryPhoneConstraint(false);
+      messageInput.value = (d.message || "").slice(0, MAX_MESSAGE_CHARS);
+      updateMsgCounter();
+      [nameInput, subjectSelect, emailInput, phoneInput, messageInput].forEach(function (el) {
+        setFieldError(el, "");
+      });
+      restoreBtn.style.setProperty("display", "none", "important");
+      writeDraft(snapshot());
+    });
+  }
+
+  function renderStatusCard(variant, kickerText, titleText, subText, waUrl) {
+    var existing = document.getElementById("lt-status-card");
+    if (existing) existing.remove();
+
+    var card = document.createElement("div");
+    card.id = "lt-status-card";
+    card.className = "lt-status-card" + (variant === "note" ? " lt-note" : "");
+    card.setAttribute("role", "status");
+    card.setAttribute("aria-live", "polite");
+
+    var kicker = document.createElement("div");
+    kicker.className = "lt-status-kicker";
+    var kIcon = document.createElement("i");
+    kIcon.className = variant === "note" ? "fa-solid fa-paper-plane" : "fa-solid fa-circle-check";
+    kicker.appendChild(kIcon);
+    kicker.appendChild(document.createTextNode(" " + kickerText));
+
+    var head = document.createElement("h4");
+    head.className = "lt-status-head";
+    head.textContent = titleText;
+
+    var sub = document.createElement("p");
+    sub.className = "lt-status-sub";
+    sub.textContent = subText;
+
+    var actions = document.createElement("div");
+    actions.className = "lt-status-actions";
+
+    var meta = document.createElement("span");
+    meta.className = "lt-status-meta";
+    meta.textContent = "Your submitted details are pre-filled";
+
+    var waBtn = document.createElement("a");
+    waBtn.href = waUrl;
+    waBtn.className = "lt-action-link lt-wa";
+    waBtn.target = "_blank";
+    waBtn.rel = "noopener";
+    var waIc = document.createElement("i");
+    waIc.className = "fa-brands fa-whatsapp";
+    waBtn.appendChild(waIc);
+    waBtn.appendChild(document.createTextNode(" Connect on WhatsApp"));
+
+    actions.appendChild(meta);
+    actions.appendChild(waBtn);
+
+    card.appendChild(kicker);
+    card.appendChild(head);
+    card.appendChild(sub);
+    card.appendChild(actions);
+    form.insertAdjacentElement("afterend", card);
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    var nameVal = (nameInput.value || "").trim().replace(/\s+/g, " ");
+    var subjectVal = (subjectSelect.value || "").trim();
+    var selectedOpt = subjectSelect.options[subjectSelect.selectedIndex];
+    var subjectLabel = selectedOpt ? (selectedOpt.text || "").trim() : subjectVal;
+    var emailVal = (emailInput.value || "").trim();
+    var dialCodeVal = countryCodeSelect ? (countryCodeSelect.value || "+91").trim() : "+91";
+    var phoneVal = (phoneInput.value || "").trim();
+    var messageVal = (messageInput.value || "").trim();
+
+    var firstBad = null;
+    var nameErr = validateName(nameVal);
+    setFieldError(nameInput, nameErr);
+    if (nameErr && !firstBad) firstBad = nameInput;
+
+    var subjectErr = subjectVal ? "" : "Please select a subject.";
+    setFieldError(subjectSelect, subjectErr);
+    if (subjectErr && !firstBad) firstBad = subjectSelect;
+
+    var emailErr = validateEmailOptional(emailVal);
+    setFieldError(emailInput, emailErr);
+    if (emailErr && !firstBad) firstBad = emailInput;
+
+    var phoneErr = validatePhone(phoneVal, dialCodeVal);
+    setFieldError(phoneInput, phoneErr);
+    if (phoneErr && !firstBad) firstBad = phoneInput;
+
+    var msgErr = validateMessage(messageVal);
+    setFieldError(messageInput, msgErr);
+    if (msgErr && !firstBad) firstBad = messageInput;
+
+    if (firstBad) {
+      firstBad.focus();
+      return;
+    }
+
+    var fullPhoneVal = formatFullPhone(dialCodeVal, phoneVal);
+    var emailSubject = "[Travesia Enquiry] " + subjectLabel + " - " + nameVal;
+    var waLines = [
+      "*New Let's Talk Enquiry - Travesia*",
+      "",
+      "*Name:* " + nameVal,
+      "*Subject:* " + subjectLabel
+    ];
+    if (emailVal) waLines.push("*Email:* " + emailVal);
+    waLines.push("*Phone:* " + fullPhoneVal);
+    waLines.push("*Message:* " + messageVal);
+
+    var waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waLines.join("\n"));
+
+    var payload = {
+      name: nameVal,
+      subject: subjectLabel,
+      phone: fullPhoneVal,
+      message: messageVal,
+      _subject: emailSubject,
+      _template: "table",
+      _captcha: "false"
+    };
+    if (window.location && /^https?:\/\//i.test(window.location.href || "")) {
+      payload._url = window.location.href;
+    }
+    if (emailVal) {
+      payload.email = emailVal;
+    } else {
+      payload.customer_email = "Not provided (Optional)";
+    }
+
+    function dispatchHiddenFormFallback() {
+      try {
+        var frameId = "lt-hidden-mail-frame";
+        var frame = document.getElementById(frameId);
+        if (!frame) {
+          frame = document.createElement("iframe");
+          frame.id = frameId;
+          frame.name = frameId;
+          frame.style.display = "none";
+          frame.setAttribute("aria-hidden", "true");
+          document.body.appendChild(frame);
+        }
+        var f = document.createElement("form");
+        f.method = "POST";
+        f.action = "https://formsubmit.co/" + DOMAIN_EMAIL;
+        f.target = frameId;
+        f.style.display = "none";
+        Object.keys(payload).forEach(function (k) {
+          var inp = document.createElement("input");
+          inp.type = "hidden";
+          inp.name = k;
+          inp.value = String(payload[k] || "");
+          f.appendChild(inp);
+        });
+        document.body.appendChild(f);
+        f.submit();
+        window.setTimeout(function () { try { f.remove(); } catch (_) {} }, 4000);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    isSubmitting = true;
+    clearSavedDraftNow();
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = 'Sending... <i class="fa-solid fa-spinner fa-spin" style="font-size: 12px;"></i>';
+
+    function resetSubmittedFormState() {
+      isSubmitting = false;
+      clearSavedDraftNow();
+      form.reset();
+      if (countryCodeSelect) countryCodeSelect.value = "+91";
+      syncCountryCodeDisplay();
+      applyCountryPhoneConstraint(false);
+      updateMsgCounter();
+      updateRestoreUI();
+    }
+
+    function completeSuccess() {
+      resetSubmittedFormState();
+      renderStatusCard(
+        "ok",
+        "Sent to " + DOMAIN_EMAIL,
+        "Your inquiry is in our inbox.",
+        "Want faster, direct one-on-one assistance? Tap below to jump straight into WhatsApp with everything pre-filled.",
+        waUrl
+      );
+    }
+
+    if (typeof window.fetch !== "function" || window.location.protocol === "file:") {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnHtml;
+      resetSubmittedFormState();
+      renderStatusCard(
+        "note",
+        "Ready for Direct Connect",
+        "Connect on WhatsApp right away.",
+        "Live mail dispatch requires an active web connection. Tap below to send your pre-filled inquiry directly to our desk on WhatsApp.",
+        waUrl
+      );
+      return;
+    }
+
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var mailTimer = ctrl ? window.setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, 12000) : 0;
+
+    function buildFormData() {
+      if (typeof FormData !== "function") return null;
+      var fd = new FormData();
+      Object.keys(payload).forEach(function (k) {
+        fd.append(k, String(payload[k] || ""));
+      });
+      return fd;
+    }
+
+    function postAjaxFormData() {
+      var fd = buildFormData();
+      if (!fd) return Promise.reject(new Error("no_formdata"));
+      return fetch(FORMSUBMIT_ENDPOINT, {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: fd,
+        referrerPolicy: "no-referrer-when-downgrade",
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          return { ok: res.ok, data: data };
+        });
+      });
+    }
+
+    function postAjaxJson() {
+      return fetch(FORMSUBMIT_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload),
+        referrerPolicy: "no-referrer-when-downgrade",
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          return { ok: res.ok, data: data };
+        });
+      });
+    }
+
+    postAjaxFormData()
+      .then(function (result) {
+        var isDelivered = result.ok && (result.data.success === true || result.data.success === "true");
+        if (isDelivered) return result;
+        return postAjaxJson();
+      })
+      .catch(function () {
+        return postAjaxJson();
+      })
+      .then(function (result) {
+        var isDelivered = result.ok && (result.data.success === true || result.data.success === "true");
+        if (isDelivered) {
+          completeSuccess();
+        } else {
+          if (typeof navigator === "undefined" || navigator.onLine !== false) {
+            dispatchHiddenFormFallback();
+          }
+          resetSubmittedFormState();
+          renderStatusCard(
+            "note",
+            "Connect Instantly",
+            "Switch to WhatsApp for immediate support.",
+            "We couldn't confirm automatic inbox delivery just now. Tap below to send your pre-filled inquiry directly on WhatsApp.",
+            waUrl
+          );
+        }
+      })
+      .catch(function () {
+        if (typeof navigator === "undefined" || navigator.onLine !== false) {
+          dispatchHiddenFormFallback();
+        }
+        resetSubmittedFormState();
+        renderStatusCard(
+          "note",
+          "Connect Instantly",
+          "Switch to WhatsApp for immediate support.",
+          "Our mail relay couldn't be reached right now. Tap below to send your pre-filled inquiry directly on WhatsApp.",
+          waUrl
+        );
+      })
+      .finally(function () {
+        isSubmitting = false;
+        if (mailTimer) window.clearTimeout(mailTimer);
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      });
+  });
+
+  syncCountryCodeDisplay();
+  applyCountryPhoneConstraint(false);
+  updateMsgCounter();
+  updateRestoreUI();
+})();
+</script>
+<!-- END ADD ONLY -->
+<button type="button" id="tn-back-to-top" aria-label="Back to top" title="Back to top">
+  <svg class="tn-btt-glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 15.6V6.2" stroke="#ffffff" stroke-width="2.45" stroke-linecap="round"/>
+    <path d="M7 11.2L12 6L17 11.2" stroke="#ffffff" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="tn-btt-horizon" d="M8.2 19.2H15.8" stroke="#ff1a1a" stroke-width="2.35" stroke-linecap="round"/>
+  </svg>
+</button>
+<script id="tn-sitewide-ux-js">
+(function () {
+  var TOTAL_PRELOADER_MS = 2200;
+  var FLIGHT_DURATION_MS = 1780;
+  var PIN_DURATION_MS = 380;
+  var preloader = document.getElementById("tn-site-preloader");
+  var flightPath = document.getElementById("tn-flight-path");
+  var smokeGroup = document.getElementById("tn-smoke-trail");
+  var flightPlane = document.getElementById("tn-flight-plane");
+  var pinCover = document.getElementById("tn-pin-cover");
+  var pinMover = document.getElementById("tn-pin-mover");
+  var smokePuffs = [];
+  var preTimer = 0;
+  var preHideTimer = 0;
+  var flightRaf = 0;
+
+  if (smokeGroup) {
+    var ns = "http://www.w3.org/2000/svg";
+    for (var i = 0; i < 14; i++) {
+      var puff = document.createElementNS(ns, "circle");
+      puff.setAttribute("fill", "url(#tnSmokeBlackGrad)");
+      puff.setAttribute("opacity", "0");
+      smokeGroup.appendChild(puff);
+      smokePuffs.push(puff);
+    }
+  }
+
+  function easeInOutSine(t) {
+    return -(Math.cos(Math.PI * t) - 1) / 2;
+  }
+
+  function resetFlightVisuals() {
+    if (flightPlane) {
+      flightPlane.setAttribute("transform", "translate(286, 52) rotate(-24) scale(1.38)");
+      flightPlane.setAttribute("opacity", "1");
+    }
+    if (smokeGroup) {
+      smokeGroup.setAttribute("opacity", "0");
+    }
+    for (var i = 0; i < smokePuffs.length; i++) {
+      smokePuffs[i].setAttribute("opacity", "0");
+    }
+    if (pinCover) {
+      pinCover.style.opacity = "0";
+    }
+    if (pinMover) {
+      pinMover.style.opacity = "0";
+      pinMover.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
+      pinMover.style.filter = "";
+    }
+  }
+
+  function runFlightChoreography() {
+    if (flightRaf) cancelAnimationFrame(flightRaf);
+    if (!flightPath || !flightPlane || typeof flightPath.getTotalLength !== "function") return;
+
+    var totalLen = flightPath.getTotalLength();
+    if (!totalLen) return;
+
+    var startTs = performance.now();
+
+    function frame(now) {
+      if (!preloader || preloader.classList.contains("is-leaving") || preloader.classList.contains("is-done")) return;
+      var elapsed = now - startTs;
+
+      if (elapsed <= FLIGHT_DURATION_MS) {
+        var raw = Math.min(1, Math.max(0, elapsed / FLIGHT_DURATION_MS));
+        var eased = easeInOutSine(raw);
+        var dist = eased * totalLen;
+        var pt = flightPath.getPointAtLength(dist);
+        var backDist = Math.max(0, dist - 2.5);
+        var aheadDist = Math.min(totalLen, dist + 2.5);
+        var p0 = flightPath.getPointAtLength(backDist);
+        var p1 = flightPath.getPointAtLength(aheadDist);
+        var angleDeg = (raw > 0.985)
+          ? -24
+          : Math.atan2(p1.y - p0.y, p1.x - p0.x) * (180 / Math.PI);
+
+        var scaleVal = 1.38 + Math.sin(raw * Math.PI) * 0.14;
+        var planeOpacity = raw > 0.92 ? Math.max(0, 1 - (raw - 0.92) / 0.08) : 1;
+
+        flightPlane.setAttribute(
+          "transform",
+          "translate(" + pt.x.toFixed(2) + ", " + pt.y.toFixed(2) + ") rotate(" + angleDeg.toFixed(2) + ") scale(" + scaleVal.toFixed(3) + ")"
+        );
+        flightPlane.setAttribute("opacity", planeOpacity.toFixed(3));
+
+        if (smokeGroup && smokePuffs.length) {
+          var smokeFade = raw < 0.04 ? (raw / 0.04) : (raw > 0.88 ? Math.max(0, 1 - (raw - 0.88) / 0.12) : 1);
+          smokeGroup.setAttribute("opacity", smokeFade.toFixed(3));
+          for (var k = 0; k < smokePuffs.length; k++) {
+            var trailDist = dist - (26 + k * 15);
+            if (trailDist < 0) {
+              smokePuffs[k].setAttribute("opacity", "0");
+              continue;
+            }
+            var sp = flightPath.getPointAtLength(trailDist);
+            var drift = Math.sin(k * 1.65 + dist * 0.03) * (1.2 + k * 0.25);
+            var radius = Math.max(2.6, 11.5 - k * 0.62);
+            var alpha = Math.max(0.05, 0.88 * Math.pow(1 - k / smokePuffs.length, 1.35));
+            smokePuffs[k].setAttribute("cx", (sp.x + drift).toFixed(2));
+            smokePuffs[k].setAttribute("cy", (sp.y - drift * 0.7).toFixed(2));
+            smokePuffs[k].setAttribute("r", radius.toFixed(2));
+            smokePuffs[k].setAttribute("opacity", alpha.toFixed(3));
+          }
+        }
+      } else {
+        flightPlane.setAttribute("opacity", "0");
+        if (smokeGroup) smokeGroup.setAttribute("opacity", "0");
+
+        var pinElapsed = Math.min(PIN_DURATION_MS, Math.max(0, elapsed - FLIGHT_DURATION_MS));
+        var pinT = pinElapsed / PIN_DURATION_MS;
+        var arc = Math.sin(pinT * Math.PI);
+        var liftPx = -10.5 * arc;
+        var pushX = -1.6 * arc;
+        var tiltDeg = -11 * arc;
+        var pinScale = 1 + 0.08 * arc;
+
+        if (pinCover) {
+          pinCover.style.opacity = pinT < 1 ? "1" : "0";
+        }
+        if (pinMover) {
+          if (pinT < 1) {
+            pinMover.style.opacity = "1";
+            pinMover.style.transform = "translate3d(" + pushX.toFixed(2) + "px, " + liftPx.toFixed(2) + "px, 0) rotate(" + tiltDeg.toFixed(2) + "deg) scale(" + pinScale.toFixed(3) + ")";
+            pinMover.style.filter = "drop-shadow(0 " + (1.5 + 3.5 * arc).toFixed(1) + "px " + (2 + 4 * arc).toFixed(1) + "px rgba(11, 27, 54, 0.28))";
+          } else {
+            pinMover.style.opacity = "0";
+            pinMover.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
+            pinMover.style.filter = "";
+          }
+        }
+
+        if (pinT >= 1) {
+          return;
+        }
+      }
+
+      flightRaf = requestAnimationFrame(frame);
+    }
+
+    flightRaf = requestAnimationFrame(frame);
+  }
+
+  function clearPreloader() {
+    if (!preloader) return;
+    if (flightRaf) cancelAnimationFrame(flightRaf);
+    preloader.classList.add("is-leaving");
+    preHideTimer = window.setTimeout(function () {
+      preloader.classList.add("is-done");
+      try {
+        window.dispatchEvent(new CustomEvent("tn:preloaderDone"));
+      } catch (err) {}
+    }, 300);
+  }
+
+  function startPreloader() {
+    if (!preloader) return;
+    if (preTimer) window.clearTimeout(preTimer);
+    if (preHideTimer) window.clearTimeout(preHideTimer);
+    if (flightRaf) cancelAnimationFrame(flightRaf);
+    preloader.classList.remove("is-done", "is-leaving");
+    preloader.querySelectorAll(".tn-pre-medallion").forEach(function (el) {
+      el.style.animation = "none";
+      void el.offsetWidth;
+      el.style.animation = "";
+    });
+    resetFlightVisuals();
+    runFlightChoreography();
+    preTimer = window.setTimeout(clearPreloader, TOTAL_PRELOADER_MS);
+  }
+
+  startPreloader();
+
+  /* Outer-Text 0.1s Scroll Reveal (Reveals downward once, stays steady when scrolling back up) */
+  var TARGET_SELECTORS = [
+    ".travesia-hero-feedback-inner h1",
+    ".travesia-hero-feedback-inner p",
+    ".tn-hero__content .tn-hero__title--sub",
+    ".tn-hero__content .tn-hero__title--main",
+    ".tn-hero__content .tn-hero__desc",
+    ".tn-hero__content .tn-btn",
+    ".packages-header .packages-subtitle",
+    ".packages-header .packages-title",
+    ".packages-header .packages-desc",
+    ".packages-grid .package-card",
+    ".tn-packages-section .view-all-btn",
+    ".tn-testi-head .tn-testi-eyebrow",
+    ".tn-testi-head h2",
+    ".tn-testi-head p",
+    ".tn-testi-grid .tn-testi-card",
+    "main h1, main h2, main h3, section h1, section h2, section h3",
+    "main p, section p",
+    ".why-item, .feature-card, .mission-card, .info-card, .contact-info-card, .about-card",
+    ".visa-country-card, .visa-std-card, .visa-faq-item",
+    ".otb-step, .otb-carrier-pill, .otb-faq-item",
+    ".travesia-footer .tf-col"
+  ].join(", ");
+
+  var EXCLUDED_WRAP = [
+    ".tn-header",
+    "#dropdownMenu",
+    ".travesia-contact-pop",
+    "#tn-site-preloader",
+    "#tn-back-to-top",
+    "#package-form-modal",
+    "[role='dialog']",
+    "form",
+    "#about-us-section",
+    "#faq-section",
+    "#tickets-cover-section",
+    "#hotel-car-cover-section",
+    ".packages-grid-expanded",
+    ".package-card",
+    ".card-content"
+  ].join(", ");
+
+  var trackedEls = [];
+  var io = null;
+  var revealActive = false;
+
+  function collectOuterTexts() {
+    var seen = [];
+    document.querySelectorAll(TARGET_SELECTORS).forEach(function (el) {
+      if (!el || el.nodeType !== 1) return;
+      if (el.closest && el.closest(EXCLUDED_WRAP)) return;
+      if (el.hasAttribute("data-tn-stage") || el.hasAttribute("data-tn-cover-stage")) return;
+      var st = window.getComputedStyle ? window.getComputedStyle(el) : null;
+      if (st && (st.display === "none" || st.visibility === "hidden")) return;
+      if (el.getBoundingClientRect().height === 0) return;
+      seen.push(el);
+    });
+
+    /* Prevent nested double transitions if an ancestor is already in the list */
+    var set = new Set(seen);
+    trackedEls = seen.filter(function (el) {
+      var p = el.parentElement;
+      while (p) {
+        if (set.has(p)) return false;
+        p = p.parentElement;
+      }
+      return true;
+    });
+
+    trackedEls.forEach(function (el) {
+      el.setAttribute("data-tn-tx", "pending");
+      el.style.transitionDelay = "0.1s";
+    });
+    document.documentElement.classList.add("tn-tx-ready");
+  }
+
+  function revealBatch(entries) {
+    var queue = [];
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      if (el.getAttribute("data-tn-tx") !== "shown") {
+        queue.push(el);
+      }
+      if (io) io.unobserve(el);
+    });
+    queue.sort(function (a, b) {
+      return a.getBoundingClientRect().top - b.getBoundingClientRect().top;
+    });
+    queue.forEach(function (el, idx) {
+      var delayMs = 100 + Math.min(idx, 5) * 80;
+      el.style.transitionDelay = delayMs + "ms";
+      el.setAttribute("data-tn-tx", "shown");
+    });
+  }
+
+  function armScrollReveal() {
+    if (revealActive) return;
+    revealActive = true;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      trackedEls.forEach(function (el) { el.setAttribute("data-tn-tx", "shown"); });
+      return;
+    }
+
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    var initial = [];
+    trackedEls.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.96 && r.bottom > -20) {
+        initial.push(el);
+      }
+    });
+    requestAnimationFrame(function () {
+      initial.forEach(function (el, idx) {
+        var delayMs = 100 + Math.min(idx, 6) * 75;
+        el.style.transitionDelay = delayMs + "ms";
+        el.setAttribute("data-tn-tx", "shown");
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      if (io) io.disconnect();
+      io = new IntersectionObserver(revealBatch, {
+        threshold: 0.06,
+        rootMargin: "0px 0px -36px 0px"
+      });
+      trackedEls.forEach(function (el) {
+        if (el.getAttribute("data-tn-tx") !== "shown") {
+          io.observe(el);
+        }
+      });
+    } else {
+      trackedEls.forEach(function (el) { el.setAttribute("data-tn-tx", "shown"); });
+    }
+  }
+
+  collectOuterTexts();
+  window.addEventListener("tn:preloaderDone", armScrollReveal);
+
+  window.addEventListener("pageshow", function (e) {
+    if (e && e.persisted) {
+      revealActive = false;
+      if (io) { io.disconnect(); io = null; }
+      trackedEls.forEach(function (el) {
+        el.setAttribute("data-tn-tx", "pending");
+        el.style.transitionDelay = "0.1s";
+      });
+      startPreloader();
+    }
+  });
+
+  /* Bottom-Right Unbordered 3D Back-to-Top Button */
+  var bttBtn = document.getElementById("tn-back-to-top");
+  var bttPending = false;
+
+  function updateBackToTop() {
+    bttPending = false;
+    if (!bttBtn) return;
+    var scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (scrollY > 180) {
+      bttBtn.classList.add("is-visible");
+    } else {
+      bttBtn.classList.remove("is-visible");
+    }
+  }
+
+  function requestBttTick() {
+    if (bttPending) return;
+    bttPending = true;
+    requestAnimationFrame(updateBackToTop);
+  }
+
+  if (bttBtn) {
+    bttBtn.addEventListener("click", function () {
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      bttBtn.blur();
+    });
+    updateBackToTop();
+    window.addEventListener("scroll", requestBttTick, { passive: true });
+    window.addEventListener("resize", requestBttTick, { passive: true });
+  }
+
+  /* Soft hover pop-up tagging for all Get Instant Quote buttons */
+  function tagInstantQuoteButtons(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var candidates = scope.querySelectorAll("button, a, .submit-btn, .hc-submit-btn, .tk-submit-btn");
+    for (var i = 0; i < candidates.length; i++) {
+      var el = candidates[i];
+      if (!el || el.classList.contains("tn-iq-btn")) continue;
+      var txt = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (/get\s+instant\s+quotes?/i.test(txt)) {
+        el.classList.add("tn-iq-btn");
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { tagInstantQuoteButtons(document); });
+  } else {
+    tagInstantQuoteButtons(document);
+  }
+
+  if (typeof MutationObserver !== "undefined" && document.body) {
+    var iqObs = new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var nodes = muts[i].addedNodes;
+        for (var j = 0; j < nodes.length; j++) {
+          if (nodes[j] && nodes[j].nodeType === 1) tagInstantQuoteButtons(nodes[j]);
+        }
+      }
+    });
+    iqObs.observe(document.body, { childList: true, subtree: true });
+  }
+
+})();
+</script>
+<script id="tn-enterprise-resilience">
+(function () {
+  "use strict";
+  if (window.__tnResilienceArmed) return;
+  window.__tnResilienceArmed = true;
+
+  // 1. Fail-safe preloader & scroll-reveal recovery (never locks screen on stalled asset)
+  window.setTimeout(function () {
+    try {
+      var pre = document.getElementById("tn-site-preloader");
+      if (pre && pre.parentNode && !pre.classList.contains("is-hidden")) {
+        pre.classList.add("is-hidden");
+        window.dispatchEvent(new CustomEvent("tn:preloaderDone"));
+      }
+      document.querySelectorAll("[data-tn-tx='pending']").forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        if (r.top < vh * 1.15) el.setAttribute("data-tn-tx", "shown");
+      });
+    } catch (_) {}
+  }, 3400);
+
+  // 2. BFCache / back-navigation button unlock (prevents stuck Sending/Verifying buttons)
+  window.addEventListener("pageshow", function (e) {
+    if (!e || !e.persisted) return;
+    try {
+      document.querySelectorAll("button[disabled]").forEach(function (btn) {
+        if (btn.classList.contains("tk-lever-btn")) return;
+        btn.disabled = false;
+      });
+    } catch (_) {}
+  });
+
+  // 3. External API fetch timeout shield (10s cap on Nominatim/Photon/FormSubmit when no signal provided)
+  if (typeof window.fetch === "function" && typeof AbortController === "function") {
+    var origFetch = window.fetch;
+    window.fetch = function (input, init) {
+      try {
+        var url = typeof input === "string" ? input : (input && input.url ? input.url : "");
+        var isProtectedApi = /nominatim\.openstreetmap\.org|photon\.komoot\.io|formsubmit\.co/i.test(url);
+        if (isProtectedApi && (!init || !init.signal)) {
+          var ac = new AbortController();
+          var opts = Object.assign({}, init || {}, { signal: ac.signal });
+          var t = window.setTimeout(function () { try { ac.abort(); } catch (_) {} }, 10000);
+          return origFetch.call(window, input, opts).finally(function () {
+            window.clearTimeout(t);
+          });
+        }
+      } catch (_) {}
+      return origFetch.apply(window, arguments);
+    };
+  }
+
+  // 4. Security hardening for external target="_blank" links
+  function hardenExternalLinks(root) {
+    try {
+      (root || document).querySelectorAll('a[target="_blank"]').forEach(function (a) {
+        var rel = (a.getAttribute("rel") || "").toLowerCase();
+        if (rel.indexOf("noopener") === -1 || rel.indexOf("noreferrer") === -1) {
+          a.setAttribute("rel", "noopener noreferrer");
+        }
+      });
+    } catch (_) {}
+  }
+
+  // 5. Transient remote image retry-once under flaky mobile connections
+  document.addEventListener("error", function (ev) {
+    var img = ev && ev.target;
+    if (!img || img.tagName !== "IMG") return;
+    if (img.dataset.tnRetried === "1") return;
+    var src = img.getAttribute("src") || "";
+    if (!/^https?:\/\//i.test(src)) return;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+    img.dataset.tnRetried = "1";
+    window.setTimeout(function () {
+      try {
+        var sep = src.indexOf("?") === -1 ? "?" : "&";
+        img.src = src + sep + "tn_r=" + Date.now();
+      } catch (_) {}
+    }, 900);
+  }, true);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { hardenExternalLinks(document); });
+  } else {
+    hardenExternalLinks(document);
+  }
+
+  // 6. Silent global resilience shield for unhandled promise/script hiccups
+  window.addEventListener("unhandledrejection", function (ev) {
+    try { if (ev && typeof ev.preventDefault === "function") ev.preventDefault(); } catch (_) {}
+  });
+})();
+</script>
+</body>
+</html>
