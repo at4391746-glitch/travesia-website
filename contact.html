@@ -3132,12 +3132,39 @@ Around The World — Made Effortless.
     transform: translateY(1px);
     box-shadow: none;
   }
+  .lt-action-btns {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .lt-action-link.lt-mail {
+    background: #0b1b36;
+    color: #ffffff !important;
+  }
+  .lt-action-link.lt-mail:hover {
+    background: #162d57;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px -6px rgba(11, 27, 54, 0.42);
+  }
+  .lt-action-link.lt-mailto {
+    background: #ffffff;
+    color: #0b1b36 !important;
+    border: 1px solid #cbd5e1;
+  }
+  .lt-action-link.lt-mailto:hover {
+    background: #f1f5f9;
+    transform: translateY(-1px);
+  }
 </style>
 <script id="tn-lets-talk-connect-script">
 (function () {
   "use strict";
   var DOMAIN_EMAIL = "admin@travesia.in";
   var WHATSAPP_NUMBER = "918422994807";
+  // Optional silent background inbox relay: paste your free Web3Forms key for admin@travesia.in (https://web3forms.com/#start)
+  var WEB3FORMS_ACCESS_KEY = "";
+  var WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
   var FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/" + DOMAIN_EMAIL;
   var DRAFT_KEY = "travesia_lets_talk_draft_v1";
 
@@ -3897,7 +3924,7 @@ Around The World — Made Effortless.
     });
   }
 
-  function renderStatusCard(variant, kickerText, titleText, subText, waUrl) {
+  function renderStatusCard(variant, kickerText, titleText, subText, waUrl, gmailUrl, mailtoUrl) {
     var existing = document.getElementById("lt-status-card");
     if (existing) existing.remove();
 
@@ -3929,18 +3956,46 @@ Around The World — Made Effortless.
     meta.className = "lt-status-meta";
     meta.textContent = "Your submitted details are pre-filled";
 
+    var btns = document.createElement("div");
+    btns.className = "lt-action-btns";
+
+    if (variant === "note" && gmailUrl) {
+      var gmBtn = document.createElement("a");
+      gmBtn.href = gmailUrl;
+      gmBtn.className = "lt-action-link lt-mail";
+      gmBtn.target = "_blank";
+      gmBtn.rel = "noopener noreferrer";
+      var gmIc = document.createElement("i");
+      gmIc.className = "fa-solid fa-envelope";
+      gmBtn.appendChild(gmIc);
+      gmBtn.appendChild(document.createTextNode(" Send via Gmail"));
+      btns.appendChild(gmBtn);
+    }
+
+    if (variant === "note" && mailtoUrl) {
+      var mtBtn = document.createElement("a");
+      mtBtn.href = mailtoUrl;
+      mtBtn.className = "lt-action-link lt-mailto";
+      var mtIc = document.createElement("i");
+      mtIc.className = "fa-solid fa-paper-plane";
+      mtBtn.appendChild(mtIc);
+      mtBtn.appendChild(document.createTextNode(" Open Mail App"));
+      btns.appendChild(mtBtn);
+    }
+
     var waBtn = document.createElement("a");
     waBtn.href = waUrl;
     waBtn.className = "lt-action-link lt-wa";
     waBtn.target = "_blank";
-    waBtn.rel = "noopener";
+    waBtn.rel = "noopener noreferrer";
     var waIc = document.createElement("i");
     waIc.className = "fa-brands fa-whatsapp";
     waBtn.appendChild(waIc);
     waBtn.appendChild(document.createTextNode(" Connect on WhatsApp"));
+    btns.appendChild(waBtn);
 
     actions.appendChild(meta);
-    actions.appendChild(waBtn);
+    actions.appendChild(btns);
 
     card.appendChild(kicker);
     card.appendChild(head);
@@ -4002,6 +4057,24 @@ Around The World — Made Effortless.
 
     var waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waLines.join("\n"));
 
+    var mailLines = [
+      "New Let's Talk Enquiry - Travesia",
+      "",
+      "Name: " + nameVal,
+      "Subject: " + subjectLabel
+    ];
+    if (emailVal) mailLines.push("Email: " + emailVal);
+    mailLines.push("Phone: " + fullPhoneVal);
+    mailLines.push("Message:");
+    mailLines.push(messageVal);
+    var mailBody = mailLines.join("\n");
+    var gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(DOMAIN_EMAIL) +
+      "&su=" + encodeURIComponent(emailSubject) +
+      "&body=" + encodeURIComponent(mailBody);
+    var mailtoUrl = "mailto:" + DOMAIN_EMAIL +
+      "?subject=" + encodeURIComponent(emailSubject) +
+      "&body=" + encodeURIComponent(mailBody);
+
     var payload = {
       name: nameVal,
       subject: subjectLabel,
@@ -4020,42 +4093,7 @@ Around The World — Made Effortless.
       payload.customer_email = "Not provided (Optional)";
     }
 
-    function dispatchHiddenFormFallback() {
-      try {
-        var frameId = "lt-hidden-mail-frame";
-        var frame = document.getElementById(frameId);
-        if (!frame) {
-          frame = document.createElement("iframe");
-          frame.id = frameId;
-          frame.name = frameId;
-          frame.style.display = "none";
-          frame.setAttribute("aria-hidden", "true");
-          document.body.appendChild(frame);
-        }
-        var f = document.createElement("form");
-        f.method = "POST";
-        f.action = "https://formsubmit.co/" + DOMAIN_EMAIL;
-        f.target = frameId;
-        f.style.display = "none";
-        Object.keys(payload).forEach(function (k) {
-          var inp = document.createElement("input");
-          inp.type = "hidden";
-          inp.name = k;
-          inp.value = String(payload[k] || "");
-          f.appendChild(inp);
-        });
-        document.body.appendChild(f);
-        f.submit();
-        window.setTimeout(function () { try { f.remove(); } catch (_) {} }, 4000);
-        return true;
-      } catch (_) {
-        return false;
-      }
-    }
-
     isSubmitting = true;
-    clearSavedDraftNow();
-
     submitBtn.disabled = true;
     submitBtn.innerHTML = 'Sending... <i class="fa-solid fa-spinner fa-spin" style="font-size: 12px;"></i>';
 
@@ -4081,22 +4119,28 @@ Around The World — Made Effortless.
       );
     }
 
-    if (typeof window.fetch !== "function" || window.location.protocol === "file:") {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalBtnHtml;
-      resetSubmittedFormState();
+    function showDirectMailFallback() {
       renderStatusCard(
         "note",
-        "Ready for Direct Connect",
-        "Connect on WhatsApp right away.",
-        "Live mail dispatch requires an active web connection. Tap below to send your pre-filled inquiry directly to our desk on WhatsApp.",
-        waUrl
+        "Send to " + DOMAIN_EMAIL,
+        "Send your pre-filled inquiry in one tap.",
+        "Automatic mail relay is unavailable right now. Choose Gmail, your Mail app, or WhatsApp below — every field is already filled in.",
+        waUrl,
+        gmailUrl,
+        mailtoUrl
       );
+    }
+
+    if (typeof window.fetch !== "function" || window.location.protocol === "file:") {
+      isSubmitting = false;
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnHtml;
+      showDirectMailFallback();
       return;
     }
 
     var ctrl = typeof AbortController === "function" ? new AbortController() : null;
-    var mailTimer = ctrl ? window.setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, 12000) : 0;
+    var mailTimer = ctrl ? window.setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, 4500) : 0;
 
     function buildFormData() {
       if (typeof FormData !== "function") return null;
@@ -4105,6 +4149,37 @@ Around The World — Made Effortless.
         fd.append(k, String(payload[k] || ""));
       });
       return fd;
+    }
+
+    function postWeb3Forms() {
+      var key = (WEB3FORMS_ACCESS_KEY || "").trim();
+      if (!key) return Promise.resolve({ ok: false, data: {} });
+      var w3Payload = {
+        access_key: key,
+        subject: emailSubject,
+        from_name: "Travesia Let's Talk",
+        name: nameVal,
+        inquiry_type: subjectLabel,
+        phone: fullPhoneVal,
+        message: messageVal
+      };
+      if (emailVal) {
+        w3Payload.email = emailVal;
+        w3Payload.replyto = emailVal;
+      }
+      return fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(w3Payload),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          return { ok: res.ok, data: data };
+        });
+      });
     }
 
     function postAjaxFormData() {
@@ -4140,45 +4215,29 @@ Around The World — Made Effortless.
       });
     }
 
-    postAjaxFormData()
+    function isSuccessResponse(result) {
+      return Boolean(result && result.ok && result.data && (result.data.success === true || result.data.success === "true"));
+    }
+
+    postWeb3Forms()
+      .catch(function () { return { ok: false, data: {} }; })
       .then(function (result) {
-        var isDelivered = result.ok && (result.data.success === true || result.data.success === "true");
-        if (isDelivered) return result;
-        return postAjaxJson();
-      })
-      .catch(function () {
-        return postAjaxJson();
+        if (isSuccessResponse(result)) return result;
+        return postAjaxFormData().catch(function () { return { ok: false, data: {} }; });
       })
       .then(function (result) {
-        var isDelivered = result.ok && (result.data.success === true || result.data.success === "true");
-        if (isDelivered) {
+        if (isSuccessResponse(result)) return result;
+        return postAjaxJson().catch(function () { return { ok: false, data: {} }; });
+      })
+      .then(function (result) {
+        if (isSuccessResponse(result)) {
           completeSuccess();
         } else {
-          if (typeof navigator === "undefined" || navigator.onLine !== false) {
-            dispatchHiddenFormFallback();
-          }
-          resetSubmittedFormState();
-          renderStatusCard(
-            "note",
-            "Connect Instantly",
-            "Switch to WhatsApp for immediate support.",
-            "We couldn't confirm automatic inbox delivery just now. Tap below to send your pre-filled inquiry directly on WhatsApp.",
-            waUrl
-          );
+          showDirectMailFallback();
         }
       })
       .catch(function () {
-        if (typeof navigator === "undefined" || navigator.onLine !== false) {
-          dispatchHiddenFormFallback();
-        }
-        resetSubmittedFormState();
-        renderStatusCard(
-          "note",
-          "Connect Instantly",
-          "Switch to WhatsApp for immediate support.",
-          "Our mail relay couldn't be reached right now. Tap below to send your pre-filled inquiry directly on WhatsApp.",
-          waUrl
-        );
+        showDirectMailFallback();
       })
       .finally(function () {
         isSubmitting = false;
