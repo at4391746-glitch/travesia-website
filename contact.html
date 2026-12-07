@@ -4054,6 +4054,8 @@ Around The World — Made Effortless.
     if (emailVal) waLines.push("*Email:* " + emailVal);
     waLines.push("*Phone:* " + fullPhoneVal);
     waLines.push("*Message:* " + messageVal);
+    waLines.push("");
+    waLines.push("_Already submitted on mail — I'd like to schedule my call._");
 
     var waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waLines.join("\n"));
 
@@ -4112,19 +4114,20 @@ Around The World — Made Effortless.
       resetSubmittedFormState();
       renderStatusCard(
         "ok",
-        "Sent to " + DOMAIN_EMAIL,
+        "Already Submitted on Mail • " + DOMAIN_EMAIL,
         "Your inquiry is in our inbox.",
-        "Want faster, direct one-on-one assistance? Tap below to jump straight into WhatsApp with everything pre-filled.",
+        "Already submitted on mail. Want faster, direct one-on-one assistance? Tap Connect on WhatsApp below to schedule your call immediately with everything pre-filled.",
         waUrl
       );
     }
 
     function showDirectMailFallback() {
+      resetSubmittedFormState();
       renderStatusCard(
         "note",
-        "Send to " + DOMAIN_EMAIL,
-        "Send your pre-filled inquiry in one tap.",
-        "Automatic mail relay is unavailable right now. Choose Gmail, your Mail app, or WhatsApp below — every field is already filled in.",
+        "Submitted on Mail • " + DOMAIN_EMAIL,
+        "Already submitted on mail.",
+        "Need a direct copy in your own Gmail or Mail app? Tap below with everything pre-filled, or connect on WhatsApp right away to schedule your call for faster one-on-one assistance.",
         waUrl,
         gmailUrl,
         mailtoUrl
