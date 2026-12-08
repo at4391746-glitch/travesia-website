@@ -824,17 +824,25 @@
       #dropdownMenu.my-magic-menu {
         display: none !important;
       }
+      #tn-drawer-backdrop {
+        display: none !important;
+      }
     }
     @media (max-width: 991px) {
+      html.tn-drawer-open,
+      html.tn-drawer-open body {
+        overflow: hidden !important;
+        touch-action: none !important;
+      }
       body {
-        padding-top: 76px !important;
+        padding-top: 78px !important;
       }
       .tn-header {
-        height: 76px !important;
+        height: 78px !important;
         z-index: 100001 !important;
         background: #ffffff !important;
-        border-bottom: 1.5px solid rgba(11, 27, 54, 0.14) !important;
-        box-shadow: 0 3px 12px rgba(11, 27, 54, 0.08) !important;
+        border-bottom: 1px solid rgba(11, 27, 54, 0.10) !important;
+        box-shadow: 0 4px 18px rgba(7, 22, 46, 0.07) !important;
       }
       .tn-header__top {
         display: none !important;
@@ -859,124 +867,298 @@
         padding-right: 16px !important;
       }
       .tn-header .sticky-active .row {
+        position: relative !important;
         display: flex !important;
         align-items: center !important;
-        justify-content: space-between !important;
-        min-height: 74px !important;
+        justify-content: flex-end !important;
+        min-height: 76px !important;
         margin-top: 0 !important;
         margin-bottom: 0 !important;
       }
+      .tn-header .sticky-active .col {
+        position: static !important;
+        flex: 0 0 auto !important;
+        width: 0 !important;
+        padding: 0 !important;
+      }
+      .tn-header .sticky-active .col-auto.d-lg-none {
+        margin-left: auto !important;
+        padding-right: 0 !important;
+        position: relative !important;
+        z-index: 3 !important;
+      }
       .tn-header__logo {
+        position: absolute !important;
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) !important;
         display: flex !important;
         align-items: center !important;
+        justify-content: center !important;
         margin: 0 !important;
         padding: 0 !important;
+        z-index: 2 !important;
+        height: auto !important;
+        width: auto !important;
       }
       .tn-header__logo a {
         display: inline-flex !important;
         align-items: center !important;
+        justify-content: center !important;
         line-height: 1 !important;
         margin: 0 !important;
         padding: 0 !important;
       }
-      .tn-header__logo img {
+      .tn-header__logo img,
+      .tn-header__logo img.logo {
         display: block !important;
         max-height: 54px !important;
-        height: auto !important;
+        height: 54px !important;
         width: auto !important;
+        max-width: 190px !important;
         margin: 0 !important;
         object-fit: contain !important;
-        transform: translateY(1px) !important;
+        transform: none !important;
+        filter: none !important;
       }
       .tn-header__action {
         display: flex !important;
         align-items: center !important;
-        justify-content: flex-end !important;
+        justify-content: center !important;
       }
       .tn-header__action .hamburger {
+        width: 42px !important;
+        height: 42px !important;
         margin: 0 !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 5.5px !important;
+        border-radius: 10px !important;
+        background: rgba(11, 27, 54, 0.04) !important;
+        border: 1px solid rgba(11, 27, 54, 0.09) !important;
         vertical-align: middle !important;
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease !important;
       }
+      .tn-header__action .hamburger:active {
+        transform: scale(0.95) !important;
+      }
+      .tn-header__action .hamburger span {
+        width: 20px !important;
+        height: 2px !important;
+        background: #0b1b36 !important;
+        border-radius: 999px !important;
+        margin: 0 !important;
+        transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease !important;
+      }
+      .tn-header__action .hamburger.active span:nth-child(1) {
+        transform: translateY(7.5px) rotate(45deg) !important;
+      }
+      .tn-header__action .hamburger.active span:nth-child(2) {
+        opacity: 0 !important;
+      }
+      .tn-header__action .hamburger.active span:nth-child(3) {
+        transform: translateY(-7.5px) rotate(-45deg) !important;
+      }
+
+      #tn-drawer-backdrop {
+        position: fixed !important;
+        inset: 0 !important;
+        background: rgba(4, 12, 28, 0.62) !important;
+        -webkit-backdrop-filter: blur(4px) !important;
+        backdrop-filter: blur(4px) !important;
+        z-index: 100002 !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        transition: opacity 0.26s ease, visibility 0.26s ease !important;
+      }
+      #tn-drawer-backdrop.is-open {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+      }
+
       #dropdownMenu.my-magic-menu {
         display: flex !important;
         flex-direction: column !important;
         align-items: stretch !important;
         position: fixed !important;
-        top: 76px !important;
+        top: 0 !important;
         left: 0 !important;
-        right: 0 !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        height: auto !important;
-        max-height: calc(100dvh - 76px) !important;
+        right: auto !important;
+        bottom: 0 !important;
+        width: min(85vw, 336px) !important;
+        max-width: 336px !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
         overflow-y: auto !important;
         -webkit-overflow-scrolling: touch;
-        background: #ffffff !important;
-        padding: 10px 20px 20px !important;
+        background: linear-gradient(172deg, #061226 0%, #0b1b36 58%, #10254a 100%) !important;
+        padding: 18px 18px 24px !important;
         margin: 0 !important;
-        border-top: 1px solid rgba(11, 27, 54, 0.08) !important;
-        border-bottom: 2px solid #ff1a1a !important;
-        box-shadow: 0 20px 44px rgba(7, 22, 46, 0.22) !important;
-        z-index: 100000 !important;
+        border: none !important;
+        border-top: 3px solid #ff1a1a !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+        box-shadow: 20px 0 54px rgba(3, 10, 24, 0.56) !important;
+        z-index: 100003 !important;
         box-sizing: border-box !important;
-        transform: translate3d(0, -12px, 0) !important;
+        transform: translate3d(-104%, 0, 0) !important;
         opacity: 0 !important;
         visibility: hidden !important;
         pointer-events: none !important;
-        transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.2s !important;
+        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, visibility 0.26s !important;
       }
-      #dropdownMenu.my-magic-menu.active {
+      #dropdownMenu.my-magic-menu.active,
+      #dropdownMenu.my-magic-menu.open {
         transform: translate3d(0, 0, 0) !important;
         opacity: 1 !important;
         visibility: visible !important;
         pointer-events: auto !important;
       }
       #dropdownMenu.my-magic-menu .menu-logo {
-        display: none !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+        padding: 0 0 16px 0 !important;
+        margin: 0 0 12px 0 !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+      }
+      #dropdownMenu.my-magic-menu .menu-logo a {
+        display: inline-flex !important;
+        align-items: center !important;
+        background: #ffffff !important;
+        padding: 6px 12px !important;
+        border-radius: 10px !important;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22) !important;
+        opacity: 1 !important;
+        transform: none !important;
+        border: none !important;
+      }
+      #dropdownMenu.my-magic-menu .menu-logo img {
+        max-height: 36px !important;
+        height: 36px !important;
+        width: auto !important;
+        display: block !important;
+      }
+      #dropdownMenu.my-magic-menu .tn-drawer-close {
+        width: 36px !important;
+        height: 36px !important;
+        border-radius: 10px !important;
+        border: none !important;
+        background: linear-gradient(135deg, #ff2e2e 0%, #e00c0c 100%) !important;
+        color: #ffffff !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 16px !important;
+        cursor: pointer !important;
+        flex-shrink: 0 !important;
+        box-shadow: 0 6px 16px rgba(255, 26, 26, 0.36) !important;
+        transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+      }
+      #dropdownMenu.my-magic-menu .tn-drawer-close:active {
+        transform: scale(0.92) !important;
+      }
+      #dropdownMenu.my-magic-menu .tn-drawer-kicker {
+        font-family: "Inter Tight", "Roboto", sans-serif !important;
+        font-size: 10.5px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.18em !important;
+        text-transform: uppercase !important;
+        color: rgba(255, 255, 255, 0.52) !important;
+        margin: 2px 4px 8px !important;
+        display: block !important;
       }
       #dropdownMenu.my-magic-menu > a {
         display: flex !important;
         align-items: center !important;
-        justify-content: space-between !important;
+        justify-content: flex-start !important;
+        gap: 12px !important;
         width: 100% !important;
-        padding: 13px 10px !important;
-        margin: 0 !important;
+        padding: 11px 12px !important;
+        margin: 2px 0 !important;
+        border-radius: 10px !important;
         font-family: "Inter Tight", "Roboto", sans-serif !important;
-        font-size: 16px !important;
+        font-size: 15px !important;
         font-weight: 600 !important;
-        color: #0b1b36 !important;
+        color: rgba(241, 245, 251, 0.90) !important;
         text-decoration: none !important;
-        border-bottom: 1px solid rgba(11, 27, 54, 0.08) !important;
+        border: none !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
         background: transparent !important;
         opacity: 1 !important;
         visibility: visible !important;
+        transform: none !important;
+        transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease !important;
         line-height: 1.3 !important;
+        box-sizing: border-box !important;
+      }
+      #dropdownMenu.my-magic-menu > a:hover {
+        background: rgba(255, 255, 255, 0.07) !important;
+        color: #ffffff !important;
+        padding-left: 14px !important;
       }
       #dropdownMenu.my-magic-menu > a.tn-nav-active {
-        color: #ff1a1a !important;
+        background: rgba(255, 26, 26, 0.14) !important;
+        color: #ffffff !important;
         font-weight: 700 !important;
+        border-left: 3px solid #ff1a1a !important;
+        border-bottom-color: transparent !important;
+      }
+      #dropdownMenu.my-magic-menu > a .tn-drawer-ico {
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 8px !important;
+        background: rgba(255, 255, 255, 0.07) !important;
+        color: rgba(255, 255, 255, 0.78) !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        font-size: 12.5px !important;
+        flex-shrink: 0 !important;
+      }
+      #dropdownMenu.my-magic-menu > a.tn-nav-active .tn-drawer-ico {
+        background: #ff1a1a !important;
+        color: #ffffff !important;
+      }
+      #dropdownMenu.my-magic-menu > a .tn-drawer-chev {
+        margin-left: auto !important;
+        font-size: 11px !important;
+        color: rgba(255, 255, 255, 0.35) !important;
+      }
+      #dropdownMenu.my-magic-menu > a.tn-nav-active .tn-drawer-chev {
+        color: #ff6b6b !important;
       }
       #dropdownMenu.my-magic-menu .menu-contact {
-        margin-top: 14px !important;
-        padding: 12px 14px !important;
-        border-radius: 10px !important;
-        background: #f5f7fb !important;
-        border: 1px solid rgba(11, 27, 54, 0.08) !important;
+        margin-top: auto !important;
+        padding: 14px !important;
+        border-radius: 13px !important;
+        background: rgba(255, 255, 255, 0.06) !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
         display: flex !important;
         flex-direction: column !important;
-        gap: 6px !important;
+        gap: 8px !important;
       }
       #dropdownMenu.my-magic-menu .menu-contact p {
         margin: 0 !important;
-        font-size: 13.5px !important;
+        font-size: 13px !important;
         font-weight: 600 !important;
-        color: #0b1b36 !important;
+        color: #f8fafc !important;
         display: flex !important;
         align-items: center !important;
-        gap: 8px !important;
+        gap: 9px !important;
+        line-height: 1.35 !important;
+        word-break: break-word !important;
       }
       #dropdownMenu.my-magic-menu .menu-contact i {
-        color: #ff1a1a !important;
+        color: #ff3b3b !important;
+        width: 16px !important;
+        text-align: center !important;
+        flex-shrink: 0 !important;
       }
     }
   </style>
@@ -1324,6 +1506,37 @@
     transform: translateY(1px) !important;
     box-shadow: none !important;
   }
+
+  html {
+    overflow-x: clip !important;
+    height: auto !important;
+  }
+  body {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    height: auto !important;
+    position: relative !important;
+  }
+  footer.travesia-footer {
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    z-index: 2 !important;
+  }
+  .tn-ed-eyebrow {
+    font-family: "Inter Tight", "Roboto", sans-serif !important;
+    letter-spacing: 0.19em !important;
+    font-weight: 800 !important;
+  }
+  .tn-about-masthead-title,
+  .tn-ed-heading {
+    font-family: "Playfair Display", serif !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.14 !important;
+    color: #0b1b36 !important;
+    text-wrap: balance;
+  }
 </style>
 <div id="tn-site-preloader" role="status" aria-live="polite" aria-label="Loading Travesia">
   <div class="tn-pre-stage">
@@ -1532,12 +1745,6 @@
               <circle cx="170" cy="230" r="7" fill="#ff1a1a"/>
               <circle cx="430" cy="175" r="7" fill="#ffffff" stroke="#ff1a1a" stroke-width="3"/>
             </svg>
-          </div>
-          <div class="tn-about-feature-scrim"></div>
-          <div class="tn-about-feature-caption">
-            <span class="tn-about-feature-kicker">Travesia Advisory Desk</span>
-            <h2 class="tn-about-feature-title">Precision Itineraries &amp; Pre-Flight Documentation</h2>
-            <p class="tn-about-feature-sub">Checked manually against consulate and airline rules before ticketing.</p>
           </div>
         </div>
 
@@ -2025,31 +2232,97 @@
     email: "Admin@Travesia.in",
     phone: "+91 84229 94807"
   };
-  // Mobile Menu (bulletproof single-source sync across external script.js or standalone)
+  // Mobile Menu (luxury slide-over drawer + bulletproof single-source sync)
   var hamburger = document.getElementById("hamburger");
   var dropdown = document.getElementById("dropdownMenu");
   if (hamburger && dropdown && !hamburger.dataset.tnMenuInit) {
     hamburger.dataset.tnMenuInit = "1";
+    var backdrop = document.getElementById("tn-drawer-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "tn-drawer-backdrop";
+      backdrop.setAttribute("aria-hidden", "true");
+      document.body.appendChild(backdrop);
+    }
+    var logoRow = dropdown.querySelector(".menu-logo");
+    if (logoRow && !document.getElementById("tn-drawer-close")) {
+      var closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.id = "tn-drawer-close";
+      closeBtn.className = "tn-drawer-close";
+      closeBtn.setAttribute("aria-label", "Close Menu");
+      closeBtn.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+      logoRow.appendChild(closeBtn);
+      closeBtn.addEventListener("click", function () { syncDrawerState(false); });
+    }
+    if (!dropdown.querySelector(".tn-drawer-kicker")) {
+      var kicker = document.createElement("span");
+      kicker.className = "tn-drawer-kicker";
+      kicker.textContent = "Navigate Travesia";
+      var firstLink = dropdown.querySelector("a");
+      if (firstLink && logoRow) logoRow.insertAdjacentElement("afterend", kicker);
+    }
+    var DRAWER_ICONS = {
+      home: "fa-solid fa-house",
+      tickets: "fa-solid fa-plane-departure",
+      packages: "fa-solid fa-compass",
+      "hotel-car": "fa-solid fa-hotel",
+      visa: "fa-solid fa-passport",
+      "ok-to-board": "fa-solid fa-shield-halved",
+      about: "fa-solid fa-building",
+      contact: "fa-solid fa-headset",
+      feedback: "fa-regular fa-comment-dots"
+    };
+    dropdown.querySelectorAll(":scope > a").forEach(function (a) {
+      if (!a.querySelector(".tn-drawer-ico")) {
+        var href = (a.getAttribute("href") || "").toLowerCase();
+        var txt = (a.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+        var k = "home";
+        if (href.indexOf("hotel-car") !== -1 || txt === "hotel & car") k = "hotel-car";
+        else if (href.indexOf("package") !== -1 || txt === "packages") k = "packages";
+        else if (href.indexOf("ticket") !== -1 || txt === "tickets") k = "tickets";
+        else if (href.indexOf("visa") !== -1 || txt === "visa") k = "visa";
+        else if (href.indexOf("board") !== -1 || txt === "ok to board") k = "ok-to-board";
+        else if (href.indexOf("about") !== -1 || txt === "about us") k = "about";
+        else if (href.indexOf("contact") !== -1 || txt === "contact") k = "contact";
+        else if (href.indexOf("feedback") !== -1 || txt === "feedback") k = "feedback";
+        var ico = document.createElement("span");
+        ico.className = "tn-drawer-ico";
+        ico.setAttribute("aria-hidden", "true");
+        ico.innerHTML = '<i class="' + (DRAWER_ICONS[k] || "fa-solid fa-chevron-right") + '"></i>';
+        a.insertBefore(ico, a.firstChild);
+        var chev = document.createElement("i");
+        chev.className = "fa-solid fa-chevron-right tn-drawer-chev";
+        chev.setAttribute("aria-hidden", "true");
+        a.appendChild(chev);
+      }
+    });
+    function syncDrawerState(isOpen) {
+      hamburger.classList.toggle("active", !!isOpen);
+      dropdown.classList.toggle("active", !!isOpen);
+      dropdown.classList.toggle("open", !!isOpen);
+      backdrop.classList.toggle("is-open", !!isOpen);
+      document.documentElement.classList.toggle("tn-drawer-open", !!isOpen);
+      hamburger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+    backdrop.addEventListener("click", function () { syncDrawerState(false); });
     hamburger.addEventListener("click", function () {
       hamburger.dataset.tnPrevActive = hamburger.classList.contains("active") ? "1" : "0";
-      hamburger.dataset.tnDropPrevActive = dropdown.classList.contains("active") ? "1" : "0";
+      hamburger.dataset.tnDropPrevActive = (dropdown.classList.contains("active") || dropdown.classList.contains("open")) ? "1" : "0";
     }, true);
     hamburger.addEventListener("click", function () {
       var prevHam = hamburger.dataset.tnPrevActive === "1";
       var prevDrop = hamburger.dataset.tnDropPrevActive === "1";
       window.setTimeout(function () {
         var nowHam = hamburger.classList.contains("active");
-        var nowDrop = dropdown.classList.contains("active");
+        var nowDrop = dropdown.classList.contains("active") || dropdown.classList.contains("open");
+        var next;
         if (nowHam === prevHam && nowDrop === prevDrop) {
-          var next = !prevDrop;
-          hamburger.classList.toggle("active", next);
-          dropdown.classList.toggle("active", next);
-        } else if (nowHam !== nowDrop) {
-          var target = nowHam !== prevHam ? nowHam : nowDrop;
-          hamburger.classList.toggle("active", target);
-          dropdown.classList.toggle("active", target);
+          next = !prevDrop;
+        } else {
+          next = nowHam !== prevHam ? nowHam : nowDrop;
         }
-        hamburger.setAttribute("aria-expanded", dropdown.classList.contains("active") ? "true" : "false");
+        syncDrawerState(next);
       }, 0);
     });
     if (!document.documentElement.dataset.tnMenuDocBound) {
@@ -2057,22 +2330,15 @@
       document.addEventListener("click", function (e) {
         var dd = document.getElementById("dropdownMenu");
         var hb = document.getElementById("hamburger");
-        if (dd && hb && dd.classList.contains("active") && !dd.contains(e.target) && !hb.contains(e.target)) {
-          dd.classList.remove("active");
-          hb.classList.remove("active");
-          hb.setAttribute("aria-expanded", "false");
+        if (dd && hb && (dd.classList.contains("active") || dd.classList.contains("open")) && !dd.contains(e.target) && !hb.contains(e.target)) {
+          syncDrawerState(false);
         }
       });
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
           var dd = document.getElementById("dropdownMenu");
-          var hb = document.getElementById("hamburger");
-          if (dd && dd.classList.contains("active")) {
-            dd.classList.remove("active");
-            if (hb) {
-              hb.classList.remove("active");
-              hb.setAttribute("aria-expanded", "false");
-            }
+          if (dd && (dd.classList.contains("active") || dd.classList.contains("open"))) {
+            syncDrawerState(false);
           }
         }
       });
@@ -2487,14 +2753,14 @@
     "main p, section p",
     ".why-item, .feature-card, .mission-card, .info-card, .contact-info-card, .about-card",
     ".visa-country-card, .visa-std-card, .visa-faq-item",
-    ".otb-step, .otb-carrier-pill, .otb-faq-item",
-    ".travesia-footer .tf-col"
+    ".otb-step, .otb-carrier-pill, .otb-faq-item"
   ].join(", ");
 
   var EXCLUDED_WRAP = [
     ".tn-header",
     "#dropdownMenu",
     ".travesia-contact-pop",
+    ".travesia-footer",
     "#tn-site-preloader",
     "#tn-back-to-top",
     "#package-form-modal",
