@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About Us - Travesia</title>
-  <link rel="preload" as="image" href="logo.png" fetchpriority="high">
   <link rel="dns-prefetch" href="https://infinitytripplanners.com">
   <link rel="preconnect" href="https://infinitytripplanners.com" crossorigin>
   <script id="tn-early-nav-guard">
@@ -84,233 +83,183 @@
 <link rel="stylesheet" href="style.css">
 
 <style id="travesia-zero-flicker-header">
-  /* ===== ZERO-FLICKER TRAVESIA HEADER (SYNCHRONIZED ACROSS ALL PAGES) ===== */
-  @view-transition { navigation: auto; }
-  .tn-header {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    z-index: 9999 !important;
-    background: #fff !important;
-  }
-  .sticky-wrapper,
-  .sticky-active {
-    position: static !important;
-    top: auto !important;
-    transform: none !important;
-  }
-  body {
-    padding-top: 157px !important;
-    margin: 0 !important;
-    background: #ffffff;
-  }
-  .tn-header .container--custom {
-    width: 100% !important;
-    max-width: 1490px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    padding-left: 20px !important;
-    padding-right: 20px !important;
-    box-sizing: border-box !important;
-  }
-  .tn-header__top {
-    background: linear-gradient(90deg, #07162e 0%, #0b1b36 45%, #122a52 100%) !important;
-    border-bottom: 2px solid #ff1a1a !important;
-    padding: 0 !important;
-    position: relative;
-    overflow: hidden;
-  }
-  .tn-header__top::before {
-    display: none !important;
-    content: none !important;
-  }
-  .tn-header__top::after {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
-  }
-  .tn-header__top .d-flex {
-    display: flex !important;
-    align-items: center !important;
-  }
-  .tn-header__top .justify-content-between { justify-content: space-between !important; }
-  .tn-header__top .w-100 { width: 100% !important; }
-  .tn-header__top .gap-3 { gap: 1rem !important; }
-  .tn-header__top .gap-2 { gap: .5rem !important; }
-  .tn-header__top .ms-2 { margin-left: .5rem !important; }
-  .tn-header .sticky-active .row {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    flex-wrap: nowrap !important;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    margin-left: -12px !important;
-    margin-right: -12px !important;
-  }
-  .tn-header .sticky-active .col { flex: 1 0 0% !important; padding-left: 12px !important; padding-right: 12px !important; }
-  .tn-header .sticky-active .col-auto { flex: 0 0 auto !important; width: auto !important; padding-left: 12px !important; padding-right: 12px !important; }
-  .tn-header__logo img { display: block; max-height: 82px; width: auto; }
-  .my-magic-menu:not(.active) {
-    position: fixed;
-    top: 0;
-    right: -100%;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .main-menu > ul { list-style: none; margin: 0; padding: 0; }
-  .main-menu > ul > li { display: inline-block; list-style: none; }
-  .main-menu > ul > li > a { text-decoration: none; }
-  .tn-header__top .container--custom {
-    padding-top: 9px !important;
-    padding-bottom: 9px !important;
-  }
-  .tn-header__top .top-link {
-    color: #dbe6f5 !important;
-    font-size: 13px !important;
-    font-weight: 500 !important;
-    letter-spacing: .2px;
-    text-decoration: none !important;
-    transition: .25s;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .tn-header__top .top-link:hover { color: #fff !important; }
-  .tn-header__top .top-link i { color: #ff1a1a !important; font-size: 13px; }
-  .tn-header__top .top-divider { color: rgba(255,255,255,.18) !important; margin: 0 2px; }
-  #top-email-pill, #top-phone-pill {
-    background: rgba(255,255,255,.08) !important;
-    border: 1px solid rgba(255,255,255,.18) !important;
-    padding: 6px 13px !important;
-    border-radius: 999px !important;
-    color: #fff !important;
-    font-weight: 600 !important;
-    cursor: pointer;
-    position: relative;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-  }
-  #top-email-pill:hover, #top-phone-pill:hover {
-    background: #fff !important;
-    color: #0b1b36 !important;
-    border-color: #fff !important;
-  }
-  #top-email-pill:hover i, #top-phone-pill:hover i { color: #ff1a1a !important; }
-  #top-email-pill i, #top-phone-pill i { color: #ff1a1a !important; }
-  #top-feedback-btn, #top-support-btn {
-    background: rgba(255,255,255,.08) !important;
-    border: 1px solid rgba(255,255,255,.18) !important;
-    padding: 6px 14px !important;
-    border-radius: 999px !important;
-    color: #fff !important;
-    font-size: 12.5px !important;
-    font-weight: 600 !important;
-  }
-  #top-feedback-btn:hover { background: #fff !important; color: #0b1b36 !important; border-color: #fff !important; }
-  #top-support-btn {
-    background: #ff1a1a !important;
-    border-color: #ff1a1a !important;
-    box-shadow: 0 6px 16px rgba(255,26,26,.35);
-  }
-  #top-support-btn:hover { background: #fff !important; color: #ff1a1a !important; border-color: #fff !important; transform: translateY(-1px); }
-  #top-feedback-btn i, #top-support-btn i { color: inherit !important; }
-  .tn-header__top .top-social {
-    width: 30px !important;
-    height: 30px !important;
-    background: rgba(255,255,255,.08) !important;
-    border: 1px solid rgba(255,255,255,.18) !important;
-    border-radius: 50% !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    color: #fff !important;
-    font-size: 13px !important;
-    transition: .25s;
-    text-decoration: none !important;
-  }
-  .tn-header__top .top-social:hover { background: #ff1a1a !important; border-color: #ff1a1a !important; transform: translateY(-2px); }
-
-  @media (min-width: 992px) {
-    .tn-header .d-lg-none { display: none !important; }
-    .tn-header .d-none.d-lg-block { display: block !important; }
-  }
-  @media (max-width: 991px) {
-    .tn-header__top { display: none !important; }
-    .tn-header .d-none.d-lg-block { display: none !important; }
-    body { padding-top: 90px !important; }
-    .tn-header__top .top-link { font-size: 12px !important; }
-    #top-feedback-btn, #top-support-btn { padding: 5px 10px !important; font-size: 11.5px !important; }
-  }
-
-  /* Active Red + Red Line Only */
-  .main-menu ul li a .tn-nav-inner { position: relative !important; display: inline-flex !important; align-items: center !important; }
-  .main-menu ul li a .tn-nav-inner::after {
-    content: "" !important; position: absolute !important; left: 0 !important; right: 0 !important;
-    bottom: -5px !important; height: 2px !important; border-radius: 2px !important;
-    background: #ff1a1a !important; transform: scaleX(0) !important;
-    transform-origin: center !important; transition: transform .2s ease !important;
-  }
-  .main-menu ul li a.tn-nav-active { color: #ff1a1a !important; font-weight: 700 !important; }
-  .main-menu ul li a.tn-nav-active .tn-nav-inner::after { transform: scaleX(1) !important; }
-
-  /* Hide markers on top-bar buttons & when cleared */
-  .tn-header__top a.tn-nav-active, .tn-header__top a.active,
-  .tn-header__top button.tn-nav-active, .tn-header__top button.active {
-    border-bottom: none !important; text-decoration: none !important;
-  }
-  .tn-header__top a::after, .tn-header__top a::before,
-  .tn-header__top button::after, .tn-header__top button::before {
-    display: none !important; opacity: 0 !important; transform: scaleX(0) !important;
-  }
-  .tn-header.tn-markers-cleared .main-menu a,
-  .tn-header.tn-markers-cleared .main-menu a.active,
-  .tn-header.tn-markers-cleared .main-menu a.tn-nav-active {
-    border-bottom: none !important; text-decoration: none !important;
-  }
-  .tn-header.tn-markers-cleared .main-menu a:not(:hover) { color: inherit !important; font-weight: 600 !important; }
-  .tn-header.tn-markers-cleared .main-menu a::after,
-  .tn-header.tn-markers-cleared .main-menu a::before,
-  .tn-header.tn-markers-cleared .main-menu .tn-nav-inner::after {
-    display: none !important; opacity: 0 !important; transform: scaleX(0) !important;
-  }
-
-  /* Contact Popup */
-  .travesia-contact-pop {
-    position: fixed; z-index: 99999; width: 260px;
-    background: #fff; border-radius: 16px; padding: 16px;
-    box-shadow: 0 20px 50px rgba(0,0,0,.25); border: 1px solid rgba(10,37,64,.08);
-    display: none; animation: travesiaPop .25s ease;
-  }
-  @keyframes travesiaPop { from { opacity: 0; transform: translateY(-8px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
-  .travesia-contact-pop .tcp-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-  .travesia-contact-pop .tcp-icon {
-    width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
-    background: #0b1b36; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px;
-  }
-  .travesia-contact-pop .tcp-icon.red { background: #ff1a1a; }
-  .travesia-contact-pop .tcp-title { font-size: 13px; font-weight: 700; color: #0b1b36; margin: 0; line-height: 1.2; }
-  .travesia-contact-pop .tcp-value { font-size: 12.5px; color: #64748b; margin: 0; word-break: break-all; }
-  .travesia-contact-pop .tcp-btn {
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    width: 100%; padding: 10px; border-radius: 10px; border: none; cursor: pointer;
-    font-size: 13px; font-weight: 700; margin-top: 8px; transition: .2s;
-  }
-  .travesia-contact-pop .tcp-btn.primary { background: #0b1b36; color: #fff; }
-  .travesia-contact-pop .tcp-btn.primary:hover { background: #122a52; }
-  .travesia-contact-pop .tcp-btn.red { background: #ff1a1a; color: #fff; }
-  .travesia-contact-pop .tcp-btn.red:hover { background: #e60000; }
-  .travesia-contact-pop .tcp-btn.ghost { background: #f1f5f9; color: #0b1b36; }
-  .travesia-contact-pop .tcp-btn.ghost:hover { background: #e2e8f0; }
-  .travesia-contact-pop .tcp-close {
-    position: absolute; top: 10px; right: 12px; border: none; background: none;
-    font-size: 16px; color: #94a3b8; cursor: pointer; line-height: 1;
-  }
-  .travesia-contact-pop .tcp-close:hover { color: #0b1b36; }
-</style>
+    /* ===== UNIFIED 72PX FROSTED GLASS HEADER (SYNCHRONIZED ACROSS ALL PAGES) ===== */
+    @view-transition { navigation: auto; }
+    :root {
+      --ink-primary: #0B1320;
+      --ink-secondary: #475569;
+      --accent-primary: #9F1239;
+      --surface-canvas: #F9F8F6;
+      --surface-elevated: #FFFFFF;
+      --ink-on-dark-muted: #94A3B8;
+    }
+    html, body {
+      background-color: #F9F8F6 !important;
+      color: #0B1320;
+      overflow-x: clip;
+    }
+    body {
+      padding-top: 72px !important;
+      margin: 0 !important;
+    }
+    .tn-header {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 72px !important;
+      z-index: 9999 !important;
+      background: rgba(249, 248, 246, 0.88) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      backdrop-filter: blur(12px) !important;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+      box-shadow: none !important;
+    }
+    .tn-header .sticky-wrapper,
+    .tn-header .sticky-active {
+      position: static !important;
+      top: auto !important;
+      height: 72px !important;
+      transform: none !important;
+      background: transparent !important;
+      display: flex !important;
+      align-items: center !important;
+    }
+    .tn-header .container--custom {
+      width: 100% !important;
+      max-width: 1450px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      padding-left: 24px !important;
+      padding-right: 24px !important;
+      box-sizing: border-box !important;
+    }
+    .tn-header__bar {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 20px !important;
+      height: 72px !important;
+      width: 100% !important;
+    }
+    .tn-header__logo a {
+      display: inline-flex !important;
+      align-items: center !important;
+      color: #0B1320 !important;
+      text-decoration: none !important;
+      line-height: 1 !important;
+    }
+    .tn-svg-wordmark {
+      display: block !important;
+      height: 28px !important;
+      width: auto !important;
+      color: inherit !important;
+    }
+    .tn-header .main-menu {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    .tn-header .main-menu > ul {
+      list-style: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: clamp(14px, 1.8vw, 26px) !important;
+    }
+    .tn-header .main-menu > ul > li {
+      display: inline-flex !important;
+      list-style: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .tn-header .main-menu > ul > li > a {
+      position: relative !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      height: 72px !important;
+      padding: 0 2px !important;
+      font-family: 'Inter Tight', 'Inter', 'Roboto', sans-serif !important;
+      font-size: 13.5px !important;
+      font-weight: 500 !important;
+      letter-spacing: 0.01em !important;
+      color: #475569 !important;
+      text-decoration: none !important;
+      white-space: nowrap !important;
+      transition: color 0.18s ease !important;
+    }
+    .tn-header .main-menu > ul > li > a:hover,
+    .tn-header .main-menu > ul > li > a.tn-nav-active {
+      color: #0B1320 !important;
+      font-weight: 600 !important;
+    }
+    .tn-header .main-menu > ul > li > a::after,
+    .tn-header .main-menu > ul > li > a::before {
+      display: none !important;
+      content: none !important;
+    }
+    .tn-header .main-menu > ul > li > a.tn-nav-active::after {
+      content: "" !important;
+      display: block !important;
+      position: absolute !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      height: 2px !important;
+      background: #9F1239 !important;
+      border-radius: 0 !important;
+    }
+    .tn-header__right {
+      display: flex !important;
+      align-items: center !important;
+      gap: 12px !important;
+      flex-shrink: 0 !important;
+    }
+    .tn-header__cta {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 8px !important;
+      height: 40px !important;
+      padding: 0 18px !important;
+      border-radius: 8px !important;
+      background: #9F1239 !important;
+      color: #FFFFFF !important;
+      border: 1px solid #9F1239 !important;
+      font-family: 'Inter Tight', 'Inter', 'Roboto', sans-serif !important;
+      font-size: 13.5px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.01em !important;
+      text-decoration: none !important;
+      white-space: nowrap !important;
+      box-shadow: none !important;
+      transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease !important;
+    }
+    .tn-header__cta:hover {
+      background: #881337 !important;
+      border-color: #881337 !important;
+      color: #FFFFFF !important;
+      transform: none !important;
+    }
+    .my-magic-menu:not(.active) {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      opacity: 0;
+      pointer-events: none;
+    }
+    @media (min-width: 992px) {
+      .tn-header .d-lg-none { display: none !important; }
+      .tn-header .d-none.d-lg-block { display: flex !important; }
+      .tn-header .d-none.d-lg-inline-flex { display: inline-flex !important; }
+    }
+    @media (max-width: 991px) {
+      .tn-header .d-lg-none { display: flex !important; }
+      .tn-header .d-none.d-lg-block,
+      .tn-header .d-none.d-lg-inline-flex { display: none !important; }
+    }
+  </style>
 
 <style id="tn-about-page-styles">
   #about-us-section {
@@ -791,12 +740,8 @@
 </style>
   <style id="tn-mobile-header-bulletproof">
     @media (min-width: 992px) {
-      #dropdownMenu.my-magic-menu {
-        display: none !important;
-      }
-      #tn-drawer-backdrop {
-        display: none !important;
-      }
+      #dropdownMenu.my-magic-menu { display: none !important; }
+      #tn-drawer-backdrop { display: none !important; }
     }
     @media (max-width: 991px) {
       html.tn-drawer-open,
@@ -805,104 +750,31 @@
         touch-action: none !important;
       }
       body {
-        padding-top: 78px !important;
+        padding-top: 72px !important;
       }
       .tn-header {
-        height: 78px !important;
+        height: 72px !important;
         z-index: 100001 !important;
-        background: #ffffff !important;
-        border-bottom: 1px solid rgba(11, 27, 54, 0.10) !important;
-        box-shadow: 0 4px 18px rgba(7, 22, 46, 0.07) !important;
       }
-      .tn-header__top {
-        display: none !important;
-      }
-      .tn-header .d-none.d-lg-block {
-        display: none !important;
-      }
-      .tn-header .sticky-wrapper,
-      .tn-header .sticky-active {
-        height: 100% !important;
-        width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        display: flex !important;
-        align-items: center !important;
-      }
-      .tn-header .sticky-active .container--custom {
-        position: relative !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        padding-top: 0 !important;
-        padding-bottom: 0 !important;
+      .tn-header .container--custom {
         padding-left: 16px !important;
         padding-right: 16px !important;
-        margin: 0 !important;
-        box-sizing: border-box !important;
       }
-      header.tn-header .sticky-active .row {
+      .tn-header__bar {
         position: relative !important;
-        display: flex !important;
-        align-items: center !important;
+        height: 72px !important;
         justify-content: flex-end !important;
-        width: 100% !important;
-        height: 76px !important;
-        min-height: 76px !important;
-        margin: 0 !important;
-        padding: 0 !important;
       }
-      header.tn-header .sticky-active .col {
-        position: static !important;
-        flex: 0 0 auto !important;
-        width: auto !important;
-        max-width: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      header.tn-header .sticky-active .col-auto.d-lg-none {
-        margin: 0 0 0 auto !important;
-        padding: 0 !important;
-        position: relative !important;
-        z-index: 5 !important;
-      }
-      header.tn-header .tn-header__logo {
+      .tn-header__logo {
         position: absolute !important;
         left: 50% !important;
         top: 50% !important;
         transform: translate(-50%, -50%) !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
         margin: 0 !important;
-        padding: 0 !important;
         z-index: 4 !important;
-        height: auto !important;
-        width: auto !important;
       }
-      .tn-header__logo a {
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        line-height: 1 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-      .tn-header__logo img,
-      .tn-header__logo img.logo {
-        display: block !important;
-        max-height: 54px !important;
-        height: 54px !important;
-        width: auto !important;
-        max-width: 190px !important;
-        margin: 0 !important;
-        object-fit: contain !important;
-        transform: none !important;
-        filter: none !important;
-      }
-      .tn-header__action {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
+      .tn-svg-wordmark {
+        height: 24px !important;
       }
       .tn-header__action .hamburger {
         width: 42px !important;
@@ -913,231 +785,183 @@
         flex-direction: column !important;
         align-items: center !important;
         justify-content: center !important;
-        gap: 5.5px !important;
-        border-radius: 10px !important;
-        background: rgba(11, 27, 54, 0.04) !important;
-        border: 1px solid rgba(11, 27, 54, 0.09) !important;
-        vertical-align: middle !important;
-        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease !important;
-      }
-      .tn-header__action .hamburger:active {
-        transform: scale(0.95) !important;
+        gap: 5px !important;
+        border-radius: 8px !important;
+        background: rgba(11, 19, 32, 0.04) !important;
+        border: 1px solid rgba(15, 23, 42, 0.12) !important;
+        cursor: pointer !important;
+        transition: background-color 0.2s ease, border-color 0.2s ease !important;
       }
       .tn-header__action .hamburger span {
-        width: 20px !important;
-        height: 2px !important;
-        background: #0b1b36 !important;
-        border-radius: 999px !important;
-        margin: 0 !important;
-        transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease !important;
+        width: 19px !important;
+        height: 1.75px !important;
+        background: #0B1320 !important;
+        border-radius: 2px !important;
+        display: block !important;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
       }
       .tn-header__action .hamburger.active span:nth-child(1) {
-        transform: translateY(7.5px) rotate(45deg) !important;
+        transform: translateY(6.75px) rotate(45deg) !important;
       }
       .tn-header__action .hamburger.active span:nth-child(2) {
         opacity: 0 !important;
       }
       .tn-header__action .hamburger.active span:nth-child(3) {
-        transform: translateY(-7.5px) rotate(-45deg) !important;
+        transform: translateY(-6.75px) rotate(-45deg) !important;
       }
-
       #tn-drawer-backdrop {
         position: fixed !important;
         inset: 0 !important;
-        background: rgba(4, 12, 28, 0.62) !important;
+        z-index: 100001 !important;
+        background: rgba(11, 19, 32, 0.52) !important;
         -webkit-backdrop-filter: blur(4px) !important;
         backdrop-filter: blur(4px) !important;
-        z-index: 100002 !important;
         opacity: 0 !important;
         visibility: hidden !important;
         pointer-events: none !important;
-        transition: opacity 0.26s ease, visibility 0.26s ease !important;
+        transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease !important;
       }
       #tn-drawer-backdrop.is-open {
         opacity: 1 !important;
         visibility: visible !important;
         pointer-events: auto !important;
       }
-
       #dropdownMenu.my-magic-menu {
+        position: fixed !important;
+        top: 0 !important;
+        right: 0 !important;
+        left: auto !important;
+        bottom: 0 !important;
+        width: min(86vw, 340px) !important;
+        height: 100dvh !important;
+        max-height: 100vh !important;
+        z-index: 100002 !important;
+        background-color: #0B1320 !important;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E"), radial-gradient(ellipse 80% 45% at 50% 0%, rgba(255, 255, 255, 0.04), transparent 70%) !important;
+        border-left: 1px solid rgba(255, 255, 255, 0.1) !important;
+        box-shadow: -24px 0 60px rgba(11, 19, 32, 0.45) !important;
+        padding: 18px 18px 28px 18px !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: stretch !important;
-        position: fixed !important;
-        top: 0 !important;
-        left: 0 !important;
-        right: auto !important;
-        bottom: 0 !important;
-        width: min(85vw, 336px) !important;
-        max-width: 336px !important;
-        height: 100dvh !important;
-        max-height: 100dvh !important;
+        gap: 4px !important;
         overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch;
-        background: linear-gradient(172deg, #061226 0%, #0b1b36 58%, #10254a 100%) !important;
-        padding: 18px 18px 24px !important;
-        margin: 0 !important;
-        border: none !important;
-        border-top: 3px solid #ff1a1a !important;
-        border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
-        box-shadow: 20px 0 54px rgba(3, 10, 24, 0.56) !important;
-        z-index: 100003 !important;
-        box-sizing: border-box !important;
-        transform: translate3d(-104%, 0, 0) !important;
+        transform: translate3d(104%, 0, 0) !important;
         opacity: 0 !important;
         visibility: hidden !important;
         pointer-events: none !important;
-        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, visibility 0.26s !important;
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease, visibility 0.32s ease !important;
       }
-      #dropdownMenu.my-magic-menu.active,
-      #dropdownMenu.my-magic-menu.open,
-      #dropdownMenu.my-magic-menu.show {
+      #dropdownMenu.my-magic-menu.active {
         transform: translate3d(0, 0, 0) !important;
         opacity: 1 !important;
         visibility: visible !important;
         pointer-events: auto !important;
       }
-      #dropdownMenu.my-magic-menu .menu-logo {
+      #dropdownMenu .menu-logo {
         display: flex !important;
         align-items: center !important;
         justify-content: space-between !important;
-        gap: 12px !important;
-        padding: 0 0 16px 0 !important;
-        margin: 0 0 12px 0 !important;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+        padding: 4px 2px 16px 2px !important;
+        margin-bottom: 10px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
       }
-      #dropdownMenu.my-magic-menu .menu-logo a {
+      #dropdownMenu .menu-logo a {
+        color: #FFFFFF !important;
         display: inline-flex !important;
         align-items: center !important;
-        background: #ffffff !important;
-        padding: 6px 12px !important;
-        border-radius: 10px !important;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22) !important;
-        opacity: 1 !important;
-        transform: none !important;
+        text-decoration: none !important;
+        padding: 0 !important;
         border: none !important;
+        background: transparent !important;
       }
-      #dropdownMenu.my-magic-menu .menu-logo img {
-        max-height: 36px !important;
-        height: 36px !important;
-        width: auto !important;
-        display: block !important;
-      }
-      #dropdownMenu.my-magic-menu .tn-drawer-close {
+      #dropdownMenu .tn-drawer-close {
         width: 36px !important;
         height: 36px !important;
-        border-radius: 10px !important;
-        border: none !important;
-        background: linear-gradient(135deg, #ff2e2e 0%, #e00c0c 100%) !important;
-        color: #ffffff !important;
+        border-radius: 8px !important;
+        background: rgba(255, 255, 255, 0.06) !important;
+        border: 1px solid rgba(255, 255, 255, 0.14) !important;
+        color: #FFFFFF !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
         font-size: 16px !important;
         cursor: pointer !important;
-        flex-shrink: 0 !important;
-        box-shadow: 0 6px 16px rgba(255, 26, 26, 0.36) !important;
-        transition: transform 0.18s ease, box-shadow 0.18s ease !important;
       }
-      #dropdownMenu.my-magic-menu .tn-drawer-close:active {
-        transform: scale(0.92) !important;
-      }
-      #dropdownMenu.my-magic-menu .tn-drawer-kicker {
-        font-family: "Inter Tight", "Roboto", sans-serif !important;
-        font-size: 10.5px !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.18em !important;
+      #dropdownMenu .tn-drawer-kicker {
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.12em !important;
         text-transform: uppercase !important;
-        color: rgba(255, 255, 255, 0.52) !important;
-        margin: 2px 4px 8px !important;
+        color: #94A3B8 !important;
+        padding: 4px 10px 6px !important;
         display: block !important;
       }
-      #dropdownMenu.my-magic-menu > a {
+      #dropdownMenu > a {
         display: flex !important;
         align-items: center !important;
-        justify-content: flex-start !important;
         gap: 12px !important;
-        width: 100% !important;
         padding: 11px 12px !important;
-        margin: 2px 0 !important;
-        border-radius: 10px !important;
-        font-family: "Inter Tight", "Roboto", sans-serif !important;
+        border-radius: 8px !important;
+        font-family: 'Inter Tight', 'Roboto', sans-serif !important;
         font-size: 15px !important;
-        font-weight: 600 !important;
-        color: rgba(241, 245, 251, 0.90) !important;
+        font-weight: 500 !important;
+        color: rgba(255, 255, 255, 0.88) !important;
         text-decoration: none !important;
-        border: none !important;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
-        background: transparent !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-        transform: none !important;
-        transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease !important;
-        line-height: 1.3 !important;
-        box-sizing: border-box !important;
+        border: 1px solid transparent !important;
+        transition: background-color 0.18s ease, color 0.18s ease !important;
       }
-      #dropdownMenu.my-magic-menu > a:hover {
-        background: rgba(255, 255, 255, 0.07) !important;
-        color: #ffffff !important;
-        padding-left: 14px !important;
+      #dropdownMenu > a:hover {
+        background: rgba(255, 255, 255, 0.06) !important;
+        color: #FFFFFF !important;
       }
-      #dropdownMenu.my-magic-menu > a.tn-nav-active {
-        background: rgba(255, 26, 26, 0.14) !important;
-        color: #ffffff !important;
-        font-weight: 700 !important;
-        border-left: 3px solid #ff1a1a !important;
-        border-bottom-color: transparent !important;
+      #dropdownMenu > a.tn-nav-active {
+        background: rgba(159, 18, 57, 0.22) !important;
+        border-color: rgba(159, 18, 57, 0.48) !important;
+        color: #FFFFFF !important;
+        font-weight: 600 !important;
       }
-      #dropdownMenu.my-magic-menu > a .tn-drawer-ico {
+      #dropdownMenu .tn-drawer-ico {
         width: 28px !important;
         height: 28px !important;
         border-radius: 8px !important;
-        background: rgba(255, 255, 255, 0.07) !important;
-        color: rgba(255, 255, 255, 0.78) !important;
+        background: rgba(255, 255, 255, 0.06) !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
         font-size: 12.5px !important;
+        color: #E2E8F0 !important;
         flex-shrink: 0 !important;
       }
-      #dropdownMenu.my-magic-menu > a.tn-nav-active .tn-drawer-ico {
-        background: #ff1a1a !important;
-        color: #ffffff !important;
+      #dropdownMenu > a.tn-nav-active .tn-drawer-ico {
+        background: #9F1239 !important;
+        color: #FFFFFF !important;
       }
-      #dropdownMenu.my-magic-menu > a .tn-drawer-chev {
+      #dropdownMenu .tn-drawer-chev {
         margin-left: auto !important;
         font-size: 11px !important;
-        color: rgba(255, 255, 255, 0.35) !important;
+        color: rgba(255, 255, 255, 0.4) !important;
       }
-      #dropdownMenu.my-magic-menu > a.tn-nav-active .tn-drawer-chev {
-        color: #ff6b6b !important;
-      }
-      #dropdownMenu.my-magic-menu .menu-contact {
+      #dropdownMenu .menu-contact {
         margin-top: auto !important;
-        padding: 14px !important;
-        border-radius: 13px !important;
-        background: rgba(255, 255, 255, 0.06) !important;
-        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        padding: 14px 12px 6px !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
         display: flex !important;
         flex-direction: column !important;
         gap: 8px !important;
       }
-      #dropdownMenu.my-magic-menu .menu-contact p {
+      #dropdownMenu .menu-contact p {
         margin: 0 !important;
         font-size: 13px !important;
-        font-weight: 600 !important;
-        color: #f8fafc !important;
+        color: #94A3B8 !important;
         display: flex !important;
         align-items: center !important;
-        gap: 9px !important;
-        line-height: 1.35 !important;
-        word-break: break-word !important;
+        gap: 10px !important;
       }
-      #dropdownMenu.my-magic-menu .menu-contact i {
-        color: #ff3b3b !important;
+      #dropdownMenu .menu-contact p i {
+        color: #FFFFFF !important;
         width: 16px !important;
         text-align: center !important;
-        flex-shrink: 0 !important;
       }
     }
   </style>
@@ -1145,204 +969,20 @@
 <body>
 <!-- ADD ONLY - Travesia 2.5s 3D Flight Preloader, Unbordered Back-to-Top Arrow & Outer-Text 0.1s Reveal -->
 <style id="tn-sitewide-ux-css">
-  #tn-site-preloader {
-    position: fixed !important;
-    inset: 0 !important;
-    z-index: 2147483000 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    background: #000000 !important;
-    opacity: 1;
-    transform: scale(1);
-    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    pointer-events: auto;
-  }
-
-  #tn-site-preloader.is-leaving {
-    opacity: 0 !important;
-    transform: scale(1.015) !important;
-    pointer-events: none !important;
-  }
-
-  #tn-site-preloader.is-done {
-    display: none !important;
-  }
-
-  .tn-pre-stage {
-    position: relative;
-    width: 248px;
-    height: 174px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    perspective: 1100px;
-  }
-
-  .tn-pre-shadow {
-    position: absolute;
-    bottom: 2px;
-    left: 50%;
-    width: 176px;
-    height: 18px;
-    border-radius: 50%;
-    transform: translateX(-50%);
-    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.08) 0%, transparent 72%);
-    pointer-events: none;
-  }
-
-  .tn-pre-medallion {
-    position: relative;
-    z-index: 2;
-    width: 222px;
-    height: 150px;
-    border-radius: 50%;
-    background: radial-gradient(125% 110% at 32% 22%, #ffffff 0%, #ffffff 78%, #f1f5fa 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    box-sizing: border-box;
-    border: 1px solid rgba(255, 255, 255, 0.96);
-    box-shadow:
-      0 2px 0 #e2e8f0,
-      0 4px 0 #cbd5e1,
-      0 22px 46px rgba(0, 0, 0, 0.85),
-      0 0 28px rgba(255, 255, 255, 0.14),
-      inset 0 2px 3px rgba(255, 255, 255, 1),
-      inset 0 -2px 5px rgba(11, 27, 54, 0.06);
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-    transform: translate3d(0, 12px, 0) rotateX(10deg) scale(0.94);
-    animation: none;
-  }
-
-  #tn-site-preloader.is-logo-ready .tn-pre-medallion {
-    animation: tnPreOvalLift 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  @keyframes tnPreOvalLift {
-    from {
-      opacity: 0;
-      transform: translate3d(0, 12px, 0) rotateX(10deg) scale(0.94);
-    }
-    to {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
-    }
-  }
-
-  .tn-pre-logo-box {
-    position: relative;
-    width: 196px;
-    aspect-ratio: 3 / 2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .tn-pre-logo {
-    position: relative;
-    z-index: 2;
-    display: block !important;
-    width: 100% !important;
-    height: auto !important;
-    max-width: none !important;
-    max-height: none !important;
-    object-fit: contain !important;
-    margin: 0 !important;
-    user-select: none;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.14s ease-out;
-  }
-
-  #tn-site-preloader.is-logo-ready .tn-pre-logo.is-ready {
-    opacity: 1;
-  }
-
-  .tn-pre-fallback {
-    position: relative;
-    z-index: 2;
-    display: none;
-    width: 100%;
-    height: 100%;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 4px;
-  }
-
-  .tn-pre-pin-cover {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    background: #ffffff;
-    pointer-events: none;
-    opacity: 0;
-    clip-path: polygon(76.8% 40.8%, 85.0% 40.8%, 85.0% 48.6%, 82.6% 52.0%, 80.7% 53.9%, 78.8% 52.0%, 76.8% 48.6%);
-    -webkit-clip-path: polygon(76.8% 40.8%, 85.0% 40.8%, 85.0% 48.6%, 82.6% 52.0%, 80.7% 53.9%, 78.8% 52.0%, 76.8% 48.6%);
-  }
-
-  .tn-pre-pin-mover {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 4;
-    display: block !important;
-    width: 100% !important;
-    height: auto !important;
-    max-width: none !important;
-    max-height: none !important;
-    object-fit: contain !important;
-    margin: 0 !important;
-    pointer-events: none;
-    user-select: none;
-    opacity: 0;
-    transform-origin: 80.7% 53.5%;
-    will-change: transform, opacity;
-    clip-path: polygon(77.4% 41.6%, 84.4% 41.6%, 84.5% 48.2%, 82.4% 52.0%, 80.7% 54.1%, 79.1% 52.0%, 77.3% 48.2%);
-    -webkit-clip-path: polygon(77.4% 41.6%, 84.4% 41.6%, 84.5% 48.2%, 82.4% 52.0%, 80.7% 54.1%, 79.1% 52.0%, 77.3% 48.2%);
-  }
-
-  .tn-pre-flight-svg {
-    position: absolute;
-    left: -11.1111%;
-    top: -13.3333%;
-    width: 122.2222%;
-    height: 126.6667%;
-    z-index: 5;
-    overflow: visible;
-    pointer-events: none;
-  }
-
-  @media (max-width: 480px) {
-    .tn-pre-stage { width: 216px; height: 152px; }
-    .tn-pre-medallion { width: 194px; height: 132px; }
-    .tn-pre-logo-box { width: 170px; }
-    .tn-pre-shadow { width: 150px; height: 14px; }
-  }
-
-  /* Outer-Text 0.1s Scroll Reveal (Reveals downward once, stays steady when scrolling back up) */
+  /* Whisper Scroll Reveal (12px upward fade once per section) */
   .tn-tx-ready [data-tn-tx="pending"] {
     opacity: 0 !important;
-    transform: translate3d(0, 16px, 0) !important;
+    transform: translate3d(0, 12px, 0) !important;
   }
-
   .tn-tx-ready [data-tn-tx] {
     transition:
-      opacity 0.44s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity 350ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-
   .tn-tx-ready [data-tn-tx="shown"] {
     opacity: 1 !important;
     transform: translate3d(0, 0, 0) !important;
   }
-
-  /* Bottom-Right Unbordered 3D Brand-Navy Back-to-Top Arrow */
   #tn-back-to-top {
     position: fixed !important;
     right: 22px !important;
@@ -1352,322 +992,88 @@
     height: 42px !important;
     padding: 0 !important;
     margin: 0 !important;
-    border: none !important;
-    outline: none !important;
-    border-radius: 12px !important;
-    background: linear-gradient(155deg, #163669 0%, #0b1b36 58%, #061022 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 8px !important;
+    background: #0B1320 !important;
+    color: #FFFFFF !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     cursor: pointer !important;
-    box-shadow:
-      0 10px 24px rgba(7, 22, 46, 0.34),
-      0 3px 8px rgba(7, 22, 46, 0.22),
-      inset 0 1px 1px rgba(255, 255, 255, 0.18) !important;
-    opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.88);
-    pointer-events: none;
-    transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-                background 0.2s ease,
-                box-shadow 0.2s ease !important;
+    box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.28) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translate3d(0, 12px, 0) !important;
+    transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, visibility 0.24s ease !important;
   }
-
   #tn-back-to-top.is-visible {
     opacity: 1 !important;
-    transform: translate3d(0, 0, 0) scale(1) !important;
+    visibility: visible !important;
     pointer-events: auto !important;
+    transform: translate3d(0, 0, 0) !important;
   }
-
   #tn-back-to-top:hover {
-    background: linear-gradient(155deg, #ff3838 0%, #ff1a1a 56%, #c80b0b 100%) !important;
-    transform: translate3d(0, -3px, 0) scale(1.04) !important;
-    box-shadow:
-      0 14px 28px rgba(255, 26, 26, 0.34),
-      0 5px 12px rgba(7, 22, 46, 0.22),
-      inset 0 1px 1px rgba(255, 255, 255, 0.24) !important;
+    background: #9F1239 !important;
+    border-color: #9F1239 !important;
   }
-
-  #tn-back-to-top:active {
-    transform: translate3d(0, 1px, 0) scale(0.97) !important;
-    box-shadow:
-      0 6px 14px rgba(7, 22, 46, 0.28),
-      inset 0 1px 1px rgba(255, 255, 255, 0.16) !important;
+  #tn-back-to-top svg {
+    width: 16px;
+    height: 16px;
+    stroke: #FFFFFF;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
-
-  #tn-back-to-top:focus-visible {
-    outline: 2px solid #ff1a1a !important;
-    outline-offset: 3px !important;
-  }
-
-  .tn-btt-glyph {
-    width: 20px;
-    height: 20px;
-    display: block;
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .tn-btt-horizon {
-    transition: stroke 0.2s ease;
-  }
-
-  #tn-back-to-top:hover .tn-btt-glyph {
-    transform: translateY(-2px);
-  }
-
-  #tn-back-to-top:hover .tn-btt-horizon {
-    stroke: #ffffff;
-  }
-
-  @media (max-width: 640px) {
-    #tn-back-to-top {
-      right: 16px !important;
-      bottom: 16px !important;
-      width: 39px !important;
-      height: 39px !important;
-      border-radius: 11px !important;
-    }
-
-    .tn-btt-glyph {
-      width: 18px;
-      height: 18px;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .tn-pre-medallion {
-      animation: none !important;
-    }
-
-    .tn-tx-ready [data-tn-tx] {
+    .tn-tx-ready [data-tn-tx],
+    #tn-back-to-top {
       transition: none !important;
       opacity: 1 !important;
       transform: none !important;
-      filter: none !important;
     }
   }
-
-  .tn-iq-btn,
-  .custom-form-container .submit-btn,
-  .hc-submit-btn,
-  .tk-submit-btn {
-    transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease !important;
-  }
-
-  .tn-iq-btn:hover:not(:disabled),
-  .tn-iq-btn:focus-visible:not(:disabled),
-  .custom-form-container .submit-btn:hover:not(:disabled),
-  .custom-form-container .submit-btn:focus-visible:not(:disabled),
-  .hc-submit-btn:hover:not(:disabled),
-  .hc-submit-btn:focus-visible:not(:disabled) {
-    transform: translateY(-2px) !important;
-    box-shadow: 0 8px 18px -6px rgba(11, 27, 54, 0.30) !important;
-  }
-
-  .custom-form-container .submit-btn:hover:not(:disabled),
-  .custom-form-container .submit-btn:focus-visible:not(:disabled),
-  .hc-submit-btn:hover:not(:disabled),
-  .hc-submit-btn:focus-visible:not(:disabled) {
-    background-color: #004494 !important;
-  }
-
-  .tk-submit-btn:hover:not(:disabled),
-  .tk-submit-btn:focus-visible:not(:disabled) {
-    background-color: #d90f0f !important;
-    transform: scale(1.018) !important;
-    box-shadow: 0 8px 18px -6px rgba(217, 15, 15, 0.38) !important;
-  }
-
-  .tn-iq-btn:active:not(:disabled),
-  .custom-form-container .submit-btn:active:not(:disabled),
-  .hc-submit-btn:active:not(:disabled),
-  .tk-submit-btn:active:not(:disabled) {
-    transform: translateY(1px) !important;
-    box-shadow: none !important;
-  }
-
-  html {
-    overflow-x: clip !important;
-    height: auto !important;
-  }
-  body {
-    overflow-x: clip !important;
-    overflow-y: visible !important;
-    height: auto !important;
-    position: relative !important;
-  }
-  footer.travesia-footer {
-    position: relative !important;
-    top: auto !important;
-    bottom: auto !important;
-    transform: none !important;
-    z-index: 2 !important;
-  }
-  .tn-ed-eyebrow {
-    font-family: "Inter Tight", "Roboto", sans-serif !important;
-    letter-spacing: 0.22em !important;
-    font-weight: 800 !important;
-  }
-  .tn-about-masthead-title,
-  .tn-ed-heading {
-    font-family: "Playfair Display", serif !important;
-    font-size: clamp(2.55rem, 4.3vw, 3.85rem) !important;
-    letter-spacing: -0.028em !important;
-    line-height: 1.06 !important;
-    color: #0b1b36 !important;
-    text-wrap: balance;
-  }
 </style>
-<div id="tn-site-preloader" role="status" aria-live="polite" aria-label="Loading Travesia">
-  <div class="tn-pre-stage">
-    <div class="tn-pre-shadow" aria-hidden="true"></div>
-    <div class="tn-pre-medallion">
-      <div class="tn-pre-logo-box">
-        <img src="logo.png" alt="Travesia" class="tn-pre-logo" decoding="sync" fetchpriority="high" onerror="this.style.display='none';var c=document.getElementById('tn-pin-cover'),m=document.getElementById('tn-pin-mover'),f=this.parentNode&&this.parentNode.querySelector('.tn-pre-fallback');if(c)c.style.display='none';if(m)m.style.display='none';if(f)f.style.display='flex';">
-        <div id="tn-pin-cover" class="tn-pre-pin-cover" aria-hidden="true"></div>
-        <img src="logo.png" alt="" id="tn-pin-mover" class="tn-pre-pin-mover" decoding="sync" fetchpriority="high" aria-hidden="true">
-        <div class="tn-pre-fallback" aria-hidden="true">
-          <svg viewBox="0 0 360 240" width="100%" height="100%" fill="none">
-            <circle cx="164" cy="70" r="54" fill="url(#tnFbGlobe)"/>
-            <path d="M22 142 C44 102, 232 94, 286 52" stroke="#eab308" stroke-width="8" stroke-linecap="round"/>
-            <text x="190" y="160" text-anchor="middle" font-family="Playfair Display, serif" font-size="52" font-weight="800" fill="#0b1b36">Travesia</text>
-            <path d="M308.5 92 C301 92 296 97.5 296 104 C296 112 308.5 126 308.5 126 C308.5 126 321 112 321 104 C321 97.5 316 92 308.5 92 Z" fill="#eab308"/>
-            <circle cx="308.5" cy="103" r="4.5" fill="#ffffff"/>
-            <text x="180" y="196" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="14" font-weight="700" fill="#0b1b36">Your Journey, Our Priority</text>
-            <g transform="translate(286,52) rotate(-24)">
-              <path d="M-24 -2.2 L10 -3.4 L26 0 L10 3.4 L-24 2.2 Z" fill="#0a449b"/>
-              <path d="M-6 -2.5 L-17 -18 L-9 -18 L7 -2.5 Z" fill="#072c6b"/>
-              <path d="M-4 2.5 L-14 17 L-6 17 L8 2.5 Z" fill="#0a449b"/>
-              <path d="M-19 -2 L-27 -11 L-22 -11 L-13 -2 Z" fill="#072c6b"/>
-              <path d="M-20 1.4 L10 2.4 L24 0.3 L10 4.2 L-20 3 Z" fill="#eab308"/>
-            </g>
-            <defs>
-              <linearGradient id="tnFbGlobe" x1="120" y1="20" x2="210" y2="120" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#38bdf8"/>
-                <stop offset="100%" stop-color="#073b8c"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-        <svg class="tn-pre-flight-svg" viewBox="-40 -32 440 304" aria-hidden="true">
-          <defs>
-            <radialGradient id="tnSmokeBlackGrad" cx="46%" cy="46%" r="54%">
-              <stop offset="0%" stop-color="#090b10" stop-opacity="0.96"/>
-              <stop offset="48%" stop-color="#1e222d" stop-opacity="0.72"/>
-              <stop offset="78%" stop-color="#4b5563" stop-opacity="0.34"/>
-              <stop offset="100%" stop-color="#6b7280" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="tnJetBodyGrad" x1="-26" y1="-6" x2="28" y2="6" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#011238"/>
-              <stop offset="48%" stop-color="#021f54"/>
-              <stop offset="84%" stop-color="#083678"/>
-              <stop offset="100%" stop-color="#124f9e"/>
-            </linearGradient>
-            <linearGradient id="tnJetGoldGrad" x1="-22" y1="0" x2="26" y2="5" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#9a6510"/>
-              <stop offset="52%" stop-color="#d69e26"/>
-              <stop offset="100%" stop-color="#f5cc58"/>
-            </linearGradient>
-            <filter id="tnPlane3DShadow" x="-40%" y="-40%" width="180%" height="180%">
-              <feDropShadow dx="1.5" dy="3.5" stdDeviation="2.4" flood-color="#000000" flood-opacity="0.52"/>
-            </filter>
-            <filter id="tnSmokeBlur" x="-45%" y="-45%" width="190%" height="190%">
-              <feGaussianBlur stdDeviation="2.1"/>
-            </filter>
-          </defs>
-
-          <!-- Continuous flight path barely running on the white border edge (no drawn red line) -->
-          <path id="tn-flight-path"
-                d="M 286 52 C 330 33, 385 48, 385 120 A 205 139 0 0 1 180 259 A 205 139 0 0 1 -25 120 A 205 139 0 0 1 180 -19 A 205 139 0 0 1 385 120 A 205 139 0 0 1 180 259 C 56 259, -22 212, -20 142 C -17 104, 16 118, 72 114 C 142 108, 222 81, 286 52"
-                fill="none" stroke="none"/>
-
-          <!-- 3D graduated soft-black exhaust smoke plumes behind airplane tail -->
-          <g id="tn-smoke-trail" opacity="0"></g>
-
-          <!-- Duplicate 3D Travesia Jetliner matched to exact original dark midnight-navy logo colors -->
-          <g id="tn-flight-plane" transform="translate(286, 52) rotate(-24) scale(1.38)" filter="url(#tnPlane3DShadow)" opacity="1">
-            <path d="M-4 -2.2 L-19 -20 L-10.5 -20 L7.5 -2.2 Z" fill="#011134"/>
-            <path d="M-4 -2.2 L-17.5 -18.5 L-11 -18.5 L6.5 -2.2 Z" fill="#021d52"/>
-            <path d="M-19.5 -2 L-28.5 -12.5 L-22.8 -12.5 L-12.5 -2 Z" fill="#011238"/>
-            <path d="M-20.5 2 L-27 8.5 L-22 8.5 L-15 2 Z" fill="#021a49"/>
-            <path d="M-25.5 -1.8 L11 -3.6 C19 -3.6 26.5 -1.8 29.5 0 C26.5 1.8 19 3.6 11 3.6 L-25.5 2 Z" fill="url(#tnJetBodyGrad)"/>
-            <path d="M-18 -2.3 L12 -3.3 C18 -3.1 24 -2.0 27.2 -0.6 L13 -2.2 Z" fill="#7dd3fc" opacity="0.72"/>
-            <path d="M-23 1.4 L10.5 2.4 C18 2.4 25.5 1.2 28.5 0.1 C25 2.4 17.5 4.2 10 4.2 L-23 2.8 Z" fill="url(#tnJetGoldGrad)"/>
-            <path d="M-2 2.2 L-14.5 19.2 L-5.5 19.2 L9.5 2.2 Z" fill="#01163f"/>
-            <path d="M-1.5 2.2 L-13.2 17.6 L-6.2 17.6 L8.5 2.2 Z" fill="#042663"/>
-            <ellipse cx="0.5" cy="9.2" rx="4.4" ry="2.2" fill="#01102e"/>
-            <ellipse cx="3.2" cy="9.2" rx="1.6" ry="1.8" fill="#d69e26"/>
-            <path d="M16.5 -2.1 C20.5 -1.9 23.8 -1.2 25.2 -0.4 L18.5 -0.4 Z" fill="#c3e9ff" opacity="0.9"/>
-          </g>
-        </svg>
-      </div>
-    </div>
-  </div>
-</div>
-
 <header class="tn-header">
-  <div class="tn-header__top">
-    <div class="container container--custom">
-      <div class="d-flex justify-content-between align-items-center w-100">
-        <div class="d-flex align-items-center gap-3">
-          <a href="javascript:void(0)" class="top-link" id="top-email-pill"><i class="fa-regular fa-envelope me-1"></i> Admin@Travesia.in</a>
-          <span class="top-divider">|</span>
-          <a href="javascript:void(0)" class="top-link" id="top-phone-pill"><i class="fa-solid fa-phone me-1"></i> +91 84229 94807</a>
-        </div>
-        <div class="d-flex align-items-center gap-3">
-          <a href="feedback.html" class="top-link" id="top-feedback-btn"><i class="fa-regular fa-comment-dots me-1"></i> Feedback</a>
-          <span class="top-divider">|</span>
-          <a href="contact.html" class="top-link" id="top-support-btn"><i class="fa-solid fa-headset me-1"></i> Support</a>
-          <span class="top-divider">|</span>
-          <div class="d-flex gap-3 ms-2">
-            <a href="https://www.facebook.com/profile.php?id=61597376991926" target="_blank" rel="noopener" class="top-social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="https://www.instagram.com/travesia.in/?fbclid=IwY2xjawV-YONleHRuA2FlbQIxMQBwZG9mBGJyaWQRMDNtU3hiWEthMzJ0ekJ5NTVzcnRjBmFwcF9pZAEwAAEfbWYRjz1F1TVmSKMLDEAYLgBzLBI-LMYP_vavu_K5rkkAltT13MY4-mASblo_aem_FdrzVgPm5hcgG6wYA-lhhw" target="_blank" rel="noopener" class="top-social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://wa.me/918422994807?text=Hi%20Travesia!%20I%20want%20to%20plan%20a%20trip." target="_blank" rel="noopener" class="top-social" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="sticky-wrapper">
-    <div class="sticky-active">
-      <div class="container container--custom">
-        <div class="row justify-content-between align-items-center">
-          <div class="col">
+    <div class="sticky-wrapper">
+      <div class="sticky-active">
+        <div class="container container--custom">
+          <div class="tn-header__bar">
             <div class="tn-header__logo">
-              <a href="index.html"><img src="logo.png" alt="Travesia" class="logo" decoding="sync" fetchpriority="high"></a>
+              <a href="index.html" aria-label="Travesia Home"><svg class="tn-svg-wordmark tn-svg-header" viewBox="0 0 186 30" height="28" role="img" aria-label="Travesia" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="15" r="11.5" stroke-opacity="0.28"/><path d="M5.5 16.5C11 16.5 17.5 13 24.5 7.5"/><path d="M18.5 7.2L24.8 7.3L22.6 13.2"/><path d="M9.5 20.5C13.5 18.8 18 16.5 22 13.8" stroke-opacity="0.55"/></g><text x="35" y="21.5" fill="currentColor" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="700" letter-spacing="4.2">TRAVESIA</text></svg></a>
             </div>
-          </div>
-          <div class="col-auto d-none d-lg-block">
-            <nav class="main-menu">
+            <nav class="main-menu d-none d-lg-block" aria-label="Primary Navigation">
               <ul>
-                <li><a href="index.html"><span class="tn-nav-inner">Home</span></a></li>
-                <li><a href="tickets.html"><span class="tn-nav-inner">Tickets</span></a></li>
-                <li><a href="packages.html" id="nav-packages"><span class="tn-nav-inner">Packages</span></a></li>
-                <li><a href="hotel-car.html" id="nav-hotel-car"><span class="tn-nav-inner">Hotel &amp; Car</span></a></li>
-                <li><a href="visa.html"><span class="tn-nav-inner">Visa</span></a></li>
-                <li><a href="ok-to-board.html"><span class="tn-nav-inner">Ok to Board</span></a></li>
-                                <li><a href="about.html" class="tn-nav-active"><span class="tn-nav-inner">About us</span></a></li>
+                  <li><a href="index.html"><span class="tn-nav-inner">Home</span></a></li>
+                  <li><a href="tickets.html"><span class="tn-nav-inner">Tickets</span></a></li>
+                  <li><a href="packages.html" id="nav-packages"><span class="tn-nav-inner">Packages</span></a></li>
+                  <li><a href="hotel-car.html" id="nav-hotel-car"><span class="tn-nav-inner">Hotel &amp; Car</span></a></li>
+                  <li><a href="visa.html"><span class="tn-nav-inner">Visa</span></a></li>
+                  <li><a href="ok-to-board.html"><span class="tn-nav-inner">Ok to Board</span></a></li>
+                  <li><a href="about.html" class="tn-nav-active"><span class="tn-nav-inner">About Us</span></a></li>
+                  <li><a href="feedback.html" id="nav-feedback"><span class="tn-nav-inner">Feedback</span></a></li>
               </ul>
             </nav>
-          </div>
-          <div class="col-auto d-lg-none">
-            <div class="tn-header__action">
-              <button class="hamburger" id="hamburger" type="button" aria-label="Menu">
-                <span></span>
-                <span></span>
-                <span></span>
-              </button>
+            <div class="tn-header__right">
+              <a href="contact.html" class="tn-header__cta d-none d-lg-inline-flex" id="top-support-btn">Support</a>
+              <div class="tn-header__action d-lg-none">
+                <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</header>
+  </header>
 
-<nav class="my-magic-menu" id="dropdownMenu">
+<nav class="my-magic-menu" id="dropdownMenu" aria-label="Mobile Navigation">
   <div class="menu-logo">
-    <a href="index.html"><img src="logo.png" alt="Travesia" decoding="sync" fetchpriority="high"></a>
+    <a href="index.html" aria-label="Travesia Home"><svg class="tn-svg-wordmark tn-svg-drawer" viewBox="0 0 186 30" height="28" role="img" aria-label="Travesia" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="15" r="11.5" stroke-opacity="0.28"/><path d="M5.5 16.5C11 16.5 17.5 13 24.5 7.5"/><path d="M18.5 7.2L24.8 7.3L22.6 13.2"/><path d="M9.5 20.5C13.5 18.8 18 16.5 22 13.8" stroke-opacity="0.55"/></g><text x="35" y="21.5" fill="currentColor" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="700" letter-spacing="4.2">TRAVESIA</text></svg></a>
   </div>
   <a href="index.html">Home</a>
   <a href="tickets.html">Tickets</a>
@@ -1675,12 +1081,12 @@
   <a href="hotel-car.html" id="mobile-nav-hotel-car">Hotel &amp; Car</a>
   <a href="visa.html">Visa</a>
   <a href="ok-to-board.html">Ok to Board</a>
-    <a href="about.html" class="tn-nav-active">About Us</a>
+  <a href="about.html" class="tn-nav-active">About Us</a>
   <a href="contact.html">Contact</a>
   <a href="feedback.html">Feedback</a>
   <div class="menu-contact">
-    <p><i class="fa-solid fa-phone"></i> +91 84229 94807</p>
-    <p><i class="fa-solid fa-envelope"></i> Admin@Travesia.in</p>
+    <p><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 84229 94807</p>
+    <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> admin@travesia.in</p>
   </div>
 </nav>
 
@@ -1857,11 +1263,6 @@
     font-size: 14px !important; margin-bottom: 14px !important; transition: color .2s ease;
   }
   .tf-col a:hover { color: #fff !important; }
-  .tf-gallery { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
-  .tf-gallery img {
-    width: 100% !important; height: 68px !important; object-fit: cover !important;
-    border-radius: 8px !important; display: block !important;
-  }
   .tf-bottom {
     border-top: 1px solid rgba(255,255,255,.08) !important; text-align: center !important;
     padding: 22px 15px !important; font-size: 13px !important; color: #6b7280 !important;
@@ -1878,13 +1279,13 @@
 <footer class="travesia-footer">
   <div class="tf-inner">
     <div class="tf-col tf-brand">
-      <img src="logo.png" alt="Travesia" class="tf-logo" decoding="async">
+      <a href="index.html" class="tf-logo-link" aria-label="Travesia Home"><svg class="tn-svg-wordmark tn-svg-footer" viewBox="0 0 186 30" height="28" role="img" aria-label="Travesia" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="15" r="11.5" stroke-opacity="0.28"/><path d="M5.5 16.5C11 16.5 17.5 13 24.5 7.5"/><path d="M18.5 7.2L24.8 7.3L22.6 13.2"/><path d="M9.5 20.5C13.5 18.8 18 16.5 22 13.8" stroke-opacity="0.55"/></g><text x="35" y="21.5" fill="currentColor" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="700" letter-spacing="4.2">TRAVESIA</text></svg></a>
       <p>Bespoke Journeys, Seamless Flights, Swift Visas &amp; Luxury Stays Around The World — Made Effortless.</p>
       <div class="tf-follow">
         <b>Follow Us :</b>
-        <a href="https://www.facebook.com/profile.php?id=61597376991926" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="https://www.instagram.com/travesia.in/?fbclid=IwY2xjawV-YONleHRuA2FlbQIxMQBwZG9mBGJyaWQRMDNtU3hiWEthMzJ0ekJ5NTVzcnRjBmFwcF9pZAEwAAEfbWYRjz1F1TVmSKMLDEAYLgBzLBI-LMYP_vavu_K5rkkAltT13MY4-mASblo_aem_FdrzVgPm5hcgG6wYA-lhhw" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://wa.me/918422994807?text=Hi%20Travesia!%20I%20want%20to%20plan%20a%20trip." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://www.facebook.com/profile.php?id=61597376991926" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+        <a href="https://www.instagram.com/travesia.in/?fbclid=IwY2xjawV-YONleHRuA2FlbQIxMQBwZG9mBGJyaWQRMDNtU3hiWEthMzJ0ekJ5NTVzcnRjBmFwcF9pZAEwAAEfbWYRjz1F1TVmSKMLDEAYLgBzLBI-LMYP_vavu_K5rkkAltT13MY4-mASblo_aem_FdrzVgPm5hcgG6wYA-lhhw" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+        <a href="https://wa.me/918422994807?text=Hi%20Travesia!%20I%20want%20to%20plan%20a%20trip." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
       </div>
     </div>
     <div class="tf-col">
@@ -1904,225 +1305,16 @@
       <a href="ok-to-board.html">&rarr; Ok To Board</a>
     </div>
     <div class="tf-col">
-      <h3>Gallery</h3>
-      <div class="tf-gallery">
-        <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=400&q=80" alt="Taj Mahal">
-        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&q=80" alt="Dubai">
-        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&q=80" alt="London">
-        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400&q=80" alt="Kyoto">
-        <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=400&q=80" alt="Venice">
-        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&q=80" alt="Paris">
+      <h3>Mira Road Desk</h3>
+      <div class="tf-office-info">
+        <p class="tf-office-line"><strong>Hours:</strong> Mon – Sat, 11 AM – 7 PM IST</p>
+        <p class="tf-office-line">Office No. 11, Ground Floor, Shree Aarti CHS, A-19 Shanti Dham, Mira Road East, Thane – 401107</p>
+        <a href="tel:+918422994807" class="tf-contact-link"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 84229 94807</a>
+        <a href="mailto:admin@travesia.in" class="tf-contact-link"><i class="fa-regular fa-envelope" aria-hidden="true"></i> admin@travesia.in</a>
       </div>
     </div>
   </div>
-  <div class="tf-bottom">© 2026 Travesia. All Rights Reserved.</div>
-<script id="travesia-footer-gallery-rotator">
-(function () {
-  var GALLERY_IMAGES = [
-    { src: "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=400&q=80", alt: "Taj Mahal" },
-    { src: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&q=80", alt: "Dubai" },
-    { src: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&q=80", alt: "London" },
-    { src: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400&q=80", alt: "Kyoto" },
-    { src: "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=400&q=80", alt: "Venice" },
-    { src: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&q=80", alt: "Paris" },
-
-    { src: "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=400&q=80", alt: "Santorini, Greece" },
-    { src: "https://images.unsplash.com/photo-1687681188708-19ee3ce122fb?w=400&q=80", alt: "Cappadocia, Turkey" },
-    { src: "https://images.unsplash.com/photo-1521401830884-6c03c1c87ebb?w=400&q=80", alt: "Banff Rockies, Canada" },
-    { src: "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=400&q=80", alt: "Machu Picchu, Peru" },
-    { src: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=400&q=80", alt: "Maldives Atoll" },
-    { src: "https://images.unsplash.com/photo-1528155124528-06c125d81e89?w=400&q=80", alt: "Lapland Aurora" },
-
-    { src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&q=80", alt: "Petra, Jordan" },
-    { src: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=400&q=80", alt: "Amalfi Coast, Italy" },
-    { src: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=400&q=80", alt: "Chefchaouen, Morocco" },
-    { src: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&q=80", alt: "Patagonia, Chile" },
-    { src: "https://images.unsplash.com/photo-1528837516156-0a7225a43641?w=400&q=80", alt: "Iceland Highlands" },
-    { src: "https://images.unsplash.com/photo-1474044159687-1ee9f3a51722?w=400&q=80", alt: "Grand Canyon, USA" },
-
-    { src: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=400&q=80", alt: "Sahara Dunes" },
-    { src: "https://images.unsplash.com/photo-1491466424936-e304919aada7?w=400&q=80", alt: "Northern Lights" },
-    { src: "https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=400&q=80", alt: "Bali Terraces" },
-    { src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80", alt: "Seychelles Lagoon" },
-    { src: "https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=400&q=80", alt: "Swiss Alps" },
-    { src: "https://images.unsplash.com/photo-1528127269322-539801943592?w=400&q=80", alt: "Ha Long Bay, Vietnam" },
-
-    { src: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=400&q=80", alt: "Singapore Marina" },
-    { src: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=400&q=80", alt: "Krabi Cliffs" },
-    { src: "https://images.unsplash.com/photo-1546708973-b339540b5162?w=400&q=80", alt: "Sri Lanka Highlands" },
-    { src: "https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=400&q=80", alt: "Kashmir Dal Lake" },
-    { src: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=400&q=80", alt: "Kerala Backwaters" },
-    { src: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=400&q=80", alt: "Bora Bora Lagoon" }
-  ];
-
-  var BATCH_SIZE = 6;
-  var TOTAL_BATCHES = Math.floor(GALLERY_IMAGES.length / BATCH_SIZE);
-  var LS_BATCH = "travesia_footer_batch_v1";
-  var LS_VISITED = "travesia_footer_visited_v1";
-  var SS_SESSION = "travesia_footer_session_v1";
-  var SS_HARD = "travesia_footer_hard_reload_v1";
-  var SS_LEFT = "travesia_footer_left_site_v1";
-
-  window.addEventListener("keydown", function (e) {
-    var k = (e.key || "").toLowerCase();
-    var isHardR = (k === "r") && (e.ctrlKey || e.metaKey) && e.shiftKey;
-    var isHardF5 = (e.key === "F5") && (e.shiftKey || e.ctrlKey || e.metaKey);
-    if (isHardR || isHardF5) {
-      try { sessionStorage.setItem(SS_HARD, "1"); } catch (err) {}
-    }
-  }, true);
-
-  document.addEventListener("click", function (e) {
-    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
-    if (!a) return;
-    var href = (a.getAttribute("href") || "").trim();
-    if (!href || href.charAt(0) === "#" || href.indexOf("javascript:") === 0) return;
-    if ((a.getAttribute("target") || "").toLowerCase() === "_blank") return;
-    try {
-      var u = new URL(href, window.location.href);
-      if (u.protocol.indexOf("http") === 0 && u.hostname !== window.location.hostname) {
-        sessionStorage.setItem(SS_LEFT, "1");
-      }
-    } catch (err) {}
-  }, true);
-
-  function getNavType() {
-    try {
-      var entries = performance.getEntriesByType && performance.getEntriesByType("navigation");
-      if (entries && entries.length && entries[0].type) return entries[0].type;
-    } catch (err) {}
-    try {
-      if (performance && performance.navigation) {
-        if (performance.navigation.type === 1) return "reload";
-        if (performance.navigation.type === 2) return "back_forward";
-      }
-    } catch (err) {}
-    return "navigate";
-  }
-
-  function isHardReloadDetected() {
-    try {
-      if (sessionStorage.getItem(SS_HARD) === "1") {
-        sessionStorage.removeItem(SS_HARD);
-        return true;
-      }
-    } catch (err) {}
-    try {
-      var res = performance.getEntriesByType && performance.getEntriesByType("resource");
-      if (res && res.length) {
-        for (var i = 0; i < res.length; i++) {
-          if (res[i].name && res[i].name.indexOf("font-awesome/6.5.1/css/all.min.css") !== -1) {
-            if (typeof res[i].transferSize === "number" && res[i].transferSize > 0) {
-              return true;
-            }
-          }
-        }
-      }
-    } catch (err) {}
-    return false;
-  }
-
-  function returnedFromOutside() {
-    try {
-      if (sessionStorage.getItem(SS_LEFT) === "1") {
-        sessionStorage.removeItem(SS_LEFT);
-        return true;
-      }
-    } catch (err) {}
-    try {
-      if (document.referrer) {
-        var refUrl = new URL(document.referrer);
-        if (refUrl.hostname && window.location.hostname && refUrl.hostname !== window.location.hostname) {
-          return true;
-        }
-      }
-    } catch (err) {}
-    return false;
-  }
-
-  function renderBatch(idx) {
-    var galleries = document.querySelectorAll(".travesia-footer .tf-gallery");
-    if (!galleries.length) return;
-    var start = ((idx % TOTAL_BATCHES) + TOTAL_BATCHES) % TOTAL_BATCHES * BATCH_SIZE;
-    var slice = GALLERY_IMAGES.slice(start, start + BATCH_SIZE);
-    galleries.forEach(function (gallery) {
-      var imgs = gallery.querySelectorAll("img");
-      for (var i = 0; i < slice.length; i++) {
-        var item = slice[i];
-        var img = imgs[i];
-        if (!img) {
-          img = document.createElement("img");
-          gallery.appendChild(img);
-        }
-        if (img.getAttribute("src") !== item.src) {
-          img.setAttribute("src", item.src);
-        }
-        img.setAttribute("alt", item.alt);
-        img.setAttribute("title", item.alt);
-        img.onerror = function () {
-          this.onerror = null;
-          this.src = GALLERY_IMAGES[0].src;
-        };
-      }
-    });
-  }
-
-  function resolveBatch() {
-    var currentBatch = 0;
-    var hasVisited = false;
-    var hasSession = false;
-    try {
-      var saved = parseInt(localStorage.getItem(LS_BATCH), 10);
-      if (!isNaN(saved) && saved >= 0 && saved < TOTAL_BATCHES) currentBatch = saved;
-      hasVisited = localStorage.getItem(LS_VISITED) === "1";
-      hasSession = sessionStorage.getItem(SS_SESSION) === "1";
-    } catch (err) {}
-
-    var navType = getNavType();
-    var shouldAdvance = false;
-
-    if (!hasSession) {
-      if (hasVisited) {
-        shouldAdvance = true;
-      }
-    } else if (navType === "reload") {
-      if (isHardReloadDetected()) {
-        shouldAdvance = true;
-      }
-    } else if (returnedFromOutside()) {
-      shouldAdvance = true;
-    }
-
-    if (shouldAdvance) {
-      currentBatch = (currentBatch + 1) % TOTAL_BATCHES;
-    }
-
-    try {
-      localStorage.setItem(LS_BATCH, String(currentBatch));
-      localStorage.setItem(LS_VISITED, "1");
-      sessionStorage.setItem(SS_SESSION, "1");
-    } catch (err) {}
-
-    renderBatch(currentBatch);
-  }
-
-  resolveBatch();
-
-  window.addEventListener("pageshow", function (e) {
-    if (e && e.persisted) {
-      try {
-        if (sessionStorage.getItem(SS_LEFT) === "1") {
-          sessionStorage.removeItem(SS_LEFT);
-          var cur = parseInt(localStorage.getItem(LS_BATCH), 10);
-          var next = (isNaN(cur) ? 0 : cur + 1) % TOTAL_BATCHES;
-          localStorage.setItem(LS_BATCH, String(next));
-          renderBatch(next);
-        }
-      } catch (err) {}
-    }
-  });
-})();
-</script>
+  <div class="tf-bottom">&copy; 2026 Travesia. All Rights Reserved.</div>
 </footer>
 
 <script src="https://infinitytripplanners.com/assets/js/vendor/jquery-3.7.1.min.js"></script>
@@ -2208,11 +1400,6 @@
 <script id="travesia-header-runtime">
 (function () {
   "use strict";
-  var CONFIG = {
-    email: "Admin@Travesia.in",
-    phone: "+91 84229 94807"
-  };
-  // Mobile Menu (luxury slide-over drawer + bulletproof single-source sync)
   var hamburger = document.getElementById("hamburger");
   var dropdown = document.getElementById("dropdownMenu");
   if (hamburger && dropdown && !hamburger.dataset.tnMenuInit) {
@@ -2278,124 +1465,31 @@
       }
     });
     function syncDrawerState(isOpen) {
-      hamburger.classList.toggle("active", !!isOpen);
-      dropdown.classList.toggle("active", !!isOpen);
-      dropdown.classList.toggle("open", !!isOpen);
-      backdrop.classList.toggle("is-open", !!isOpen);
-      document.documentElement.classList.toggle("tn-drawer-open", !!isOpen);
+      hamburger.classList.toggle("active", isOpen);
+      dropdown.classList.toggle("active", isOpen);
+      backdrop.classList.toggle("is-open", isOpen);
+      document.documentElement.classList.toggle("tn-drawer-open", isOpen);
       hamburger.setAttribute("aria-expanded", isOpen ? "true" : "false");
     }
-    backdrop.addEventListener("click", function () { syncDrawerState(false); });
-    hamburger.addEventListener("click", function () {
-      hamburger.dataset.tnPrevActive = hamburger.classList.contains("active") ? "1" : "0";
-      hamburger.dataset.tnDropPrevActive = (dropdown.classList.contains("active") || dropdown.classList.contains("open")) ? "1" : "0";
-    }, true);
-    hamburger.addEventListener("click", function () {
-      var prevHam = hamburger.dataset.tnPrevActive === "1";
-      var prevDrop = hamburger.dataset.tnDropPrevActive === "1";
-      window.setTimeout(function () {
-        var nowHam = hamburger.classList.contains("active");
-        var nowDrop = dropdown.classList.contains("active") || dropdown.classList.contains("open");
-        var next;
-        if (nowHam === prevHam && nowDrop === prevDrop) {
-          next = !prevDrop;
-        } else {
-          next = nowHam !== prevHam ? nowHam : nowDrop;
-        }
-        syncDrawerState(next);
-      }, 0);
+    hamburger.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      syncDrawerState(!dropdown.classList.contains("active"));
     });
-    if (!document.documentElement.dataset.tnMenuDocBound) {
-      document.documentElement.dataset.tnMenuDocBound = "1";
-      document.addEventListener("click", function (e) {
-        var dd = document.getElementById("dropdownMenu");
-        var hb = document.getElementById("hamburger");
-        if (dd && hb && (dd.classList.contains("active") || dd.classList.contains("open")) && !dd.contains(e.target) && !hb.contains(e.target)) {
-          syncDrawerState(false);
-        }
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") {
-          var dd = document.getElementById("dropdownMenu");
-          if (dd && (dd.classList.contains("active") || dd.classList.contains("open"))) {
-            syncDrawerState(false);
-          }
-        }
-      });
-    }
-  }
-
-
-  // Contact Popup (Email & Phone)
-  var emailLink = document.getElementById("top-email-pill");
-  var phoneLink = document.getElementById("top-phone-pill");
-  if ((emailLink || phoneLink) && !document.querySelector(".travesia-contact-pop")) {
-    var pop = document.createElement("div");
-    pop.className = "travesia-contact-pop";
-    pop.innerHTML =
-      '<button type="button" class="tcp-close">&times;</button>' +
-      '<div class="tcp-head">' +
-        '<div class="tcp-icon" id="tcp-icon"><i class="fa-solid fa-envelope"></i></div>' +
-        '<div><p class="tcp-title" id="tcp-title">Email Us</p><p class="tcp-value" id="tcp-value"></p></div>' +
-      '</div>' +
-      '<div id="tcp-actions"></div>';
-    document.body.appendChild(pop);
-
-    function hidePop() { pop.style.display = "none"; }
-    function showPop(anchor, type) {
-      var rect = anchor.getBoundingClientRect();
-      var titleEl = document.getElementById("tcp-title");
-      var valueEl = document.getElementById("tcp-value");
-      var iconEl = document.getElementById("tcp-icon");
-      var actionsEl = document.getElementById("tcp-actions");
-      if (type === "email") {
-        titleEl.textContent = "Email Us";
-        valueEl.textContent = CONFIG.email;
-        iconEl.className = "tcp-icon";
-        iconEl.innerHTML = '<i class="fa-solid fa-envelope"></i>';
-        actionsEl.innerHTML =
-          '<button type="button" class="tcp-btn primary" id="tcp-main"><i class="fa-solid fa-paper-plane"></i> Send Email</button>' +
-          '<button type="button" class="tcp-btn ghost" id="tcp-copy"><i class="fa-solid fa-copy"></i> Copy Email</button>';
-        document.getElementById("tcp-main").onclick = function () {
-          var gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent("admin@travesia.in") +
-            "&su=" + encodeURIComponent("Trip Enquiry - Travesia") +
-            "&body=" + encodeURIComponent("Hi Travesia,\n\nI want to plan a trip.\n\nDestination: \nTravel Date: \nGuests: \n\nThank you!");
-          window.open(gmailUrl, "_blank", "noopener");
-          hidePop();
-        };
-        document.getElementById("tcp-copy").onclick = function () {
-          if (navigator.clipboard) navigator.clipboard.writeText(CONFIG.email);
-          this.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-        };
-      } else {
-        titleEl.textContent = "Call Us";
-        valueEl.textContent = CONFIG.phone;
-        iconEl.className = "tcp-icon red";
-        iconEl.innerHTML = '<i class="fa-solid fa-phone"></i>';
-        actionsEl.innerHTML =
-          '<button type="button" class="tcp-btn red" id="tcp-main"><i class="fa-solid fa-phone"></i> Call Now</button>' +
-          '<button type="button" class="tcp-btn ghost" id="tcp-copy"><i class="fa-solid fa-copy"></i> Copy Number</button>';
-        document.getElementById("tcp-main").onclick = function () {
-          window.location.href = "tel:+918422994807";
-          hidePop();
-        };
-        document.getElementById("tcp-copy").onclick = function () {
-          if (navigator.clipboard) navigator.clipboard.writeText(CONFIG.phone);
-          this.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-        };
+    backdrop.addEventListener("click", function () { syncDrawerState(false); });
+    dropdown.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () { syncDrawerState(false); });
+    });
+    document.addEventListener("click", function (e) {
+      if (dropdown.classList.contains("active") && !dropdown.contains(e.target) && !hamburger.contains(e.target)) {
+        syncDrawerState(false);
       }
-      pop.style.display = "block";
-      pop.style.left = Math.max(10, Math.min(rect.left, window.innerWidth - 280)) + "px";
-      pop.style.top = (rect.bottom + 10) + "px";
-    }
-
-    if (emailLink) emailLink.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); showPop(emailLink, "email"); });
-    if (phoneLink) phoneLink.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); showPop(phoneLink, "phone"); });
-    pop.querySelector(".tcp-close").addEventListener("click", hidePop);
-    document.addEventListener("click", function (e) { if (!pop.contains(e.target)) hidePop(); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && dropdown.classList.contains("active")) syncDrawerState(false);
+    });
   }
 
-  // Nav Active Marker + Route About Us Links
   function getLinkKey(el) {
     var href = (el.getAttribute("href") || "").toLowerCase();
     var txt = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
@@ -2419,49 +1513,54 @@
     if (seg.indexOf("about") !== -1) return "about";
     if (seg.indexOf("visa") !== -1) return "visa";
     if (seg.indexOf("board") !== -1 || seg.indexOf("oktb") !== -1) return "ok-to-board";
-    return "about";
-  }
-  function clearAllMarkers() {
-    var header = document.querySelector(".tn-header");
-    if (header) header.classList.add("tn-markers-cleared");
-    document.querySelectorAll(".main-menu a, .main-menu li, #dropdownMenu a, .tn-header__top a, .tn-header__top button").forEach(function (el) {
-      el.classList.remove("active", "tn-nav-active", "current", "is-active");
-      el.removeAttribute("aria-current");
-    });
+    return "home";
   }
   function applyActiveKey(key) {
-    if (!key || key === "feedback" || key === "contact") { clearAllMarkers(); return; }
-    clearAllMarkers();
-    var header = document.querySelector(".tn-header");
-    if (header) header.classList.remove("tn-markers-cleared");
     document.querySelectorAll(".main-menu a, #dropdownMenu a").forEach(function (a) {
+      a.classList.remove("active", "tn-nav-active", "current", "is-active");
       if (getLinkKey(a) === key) a.classList.add("tn-nav-active");
     });
   }
+  var PAGE_ROUTES = {
+    home: "index.html",
+    tickets: "tickets.html",
+    packages: "packages.html",
+    "hotel-car": "hotel-car.html",
+    visa: "visa.html",
+    "ok-to-board": "ok-to-board.html",
+    about: "about.html",
+    contact: "contact.html",
+    feedback: "feedback.html"
+  };
   document.querySelectorAll(".main-menu a, #dropdownMenu a").forEach(function (a) {
+    var k = getLinkKey(a);
+    if (PAGE_ROUTES[k]) {
+      var curHref = (a.getAttribute("href") || "").trim();
+      if (!curHref || curHref === "#") a.setAttribute("href", PAGE_ROUTES[k]);
+    }
     a.addEventListener("click", function () { applyActiveKey(getLinkKey(a)); });
-  });
-  document.querySelectorAll(".tn-header__top a, .tn-header__top button").forEach(function (el) {
-    el.addEventListener("click", clearAllMarkers, true);
   });
   if (!window.__tnHeaderNavBypassBound) {
     window.__tnHeaderNavBypassBound = true;
     window.addEventListener("click", function (e) {
       var link = e.target && e.target.closest
-        ? e.target.closest(".main-menu a, #dropdownMenu a, .tn-header__logo a, .tn-header__top a, .travesia-footer a")
+        ? e.target.closest(".main-menu a, #dropdownMenu a, .tn-header__logo a, .tn-header__cta, .travesia-footer a")
         : null;
       if (!link) return;
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       if ((link.getAttribute("target") || "").toLowerCase() === "_blank") return;
       var href = (link.getAttribute("href") || "").trim();
+      var key = getLinkKey(link);
+      var inHeader = !!link.closest(".tn-header, #dropdownMenu");
+      if ((!href || href === "#" || href.charAt(0) === "#") && inHeader && PAGE_ROUTES[key]) {
+        href = PAGE_ROUTES[key];
+      }
       if (!href || href === "#" || href.charAt(0) === "#" || href.toLowerCase().indexOf("javascript:") === 0 || href.toLowerCase().indexOf("mailto:") === 0 || href.toLowerCase().indexOf("tel:") === 0) return;
       if (!/\.html(?:[?#].*)?$/i.test(href)) return;
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation();
-      if (dropdown) dropdown.classList.remove("active");
-      if (hamburger) hamburger.classList.remove("active");
-      applyActiveKey(getLinkKey(link));
+      applyActiveKey(key);
       window.location.href = href;
     }, true);
   }
@@ -2478,418 +1577,75 @@
 </button>
 <script id="tn-sitewide-ux-js">
 (function () {
-  var TOTAL_PRELOADER_MS = 2200;
-  var FLIGHT_DURATION_MS = 1780;
-  var PIN_DURATION_MS = 380;
-  var preloader = document.getElementById("tn-site-preloader");
-  var flightPath = document.getElementById("tn-flight-path");
-  var smokeGroup = document.getElementById("tn-smoke-trail");
-  var flightPlane = document.getElementById("tn-flight-plane");
-  var pinCover = document.getElementById("tn-pin-cover");
-  var pinMover = document.getElementById("tn-pin-mover");
-  var smokePuffs = [];
-  var preTimer = 0;
-  var preHideTimer = 0;
-  var flightRaf = 0;
-
-  if (smokeGroup) {
-    var ns = "http://www.w3.org/2000/svg";
-    for (var i = 0; i < 14; i++) {
-      var puff = document.createElementNS(ns, "circle");
-      puff.setAttribute("fill", "url(#tnSmokeBlackGrad)");
-      puff.setAttribute("opacity", "0");
-      smokeGroup.appendChild(puff);
-      smokePuffs.push(puff);
-    }
-  }
-
-  function easeInOutSine(t) {
-    return -(Math.cos(Math.PI * t) - 1) / 2;
-  }
-
-  function resetFlightVisuals() {
-    if (flightPlane) {
-      flightPlane.setAttribute("transform", "translate(286, 52) rotate(-24) scale(1.38)");
-      flightPlane.setAttribute("opacity", "1");
-    }
-    if (smokeGroup) {
-      smokeGroup.setAttribute("opacity", "0");
-    }
-    for (var i = 0; i < smokePuffs.length; i++) {
-      smokePuffs[i].setAttribute("opacity", "0");
-    }
-    if (pinCover) {
-      pinCover.style.opacity = "0";
-    }
-    if (pinMover) {
-      pinMover.style.opacity = "0";
-      pinMover.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
-      pinMover.style.filter = "";
-    }
-  }
-
-  function runFlightChoreography() {
-    if (flightRaf) cancelAnimationFrame(flightRaf);
-    if (!flightPath || !flightPlane || typeof flightPath.getTotalLength !== "function") return;
-
-    var totalLen = flightPath.getTotalLength();
-    if (!totalLen) return;
-
-    var startTs = performance.now();
-
-    function frame(now) {
-      if (!preloader || preloader.classList.contains("is-leaving") || preloader.classList.contains("is-done")) return;
-      var elapsed = now - startTs;
-
-      if (elapsed <= FLIGHT_DURATION_MS) {
-        var raw = Math.min(1, Math.max(0, elapsed / FLIGHT_DURATION_MS));
-        var eased = easeInOutSine(raw);
-        var dist = eased * totalLen;
-        var pt = flightPath.getPointAtLength(dist);
-        var backDist = Math.max(0, dist - 2.5);
-        var aheadDist = Math.min(totalLen, dist + 2.5);
-        var p0 = flightPath.getPointAtLength(backDist);
-        var p1 = flightPath.getPointAtLength(aheadDist);
-        var angleDeg = (raw > 0.985)
-          ? -24
-          : Math.atan2(p1.y - p0.y, p1.x - p0.x) * (180 / Math.PI);
-
-        var scaleVal = 1.38 + Math.sin(raw * Math.PI) * 0.14;
-        var planeOpacity = raw > 0.92 ? Math.max(0, 1 - (raw - 0.92) / 0.08) : 1;
-
-        flightPlane.setAttribute(
-          "transform",
-          "translate(" + pt.x.toFixed(2) + ", " + pt.y.toFixed(2) + ") rotate(" + angleDeg.toFixed(2) + ") scale(" + scaleVal.toFixed(3) + ")"
-        );
-        flightPlane.setAttribute("opacity", planeOpacity.toFixed(3));
-
-        if (smokeGroup && smokePuffs.length) {
-          var smokeFade = raw < 0.04 ? (raw / 0.04) : (raw > 0.88 ? Math.max(0, 1 - (raw - 0.88) / 0.12) : 1);
-          smokeGroup.setAttribute("opacity", smokeFade.toFixed(3));
-          for (var k = 0; k < smokePuffs.length; k++) {
-            var trailDist = dist - (26 + k * 15);
-            if (trailDist < 0) {
-              if (!smokePuffs[k]._z) {
-                smokePuffs[k]._z = true;
-                smokePuffs[k].setAttribute("opacity", "0");
-              }
-              continue;
-            }
-            smokePuffs[k]._z = false;
-            var sp = flightPath.getPointAtLength(trailDist);
-            var drift = Math.sin(k * 1.65 + dist * 0.03) * (1.2 + k * 0.25);
-            var radius = Math.max(2.6, 11.5 - k * 0.62);
-            var alpha = Math.max(0.05, 0.88 * Math.pow(1 - k / smokePuffs.length, 1.35));
-            smokePuffs[k].setAttribute("cx", (sp.x + drift).toFixed(2));
-            smokePuffs[k].setAttribute("cy", (sp.y - drift * 0.7).toFixed(2));
-            smokePuffs[k].setAttribute("r", radius.toFixed(2));
-            smokePuffs[k].setAttribute("opacity", alpha.toFixed(3));
-          }
-        }
-      } else {
-        flightPlane.setAttribute("opacity", "0");
-        if (smokeGroup) smokeGroup.setAttribute("opacity", "0");
-
-        var pinElapsed = Math.min(PIN_DURATION_MS, Math.max(0, elapsed - FLIGHT_DURATION_MS));
-        var pinT = pinElapsed / PIN_DURATION_MS;
-        var arc = Math.sin(pinT * Math.PI);
-        var liftPx = -10.5 * arc;
-        var pushX = -1.6 * arc;
-        var tiltDeg = -11 * arc;
-        var pinScale = 1 + 0.08 * arc;
-
-        if (pinCover) {
-          pinCover.style.opacity = pinT < 1 ? "1" : "0";
-        }
-        if (pinMover) {
-          if (pinT < 1) {
-            pinMover.style.opacity = "1";
-            pinMover.style.transform = "translate3d(" + pushX.toFixed(2) + "px, " + liftPx.toFixed(2) + "px, 0) rotate(" + tiltDeg.toFixed(2) + "deg) scale(" + pinScale.toFixed(3) + ")";
-            pinMover.style.filter = "drop-shadow(0 " + (1.5 + 3.5 * arc).toFixed(1) + "px " + (2 + 4 * arc).toFixed(1) + "px rgba(11, 27, 54, 0.28))";
-          } else {
-            pinMover.style.opacity = "0";
-            pinMover.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
-            pinMover.style.filter = "";
-          }
-        }
-
-        if (pinT >= 1) {
-          return;
-        }
-      }
-
-      flightRaf = requestAnimationFrame(frame);
-    }
-
-    flightRaf = requestAnimationFrame(frame);
-  }
-
-  function clearPreloader() {
-    if (!preloader) return;
-    if (flightRaf) cancelAnimationFrame(flightRaf);
-    preloader.classList.add("is-leaving");
-    preHideTimer = window.setTimeout(function () {
-      preloader.classList.add("is-done");
-      try {
-        window.dispatchEvent(new CustomEvent("tn:preloaderDone"));
-      } catch (err) {}
-    }, 300);
-  }
-
-  var preLogoWaitTimer = 0;
-  var preBootId = 0;
-
-  function revealPreloaderStage(useFallback) {
-    if (!preloader) return;
-    var logoImg = preloader.querySelector(".tn-pre-logo");
-    var fallbackEl = preloader.querySelector(".tn-pre-fallback");
-    if (useFallback) {
-      if (logoImg) logoImg.style.display = "none";
-      if (pinCover) pinCover.style.display = "none";
-      if (pinMover) pinMover.style.display = "none";
-      if (fallbackEl) fallbackEl.style.display = "flex";
-    } else if (logoImg) {
-      logoImg.classList.add("is-ready");
-    }
-    preloader.classList.add("is-logo-ready");
-    preloader.querySelectorAll(".tn-pre-medallion").forEach(function (el) {
-      el.style.animation = "none";
-      void el.offsetWidth;
-      el.style.animation = "";
-    });
-    resetFlightVisuals();
-    runFlightChoreography();
-    preTimer = window.setTimeout(clearPreloader, TOTAL_PRELOADER_MS);
-  }
-
-  function startPreloader() {
-    if (!preloader) return;
-    preBootId += 1;
-    var thisBoot = preBootId;
-    if (preTimer) window.clearTimeout(preTimer);
-    if (preHideTimer) window.clearTimeout(preHideTimer);
-    if (preLogoWaitTimer) window.clearTimeout(preLogoWaitTimer);
-    if (flightRaf) cancelAnimationFrame(flightRaf);
-    preloader.classList.remove("is-done", "is-leaving", "is-logo-ready");
-    var logoImg = preloader.querySelector(".tn-pre-logo");
-    if (!logoImg) {
-      revealPreloaderStage(true);
-      return;
-    }
-    var settled = false;
-    function finish(useFallback) {
-      if (settled || thisBoot !== preBootId) return;
-      settled = true;
-      if (preLogoWaitTimer) window.clearTimeout(preLogoWaitTimer);
-      revealPreloaderStage(useFallback);
-    }
-    function decodeAndFinish() {
-      if (settled || thisBoot !== preBootId) return;
-      if (logoImg.naturalWidth === 0) {
-        finish(true);
-        return;
-      }
-      if (typeof logoImg.decode === "function") {
-        logoImg.decode().then(function () { finish(false); }, function () { finish(logoImg.naturalWidth === 0); });
-      } else {
-        finish(false);
-      }
-    }
-    preLogoWaitTimer = window.setTimeout(function () {
-      finish(logoImg.naturalWidth === 0);
-    }, 1400);
-    if (logoImg.complete) {
-      if (logoImg.naturalWidth > 0) {
-        decodeAndFinish();
-      } else {
-        finish(true);
-      }
-    } else {
-      logoImg.addEventListener("load", decodeAndFinish, { once: true });
-      logoImg.addEventListener("error", function () { finish(true); }, { once: true });
-    }
-  }
-
-  startPreloader();
-
-  /* Outer-Text 0.1s Scroll Reveal (Reveals downward once, stays steady when scrolling back up) */
-  var TARGET_SELECTORS = [
-    ".travesia-hero-feedback-inner h1",
-    ".travesia-hero-feedback-inner p",
-    ".tn-hero__content .tn-hero__title--sub",
-    ".tn-hero__content .tn-hero__title--main",
-    ".tn-hero__content .tn-hero__desc",
-    ".tn-hero__content .tn-btn",
-    ".packages-header .packages-subtitle",
-    ".packages-header .packages-title",
-    ".packages-header .packages-desc",
-    ".packages-grid .package-card",
-    ".tn-packages-section .view-all-btn",
-    ".tn-testi-head .tn-testi-eyebrow",
-    ".tn-testi-head h2",
-    ".tn-testi-head p",
-    ".tn-testi-grid .tn-testi-card",
-    "main h1, main h2, main h3, section h1, section h2, section h3",
-    "main p, section p",
-    ".why-item, .feature-card, .mission-card, .info-card, .contact-info-card, .about-card",
-    ".visa-country-card, .visa-std-card, .visa-faq-item",
-    ".otb-step, .otb-carrier-pill, .otb-faq-item"
-  ].join(", ");
-
-  var EXCLUDED_WRAP = [
-    ".tn-header",
-    "#dropdownMenu",
-    ".travesia-contact-pop",
-    ".travesia-footer",
-    "#tn-site-preloader",
-    "#tn-back-to-top",
-    "#package-form-modal",
-    "[role='dialog']",
-    "form",
-    "#about-us-section",
-    "#faq-section",
-    "#tickets-cover-section",
-    "#hotel-car-cover-section",
-    ".packages-grid-expanded",
-    ".package-card",
-    ".card-content"
-  ].join(", ");
-
+  "use strict";
+  /* Lightweight Once-Per-Element Whisper Scroll Reveal (12px fade, 350ms cubic-bezier) */
   var trackedEls = [];
-  var io = null;
-  var revealActive = false;
-
-  function collectOuterTexts() {
-    var seen = [];
-    document.querySelectorAll(TARGET_SELECTORS).forEach(function (el) {
-      if (!el || el.nodeType !== 1) return;
-      if (el.closest && el.closest(EXCLUDED_WRAP)) return;
-      if (el.hasAttribute("data-tn-stage") || el.hasAttribute("data-tn-cover-stage")) return;
-      var st = window.getComputedStyle ? window.getComputedStyle(el) : null;
-      if (st && (st.display === "none" || st.visibility === "hidden")) return;
-      if (el.getBoundingClientRect().height === 0) return;
-      seen.push(el);
-    });
-
-    /* Prevent nested double transitions if an ancestor is already in the list */
-    var set = new Set(seen);
-    trackedEls = seen.filter(function (el) {
-      var p = el.parentElement;
-      while (p) {
-        if (set.has(p)) return false;
-        p = p.parentElement;
-      }
-      return true;
-    });
-
-    trackedEls.forEach(function (el) {
-      el.setAttribute("data-tn-tx", "pending");
-      el.style.transitionDelay = "0.1s";
-    });
-    document.documentElement.classList.add("tn-tx-ready");
-  }
-
-  function revealBatch(entries) {
-    var queue = [];
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      var el = entry.target;
-      if (el.getAttribute("data-tn-tx") !== "shown") {
-        queue.push(el);
-      }
-      if (io) io.unobserve(el);
-    });
-    queue.sort(function (a, b) {
-      return a.getBoundingClientRect().top - b.getBoundingClientRect().top;
-    });
-    queue.forEach(function (el, idx) {
-      var delayMs = 100 + Math.min(idx, 5) * 80;
-      el.style.transitionDelay = delayMs + "ms";
-      el.setAttribute("data-tn-tx", "shown");
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function collectSections() {
+    var seen = new Set();
+    var candidates = document.querySelectorAll(
+      "main > section, body > section, .packages-header, .contact-header, .visa-sec-head, .otb-sec-head, .tn-testi-head, .tn-about-masthead, .tn-faq-aside, .tn-cover-copy, .tn-cover-visual, .tn-page-header-inner"
+    );
+    candidates.forEach(function (el) {
+      if (!el || seen.has(el)) return;
+      if (el.closest("header, nav, footer, .tn-hero, .page-hero, .travesia-hero-feedback")) return;
+      if (el.offsetHeight < 4) return;
+      seen.add(el);
+      trackedEls.push(el);
     });
   }
-
-  function armScrollReveal() {
-    if (revealActive) return;
-    revealActive = true;
-    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      trackedEls.forEach(function (el) { el.setAttribute("data-tn-tx", "shown"); });
-      return;
-    }
-
+  function initScrollReveal() {
+    collectSections();
+    if (!trackedEls.length || reduceMotion || !("IntersectionObserver" in window)) return;
     var vh = window.innerHeight || document.documentElement.clientHeight || 800;
-    var initial = [];
     trackedEls.forEach(function (el) {
       var r = el.getBoundingClientRect();
-      if (r.top < vh * 0.96 && r.bottom > -20) {
-        initial.push(el);
+      if (r.top < vh * 0.96) {
+        el.setAttribute("data-tn-tx", "shown");
+      } else {
+        el.setAttribute("data-tn-tx", "pending");
       }
     });
-    requestAnimationFrame(function () {
-      initial.forEach(function (el, idx) {
-        var delayMs = 100 + Math.min(idx, 6) * 75;
-        el.style.transitionDelay = delayMs + "ms";
-        el.setAttribute("data-tn-tx", "shown");
-      });
-    });
-
-    if ("IntersectionObserver" in window) {
-      if (io) io.disconnect();
-      io = new IntersectionObserver(revealBatch, {
-        threshold: 0.06,
-        rootMargin: "0px 0px -36px 0px"
-      });
-      trackedEls.forEach(function (el) {
-        if (el.getAttribute("data-tn-tx") !== "shown") {
-          io.observe(el);
+    document.documentElement.classList.add("tn-tx-ready");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.setAttribute("data-tn-tx", "shown");
+          io.unobserve(entry.target);
         }
       });
-    } else {
-      trackedEls.forEach(function (el) { el.setAttribute("data-tn-tx", "shown"); });
-    }
+    }, { threshold: 0.05, rootMargin: "0px 0px -32px 0px" });
+    trackedEls.forEach(function (el) {
+      if (el.getAttribute("data-tn-tx") === "pending") io.observe(el);
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initScrollReveal);
+  } else {
+    initScrollReveal();
   }
 
-  collectOuterTexts();
-  window.addEventListener("tn:preloaderDone", armScrollReveal);
-
-  window.addEventListener("pageshow", function (e) {
-    if (e && e.persisted) {
-      revealActive = false;
-      if (io) { io.disconnect(); io = null; }
-      trackedEls.forEach(function (el) {
-        el.setAttribute("data-tn-tx", "pending");
-        el.style.transitionDelay = "0.1s";
-      });
-      startPreloader();
-    }
-  });
-
-  /* Bottom-Right Unbordered 3D Back-to-Top Button */
+  /* Back-to-Top Button */
   var bttBtn = document.getElementById("tn-back-to-top");
   var bttPending = false;
   var bttVisible = false;
-
   function updateBackToTop() {
     bttPending = false;
     if (!bttBtn) return;
     var scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
-    var nextVisible = scrollY > 180;
+    var nextVisible = scrollY > 200;
     if (nextVisible !== bttVisible) {
       bttVisible = nextVisible;
       bttBtn.classList.toggle("is-visible", nextVisible);
     }
   }
-
   function requestBttTick() {
     if (bttPending) return;
     bttPending = true;
     requestAnimationFrame(updateBackToTop);
   }
-
   if (bttBtn) {
     bttBtn.addEventListener("click", function () {
-      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
       bttBtn.blur();
     });
@@ -2897,51 +1653,6 @@
     window.addEventListener("scroll", requestBttTick, { passive: true });
     window.addEventListener("resize", requestBttTick, { passive: true });
   }
-
-  /* Soft hover pop-up tagging for all Get Instant Quote buttons */
-  function tagInstantQuoteButtons(root) {
-    var scope = root && root.querySelectorAll ? root : document;
-    var candidates = scope.querySelectorAll("button, a, .submit-btn, .hc-submit-btn, .tk-submit-btn");
-    for (var i = 0; i < candidates.length; i++) {
-      var el = candidates[i];
-      if (!el || el.classList.contains("tn-iq-btn")) continue;
-      var txt = (el.textContent || "").replace(/\s+/g, " ").trim();
-      if (/get\s+instant\s+quotes?/i.test(txt)) {
-        el.classList.add("tn-iq-btn");
-      }
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { tagInstantQuoteButtons(document); });
-  } else {
-    tagInstantQuoteButtons(document);
-  }
-
-  if (typeof MutationObserver !== "undefined" && document.body) {
-    var iqQueue = [];
-    var iqRaf = 0;
-    function flushIqQueue() {
-      iqRaf = 0;
-      var batch = iqQueue.splice(0, iqQueue.length);
-      for (var i = 0; i < batch.length; i++) {
-        if (batch[i] && batch[i].isConnected) tagInstantQuoteButtons(batch[i]);
-      }
-    }
-    var iqObs = new MutationObserver(function (muts) {
-      for (var i = 0; i < muts.length; i++) {
-        var nodes = muts[i].addedNodes;
-        for (var j = 0; j < nodes.length; j++) {
-          if (nodes[j] && nodes[j].nodeType === 1) iqQueue.push(nodes[j]);
-        }
-      }
-      if (iqQueue.length && !iqRaf) {
-        iqRaf = requestAnimationFrame(flushIqQueue);
-      }
-    });
-    iqObs.observe(document.body, { childList: true, subtree: true });
-  }
-
 })();
 </script>
 <script id="tn-enterprise-resilience">
@@ -2950,26 +1661,7 @@
   if (window.__tnResilienceArmed) return;
   window.__tnResilienceArmed = true;
 
-  // 1. Fail-safe preloader & scroll-reveal recovery (never locks screen on stalled asset)
-  window.setTimeout(function () {
-    try {
-      var pre = document.getElementById("tn-site-preloader");
-      if (pre && pre.parentNode && !pre.classList.contains("is-done")) {
-        pre.classList.add("is-logo-ready", "is-leaving");
-        window.setTimeout(function () {
-          pre.classList.add("is-done");
-          try { window.dispatchEvent(new CustomEvent("tn:preloaderDone")); } catch (_) {}
-        }, 300);
-      }
-      document.querySelectorAll("[data-tn-tx='pending']").forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        var vh = window.innerHeight || document.documentElement.clientHeight || 800;
-        if (r.top < vh * 1.15) el.setAttribute("data-tn-tx", "shown");
-      });
-    } catch (_) {}
-  }, 4200);
-
-  // 2. BFCache / back-navigation button unlock (prevents stuck Sending/Verifying buttons)
+  // 1. BFCache / back-navigation button unlock
   window.addEventListener("pageshow", function (e) {
     if (!e || !e.persisted) return;
     try {
@@ -2980,13 +1672,13 @@
     } catch (_) {}
   });
 
-  // 3. External API fetch timeout shield (10s cap on Nominatim/Photon/FormSubmit when no signal provided)
+  // 2. External API fetch timeout shield
   if (typeof window.fetch === "function" && typeof AbortController === "function") {
     var origFetch = window.fetch;
     window.fetch = function (input, init) {
       try {
         var url = typeof input === "string" ? input : (input && input.url ? input.url : "");
-        var isProtectedApi = /nominatim\.openstreetmap\.org|photon\.komoot\.io|formsubmit\.co/i.test(url);
+        var isProtectedApi = /nominatim.openstreetmap.org|photon.komoot.io|formsubmit.co|web3forms.com/i.test(url);
         if (isProtectedApi && (!init || !init.signal)) {
           var ac = new AbortController();
           var opts = Object.assign({}, init || {}, { signal: ac.signal });
@@ -3000,7 +1692,7 @@
     };
   }
 
-  // 4. Security hardening for external target="_blank" links
+  // 3. Harden target="_blank" links
   function hardenExternalLinks(root) {
     try {
       (root || document).querySelectorAll('a[target="_blank"]').forEach(function (a) {
@@ -3011,35 +1703,777 @@
       });
     } catch (_) {}
   }
-
-  // 5. Transient remote image retry-once under flaky mobile connections
-  document.addEventListener("error", function (ev) {
-    var img = ev && ev.target;
-    if (!img || img.tagName !== "IMG") return;
-    if (img.dataset.tnRetried === "1") return;
-    var src = img.getAttribute("src") || "";
-    if (!/^https?:\/\//i.test(src)) return;
-    if (typeof navigator !== "undefined" && navigator.onLine === false) return;
-    img.dataset.tnRetried = "1";
-    window.setTimeout(function () {
-      try {
-        var sep = src.indexOf("?") === -1 ? "?" : "&";
-        img.src = src + sep + "tn_r=" + Date.now();
-      } catch (_) {}
-    }, 900);
-  }, true);
-
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () { hardenExternalLinks(document); });
   } else {
     hardenExternalLinks(document);
   }
 
-  // 6. Silent global resilience shield for unhandled promise/script hiccups
+  // 4. Silent resilience guard
   window.addEventListener("unhandledrejection", function (ev) {
     try { if (ev && typeof ev.preventDefault === "function") ev.preventDefault(); } catch (_) {}
   });
 })();
 </script>
+<style id="tn-luxury-design-system">
+  /* =========================================================================
+     TRAVESIA EXECUTIVE LUXURY DESIGN SYSTEM (ALL 9 PAGES)
+     ========================================================================= */
+  :root {
+    --ink-primary: #0B1320;
+    --ink-secondary: #475569;
+    --accent-primary: #9F1239;
+    --surface-canvas: #F9F8F6;
+    --surface-elevated: #FFFFFF;
+    --ink-on-dark-muted: #94A3B8;
+  }
+
+  /* 1. Accessible Focus-Visible Rings */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #0B1320 !important;
+    outline-offset: 2px !important;
+  }
+  #hotel-car-cover-section *:focus-visible,
+  #testimonials-section *:focus-visible,
+  .tk-page-section *:focus-visible,
+  .hc-page-section *:focus-visible,
+  .visa-console-section *:focus-visible,
+  .otb-console-section *:focus-visible,
+  .tn-about-monolith *:focus-visible,
+  footer.travesia-footer *:focus-visible,
+  #dropdownMenu *:focus-visible {
+    outline: 2px solid #FFFFFF !important;
+    outline-offset: 2px !important;
+  }
+
+  /* 2. Alabaster Page Canvas & Light Section Surfaces */
+  html, body, main,
+  .tn-packages-section,
+  #about-us-section,
+  #faq-section,
+  #tickets-cover-section,
+  .visa-countries-section,
+  .visa-faq-section,
+  .otb-directory-section,
+  .contact-section,
+  .travesia-map-section,
+  .why-choose-us,
+  .packages-page-wrapper {
+    background-color: #F9F8F6 !important;
+    background-image: none !important;
+    color: #0B1320;
+  }
+  #about-us-section,
+  #faq-section,
+  #tickets-cover-section,
+  #hotel-car-cover-section,
+  #testimonials-section,
+  .visa-countries-section {
+    border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+  }
+
+  /* 3. Elevated #FFFFFF Cards (1px border, shadow on hover ONLY) */
+  #about-us-section > .tn-ed-container,
+  #faq-section > .tn-ed-container,
+  #tickets-cover-section > .tn-cover-container,
+  .tn-about-ledger,
+  .tn-about-standards,
+  .tn-faq-item,
+  .tk-card,
+  .hc-card,
+  .visa-card,
+  .visa-country-card,
+  .visa-detail-panel,
+  .otb-card,
+  .otb-detail-panel,
+  .contact-box,
+  .modal,
+  .feature-item,
+  .visa-faq-item,
+  .otb-faq-item {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: none !important;
+    border-radius: 12px !important;
+    transition: border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  #about-us-section > .tn-ed-container:hover,
+  #faq-section > .tn-ed-container:hover,
+  #tickets-cover-section > .tn-cover-container:hover,
+  .tn-faq-item:hover,
+  .visa-country-card:hover,
+  .visa-faq-item:hover,
+  .otb-faq-item:hover {
+    border-color: rgba(15, 23, 42, 0.14) !important;
+    box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08) !important;
+    transform: none !important;
+  }
+
+  /* 4. Dark Anchor Sections (#0B1320 + subtle 2.5% SVG noise grain + top radial glow) */
+  #hotel-car-cover-section,
+  #testimonials-section,
+  .tk-page-section,
+  .hc-page-section,
+  .visa-console-section,
+  .otb-console-section,
+  .tn-about-monolith,
+  footer.travesia-footer {
+    position: relative !important;
+    background-color: #0B1320 !important;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E"), radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 255, 255, 0.032), transparent 72%) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #FFFFFF !important;
+  }
+  #hotel-car-cover-section > .tn-cover-container {
+    background: rgba(255, 255, 255, 0.025) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    box-shadow: none !important;
+    border-radius: 12px !important;
+  }
+  .tn-about-monolith {
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-top: 2px solid #9F1239 !important;
+    border-radius: 12px !important;
+  }
+  .tn-about-monolith-num span,
+  .tn-about-ledger-val span {
+    color: #9F1239 !important;
+  }
+
+  /* 5. Typography Scale & Desaturated Eyebrows */
+  .tn-ed-eyebrow,
+  .tn-cover-eyebrow,
+  .tn-testi-eyebrow,
+  .packages-subtitle,
+  .visa-sec-eyebrow,
+  .otb-sec-eyebrow,
+  .visa-kicker,
+  .otb-kicker,
+  .contact-subtitle,
+  .tn-page-eyebrow {
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    color: #475569 !important;
+  }
+  #hotel-car-cover-section .tn-cover-eyebrow,
+  #testimonials-section .tn-testi-eyebrow,
+  .visa-console-section .visa-kicker,
+  .otb-console-section .otb-kicker {
+    color: #94A3B8 !important;
+  }
+  .tn-ed-eyebrow::before,
+  .tn-cover-eyebrow::before,
+  .tn-testi-eyebrow::before,
+  .tn-testi-eyebrow::after,
+  .packages-subtitle::before,
+  .packages-subtitle::after {
+    background: #9F1239 !important;
+    opacity: 0.72 !important;
+  }
+  .tn-ed-heading,
+  .tn-cover-heading,
+  .tn-testi-head h2,
+  .tn-packages-section .packages-title,
+  .tn-about-masthead-title,
+  .visa-sec-title,
+  .otb-sec-title,
+  .section-header h2,
+  .travesia-map-head h2 {
+    font-size: clamp(2rem, 3.2vw, 2.75rem) !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.02em !important;
+  }
+  .tn-ed-lead,
+  .tn-cover-desc,
+  .tn-about-masthead-copy p,
+  .tn-testi-quote,
+  .tn-faq-panel p,
+  .otb-brief-desc,
+  .visa-brief-desc,
+  .contact-desc {
+    font-size: 1rem !important;
+    line-height: 1.65 !important;
+    max-width: 60ch;
+  }
+
+  /* 6. Home Hero Directional Scrim, Typography, Dual Actions & Photo Grading */
+  .tn-hero {
+    position: relative !important;
+    overflow: hidden !important;
+    background-color: #0B1320 !important;
+  }
+  .tn-hero .tn-hero__bg {
+    filter: contrast(1.04) saturate(0.88) !important;
+    transform: none !important;
+  }
+  .tn-hero .tn-hero__bg::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(90deg, rgba(11, 19, 32, 0.86) 0%, rgba(11, 19, 32, 0.52) 55%, rgba(11, 19, 32, 0.18) 100%) !important;
+    pointer-events: none !important;
+  }
+  .tn-hero .tn-hero__content {
+    position: relative !important;
+    z-index: 2 !important;
+  }
+  .tn-hero .tn-hero__title--sub {
+    display: inline-block !important;
+    color: rgba(226, 232, 240, 0.82) !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    text-shadow: none !important;
+    margin-bottom: 14px !important;
+  }
+  .tn-hero .tn-hero__title--main {
+    color: #FFFFFF !important;
+    font-size: clamp(2.75rem, 5vw, 4.25rem) !important;
+    font-weight: 600 !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.02em !important;
+    text-shadow: none !important;
+    margin-bottom: 20px !important;
+  }
+  .tn-hero .tn-hero__title--main span {
+    color: #FFFFFF !important;
+  }
+  .tn-hero .tn-hero__desc {
+    color: rgba(226, 232, 240, 0.92) !important;
+    font-size: clamp(1rem, 1.15vw, 1.0625rem) !important;
+    font-weight: 400 !important;
+    line-height: 1.65 !important;
+    max-width: 56ch !important;
+    margin: 0 0 28px 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    text-shadow: none !important;
+  }
+  .tn-hero__actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 18px !important;
+  }
+  .tn-hero__ghost-cta {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    height: 48px !important;
+    padding: 0 20px !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.34) !important;
+    background: rgba(11, 19, 32, 0.28) !important;
+    color: #FFFFFF !important;
+    font-family: 'Inter Tight', 'Inter', 'Roboto', sans-serif !important;
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease !important;
+  }
+  .tn-hero__ghost-cta:hover {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: rgba(255, 255, 255, 0.65) !important;
+    color: #FFFFFF !important;
+  }
+  @media (max-width: 991px) {
+    .tn-hero .tn-hero__desc {
+      margin: 0 auto 24px auto !important;
+      text-align: center !important;
+    }
+    .tn-hero__actions {
+      justify-content: center !important;
+    }
+  }
+
+  /* 7. Subpage Photo Banners & Clean Typographic Headers */
+  .travesia-hero-feedback,
+  .page-hero {
+    position: relative !important;
+    background-color: #0B1320 !important;
+    overflow: hidden !important;
+  }
+  .travesia-hero-feedback::before,
+  .page-hero::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(90deg, rgba(11, 19, 32, 0.86) 0%, rgba(11, 19, 32, 0.52) 55%, rgba(11, 19, 32, 0.18) 100%) !important;
+    z-index: 1 !important;
+  }
+  .travesia-hero-feedback::after {
+    display: none !important;
+  }
+  .travesia-hero-feedback-inner,
+  .page-hero-content {
+    position: relative !important;
+    z-index: 2 !important;
+  }
+  .travesia-hero-feedback-inner h1,
+  .page-hero h1 {
+    font-size: clamp(2.25rem, 4.2vw, 3.5rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.02em !important;
+    color: #FFFFFF !important;
+    text-shadow: none !important;
+  }
+  .travesia-hero-feedback-inner p,
+  .page-hero p {
+    color: rgba(226, 232, 240, 0.9) !important;
+    text-shadow: none !important;
+  }
+  /* Clean Architectural Typographic Header for Utility/Form Pages (ok-to-board, feedback) */
+  .tn-page-header {
+    background: #F9F8F6 !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+    padding: 56px 24px 44px !important;
+  }
+  .tn-page-header-inner {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+  }
+  .tn-page-header--center {
+    text-align: center !important;
+  }
+  .tn-page-header--center .tn-page-lead {
+    margin: 0 auto !important;
+  }
+  .tn-page-eyebrow {
+    display: inline-block !important;
+    margin-bottom: 10px !important;
+    color: #9F1239 !important;
+  }
+  .tn-page-title {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: clamp(2.2rem, 3.8vw, 3.25rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.02em !important;
+    color: #0B1320 !important;
+    margin: 0 0 12px 0 !important;
+  }
+  .tn-page-lead {
+    font-family: 'Inter Tight', 'Inter', 'Roboto', sans-serif !important;
+    font-size: 1.05rem !important;
+    line-height: 1.65 !important;
+    color: #475569 !important;
+    max-width: 58ch !important;
+    margin: 0 !important;
+  }
+
+  /* 8. Package Cards: Static Container, Graded 1.03x Inner Zoom, Subtle Glass Arrow */
+  .package-card {
+    position: relative !important;
+    overflow: hidden !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: border-color 0.25s ease, box-shadow 0.3s ease !important;
+  }
+  .package-card:hover {
+    transform: none !important;
+    border-color: rgba(15, 23, 42, 0.18) !important;
+    box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.12) !important;
+  }
+  .package-card .card-bg {
+    filter: contrast(1.04) saturate(0.88) !important;
+    transform: scale(1) !important;
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .package-card:hover .card-bg {
+    transform: scale(1.03) !important;
+  }
+  .package-card .card-overlay {
+    background: linear-gradient(180deg, rgba(11, 19, 32, 0.12) 0%, rgba(11, 19, 32, 0.72) 100%) !important;
+  }
+  .package-card .card-arrow {
+    position: absolute !important;
+    bottom: 22px !important;
+    right: 22px !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 8px !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+    backdrop-filter: blur(6px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    color: #FFFFFF !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: none !important;
+    transition: background-color 0.25s ease, border-color 0.25s ease !important;
+  }
+  .package-card .card-arrow i {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .package-card:hover .card-arrow {
+    background: rgba(255, 255, 255, 0.22) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+    color: #FFFFFF !important;
+  }
+  .package-card:hover .card-arrow i {
+    transform: translateX(3px) !important;
+  }
+
+  /* 9. Unified Button System (border-radius: 8px everywhere, --accent-primary for primary CTAs) */
+  .tn-btn,
+  .tn-btn__red,
+  .tn-cover-cta,
+  .tn-about-cta,
+  .tn-about-back-btn,
+  .view-all-btn,
+  .cta-btn,
+  .custom-form-container .submit-btn,
+  .tk-submit-btn,
+  .tk-bar-cta,
+  .hc-submit-btn,
+  .visa-submit-btn,
+  .otb-submit-btn,
+  .btn-send,
+  .modal button,
+  .travesia-map-btn,
+  .visa-prefill-btn,
+  .otb-prefill-btn,
+  .visa-desk-cta,
+  .hc-fleet-whisper-btn,
+  .visa-filter-btn,
+  .otb-carrier-btn,
+  .tk-add-leg-btn,
+  .tk-swap-btn {
+    border-radius: 8px !important;
+    box-shadow: none !important;
+  }
+  /* Primary Conversion CTAs -> --accent-primary (#9F1239) */
+  .tn-hero .tn-btn__red,
+  .tk-submit-btn,
+  .tk-bar-cta,
+  .hc-submit-btn,
+  .visa-submit-btn,
+  .otb-submit-btn,
+  .btn-send,
+  .modal button,
+  .custom-form-container .submit-btn,
+  .tn-cover-cta.is-red,
+  .cta-btn {
+    background: #9F1239 !important;
+    background-color: #9F1239 !important;
+    border: 1px solid #9F1239 !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    min-height: 48px !important;
+    transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease !important;
+  }
+  .tn-hero .tn-btn__red:hover,
+  .tk-submit-btn:hover,
+  .tk-bar-cta:hover,
+  .hc-submit-btn:hover,
+  .visa-submit-btn:hover,
+  .otb-submit-btn:hover,
+  .btn-send:hover,
+  .modal button:hover,
+  .custom-form-container .submit-btn:hover,
+  .tn-cover-cta.is-red:hover,
+  .cta-btn:hover {
+    background: #881337 !important;
+    background-color: #881337 !important;
+    border-color: #881337 !important;
+    color: #FFFFFF !important;
+    transform: none !important;
+  }
+  /* Secondary Dark Action CTAs -> --ink-primary (#0B1320) */
+  .tn-cover-cta.is-navy,
+  .tn-about-cta,
+  .view-all-btn,
+  .travesia-map-btn.dark,
+  .visa-desk-cta {
+    background: #0B1320 !important;
+    border: 1px solid #0B1320 !important;
+    color: #FFFFFF !important;
+    min-height: 46px !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease !important;
+  }
+  .tn-cover-cta.is-navy:hover,
+  .tn-about-cta:hover,
+  .view-all-btn:hover,
+  .travesia-map-btn.dark:hover,
+  .visa-desk-cta:hover {
+    background: #9F1239 !important;
+    border-color: #9F1239 !important;
+    color: #FFFFFF !important;
+    transform: none !important;
+  }
+
+  /* 10. Standardized 48px Form Inputs & 8px Radii Across All 6 Form Pages + Modals */
+  .tk-input, .tk-select,
+  .hc-input, .hc-select,
+  .visa-input, .visa-select,
+  .otb-input, .otb-select,
+  .custom-form-container .input-group input,
+  .custom-form-container .input-group select,
+  .modal input[type="text"],
+  .modal input[type="email"],
+  .contact-form-side input.form-control,
+  .contact-form-side select.form-control,
+  .contact-form-side .lt-cc-display {
+    height: 48px !important;
+    min-height: 48px !important;
+    border-radius: 8px !important;
+    border: 1px solid #E2E8F0 !important;
+    background-color: #FFFFFF !important;
+    color: #0B1320 !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+  .tk-bar {
+    border-radius: 8px !important;
+    border: 1px solid #E2E8F0 !important;
+  }
+  .contact-form-side textarea.form-control,
+  .modal textarea,
+  .visa-main-wrap textarea,
+  .tk-page-section textarea,
+  .hc-page-section textarea {
+    min-height: 124px !important;
+    border-radius: 8px !important;
+    border: 1px solid #E2E8F0 !important;
+  }
+  .contact-form-side .form-group input.form-control,
+  .contact-form-side .form-group select.form-control {
+    padding: 0 16px 0 46px !important;
+  }
+  .contact-form-side .lt-phone-input-wrap input.form-control {
+    padding: 0 14px 0 42px !important;
+  }
+  .contact-form-side .lt-cc-wrap {
+    height: 48px !important;
+  }
+
+  /* 11. Smooth 250ms FAQ Accordion + Rotating Hairline SVG Cross */
+  .tn-faq-item .tn-faq-icon {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(15, 23, 42, 0.14) !important;
+    color: #0B1320 !important;
+    transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease, transform 250ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .tn-faq-item.is-open .tn-faq-icon {
+    background: #0B1320 !important;
+    border-color: #0B1320 !important;
+    color: #FFFFFF !important;
+    transform: rotate(45deg) !important;
+  }
+  .tn-faq-item .tn-faq-panel {
+    display: grid !important;
+    grid-template-rows: 0fr !important;
+    opacity: 0 !important;
+    padding: 0 22px 0 62px !important;
+    transition: grid-template-rows 250ms cubic-bezier(0.22, 1, 0.36, 1), opacity 250ms ease, padding 250ms ease !important;
+  }
+  .tn-faq-item .tn-faq-panel-inner {
+    overflow: hidden !important;
+  }
+  .tn-faq-item.is-open .tn-faq-panel {
+    grid-template-rows: 1fr !important;
+    opacity: 1 !important;
+    padding: 0 22px 20px 62px !important;
+  }
+  @media (max-width: 640px) {
+    .tn-faq-item .tn-faq-panel {
+      padding: 0 16px 0 16px !important;
+    }
+    .tn-faq-item.is-open .tn-faq-panel {
+      padding: 0 16px 18px 16px !important;
+    }
+  }
+
+  /* 12. Contact Page Spacing & Map Frame Containment (Never Edge-to-Edge Against Footer) */
+  .contact-section {
+    padding: 48px 20px 44px !important;
+  }
+  .travesia-map-section {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 20px 24px 72px !important;
+    background: #F9F8F6 !important;
+    box-sizing: border-box !important;
+  }
+  .travesia-map-wrap {
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    background: #FFFFFF !important;
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+  }
+  .travesia-map-head {
+    max-width: 100% !important;
+    padding: 20px 28px !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  }
+  .travesia-map-frame {
+    position: relative !important;
+    left: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  /* 13. Feedback Modal Clean Framing on Alabaster */
+  .modal {
+    margin: 48px auto 80px auto !important;
+    max-width: 720px !important;
+  }
+  @media (max-width: 767px) {
+    .modal {
+      margin: 28px 16px 56px 16px !important;
+      padding: 32px 22px !important;
+    }
+  }
+
+  /* 14. Unified Dark #0B1320 Luxury Footer */
+  footer.travesia-footer {
+    padding: 64px 0 0 !important;
+    margin-top: 0 !important;
+    font-family: 'Inter Tight', 'Inter', 'Roboto', sans-serif !important;
+  }
+  footer.travesia-footer .tf-inner {
+    max-width: 1280px !important;
+    margin: 0 auto !important;
+    padding: 0 24px 52px !important;
+    display: grid !important;
+    grid-template-columns: 1.25fr 0.8fr 0.85fr 1.1fr !important;
+    gap: 40px !important;
+  }
+  footer.travesia-footer .tf-logo-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+  }
+  footer.travesia-footer .tf-brand p {
+    color: #94A3B8 !important;
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+    margin: 18px 0 22px !important;
+    max-width: 34ch !important;
+  }
+  footer.travesia-footer .tf-follow {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  footer.travesia-footer .tf-follow b {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #FFFFFF !important;
+    margin-right: 4px !important;
+  }
+  footer.travesia-footer .tf-follow a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease !important;
+  }
+  footer.travesia-footer .tf-follow a:hover {
+    background: #9F1239 !important;
+    border-color: #9F1239 !important;
+    color: #FFFFFF !important;
+  }
+  footer.travesia-footer .tf-col h3 {
+    color: #FFFFFF !important;
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    margin: 0 0 18px !important;
+  }
+  footer.travesia-footer .tf-col > a {
+    display: block !important;
+    color: #94A3B8 !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    padding: 5px 0 !important;
+    text-decoration: none !important;
+    transition: color 0.18s ease !important;
+  }
+  footer.travesia-footer .tf-col > a:hover {
+    color: #FFFFFF !important;
+  }
+  footer.travesia-footer .tf-office-info {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  footer.travesia-footer .tf-office-line {
+    margin: 0 !important;
+    font-size: 13.5px !important;
+    line-height: 1.55 !important;
+    color: #94A3B8 !important;
+  }
+  footer.travesia-footer .tf-office-line strong {
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+  }
+  footer.travesia-footer .tf-contact-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    color: #E2E8F0 !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    transition: color 0.18s ease !important;
+  }
+  footer.travesia-footer .tf-contact-link:hover {
+    color: #FFFFFF !important;
+  }
+  footer.travesia-footer .tf-contact-link i {
+    color: #9F1239 !important;
+    width: 15px !important;
+  }
+  footer.travesia-footer .tf-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 20px 24px !important;
+    text-align: center !important;
+    font-size: 13px !important;
+    color: #94A3B8 !important;
+    background: transparent !important;
+  }
+  @media (max-width: 991px) {
+    footer.travesia-footer .tf-inner {
+      grid-template-columns: 1fr 1fr !important;
+      gap: 32px !important;
+    }
+  }
+  @media (max-width: 600px) {
+    footer.travesia-footer .tf-inner {
+      grid-template-columns: 1fr !important;
+      gap: 28px !important;
+    }
+  }
+</style>
 </body>
 </html>
