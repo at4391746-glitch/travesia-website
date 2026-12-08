@@ -599,34 +599,42 @@
         align-items: center !important;
       }
       .tn-header .sticky-active .container--custom {
+        position: relative !important;
         width: 100% !important;
+        max-width: 100% !important;
         padding-top: 0 !important;
         padding-bottom: 0 !important;
         padding-left: 16px !important;
         padding-right: 16px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
       }
-      .tn-header .sticky-active .row {
+      header.tn-header .sticky-active .row {
         position: relative !important;
         display: flex !important;
         align-items: center !important;
         justify-content: flex-end !important;
+        width: 100% !important;
+        height: 76px !important;
         min-height: 76px !important;
-        margin-top: 0 !important;
-        margin-bottom: 0 !important;
-      }
-      .tn-header .sticky-active .col {
-        position: static !important;
-        flex: 0 0 auto !important;
-        width: 0 !important;
+        margin: 0 !important;
         padding: 0 !important;
       }
-      .tn-header .sticky-active .col-auto.d-lg-none {
-        margin-left: auto !important;
-        padding-right: 0 !important;
-        position: relative !important;
-        z-index: 3 !important;
+      header.tn-header .sticky-active .col {
+        position: static !important;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
       }
-      .tn-header__logo {
+      header.tn-header .sticky-active .col-auto.d-lg-none {
+        margin: 0 0 0 auto !important;
+        padding: 0 !important;
+        position: relative !important;
+        z-index: 5 !important;
+      }
+      header.tn-header .tn-header__logo {
         position: absolute !important;
         left: 50% !important;
         top: 50% !important;
@@ -636,7 +644,7 @@
         justify-content: center !important;
         margin: 0 !important;
         padding: 0 !important;
-        z-index: 2 !important;
+        z-index: 4 !important;
         height: auto !important;
         width: auto !important;
       }
@@ -751,7 +759,8 @@
         transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, visibility 0.26s !important;
       }
       #dropdownMenu.my-magic-menu.active,
-      #dropdownMenu.my-magic-menu.open {
+      #dropdownMenu.my-magic-menu.open,
+      #dropdownMenu.my-magic-menu.show {
         transform: translate3d(0, 0, 0) !important;
         opacity: 1 !important;
         visibility: visible !important;
@@ -1265,13 +1274,15 @@
   }
   .contact-subtitle {
     font-family: "Inter Tight", "Roboto", sans-serif !important;
-    letter-spacing: 0.19em !important;
+    font-size: clamp(12px, 2.6vw, 14px) !important;
+    letter-spacing: 0.22em !important;
     font-weight: 800 !important;
   }
   .contact-title {
     font-family: "Playfair Display", serif !important;
-    letter-spacing: -0.02em !important;
-    line-height: 1.14 !important;
+    font-size: clamp(2.85rem, 5vw, 4.5rem) !important;
+    letter-spacing: -0.028em !important;
+    line-height: 1.05 !important;
     color: #0b1b36 !important;
     text-wrap: balance;
   }
@@ -4235,30 +4246,6 @@ Around The World — Made Effortless.
     var btns = document.createElement("div");
     btns.className = "lt-action-btns";
 
-    if (variant === "note" && gmailUrl) {
-      var gmBtn = document.createElement("a");
-      gmBtn.href = gmailUrl;
-      gmBtn.className = "lt-action-link lt-mail";
-      gmBtn.target = "_blank";
-      gmBtn.rel = "noopener noreferrer";
-      var gmIc = document.createElement("i");
-      gmIc.className = "fa-solid fa-envelope";
-      gmBtn.appendChild(gmIc);
-      gmBtn.appendChild(document.createTextNode(" Send via Gmail"));
-      btns.appendChild(gmBtn);
-    }
-
-    if (variant === "note" && mailtoUrl) {
-      var mtBtn = document.createElement("a");
-      mtBtn.href = mailtoUrl;
-      mtBtn.className = "lt-action-link lt-mailto";
-      var mtIc = document.createElement("i");
-      mtIc.className = "fa-solid fa-paper-plane";
-      mtBtn.appendChild(mtIc);
-      mtBtn.appendChild(document.createTextNode(" Open Mail App"));
-      btns.appendChild(mtBtn);
-    }
-
     var waBtn = document.createElement("a");
     waBtn.href = waUrl;
     waBtn.className = "lt-action-link lt-wa";
@@ -4403,23 +4390,20 @@ Around The World — Made Effortless.
         "note",
         "Submitted on Mail • " + DOMAIN_EMAIL,
         "Already submitted on mail.",
-        "Need a direct copy in your own Gmail or Mail app? Tap below with everything pre-filled, or connect on WhatsApp right away to schedule your call for faster one-on-one assistance.",
-        waUrl,
-        gmailUrl,
-        mailtoUrl
+        "Want faster, direct one-on-one assistance? Tap Connect on WhatsApp below to schedule your call immediately with everything pre-filled.",
+        waUrl
       );
     }
 
-    if (typeof window.fetch !== "function" || window.location.protocol === "file:") {
-      isSubmitting = false;
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalBtnHtml;
-      showDirectMailFallback();
-      return;
+    function createTimedSignal(ms) {
+      if (typeof AbortController !== "function") return { signal: undefined, clear: function () {} };
+      var c = new AbortController();
+      var t = window.setTimeout(function () { try { c.abort(); } catch (_) {} }, ms);
+      return {
+        signal: c.signal,
+        clear: function () { window.clearTimeout(t); }
+      };
     }
-
-    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
-    var mailTimer = ctrl ? window.setTimeout(function () { try { ctrl.abort(); } catch (_) {} }, 4500) : 0;
 
     function buildFormData() {
       if (typeof FormData !== "function") return null;
@@ -4446,6 +4430,7 @@ Around The World — Made Effortless.
         w3Payload.email = emailVal;
         w3Payload.replyto = emailVal;
       }
+      var timer = createTimedSignal(9500);
       return fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
         headers: {
@@ -4453,31 +4438,41 @@ Around The World — Made Effortless.
           "Accept": "application/json"
         },
         body: JSON.stringify(w3Payload),
-        signal: ctrl ? ctrl.signal : undefined
+        signal: timer.signal
       }).then(function (res) {
+        timer.clear();
         return res.json().catch(function () { return {}; }).then(function (data) {
           return { ok: res.ok, data: data };
         });
+      }, function () {
+        timer.clear();
+        return { ok: false, data: {} };
       });
     }
 
     function postAjaxFormData() {
       var fd = buildFormData();
-      if (!fd) return Promise.reject(new Error("no_formdata"));
+      if (!fd) return Promise.resolve({ ok: false, data: {} });
+      var timer = createTimedSignal(9500);
       return fetch(FORMSUBMIT_ENDPOINT, {
         method: "POST",
         headers: { "Accept": "application/json" },
         body: fd,
         referrerPolicy: "no-referrer-when-downgrade",
-        signal: ctrl ? ctrl.signal : undefined
+        signal: timer.signal
       }).then(function (res) {
+        timer.clear();
         return res.json().catch(function () { return {}; }).then(function (data) {
           return { ok: res.ok, data: data };
         });
+      }, function () {
+        timer.clear();
+        return { ok: false, data: {} };
       });
     }
 
     function postAjaxJson() {
+      var timer = createTimedSignal(9500);
       return fetch(FORMSUBMIT_ENDPOINT, {
         method: "POST",
         headers: {
@@ -4486,16 +4481,61 @@ Around The World — Made Effortless.
         },
         body: JSON.stringify(payload),
         referrerPolicy: "no-referrer-when-downgrade",
-        signal: ctrl ? ctrl.signal : undefined
+        signal: timer.signal
       }).then(function (res) {
+        timer.clear();
         return res.json().catch(function () { return {}; }).then(function (data) {
           return { ok: res.ok, data: data };
         });
+      }, function () {
+        timer.clear();
+        return { ok: false, data: {} };
       });
+    }
+
+    function postHiddenIframeFormSubmit() {
+      try {
+        var frameName = "tn-fs-relay-frame";
+        var frame = document.getElementById(frameName);
+        if (!frame) {
+          frame = document.createElement("iframe");
+          frame.id = frameName;
+          frame.name = frameName;
+          frame.title = "Mail relay";
+          frame.style.cssText = "position:absolute;width:0;height:0;border:0;visibility:hidden;pointer-events:none;";
+          document.body.appendChild(frame);
+        }
+        var postForm = document.createElement("form");
+        postForm.action = "https://formsubmit.co/" + DOMAIN_EMAIL;
+        postForm.method = "POST";
+        postForm.target = frameName;
+        postForm.style.display = "none";
+        Object.keys(payload).forEach(function (k) {
+          var inp = document.createElement("input");
+          inp.type = "hidden";
+          inp.name = k;
+          inp.value = String(payload[k] || "");
+          postForm.appendChild(inp);
+        });
+        document.body.appendChild(postForm);
+        postForm.submit();
+        window.setTimeout(function () {
+          try { postForm.remove(); } catch (_) {}
+        }, 4000);
+      } catch (_) {}
     }
 
     function isSuccessResponse(result) {
       return Boolean(result && result.ok && result.data && (result.data.success === true || result.data.success === "true"));
+    }
+
+    if (typeof window.fetch !== "function" || window.location.protocol === "file:") {
+      if (window.location.protocol !== "file:") postHiddenIframeFormSubmit();
+      isSubmitting = false;
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnHtml;
+      showDirectMailFallback();
+      return;
     }
 
     postWeb3Forms()
@@ -4512,15 +4552,16 @@ Around The World — Made Effortless.
         if (isSuccessResponse(result)) {
           completeSuccess();
         } else {
+          postHiddenIframeFormSubmit();
           showDirectMailFallback();
         }
       })
       .catch(function () {
+        postHiddenIframeFormSubmit();
         showDirectMailFallback();
       })
       .finally(function () {
         isSubmitting = false;
-        if (mailTimer) window.clearTimeout(mailTimer);
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalBtnHtml;
       });

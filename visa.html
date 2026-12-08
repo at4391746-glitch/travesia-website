@@ -1361,34 +1361,42 @@
         align-items: center !important;
       }
       .tn-header .sticky-active .container--custom {
+        position: relative !important;
         width: 100% !important;
+        max-width: 100% !important;
         padding-top: 0 !important;
         padding-bottom: 0 !important;
         padding-left: 16px !important;
         padding-right: 16px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
       }
-      .tn-header .sticky-active .row {
+      header.tn-header .sticky-active .row {
         position: relative !important;
         display: flex !important;
         align-items: center !important;
         justify-content: flex-end !important;
+        width: 100% !important;
+        height: 76px !important;
         min-height: 76px !important;
-        margin-top: 0 !important;
-        margin-bottom: 0 !important;
-      }
-      .tn-header .sticky-active .col {
-        position: static !important;
-        flex: 0 0 auto !important;
-        width: 0 !important;
+        margin: 0 !important;
         padding: 0 !important;
       }
-      .tn-header .sticky-active .col-auto.d-lg-none {
-        margin-left: auto !important;
-        padding-right: 0 !important;
-        position: relative !important;
-        z-index: 3 !important;
+      header.tn-header .sticky-active .col {
+        position: static !important;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
       }
-      .tn-header__logo {
+      header.tn-header .sticky-active .col-auto.d-lg-none {
+        margin: 0 0 0 auto !important;
+        padding: 0 !important;
+        position: relative !important;
+        z-index: 5 !important;
+      }
+      header.tn-header .tn-header__logo {
         position: absolute !important;
         left: 50% !important;
         top: 50% !important;
@@ -1398,7 +1406,7 @@
         justify-content: center !important;
         margin: 0 !important;
         padding: 0 !important;
-        z-index: 2 !important;
+        z-index: 4 !important;
         height: auto !important;
         width: auto !important;
       }
@@ -1513,7 +1521,8 @@
         transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, visibility 0.26s !important;
       }
       #dropdownMenu.my-magic-menu.active,
-      #dropdownMenu.my-magic-menu.open {
+      #dropdownMenu.my-magic-menu.open,
+      #dropdownMenu.my-magic-menu.show {
         transform: translate3d(0, 0, 0) !important;
         opacity: 1 !important;
         visibility: visible !important;
