@@ -21,6 +21,8 @@
     sessionStorage.removeItem("tn_force_preloader");
     var hopRaw = sessionStorage.getItem("tn_internal_hop");
     sessionStorage.removeItem("tn_internal_hop");
+    var extExit = sessionStorage.getItem("tn_external_exit");
+    sessionStorage.removeItem("tn_external_exit");
     var hopTs = hopRaw ? parseInt(hopRaw, 10) : 0;
     var hasFreshHop = hopTs > 0 && (Date.now() - hopTs) < 20000;
     var ref = document.referrer || "";
@@ -30,10 +32,10 @@
         sameOriginRef = new URL(ref).origin === window.location.origin;
       } catch (_) {}
     }
-    if (forceRaw === "1" || navType === "reload") {
+    if (forceRaw === "1" || navType === "reload" || extExit === "1") {
       show = true;
     } else if (navType === "back_forward") {
-      show = !(sameOriginRef || sessionStorage.getItem("tn_site_active") === "1");
+      show = !(sameOriginRef && sessionStorage.getItem("tn_site_active") === "1");
     } else {
       if (hasFreshHop || (sameOriginRef && sessionStorage.getItem("tn_site_active") === "1")) {
         show = false;
@@ -49,6 +51,16 @@
   if (!show) {
     document.documentElement.classList.add("tn-skip-preloader");
   }
+  window.addEventListener("pagehide", function (e) {
+    try {
+      var hopNow = sessionStorage.getItem("tn_internal_hop");
+      var hopMs = hopNow ? parseInt(hopNow, 10) : 0;
+      var isInternalNav = hopMs > 0 && (Date.now() - hopMs) < 3000;
+      if (!isInternalNav) {
+        sessionStorage.setItem("tn_external_exit", "1");
+      }
+    } catch (_) {}
+  });
   window.addEventListener("click", function (e) {
     try {
       var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
@@ -60,14 +72,19 @@
       var low = href.toLowerCase();
       if (low.indexOf("javascript:") === 0 || low.indexOf("mailto:") === 0 || low.indexOf("tel:") === 0) return;
       if (/^https?:\/\//i.test(href)) {
-        if (new URL(href).origin !== window.location.origin) return;
+        if (new URL(href).origin !== window.location.origin) {
+          sessionStorage.setItem("tn_external_exit", "1");
+          return;
+        }
       }
-      var isBrandLogo = !!a.closest(".tn-header__logo, .menu-logo");
+      var isBrandLogo = !!a.closest(".tn-header__logo, .menu-logo, .tf-logo-link");
       if (isBrandLogo) {
         sessionStorage.setItem("tn_force_preloader", "1");
         sessionStorage.removeItem("tn_internal_hop");
+        sessionStorage.removeItem("tn_external_exit");
       } else {
         sessionStorage.removeItem("tn_force_preloader");
+        sessionStorage.removeItem("tn_external_exit");
         sessionStorage.setItem("tn_internal_hop", String(Date.now()));
       }
     } catch (_) {}
@@ -751,8 +768,8 @@
   }
   .tn-pre-stage {
     position: relative;
-    width: 224px;
-    height: 224px;
+    width: 240px;
+    height: 160px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -760,10 +777,10 @@
   }
   .tn-pre-shadow {
     position: absolute;
-    bottom: 2px;
+    bottom: -4px;
     left: 50%;
-    width: 176px;
-    height: 18px;
+    width: 186px;
+    height: 16px;
     border-radius: 50%;
     transform: translateX(-50%);
     background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 48%, transparent 74%);
@@ -772,11 +789,11 @@
   .tn-pre-medallion {
     position: relative;
     z-index: 2;
-    width: 192px;
-    height: 192px;
+    width: 222px;
+    height: 150px;
     border-radius: 50%;
     overflow: hidden;
-    background: #ffffff;
+    background: radial-gradient(125% 110% at 32% 22%, #ffffff 0%, #fcfbfa 82%, #f1f5fa 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -784,21 +801,21 @@
     box-sizing: border-box;
     border: none;
     box-shadow:
-      0 0 10px rgba(255, 255, 255, 0.42),
-      0 0 26px rgba(255, 255, 255, 0.24),
-      0 16px 38px rgba(0, 0, 0, 0.88),
-      inset 0 1px 2px rgba(255, 255, 255, 1);
+      0 2px 0 #cbd5e1,
+      0 22px 48px rgba(0, 0, 0, 0.90),
+      inset 0 2px 4px rgba(255, 255, 255, 1),
+      inset 0 -3px 8px rgba(11, 19, 32, 0.08);
     opacity: 0;
-    transform: translate3d(0, 10px, 0) rotateX(8deg) scale(0.94);
+    transform: translate3d(0, 12px, 0) rotateX(10deg) scale(0.94);
     animation: none;
   }
   #tn-site-preloader.is-logo-ready .tn-pre-medallion {
-    animation: tnPreOvalLift 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: tnPreOvalLift 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
   @keyframes tnPreOvalLift {
     from {
       opacity: 0;
-      transform: translate3d(0, 10px, 0) rotateX(8deg) scale(0.94);
+      transform: translate3d(0, 12px, 0) rotateX(10deg) scale(0.94);
     }
     to {
       opacity: 1;
@@ -807,7 +824,7 @@
   }
   .tn-pre-logo-box {
     position: relative;
-    width: 180px;
+    width: 214px;
     aspect-ratio: 3 / 2;
     display: flex;
     align-items: center;
@@ -843,13 +860,13 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap: 4px;
+    gap: 5px;
   }
   .tn-pre-pin-cover {
     position: absolute;
     inset: 0;
     z-index: 3;
-    background: #ffffff;
+    background: #fcfbfa;
     pointer-events: none;
     opacity: 0;
     clip-path: polygon(76.8% 40.8%, 85.0% 40.8%, 85.0% 48.6%, 82.6% 52.0%, 80.7% 53.9%, 78.8% 52.0%, 76.8% 48.6%);
@@ -885,10 +902,10 @@
     pointer-events: none;
   }
   @media (max-width: 480px) {
-    .tn-pre-stage { width: 192px; height: 192px; }
-    .tn-pre-medallion { width: 164px; height: 164px; }
-    .tn-pre-logo-box { width: 154px; }
-    .tn-pre-shadow { width: 148px; height: 14px; }
+    .tn-pre-stage { width: 204px; height: 136px; }
+    .tn-pre-medallion { width: 188px; height: 128px; }
+    .tn-pre-logo-box { width: 182px; }
+    .tn-pre-shadow { width: 158px; height: 14px; }
   }
   /* Whisper Scroll Reveal (12px upward fade once per section) */
   .tn-tx-ready [data-tn-tx="pending"] {
@@ -963,21 +980,21 @@
       <div class="tn-pre-logo-box">
         <img src="logo.png" alt="Travesia" class="tn-pre-logo" decoding="sync" fetchpriority="high">
         <div class="tn-pre-fallback" aria-hidden="true">
-          <svg width="78" height="46" viewBox="0 0 80 48" fill="none">
+          <svg width="88" height="52" viewBox="0 0 80 48" fill="none">
             <circle cx="40" cy="24" r="17" stroke="#0B1320" stroke-width="2" stroke-opacity="0.22"/>
             <ellipse cx="40" cy="24" rx="8" ry="17" stroke="#0B1320" stroke-width="1.6" stroke-opacity="0.22"/>
             <line x1="23" y1="24" x2="57" y2="24" stroke="#0B1320" stroke-width="1.6" stroke-opacity="0.22"/>
             <path d="M12 31 Q38 8 68 17" stroke="#0B1320" stroke-width="2.2" stroke-dasharray="4 3" fill="none"/>
             <path d="M73 17 C73 16.4 71.8 15.9 70.1 15.9 L67.9 15.9 L64.7 11.1 L63.4 11.1 L65.2 15.9 L62.3 16.2 L60.9 14.5 L60.1 14.5 L60.9 17 L60.1 19.5 L60.9 19.5 L62.3 17.8 L65.2 18.1 L63.4 22.9 L64.7 22.9 L67.9 18.1 L70.1 18.1 C71.8 18.1 73 17.6 73 17 Z" fill="#0B1320"/>
           </svg>
-          <span style="font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:700;letter-spacing:0.14em;color:#0B1320;line-height:1;">TRAVESIA</span>
-          <span style="font-family:'Inter Tight',sans-serif;font-size:8px;font-weight:700;letter-spacing:0.14em;color:#475569;text-transform:uppercase;">Your Journey, Our Priority</span>
+          <span style="font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700;letter-spacing:0.15em;color:#0B1320;line-height:1;">TRAVESIA</span>
+          <span style="font-family:'Inter Tight',sans-serif;font-size:8.5px;font-weight:700;letter-spacing:0.15em;color:#475569;text-transform:uppercase;">Your Journey, Our Priority</span>
         </div>
         <div class="tn-pre-pin-cover" id="tn-pin-cover" aria-hidden="true"></div>
         <img src="logo.png" alt="" class="tn-pre-pin-mover" id="tn-pin-mover" aria-hidden="true">
       </div>
     </div>
-    <svg class="tn-pre-flight-svg" viewBox="0 0 224 224" fill="none" aria-hidden="true">
+    <svg class="tn-pre-flight-svg" viewBox="0 0 240 160" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="tnPlaneWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#1d6ce0"/>
@@ -989,26 +1006,15 @@
           <stop offset="55%" stop-color="#f59e0b"/>
           <stop offset="100%" stop-color="#fde047"/>
         </linearGradient>
-        <radialGradient id="tnBlackSmokeCore" cx="44%" cy="44%" r="56%">
-          <stop offset="0%" stop-color="#05070a" stop-opacity="0.72"/>
-          <stop offset="48%" stop-color="#18181b" stop-opacity="0.48"/>
-          <stop offset="82%" stop-color="#3f3f46" stop-opacity="0.20"/>
-          <stop offset="100%" stop-color="#52525b" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="tnBlackSmokeWisp" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#09090b" stop-opacity="0.52"/>
-          <stop offset="55%" stop-color="#27272a" stop-opacity="0.28"/>
-          <stop offset="100%" stop-color="#52525b" stop-opacity="0"/>
-        </radialGradient>
-        <filter id="tnExhaustBlur" x="-100%" y="-100%" width="300%" height="300%">
-          <feGaussianBlur stdDeviation="2.5"/>
+        <filter id="tnSmokeBlur" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="1.15"/>
         </filter>
         <filter id="tnPlane3DShadow" x="-40%" y="-40%" width="180%" height="180%">
-          <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#020617" flood-opacity="0.45"/>
+          <feDropShadow dx="0" dy="2" stdDeviation="2.1" flood-color="#020617" flood-opacity="0.46"/>
         </filter>
       </defs>
-      <path id="tn-flight-path" d="M 156.3 77.8 C 185 66, 209.5 82, 209.5 112 A 97.5 97.5 0 0 1 112 209.5 A 97.5 97.5 0 0 1 14.5 112 A 97.5 97.5 0 0 1 112 14.5 A 97.5 97.5 0 0 1 209.5 112 A 97.5 97.5 0 0 1 112 209.5 A 97.5 97.5 0 0 1 16.6 132.3 C 13 116, 26 111, 61.6 104.8 C 95 99, 130 88.3, 156.3 77.8" stroke="none" fill="none"/>
-      <g id="tn-smoke-trail" filter="url(#tnExhaustBlur)"></g>
+      <path id="tn-flight-path" d="M 172.6 39.3 C 202 28, 231.5 46, 231.5 80 A 111.5 76 0 0 1 120 156 A 111.5 76 0 0 1 8.5 80 A 111.5 76 0 0 1 120 4 A 111.5 76 0 0 1 231.5 80 A 111.5 76 0 0 1 120 156 A 111.5 76 0 0 1 16 107.4 C 9 91, 22 83, 60 71.5 C 98 66, 144 50.6, 172.6 39.3" stroke="none" fill="none"/>
+      <g id="tn-smoke-trail" filter="url(#tnSmokeBlur)"></g>
       <g id="tn-flight-plane" transform="translate(-120,-120)" opacity="0" filter="url(#tnPlane3DShadow)">
         <path d="M4 -2.2 L-6.5 -19 L-11 -19 L-4 -2.2 Z" fill="url(#tnPlaneWingGrad)" stroke="#ffffff" stroke-width="0.65" stroke-linejoin="round"/>
         <path d="M4 2.2 L-6.5 19 L-11 19 L-4 2.2 Z" fill="url(#tnPlaneWingGrad)" stroke="#ffffff" stroke-width="0.65" stroke-linejoin="round"/>
@@ -3459,7 +3465,7 @@
       e.stopImmediatePropagation();
       if (dropdown) dropdown.classList.remove("active");
       if (hamburger) hamburger.classList.remove("active");
-      var isBrandLogo = !!link.closest(".tn-header__logo, .menu-logo");
+      var isBrandLogo = !!link.closest(".tn-header__logo, .menu-logo, .tf-logo-link");
       try {
         if (isBrandLogo) {
           sessionStorage.setItem("tn_force_preloader", "1");
@@ -3655,8 +3661,8 @@
 <script id="tn-sitewide-ux-js">
 (function () {
   "use strict";
-  var TOTAL_PRELOADER_MS = 2200;
-  var FLIGHT_DURATION_MS = 1620;
+  var TOTAL_PRELOADER_MS = 2500;
+  var FLIGHT_DURATION_MS = 1860;
   var preloader = document.getElementById("tn-site-preloader");
   var flightPath = document.getElementById("tn-flight-path");
   var smokeGroup = document.getElementById("tn-smoke-trail");
@@ -3666,26 +3672,45 @@
   var pinMover = document.getElementById("tn-pin-mover");
   var pinCover = document.getElementById("tn-pin-cover");
   var flightRaf = 0;
+  var finishTimer = 0;
+  var doneTimer = 0;
+  var pinTimer = 0;
+  var isPreloaderActive = false;
+  var hiddenAt = 0;
+  var blurredAt = 0;
+
+  function clearPreloaderTimers() {
+    if (flightRaf) { cancelAnimationFrame(flightRaf); flightRaf = 0; }
+    if (finishTimer) { clearTimeout(finishTimer); finishTimer = 0; }
+    if (doneTimer) { clearTimeout(doneTimer); doneTimer = 0; }
+    if (pinTimer) { clearTimeout(pinTimer); pinTimer = 0; }
+  }
+
   function finishPreloader() {
     if (!preloader) return;
     preloader.classList.add("is-leaving");
-    window.setTimeout(function () {
+    doneTimer = window.setTimeout(function () {
       preloader.classList.add("is-done");
-      if (flightRaf) cancelAnimationFrame(flightRaf);
+      isPreloaderActive = false;
+      if (flightRaf) { cancelAnimationFrame(flightRaf); flightRaf = 0; }
       try { window.dispatchEvent(new CustomEvent("tn:preloaderDone")); } catch (_) {}
     }, 220);
   }
+
   function triggerPinPop() {
     if (!pinMover) return;
     if (pinCover) pinCover.style.opacity = "1";
     pinMover.style.opacity = "1";
     if (typeof pinMover.animate === "function") {
+      try {
+        pinMover.getAnimations().forEach(function (a) { a.cancel(); });
+      } catch (_) {}
       var anim = pinMover.animate([
         { transform: "translate3d(0, 0, 0) scale(1)" },
-        { transform: "translate3d(0, -15px, 0) scale(1.12)", offset: 0.42 },
-        { transform: "translate3d(0, -12px, 0) scale(1.09)", offset: 0.56 },
+        { transform: "translate3d(0, -11px, 0) scale(1.12)", offset: 0.40 },
+        { transform: "translate3d(0, -8px, 0) scale(1.08)", offset: 0.58 },
         { transform: "translate3d(0, 0, 0) scale(1)" }
-      ], { duration: 360, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
+      ], { duration: 400, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
       anim.onfinish = function () {
         if (pinCover) pinCover.style.opacity = "0";
       };
@@ -3693,60 +3718,30 @@
       pinCover.style.opacity = "0";
     }
   }
-  function spawnExhaustPuff(x, y, rad, sc, idx) {
-    if (!smokeGroup) return;
-    var tailDist = 14.5 * sc;
-    var tx = x - Math.cos(rad) * tailDist;
-    var ty = y - Math.sin(rad) * tailDist;
-    var perpX = -Math.sin(rad);
-    var perpY = Math.cos(rad);
-    var driftSide = (idx % 2 === 0 ? 1 : -1) * (1.2 + (idx % 3) * 0.8);
 
-    var core = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    core.setAttribute("cx", tx.toFixed(1));
-    core.setAttribute("cy", ty.toFixed(1));
-    core.setAttribute("r", (3.0 * sc).toFixed(1));
-    core.setAttribute("fill", "url(#tnBlackSmokeCore)");
-    core.setAttribute("opacity", "0.82");
-    smokeGroup.appendChild(core);
-    if (typeof core.animate === "function") {
-      var backX = -Math.cos(rad) * 4.5 + perpX * driftSide;
-      var backY = -Math.sin(rad) * 4.5 + perpY * driftSide;
-      var ca = core.animate([
-        { opacity: 0.82, transform: "translate3d(0, 0, 0) scale(0.85)" },
-        { opacity: 0.48, transform: "translate3d(" + (backX * 0.5).toFixed(1) + "px, " + (backY * 0.5).toFixed(1) + "px, 0) scale(1.85)", offset: 0.45 },
-        { opacity: 0, transform: "translate3d(" + backX.toFixed(1) + "px, " + backY.toFixed(1) + "px, 0) scale(2.8)" }
-      ], { duration: 480, easing: "ease-out", fill: "forwards" });
-      core.style.transformBox = "fill-box";
-      core.style.transformOrigin = "center";
-      ca.onfinish = function () { if (core.parentNode) core.parentNode.removeChild(core); };
-    }
-
-    if (idx % 2 === 0) {
-      var wisp = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-      wisp.setAttribute("cx", (tx + perpX * driftSide * 0.7).toFixed(1));
-      wisp.setAttribute("cy", (ty + perpY * driftSide * 0.7).toFixed(1));
-      wisp.setAttribute("r", (4.0 * sc).toFixed(1));
-      wisp.setAttribute("fill", "url(#tnBlackSmokeWisp)");
-      wisp.setAttribute("opacity", "0.56");
-      smokeGroup.appendChild(wisp);
-      if (typeof wisp.animate === "function") {
-        wisp.style.transformBox = "fill-box";
-        wisp.style.transformOrigin = "center";
-        var wa = wisp.animate([
-          { opacity: 0.56, transform: "translate3d(0, 0, 0) scale(0.9)" },
-          { opacity: 0, transform: "translate3d(" + (-Math.cos(rad) * 6 + perpX * driftSide * 1.4).toFixed(1) + "px, " + (-Math.sin(rad) * 6 + perpY * driftSide * 1.4).toFixed(1) + "px, 0) scale(2.9)" }
-        ], { duration: 560, easing: "ease-out", fill: "forwards" });
-        wa.onfinish = function () { if (wisp.parentNode) wisp.parentNode.removeChild(wisp); };
-      }
-    }
-  }
-  function runPreloader() {
-    if (!preloader || window.__tnShowPreloader === false) {
+  function runPreloader(forceShow) {
+    if (!preloader || (!forceShow && window.__tnShowPreloader === false)) {
       if (preloader) preloader.classList.add("is-done");
+      isPreloaderActive = false;
       try { window.dispatchEvent(new CustomEvent("tn:preloaderDone")); } catch (_) {}
       return;
     }
+    clearPreloaderTimers();
+    isPreloaderActive = true;
+    document.documentElement.classList.remove("tn-skip-preloader");
+    preloader.classList.remove("is-done", "is-leaving", "is-logo-ready");
+    if (smokeGroup) smokeGroup.innerHTML = "";
+    if (flightPlane) {
+      flightPlane.setAttribute("opacity", "0");
+      flightPlane.setAttribute("transform", "translate(-120,-120)");
+    }
+    if (pinCover) pinCover.style.opacity = "0";
+    if (pinMover && typeof pinMover.getAnimations === "function") {
+      try { pinMover.getAnimations().forEach(function (a) { a.cancel(); }); } catch (_) {}
+      pinMover.style.transform = "";
+    }
+    void preloader.offsetWidth;
+
     function onLogoLoad() {
       if (preLogo) preLogo.classList.add("is-ready");
       if (pinMover) pinMover.style.opacity = "1";
@@ -3771,12 +3766,12 @@
     } else {
       preloader.classList.add("is-logo-ready");
     }
+
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduceMotion && flightPath && flightPlane && typeof flightPath.getTotalLength === "function") {
       var totalLen = flightPath.getTotalLength();
       var startTs = 0;
       var lastSmoke = 0;
-      var puffIdx = 0;
       var pinTriggered = false;
       function animateFlight(ts) {
         if (!startTs) startTs = ts;
@@ -3790,17 +3785,33 @@
         var rad = Math.atan2(pt.y - ptPrev.y, pt.x - ptPrev.x);
         var angle = rad * (180 / Math.PI);
         var sc = eased < 0.72
-          ? (0.68 - 0.04 * Math.sin(eased * Math.PI))
-          : (0.68 + 0.36 * ((eased - 0.72) / 0.28));
+          ? (0.82 - 0.05 * Math.sin(eased * Math.PI))
+          : (0.82 + 0.24 * ((eased - 0.72) / 0.28));
         var op = 1;
         if (raw < 0.05) op = Math.min(1, raw / 0.05);
         else if (raw > 0.93) op = Math.max(0, 1 - (raw - 0.93) / 0.07);
         flightPlane.setAttribute("opacity", op.toFixed(2));
         flightPlane.setAttribute("transform", "translate(" + pt.x.toFixed(1) + "," + pt.y.toFixed(1) + ") rotate(" + angle.toFixed(1) + ") scale(" + sc.toFixed(2) + ")");
-        if (smokeGroup && ts - lastSmoke > 22 && raw > 0.03 && raw < 0.93) {
+
+        if (smokeGroup && ts - lastSmoke > 24 && raw > 0.03 && raw < 0.93) {
           lastSmoke = ts;
-          puffIdx += 1;
-          spawnExhaustPuff(pt.x, pt.y, rad, sc, puffIdx);
+          var tailDist = 14.5 * sc;
+          var tx = pt.x - Math.cos(rad) * tailDist;
+          var ty = pt.y - Math.sin(rad) * tailDist;
+          var dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          dot.setAttribute("cx", tx.toFixed(1));
+          dot.setAttribute("cy", ty.toFixed(1));
+          dot.setAttribute("r", eased > 0.76 ? "2.4" : "2.1");
+          dot.setAttribute("fill", eased > 0.76 ? "#334155" : "#1e293b");
+          dot.setAttribute("opacity", "0.52");
+          smokeGroup.appendChild(dot);
+          if (typeof dot.animate === "function") {
+            var sa = dot.animate([
+              { opacity: 0.52, r: eased > 0.76 ? 2.4 : 2.1 },
+              { opacity: 0, r: 0.8 }
+            ], { duration: 430, easing: "ease-out", fill: "forwards" });
+            sa.onfinish = function () { if (dot.parentNode) dot.parentNode.removeChild(dot); };
+          }
         }
         if (raw >= 0.94 && !pinTriggered) {
           pinTriggered = true;
@@ -3818,11 +3829,63 @@
       }
       flightRaf = requestAnimationFrame(animateFlight);
     } else if (!reduceMotion) {
-      window.setTimeout(triggerPinPop, 1520);
+      pinTimer = window.setTimeout(triggerPinPop, 1780);
     }
-    window.setTimeout(finishPreloader, reduceMotion ? 260 : TOTAL_PRELOADER_MS - 220);
+    finishTimer = window.setTimeout(finishPreloader, reduceMotion ? 320 : TOTAL_PRELOADER_MS - 220);
   }
-  runPreloader();
+
+  function replayPreloader() {
+    if (isPreloaderActive) return;
+    runPreloader(true);
+  }
+
+  runPreloader(false);
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      hiddenAt = Date.now();
+      blurredAt = 0;
+    } else if (hiddenAt > 0) {
+      hiddenAt = 0;
+      blurredAt = 0;
+      replayPreloader();
+    }
+  });
+
+  window.addEventListener("blur", function () {
+    window.setTimeout(function () {
+      if (document.hidden) return;
+      var ae = document.activeElement;
+      if (ae && ae.tagName === "IFRAME") return;
+      blurredAt = Date.now();
+    }, 80);
+  });
+
+  window.addEventListener("focus", function () {
+    if (hiddenAt > 0) return;
+    if (blurredAt > 0 && (Date.now() - blurredAt) >= 1200) {
+      blurredAt = 0;
+      replayPreloader();
+    } else {
+      blurredAt = 0;
+    }
+  });
+
+  window.addEventListener("pageshow", function (e) {
+    if (!e || !e.persisted) return;
+    try {
+      var extExit = sessionStorage.getItem("tn_external_exit");
+      sessionStorage.removeItem("tn_external_exit");
+      var hopNow = sessionStorage.getItem("tn_internal_hop");
+      var hopMs = hopNow ? parseInt(hopNow, 10) : 0;
+      var wasInternalHop = hopMs > 0 && (Date.now() - hopMs) < 3000;
+      if (extExit === "1" || !wasInternalHop) {
+        replayPreloader();
+      }
+    } catch (_) {
+      replayPreloader();
+    }
+  });
 
   /* Lightweight Once-Per-Element Whisper Scroll Reveal */
   var trackedEls = [];
