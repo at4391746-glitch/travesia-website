@@ -10,6 +10,10 @@
   <script id="tn-preloader-gate">
 (function () {
   var show = true;
+  var INACTIVITY_MS = 180000;
+  var ACTIVITY_KEY = "tn_last_active_ts";
+  var DIARY_KEY = "tn_diary_visited_pages";
+  var now = Date.now();
   try {
     var navEntry = (window.performance && window.performance.getEntriesByType)
       ? window.performance.getEntriesByType("navigation")[0]
@@ -21,10 +25,12 @@
     sessionStorage.removeItem("tn_force_preloader");
     var hopRaw = sessionStorage.getItem("tn_internal_hop");
     sessionStorage.removeItem("tn_internal_hop");
-    var extExit = sessionStorage.getItem("tn_external_exit");
-    sessionStorage.removeItem("tn_external_exit");
     var hopTs = hopRaw ? parseInt(hopRaw, 10) : 0;
-    var hasFreshHop = hopTs > 0 && (Date.now() - hopTs) < 20000;
+    var hasFreshHop = hopTs > 0 && (now - hopTs) < 20000;
+    var lastActiveRaw = localStorage.getItem(ACTIVITY_KEY);
+    var lastActiveTs = lastActiveRaw ? parseInt(lastActiveRaw, 10) : 0;
+    var wasInactiveLong = lastActiveTs > 0 && (now - lastActiveTs) >= INACTIVITY_MS;
+    var siteActive = sessionStorage.getItem("tn_site_active") === "1";
     var ref = document.referrer || "";
     var sameOriginRef = false;
     if (ref) {
@@ -32,35 +38,63 @@
         sameOriginRef = new URL(ref).origin === window.location.origin;
       } catch (_) {}
     }
-    if (forceRaw === "1" || navType === "reload" || extExit === "1") {
+
+    if (forceRaw === "1" || navType === "reload" || !siteActive || wasInactiveLong) {
       show = true;
     } else if (navType === "back_forward") {
-      show = !(sameOriginRef && sessionStorage.getItem("tn_site_active") === "1");
+      show = false;
+    } else if (hasFreshHop || sameOriginRef) {
+      show = false;
     } else {
-      if (hasFreshHop || (sameOriginRef && sessionStorage.getItem("tn_site_active") === "1")) {
-        show = false;
-      } else {
-        show = true;
-      }
+      show = false;
     }
     sessionStorage.setItem("tn_site_active", "1");
+    if (show || hasFreshHop) {
+      localStorage.setItem(ACTIVITY_KEY, String(now));
+    }
+
+    /* Diary Reveal Session Control:
+       - Home page (index.html): always repeats endlessly in both scroll directions
+       - Other pages: reveal once per visit down to footer; stop re-animating if already visited
+         in this session unless page/site is refreshed or closed & reopened */
+    var pathSeg = (window.location.pathname || "").toLowerCase().replace(/\/+$/, "").split("/").pop() || "index.html";
+    if (!pathSeg || pathSeg.indexOf(".html") === -1) pathSeg = "index.html";
+    var isHome = (pathSeg === "index.html");
+    if (!siteActive || navType === "reload") {
+      sessionStorage.removeItem(DIARY_KEY);
+    }
+    var diaryVisited = {};
+    try {
+      diaryVisited = JSON.parse(sessionStorage.getItem(DIARY_KEY) || "{}") || {};
+    } catch (_) { diaryVisited = {}; }
+    var playDiary = isHome ? true : !diaryVisited[pathSeg];
+    if (!isHome && playDiary) {
+      diaryVisited[pathSeg] = 1;
+      try { sessionStorage.setItem(DIARY_KEY, JSON.stringify(diaryVisited)); } catch (_) {}
+    }
+    window.__tnIsHomePage = isHome;
+    window.__tnPlayDiary = playDiary;
   } catch (_) {
     show = true;
+    window.__tnIsHomePage = false;
+    window.__tnPlayDiary = true;
   }
   window.__tnShowPreloader = show;
-  if (!show) {
-    document.documentElement.classList.add("tn-skip-preloader");
+  try {
+    var st = document.createElement("style");
+    st.id = "tn-early-gate-style";
+    if (show) {
+      document.documentElement.classList.add("tn-gate-black");
+      st.textContent = "html.tn-gate-black,html.tn-gate-black body{background:#000000!important;}html.tn-gate-black body>*:not(#tn-site-preloader){opacity:0!important;}";
+    } else {
+      document.documentElement.classList.add("tn-skip-preloader");
+      st.textContent = "html,body{background-color:#F9F8F6;}";
+    }
+    (document.head || document.documentElement).appendChild(st);
+  } catch (_) {
+    if (!show) document.documentElement.classList.add("tn-skip-preloader");
   }
-  window.addEventListener("pagehide", function (e) {
-    try {
-      var hopNow = sessionStorage.getItem("tn_internal_hop");
-      var hopMs = hopNow ? parseInt(hopNow, 10) : 0;
-      var isInternalNav = hopMs > 0 && (Date.now() - hopMs) < 3000;
-      if (!isInternalNav) {
-        sessionStorage.setItem("tn_external_exit", "1");
-      }
-    } catch (_) {}
-  });
+
   window.addEventListener("click", function (e) {
     try {
       var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
@@ -73,18 +107,18 @@
       if (low.indexOf("javascript:") === 0 || low.indexOf("mailto:") === 0 || low.indexOf("tel:") === 0) return;
       if (/^https?:\/\//i.test(href)) {
         if (new URL(href).origin !== window.location.origin) {
-          sessionStorage.setItem("tn_external_exit", "1");
+          localStorage.setItem(ACTIVITY_KEY, String(Date.now()));
           return;
         }
       }
       var isBrandLogo = !!a.closest(".tn-header__logo, .menu-logo, .tf-logo-link");
+      localStorage.setItem(ACTIVITY_KEY, String(Date.now()));
       if (isBrandLogo) {
         sessionStorage.setItem("tn_force_preloader", "1");
         sessionStorage.removeItem("tn_internal_hop");
-        sessionStorage.removeItem("tn_external_exit");
+        document.documentElement.classList.add("tn-gate-black");
       } else {
         sessionStorage.removeItem("tn_force_preloader");
-        sessionStorage.removeItem("tn_external_exit");
         sessionStorage.setItem("tn_internal_hop", String(Date.now()));
       }
     } catch (_) {}
@@ -143,6 +177,19 @@
       var isInternalPage = /\.html(?:[?#].*)?$/i.test(href) || Boolean(k && ROUTES[k]);
       if (!isInternalPage) return;
       var dest = (k && ROUTES[k] && (href === ROUTES[k] || href === "/" + ROUTES[k] || href === "/" + k || href === k)) ? ROUTES[k] : href;
+      var isLogoEarly = !!(link.closest && link.closest(".tn-header__logo, .menu-logo, .tf-logo-link"));
+      if (isLogoEarly) {
+        try {
+          document.documentElement.classList.add("tn-gate-black");
+          var _ev = document.getElementById("tn-logo-blackout");
+          if (!_ev) {
+            _ev = document.createElement("div");
+            _ev.id = "tn-logo-blackout";
+            _ev.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#000000;pointer-events:none;";
+            (document.body || document.documentElement).appendChild(_ev);
+          }
+        } catch (_) {}
+      }
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation();
@@ -418,7 +465,6 @@
   </style>
   <style id="travesia-zero-flicker-header">
     /* ===== ZERO-FLICKER TRAVESIA HEADER (SYNCHRONIZED ACROSS ALL PAGES) ===== */
-    @view-transition { navigation: auto; }
     .tn-header {
       position: fixed !important;
       top: 0 !important;
@@ -486,13 +532,6 @@
     .tn-header .sticky-active .col { flex: 1 0 0% !important; padding-left: 12px !important; padding-right: 12px !important; }
     .tn-header .sticky-active .col-auto { flex: 0 0 auto !important; width: auto !important; padding-left: 12px !important; padding-right: 12px !important; }
     .tn-header__logo img { display: block; max-height: 82px; width: auto; }
-    .my-magic-menu:not(.active) {
-      position: fixed;
-      top: 0;
-      right: -100%;
-      opacity: 0;
-      pointer-events: none;
-    }
     .main-menu > ul {
       display: flex !important;
       align-items: center !important;
@@ -688,7 +727,6 @@
       html.tn-drawer-open,
       html.tn-drawer-open body {
         overflow: hidden !important;
-        touch-action: none !important;
       }
       body {
         padding-top: 78px !important;
@@ -713,7 +751,7 @@
         padding: 0 !important;
         margin: 0 !important;
         display: flex !important;
-        align-items: center !important;
+        align-items: stretch !important;
       }
       .tn-header .sticky-active .container--custom {
         position: relative !important;
@@ -729,46 +767,49 @@
       header.tn-header .sticky-active .row {
         position: relative !important;
         display: flex !important;
-        align-items: center !important;
-        justify-content: flex-end !important;
+        align-items: flex-end !important;
+        justify-content: space-between !important;
         width: 100% !important;
-        height: 76px !important;
-        min-height: 76px !important;
+        height: 77px !important;
+        min-height: 77px !important;
         margin: 0 !important;
         padding: 0 !important;
       }
       header.tn-header .sticky-active .col {
         position: static !important;
-        flex: 0 0 auto !important;
+        flex: 0 1 auto !important;
         width: auto !important;
-        max-width: none !important;
+        max-width: calc(100% - 56px) !important;
         padding: 0 !important;
         margin: 0 !important;
+        display: flex !important;
+        align-items: flex-end !important;
       }
       header.tn-header .sticky-active .col-auto.d-lg-none {
         margin: 0 0 0 auto !important;
         padding: 0 !important;
         position: relative !important;
         z-index: 5 !important;
+        align-self: center !important;
       }
       header.tn-header .tn-header__logo {
-        position: absolute !important;
-        left: 50% !important;
-        top: 50% !important;
-        transform: translate(-50%, -50%) !important;
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
         display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
+        align-items: flex-end !important;
+        justify-content: flex-start !important;
         margin: 0 !important;
-        padding: 0 !important;
+        padding: 0 0 3px 0 !important;
         z-index: 4 !important;
         height: auto !important;
         width: auto !important;
       }
       .tn-header__logo a {
         display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
+        align-items: flex-end !important;
+        justify-content: flex-start !important;
         line-height: 1 !important;
         margin: 0 !important;
         padding: 0 !important;
@@ -776,12 +817,13 @@
       .tn-header__logo img,
       .tn-header__logo img.logo {
         display: block !important;
-        max-height: 54px !important;
-        height: 54px !important;
+        max-height: 62px !important;
+        height: 62px !important;
         width: auto !important;
-        max-width: 190px !important;
+        max-width: 195px !important;
         margin: 0 !important;
         object-fit: contain !important;
+        object-position: left bottom !important;
         transform: none !important;
         filter: none !important;
       }
@@ -837,7 +879,7 @@
         opacity: 0 !important;
         visibility: hidden !important;
         pointer-events: none !important;
-        transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease !important;
+        transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1) !important;
       }
       #tn-drawer-backdrop.is-open {
         opacity: 1 !important;
@@ -851,36 +893,56 @@
         left: auto !important;
         bottom: 0 !important;
         width: min(86vw, 340px) !important;
+        height: 100vh !important;
         height: 100dvh !important;
-        max-height: 100vh !important;
         z-index: 100002 !important;
         background: linear-gradient(165deg, #070D17 0%, #0B1320 55%, #16243D 100%) !important;
         border-left: 1px solid rgba(255, 255, 255, 0.12) !important;
         box-shadow: -20px 0 56px rgba(7, 13, 23, 0.45) !important;
-        padding: 18px 18px 28px 18px !important;
+        padding: 14px 16px 18px 16px !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: stretch !important;
-        gap: 4px !important;
+        gap: 3px !important;
         overflow-y: auto !important;
-        transform: translate3d(104%, 0, 0) !important;
-        opacity: 0 !important;
-        visibility: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        touch-action: pan-y !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: translateX(108%) !important;
         pointer-events: none !important;
-        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease, visibility 0.32s ease !important;
+        will-change: transform !important;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
       }
       #dropdownMenu.my-magic-menu.active {
-        transform: translate3d(0, 0, 0) !important;
+        transform: translateX(0) !important;
         opacity: 1 !important;
         visibility: visible !important;
         pointer-events: auto !important;
+      }
+      #dropdownMenu *,
+      #dropdownMenu a,
+      #dropdownMenu .menu-logo,
+      #dropdownMenu .menu-logo a,
+      #dropdownMenu .menu-logo img,
+      #dropdownMenu .tn-drawer-separate,
+      #dropdownMenu .menu-contact {
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+      #dropdownMenu .menu-logo,
+      #dropdownMenu > a,
+      #dropdownMenu .tn-drawer-kicker,
+      #dropdownMenu .tn-drawer-separate,
+      #dropdownMenu .menu-contact {
+        flex-shrink: 0 !important;
       }
       #dropdownMenu .menu-logo {
         display: flex !important;
         align-items: center !important;
         justify-content: space-between !important;
-        padding: 6px 2px 16px 2px !important;
-        margin-bottom: 10px !important;
+        padding: 4px 2px 12px 2px !important;
+        margin-bottom: 6px !important;
         border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
       }
       #dropdownMenu .menu-logo a {
@@ -893,7 +955,7 @@
       }
       #dropdownMenu .menu-logo img {
         display: block !important;
-        max-height: 38px !important;
+        max-height: 36px !important;
         width: auto !important;
         object-fit: contain !important;
       }
@@ -911,24 +973,24 @@
         cursor: pointer !important;
       }
       #dropdownMenu .tn-drawer-kicker {
-        font-size: 11px !important;
+        font-size: 10.5px !important;
         font-weight: 700 !important;
         letter-spacing: 0.14em !important;
         text-transform: uppercase !important;
         color: rgba(255, 255, 255, 0.48) !important;
-        padding: 4px 10px 6px !important;
+        padding: 2px 10px 4px !important;
         display: block !important;
       }
       #dropdownMenu > a {
         display: flex !important;
         align-items: center !important;
-        gap: 12px !important;
-        padding: 11px 12px !important;
-        border-radius: 10px !important;
+        gap: 11px !important;
+        padding: 8.5px 11px !important;
+        border-radius: 9px !important;
         font-family: 'Inter Tight', 'Roboto', sans-serif !important;
-        font-size: 15px !important;
+        font-size: 14.5px !important;
         font-weight: 600 !important;
-        color: rgba(255, 255, 255, 0.88) !important;
+        color: rgba(255, 255, 255, 0.90) !important;
         text-decoration: none !important;
         border: 1px solid transparent !important;
         transition: background-color 0.18s ease, color 0.18s ease !important;
@@ -938,43 +1000,129 @@
         color: #FFFFFF !important;
       }
       #dropdownMenu > a.tn-nav-active {
-        background: rgba(159, 18, 57, 0.22) !important;
-        border-color: rgba(159, 18, 57, 0.48) !important;
+        background: rgba(159, 18, 57, 0.24) !important;
+        border-color: rgba(159, 18, 57, 0.52) !important;
         color: #FFFFFF !important;
       }
       #dropdownMenu .tn-drawer-ico {
-        width: 28px !important;
-        height: 28px !important;
-        border-radius: 8px !important;
+        width: 26px !important;
+        height: 26px !important;
+        border-radius: 7px !important;
         background: rgba(255, 255, 255, 0.08) !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        font-size: 12.5px !important;
+        font-size: 12px !important;
         color: #E2E8F0 !important;
         flex-shrink: 0 !important;
       }
-      #dropdownMenu > a.tn-nav-active .tn-drawer-ico {
+      #dropdownMenu > a.tn-nav-active .tn-drawer-ico,
+      #dropdownMenu .tn-drawer-otb.tn-nav-active .tn-drawer-ico {
         background: #9F1239 !important;
         color: #FFFFFF !important;
       }
       #dropdownMenu .tn-drawer-chev {
         margin-left: auto !important;
         font-size: 11px !important;
-        color: rgba(255, 255, 255, 0.4) !important;
+        color: rgba(255, 255, 255, 0.42) !important;
       }
-      #dropdownMenu .menu-contact {
-        margin-top: auto !important;
-        padding: 14px 12px 6px !important;
-        border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+      #dropdownMenu .tn-drawer-separate {
+        margin-top: 8px !important;
+        padding-top: 10px !important;
+        border-top: 1px dashed rgba(255, 255, 255, 0.16) !important;
         display: flex !important;
         flex-direction: column !important;
         gap: 8px !important;
       }
+      #dropdownMenu .tn-drawer-sep-label {
+        font-size: 10px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.13em !important;
+        text-transform: uppercase !important;
+        color: rgba(255, 255, 255, 0.46) !important;
+        padding: 0 4px !important;
+      }
+      #dropdownMenu .tn-drawer-otb {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        padding: 9.5px 11px !important;
+        border-radius: 10px !important;
+        background: rgba(159, 18, 57, 0.16) !important;
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        border-left: 3px solid #E11D48 !important;
+        font-family: 'Inter Tight', 'Roboto', sans-serif !important;
+        font-size: 14.5px !important;
+        font-weight: 600 !important;
+        color: #FFFFFF !important;
+        text-decoration: none !important;
+      }
+      #dropdownMenu .tn-drawer-otb.tn-nav-active {
+        background: rgba(159, 18, 57, 0.34) !important;
+        border-color: #E11D48 !important;
+      }
+      #dropdownMenu .tn-drawer-otb-title {
+        color: #FFFFFF !important;
+      }
+      #dropdownMenu .tn-drawer-otb-badge {
+        margin-left: auto !important;
+        font-size: 10px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.08em !important;
+        padding: 2px 6px !important;
+        border-radius: 4px !important;
+        background: rgba(255, 255, 255, 0.14) !important;
+        color: #FECDD3 !important;
+      }
+      #dropdownMenu .tn-drawer-otb .tn-drawer-chev {
+        margin-left: 6px !important;
+      }
+      #dropdownMenu .tn-drawer-util-row {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+      }
+      #dropdownMenu .tn-drawer-util-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 7px !important;
+        padding: 9px 10px !important;
+        border-radius: 8px !important;
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        background: rgba(255, 255, 255, 0.06) !important;
+        color: #F8FAFC !important;
+        font-family: 'Inter Tight', 'Roboto', sans-serif !important;
+        font-size: 13.5px !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+      }
+      #dropdownMenu .tn-drawer-util-btn.tn-nav-active {
+        border-color: #E11D48 !important;
+        background: rgba(159, 18, 57, 0.28) !important;
+        color: #FFFFFF !important;
+      }
+      #dropdownMenu .tn-drawer-util-btn.tn-drawer-support-btn {
+        background: #9F1239 !important;
+        border-color: #9F1239 !important;
+        color: #FFFFFF !important;
+      }
+      #dropdownMenu .tn-drawer-util-btn.tn-drawer-support-btn.tn-nav-active {
+        background: #881337 !important;
+        border-color: #FFFFFF !important;
+      }
+      #dropdownMenu .menu-contact {
+        margin-top: auto !important;
+        padding: 12px 10px 4px !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+      }
       #dropdownMenu .menu-contact p {
         margin: 0 !important;
         font-size: 13px !important;
-        color: rgba(255, 255, 255, 0.8) !important;
+        color: rgba(255, 255, 255, 0.82) !important;
         display: flex !important;
         align-items: center !important;
         gap: 10px !important;
@@ -1004,12 +1152,11 @@
     background: #000000 !important;
     opacity: 1;
     transform: scale(1);
-    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 0.24s ease-out;
     pointer-events: auto;
   }
   #tn-site-preloader.is-leaving {
     opacity: 0 !important;
-    transform: scale(1.015) !important;
     pointer-events: none !important;
   }
   #tn-site-preloader.is-done {
@@ -1054,8 +1201,8 @@
       0 22px 48px rgba(0, 0, 0, 0.90),
       inset 0 2px 4px rgba(255, 255, 255, 1),
       inset 0 -3px 8px rgba(11, 19, 32, 0.08);
-    opacity: 0;
-    transform: translate3d(0, 12px, 0) rotateX(10deg) scale(0.94);
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
     animation: none;
   }
   #tn-site-preloader.is-logo-ready .tn-pre-medallion {
@@ -1063,8 +1210,8 @@
   }
   @keyframes tnPreOvalLift {
     from {
-      opacity: 0;
-      transform: translate3d(0, 12px, 0) rotateX(10deg) scale(0.94);
+      opacity: 1;
+      transform: translate3d(0, 6px, 0) scale(0.97);
     }
     to {
       opacity: 1;
@@ -1091,8 +1238,7 @@
     margin: 0 !important;
     user-select: none;
     pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.12s ease-out;
+    opacity: 1;
     mask-image: radial-gradient(closest-side, #000000 88%, transparent 100%);
     -webkit-mask-image: radial-gradient(closest-side, #000000 88%, transparent 100%);
   }
@@ -1156,19 +1302,56 @@
     .tn-pre-logo-box { width: 182px; }
     .tn-pre-shadow { width: 158px; height: 14px; }
   }
-  /* Whisper Scroll Reveal (12px upward fade once per section) */
+  /* Premium 0.1s Left-to-Right Diary Open Scroll Reveal */
+  html, body {
+    overflow-x: clip !important;
+  }
   .tn-tx-ready [data-tn-tx="pending"] {
     opacity: 0 !important;
-    transform: translate3d(0, 12px, 0) !important;
-  }
-  .tn-tx-ready [data-tn-tx] {
-    transition:
-      opacity 350ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: left center !important;
+    transform: perspective(1100px) translate3d(-18px, 0, 0) rotateY(-5deg) !important;
+    clip-path: inset(-16px 100% -16px -16px) !important;
+    -webkit-clip-path: inset(-16px 100% -16px -16px) !important;
+    transition: none !important;
   }
   .tn-tx-ready [data-tn-tx="shown"] {
     opacity: 1 !important;
-    transform: translate3d(0, 0, 0) !important;
+    transform-origin: left center !important;
+    transform: perspective(1100px) translate3d(0, 0, 0) rotateY(0deg) !important;
+    clip-path: inset(-16px -16px -16px -16px) !important;
+    -webkit-clip-path: inset(-16px -16px -16px -16px) !important;
+    transition:
+      opacity 440ms cubic-bezier(0.22, 1, 0.36, 1) var(--tn-tx-delay, 0.1s),
+      transform 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--tn-tx-delay, 0.1s),
+      clip-path 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--tn-tx-delay, 0.1s),
+      -webkit-clip-path 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--tn-tx-delay, 0.1s);
+  }
+  .tn-tx-ready [data-tn-tx="settled"] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+    transition: none !important;
+  }
+  @keyframes tnDiaryModalOpen {
+    0% {
+      opacity: 0;
+      transform-origin: left center;
+      transform: perspective(1100px) translate3d(-22px, 0, 0) rotateY(-6deg);
+      clip-path: inset(-16px 100% -16px -16px);
+      -webkit-clip-path: inset(-16px 100% -16px -16px);
+    }
+    100% {
+      opacity: 1;
+      transform-origin: left center;
+      transform: perspective(1100px) translate3d(0, 0, 0) rotateY(0deg);
+      clip-path: inset(-16px -16px -16px -16px);
+      -webkit-clip-path: inset(-16px -16px -16px -16px);
+    }
+  }
+  html.tn-tx-ready #package-form-modal.show-modal .custom-form-container,
+  html.tn-tx-ready #street-modal.show .street-card {
+    animation: tnDiaryModalOpen 460ms cubic-bezier(0.22, 1, 0.36, 1) 0.1s both !important;
   }
   #tn-back-to-top {
     position: fixed !important;
@@ -1179,6 +1362,7 @@
     height: 42px !important;
     padding: 0 !important;
     margin: 0 !important;
+    overflow: visible !important;
     border: 1px solid rgba(255, 255, 255, 0.14) !important;
     border-radius: 8px !important;
     background: #0B1320 !important;
@@ -1192,7 +1376,7 @@
     visibility: hidden !important;
     pointer-events: none !important;
     transform: translate3d(0, 12px, 0) !important;
-    transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, visibility 0.24s ease !important;
+    transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, visibility 0.24s ease !important;
   }
   #tn-back-to-top.is-visible {
     opacity: 1 !important;
@@ -1200,25 +1384,71 @@
     pointer-events: auto !important;
     transform: translate3d(0, 0, 0) !important;
   }
+  #tn-back-to-top.is-visible.is-at-bottom {
+    transform: translate3d(0, -3px, 0) !important;
+  }
   #tn-back-to-top:hover {
     background: #9F1239 !important;
     border-color: #9F1239 !important;
   }
-  #tn-back-to-top svg {
-    width: 16px;
-    height: 16px;
+  #tn-back-to-top svg.tn-btt-progress {
+    position: absolute !important;
+    inset: -4px !important;
+    width: 50px !important;
+    height: 50px !important;
+    max-width: none !important;
+    max-height: none !important;
+    pointer-events: none !important;
+    overflow: visible !important;
+  }
+  #tn-back-to-top .tn-btt-track {
+    stroke: rgba(148, 163, 184, 0.34);
+    stroke-width: 1.4;
+    fill: none;
+  }
+  #tn-back-to-top .tn-btt-fill {
+    stroke: #ff1a1a;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    fill: none;
+    transition: stroke-dashoffset 60ms linear, filter 0.24s ease;
+  }
+  #tn-back-to-top.is-at-bottom .tn-btt-fill {
+    filter: drop-shadow(0 0 4px rgba(255, 26, 26, 0.58));
+  }
+  #tn-back-to-top svg.tn-btt-glyph {
+    position: relative;
+    z-index: 2;
+    width: 17px;
+    height: 17px;
     stroke: #FFFFFF;
     fill: none;
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes tnBttArrowUpPop {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    45% { transform: translate3d(0, -4.5px, 0) scale(1.14); }
+    78% { transform: translate3d(0, -1.5px, 0) scale(1.04); }
+    100% { transform: translate3d(0, -2.5px, 0) scale(1.07); }
+  }
+  #tn-back-to-top.is-visible.is-at-bottom svg.tn-btt-glyph {
+    animation: tnBttArrowUpPop 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
   @media (prefers-reduced-motion: reduce) {
     .tn-tx-ready [data-tn-tx],
-    #tn-back-to-top {
+    #tn-back-to-top,
+    #tn-back-to-top svg.tn-btt-glyph,
+    html.tn-tx-ready #package-form-modal.show-modal .custom-form-container,
+    html.tn-tx-ready #street-modal.show .street-card {
+      animation: none !important;
       transition: none !important;
       opacity: 1 !important;
       transform: none !important;
+      clip-path: none !important;
+      -webkit-clip-path: none !important;
     }
   }
 </style>
@@ -1337,7 +1567,7 @@
     </div>
   </header>
 
-  <nav class="my-magic-menu" id="dropdownMenu">
+  <nav class="my-magic-menu" id="dropdownMenu" aria-label="Mobile Navigation">
     <div class="menu-logo">
       <a href="index.html"><img src="logo.png" alt="Travesia" decoding="sync" fetchpriority="high"></a>
     </div>
@@ -1346,10 +1576,26 @@
     <a href="packages.html" id="mobile-nav-packages">Packages</a>
     <a href="hotel-car.html" id="mobile-nav-hotel-car">Hotel &amp; Car</a>
     <a href="visa.html">Visa</a>
-    <a href="ok-to-board.html">Ok to Board</a>
     <a href="about.html">About Us</a>
-    <a href="contact.html" class="tn-nav-active">Contact</a>
-    <a href="feedback.html">Feedback</a>
+    <div class="tn-drawer-separate">
+      <div class="tn-drawer-sep-label">Airline Clearance &amp; Desk</div>
+      <a href="ok-to-board.html" class="tn-drawer-otb">
+        <span class="tn-drawer-ico" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+        <span class="tn-drawer-otb-title">Ok To Board</span>
+        <span class="tn-drawer-otb-badge">OKT</span>
+        <i class="fa-solid fa-chevron-right tn-drawer-chev" aria-hidden="true"></i>
+      </a>
+      <div class="tn-drawer-util-row">
+        <a href="feedback.html" class="tn-drawer-util-btn">
+          <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+          <span>Feedback</span>
+        </a>
+        <a href="contact.html" class="tn-drawer-util-btn tn-drawer-support-btn tn-nav-active">
+          <i class="fa-solid fa-headset" aria-hidden="true"></i>
+          <span>Support</span>
+        </a>
+      </div>
+    </div>
     <div class="menu-contact">
       <p><i class="fa-solid fa-phone"></i> +91 84229 94807</p>
       <p><i class="fa-solid fa-envelope"></i> admin@travesia.in</p>
@@ -2543,7 +2789,7 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
         else if (href.indexOf("visa") !== -1 || txt === "visa") k = "visa";
         else if (href.indexOf("board") !== -1 || txt === "ok to board") k = "ok-to-board";
         else if (href.indexOf("about") !== -1 || txt === "about us") k = "about";
-        else if (href.indexOf("contact") !== -1 || txt === "contact") k = "contact";
+        else if (href.indexOf("contact") !== -1 || txt === "contact" || txt === "support") k = "contact";
         else if (href.indexOf("feedback") !== -1 || txt === "feedback") k = "feedback";
         var ico = document.createElement("span");
         ico.className = "tn-drawer-ico";
@@ -2557,15 +2803,27 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
       }
     });
     function syncDrawerState(isOpen) {
-      hamburger.classList.toggle("active", isOpen);
-      dropdown.classList.toggle("active", isOpen);
-      backdrop.classList.toggle("is-open", isOpen);
-      document.documentElement.classList.toggle("tn-drawer-open", isOpen);
-      hamburger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      var open = !!isOpen;
+      hamburger.classList.toggle("active", open);
+      dropdown.classList.toggle("active", open);
+      backdrop.classList.toggle("is-open", open);
+      document.documentElement.classList.toggle("tn-drawer-open", open);
+      hamburger.setAttribute("aria-expanded", open ? "true" : "false");
+      dropdown.setAttribute("aria-hidden", open ? "false" : "true");
+      if (open) {
+        dropdown.scrollTop = 0;
+        dropdown.querySelectorAll("a, .menu-logo, .tn-drawer-separate, .menu-contact").forEach(function (el) {
+          el.style.removeProperty("opacity");
+          el.style.removeProperty("visibility");
+          el.style.removeProperty("display");
+        });
+      }
     }
+    syncDrawerState(false);
     hamburger.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
+      e.stopImmediatePropagation();
       syncDrawerState(!dropdown.classList.contains("active"));
     });
     backdrop.addEventListener("click", function () { syncDrawerState(false); });
@@ -2657,7 +2915,7 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
     if (href.indexOf("about") !== -1 || txt === "about us") return "about";
     if (href.indexOf("ticket") !== -1 || txt === "tickets") return "tickets";
     if (href.indexOf("visa") !== -1 || txt === "visa") return "visa";
-    if (href.indexOf("board") !== -1 || txt === "ok to board") return "ok-to-board";
+    if (href.indexOf("board") !== -1 || txt.indexOf("ok to board") !== -1) return "ok-to-board";
     if (href.indexOf("contact") !== -1 || txt === "contact" || txt === "support") return "contact";
     if (href.indexOf("feedback") !== -1 || txt === "feedback") return "feedback";
     return "home";
@@ -2683,12 +2941,17 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
     });
   }
   function applyActiveKey(key) {
-    if (!key || key === "feedback" || key === "contact") { clearAllMarkers(); return; }
     clearAllMarkers();
     var header = document.querySelector(".tn-header");
+    if (!key || key === "feedback" || key === "contact") {
+      document.querySelectorAll("#dropdownMenu a").forEach(function (a) {
+        if (!a.closest(".menu-logo") && getLinkKey(a) === key) a.classList.add("tn-nav-active");
+      });
+      return;
+    }
     if (header) header.classList.remove("tn-markers-cleared");
     document.querySelectorAll(".main-menu a, #dropdownMenu a").forEach(function (a) {
-      if (getLinkKey(a) === key) a.classList.add("tn-nav-active");
+      if (!a.closest(".menu-logo") && getLinkKey(a) === key) a.classList.add("tn-nav-active");
     });
   }
   var PAGE_ROUTES = {
@@ -2735,6 +2998,7 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
       e.stopImmediatePropagation();
       if (dropdown) dropdown.classList.remove("active");
       if (hamburger) hamburger.classList.remove("active");
+      document.documentElement.classList.remove("tn-drawer-open");
       var isBrandLogo = !!link.closest(".tn-header__logo, .menu-logo, .tf-logo-link");
       try {
         if (isBrandLogo) {
@@ -2746,6 +3010,18 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
         }
       } catch (_) {}
       applyActiveKey(key);
+      if (isBrandLogo) {
+        try {
+          document.documentElement.classList.add("tn-gate-black");
+          var _v = document.getElementById("tn-logo-blackout");
+          if (!_v) {
+            _v = document.createElement("div");
+            _v.id = "tn-logo-blackout";
+            _v.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#000000;pointer-events:none;";
+            (document.body || document.documentElement).appendChild(_v);
+          }
+        } catch (_) {}
+      }
       if (isBrandLogo) {
         try {
           if (new URL(href, window.location.href).href === window.location.href) {
@@ -4271,6 +4547,10 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
 </script>
 <!-- END ADD ONLY -->
 <button type="button" id="tn-back-to-top" aria-label="Back to top" title="Back to top">
+  <svg class="tn-btt-progress" viewBox="0 0 50 50" fill="none" aria-hidden="true">
+    <rect class="tn-btt-track" x="1.25" y="1.25" width="47.5" height="47.5" rx="10.5" ry="10.5"/>
+    <rect class="tn-btt-fill" id="tn-btt-fill" x="1.25" y="1.25" width="47.5" height="47.5" rx="10.5" ry="10.5"/>
+  </svg>
   <svg class="tn-btt-glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <path d="M12 15.6V6.2" stroke="#ffffff" stroke-width="2.45" stroke-linecap="round"/>
     <path d="M7 11.2L12 6L17 11.2" stroke="#ffffff" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
@@ -4280,8 +4560,10 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
 <script id="tn-sitewide-ux-js">
 (function () {
   "use strict";
-  var TOTAL_PRELOADER_MS = 2500;
+  var TOTAL_PRELOADER_MS = 2800;
   var FLIGHT_DURATION_MS = 1860;
+  var INACTIVITY_MS = 180000;
+  var ACTIVITY_KEY = "tn_last_active_ts";
   var preloader = document.getElementById("tn-site-preloader");
   var flightPath = document.getElementById("tn-flight-path");
   var smokeGroup = document.getElementById("tn-smoke-trail");
@@ -4295,8 +4577,33 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
   var doneTimer = 0;
   var pinTimer = 0;
   var isPreloaderActive = false;
-  var hiddenAt = 0;
-  var blurredAt = 0;
+  var lastActivityTs = Date.now();
+  var lastStorageSyncTs = lastActivityTs;
+
+  try {
+    localStorage.setItem(ACTIVITY_KEY, String(lastActivityTs));
+  } catch (_) {}
+
+  function getLastActiveTs() {
+    var ts = lastActivityTs;
+    try {
+      var raw = localStorage.getItem(ACTIVITY_KEY);
+      if (raw) {
+        var parsed = parseInt(raw, 10);
+        if (parsed > ts) ts = parsed;
+      }
+    } catch (_) {}
+    return ts;
+  }
+
+  function markActive(ts, forceSync) {
+    var t = ts || Date.now();
+    lastActivityTs = t;
+    if (forceSync || (t - lastStorageSyncTs) >= 1000) {
+      lastStorageSyncTs = t;
+      try { localStorage.setItem(ACTIVITY_KEY, String(t)); } catch (_) {}
+    }
+  }
 
   function clearPreloaderTimers() {
     if (flightRaf) { cancelAnimationFrame(flightRaf); flightRaf = 0; }
@@ -4305,15 +4612,26 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
     if (pinTimer) { clearTimeout(pinTimer); pinTimer = 0; }
   }
 
+  function releaseBlackGate() {
+    document.documentElement.classList.remove("tn-gate-black");
+    var leaveVeil = document.getElementById("tn-logo-blackout");
+    if (leaveVeil && leaveVeil.parentNode) leaveVeil.parentNode.removeChild(leaveVeil);
+  }
+
   function finishPreloader() {
-    if (!preloader) return;
+    if (!preloader) {
+      releaseBlackGate();
+      return;
+    }
+    releaseBlackGate();
     preloader.classList.add("is-leaving");
     doneTimer = window.setTimeout(function () {
       preloader.classList.add("is-done");
       isPreloaderActive = false;
       if (flightRaf) { cancelAnimationFrame(flightRaf); flightRaf = 0; }
+      markActive(Date.now(), true);
       try { window.dispatchEvent(new CustomEvent("tn:preloaderDone")); } catch (_) {}
-    }, 220);
+    }, 240);
   }
 
   function triggerPinPop() {
@@ -4326,10 +4644,10 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
       } catch (_) {}
       var anim = pinMover.animate([
         { transform: "translate3d(0, 0, 0) scale(1)" },
-        { transform: "translate3d(0, -11px, 0) scale(1.12)", offset: 0.40 },
-        { transform: "translate3d(0, -8px, 0) scale(1.08)", offset: 0.58 },
+        { transform: "translate3d(0, -13px, 0) scale(1.14)", offset: 0.36 },
+        { transform: "translate3d(0, -11px, 0) scale(1.11)", offset: 0.62 },
         { transform: "translate3d(0, 0, 0) scale(1)" }
-      ], { duration: 400, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
+      ], { duration: 580, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
       anim.onfinish = function () {
         if (pinCover) pinCover.style.opacity = "0";
       };
@@ -4341,13 +4659,16 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
   function runPreloader(forceShow) {
     if (!preloader || (!forceShow && window.__tnShowPreloader === false)) {
       if (preloader) preloader.classList.add("is-done");
+      releaseBlackGate();
       isPreloaderActive = false;
       try { window.dispatchEvent(new CustomEvent("tn:preloaderDone")); } catch (_) {}
       return;
     }
     clearPreloaderTimers();
     isPreloaderActive = true;
+    markActive(Date.now(), true);
     document.documentElement.classList.remove("tn-skip-preloader");
+    document.documentElement.classList.add("tn-gate-black");
     preloader.classList.remove("is-done", "is-leaving", "is-logo-ready");
     if (smokeGroup) smokeGroup.innerHTML = "";
     if (flightPlane) {
@@ -4432,9 +4753,9 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
             sa.onfinish = function () { if (dot.parentNode) dot.parentNode.removeChild(dot); };
           }
         }
-        if (raw >= 0.94 && !pinTriggered) {
+        if (raw >= 0.96 && !pinTriggered) {
           pinTriggered = true;
-          triggerPinPop();
+          pinTimer = window.setTimeout(triggerPinPop, 90);
         }
         if (raw < 1) {
           flightRaf = requestAnimationFrame(animateFlight);
@@ -4442,15 +4763,15 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
           flightPlane.setAttribute("opacity", "0");
           if (!pinTriggered) {
             pinTriggered = true;
-            triggerPinPop();
+            pinTimer = window.setTimeout(triggerPinPop, 90);
           }
         }
       }
       flightRaf = requestAnimationFrame(animateFlight);
     } else if (!reduceMotion) {
-      pinTimer = window.setTimeout(triggerPinPop, 1780);
+      pinTimer = window.setTimeout(triggerPinPop, 1880);
     }
-    finishTimer = window.setTimeout(finishPreloader, reduceMotion ? 320 : TOTAL_PRELOADER_MS - 220);
+    finishTimer = window.setTimeout(finishPreloader, reduceMotion ? 320 : TOTAL_PRELOADER_MS - 240);
   }
 
   function replayPreloader() {
@@ -4460,92 +4781,236 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
 
   runPreloader(false);
 
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) {
-      hiddenAt = Date.now();
-      blurredAt = 0;
-    } else if (hiddenAt > 0) {
-      hiddenAt = 0;
-      blurredAt = 0;
+  function checkInactivityAndReplay(shouldMarkActive) {
+    var now = Date.now();
+    var elapsed = now - getLastActiveTs();
+    if (elapsed >= INACTIVITY_MS) {
+      markActive(now, true);
       replayPreloader();
+      return true;
     }
-  });
+    if (shouldMarkActive) markActive(now, false);
+    return false;
+  }
 
-  window.addEventListener("blur", function () {
-    window.setTimeout(function () {
-      if (document.hidden) return;
-      var ae = document.activeElement;
-      if (ae && ae.tagName === "IFRAME") return;
-      blurredAt = Date.now();
-    }, 80);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) {
+      checkInactivityAndReplay(false);
+    }
   });
 
   window.addEventListener("focus", function () {
-    if (hiddenAt > 0) return;
-    if (blurredAt > 0 && (Date.now() - blurredAt) >= 1200) {
-      blurredAt = 0;
-      replayPreloader();
-    } else {
-      blurredAt = 0;
-    }
+    checkInactivityAndReplay(false);
   });
+
+  ["pointerdown", "keydown", "touchstart"].forEach(function (evtName) {
+    window.addEventListener(evtName, function () {
+      checkInactivityAndReplay(true);
+    }, { passive: true, capture: true });
+  });
+
+  window.addEventListener("scroll", function () {
+    markActive(Date.now(), false);
+  }, { passive: true });
 
   window.addEventListener("pageshow", function (e) {
     if (!e || !e.persisted) return;
-    try {
-      var extExit = sessionStorage.getItem("tn_external_exit");
-      sessionStorage.removeItem("tn_external_exit");
-      var hopNow = sessionStorage.getItem("tn_internal_hop");
-      var hopMs = hopNow ? parseInt(hopNow, 10) : 0;
-      var wasInternalHop = hopMs > 0 && (Date.now() - hopMs) < 3000;
-      if (extExit === "1" || !wasInternalHop) {
-        replayPreloader();
-      }
-    } catch (_) {
-      replayPreloader();
-    }
+    releaseBlackGate();
+    checkInactivityAndReplay(false);
   });
 
-  /* Lightweight Once-Per-Element Whisper Scroll Reveal */
+  /* Premium 0.1s Left-to-Right Diary Open Scroll Reveal */
   var trackedEls = [];
+  var trackedSet = new Set();
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function collectSections() {
-    var seen = new Set();
-    var candidates = document.querySelectorAll(
-      "main > section, body > section, .packages-header, .contact-header, .visa-sec-head, .otb-sec-head, .tn-testi-head, .tn-about-masthead, .tn-faq-aside, .tn-cover-copy, .tn-cover-visual, .tn-page-header-inner"
-    );
-    candidates.forEach(function (el) {
-      if (!el || seen.has(el)) return;
-      if (el.closest("header, nav, footer, .tn-hero, .page-hero, .travesia-hero-feedback")) return;
-      if (el.offsetHeight < 4) return;
-      seen.add(el);
+  var isHomePage = !!window.__tnIsHomePage;
+  var playDiary = window.__tnPlayDiary !== false;
+  var diaryIo = null;
+  var settledTimers = new WeakMap();
+
+  var DIARY_SELECTOR = [
+    ".tn-hero__title--sub", ".tn-hero__title--main", ".tn-hero__desc", ".tn-hero__actions",
+    ".travesia-hero-feedback-inner h1", ".travesia-hero-feedback-inner p",
+    ".page-hero-content h1", ".page-hero-content p",
+    ".tn-page-eyebrow", ".tn-page-title", ".tn-page-lead",
+    ".packages-header", ".packages-grid .package-card", ".packages-grid-expanded .package-card", ".view-all-btn",
+    ".tn-cover-visual", ".tn-cover-copy",
+    ".tn-about-back-wrap", ".tn-about-masthead", ".tn-about-feature-photo", ".tn-about-monolith", ".tn-about-ledger", ".tn-about-standards", ".tn-about-wide-photo",
+    ".tn-faq-aside", ".tn-faq-item", ".tn-testi-head", ".tn-testi-card",
+    ".tk-tabs", ".tk-card",
+    ".hc-tabs", ".hc-card",
+    ".visa-sec-head", ".visa-filter-row", ".visa-country-card", ".visa-detail-panel", ".visa-brief", ".visa-card", ".visa-standard-col", ".visa-faq-intro", ".visa-faq-item",
+    ".otb-brief", ".otb-card", ".otb-sec-head", ".otb-carrier-grid", ".otb-detail-panel", ".otb-faq-intro", ".otb-faq-item",
+    ".contact-header", ".contact-box", ".travesia-map-head", ".travesia-map-frame",
+    ".section-header", ".feature-item", ".cta-section",
+    ".modal",
+    "footer.travesia-footer .tf-col", "footer.travesia-footer .tf-bottom"
+  ].join(", ");
+
+  function clearSettleTimer(el) {
+    var tid = settledTimers.get(el);
+    if (tid) {
+      window.clearTimeout(tid);
+      settledTimers.delete(el);
+    }
+  }
+
+  function markDiaryShown(el, delayMs) {
+    clearSettleTimer(el);
+    el.style.setProperty("--tn-tx-delay", (delayMs / 1000).toFixed(2) + "s");
+    el.setAttribute("data-tn-tx", "shown");
+    var waitMs = delayMs + 520;
+    var tid = window.setTimeout(function () {
+      if (el.getAttribute("data-tn-tx") === "shown") {
+        el.setAttribute("data-tn-tx", "settled");
+      }
+      settledTimers.delete(el);
+    }, waitMs);
+    settledTimers.set(el, tid);
+  }
+
+  function markDiaryPending(el) {
+    clearSettleTimer(el);
+    el.style.setProperty("--tn-tx-delay", "0.1s");
+    el.setAttribute("data-tn-tx", "pending");
+  }
+
+  function collectDiaryTargets() {
+    var newlyAdded = [];
+    document.querySelectorAll(DIARY_SELECTOR).forEach(function (el) {
+      if (!el || trackedSet.has(el)) return;
+      if (el.closest("header, nav, #tn-site-preloader, #dropdownMenu")) return;
+      if (el.parentElement && el.parentElement.closest("[data-tn-tx]")) return;
+      trackedSet.add(el);
       trackedEls.push(el);
+      newlyAdded.push(el);
+    });
+    return newlyAdded;
+  }
+
+  function revealModalFields(modalEl) {
+    if (!modalEl || reduceMotion || !playDiary) return;
+    var items = modalEl.querySelectorAll(".input-group, .form-row, .submit-btn, .street-card");
+    items.forEach(function (item, idx) {
+      item.style.animation = "none";
+      void item.offsetWidth;
+      item.style.animation = "tnDiaryModalOpen 420ms cubic-bezier(0.22, 1, 0.36, 1) " + (0.1 + Math.min(idx, 5) * 0.05).toFixed(2) + "s both";
     });
   }
+
+  function bindModalDiaryObservers() {
+    var pkgModal = document.getElementById("package-form-modal");
+    if (pkgModal && typeof MutationObserver === "function") {
+      new MutationObserver(function () {
+        if (pkgModal.classList.contains("show-modal")) revealModalFields(pkgModal);
+      }).observe(pkgModal, { attributes: true, attributeFilter: ["class"] });
+    }
+    var stModal = document.getElementById("street-modal");
+    if (stModal && typeof MutationObserver === "function") {
+      new MutationObserver(function () {
+        if (stModal.classList.contains("show")) revealModalFields(stModal);
+      }).observe(stModal, { attributes: true, attributeFilter: ["class"] });
+    }
+  }
+
   function initScrollReveal() {
-    collectSections();
-    if (!trackedEls.length || reduceMotion || !("IntersectionObserver" in window)) return;
-    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    bindModalDiaryObservers();
+    if (reduceMotion || !playDiary || !("IntersectionObserver" in window)) return;
+    collectDiaryTargets();
+    if (!trackedEls.length) return;
+
     trackedEls.forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.top < vh * 0.96) {
-        el.setAttribute("data-tn-tx", "shown");
-      } else {
-        el.setAttribute("data-tn-tx", "pending");
-      }
+      markDiaryPending(el);
     });
     document.documentElement.classList.add("tn-tx-ready");
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.setAttribute("data-tn-tx", "shown");
-          io.unobserve(entry.target);
+
+    var preloaderBlocked = isPreloaderActive && window.__tnShowPreloader !== false;
+
+    function startObserving() {
+      if (diaryIo) return;
+      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      diaryIo = new IntersectionObserver(function (entries) {
+        var curVh = window.innerHeight || document.documentElement.clientHeight || 800;
+        var entering = [];
+        entries.forEach(function (entry) {
+          var el = entry.target;
+          if (entry.isIntersecting) {
+            entering.push(el);
+            if (!isHomePage) diaryIo.unobserve(el);
+          } else if (isHomePage) {
+            var r = entry.boundingClientRect;
+            if (r.bottom < -30 || r.top > curVh + 30) {
+              markDiaryPending(el);
+            }
+          }
+        });
+        if (entering.length) {
+          entering.sort(function (a, b) {
+            var ra = a.getBoundingClientRect();
+            var rb = b.getBoundingClientRect();
+            if (Math.abs(ra.top - rb.top) > 18) return ra.top - rb.top;
+            return ra.left - rb.left;
+          });
+          entering.forEach(function (el, idx) {
+            var st = el.getAttribute("data-tn-tx");
+            if (st === "shown" || st === "settled") return;
+            var delayMs = 100 + Math.min(idx, 4) * 65;
+            markDiaryShown(el, delayMs);
+          });
+        }
+      }, { threshold: 0.04, rootMargin: "0px 0px -16px 0px" });
+
+      /* Reveal initially visible elements immediately with 0.1s staggered left-to-right diary cadence */
+      var initialBatch = [];
+      trackedEls.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < vh * 0.96 && r.bottom > 0) {
+          initialBatch.push(el);
         }
       });
-    }, { threshold: 0.05, rootMargin: "0px 0px -32px 0px" });
-    trackedEls.forEach(function (el) {
-      if (el.getAttribute("data-tn-tx") === "pending") io.observe(el);
-    });
+      initialBatch.sort(function (a, b) {
+        var ra = a.getBoundingClientRect();
+        var rb = b.getBoundingClientRect();
+        if (Math.abs(ra.top - rb.top) > 18) return ra.top - rb.top;
+        return ra.left - rb.left;
+      });
+      initialBatch.forEach(function (el, idx) {
+        markDiaryShown(el, 100 + Math.min(idx, 5) * 65);
+      });
+
+      trackedEls.forEach(function (el) {
+        if (isHomePage || el.getAttribute("data-tn-tx") === "pending") {
+          diaryIo.observe(el);
+        }
+      });
+
+      /* Catch dynamically appended cards (e.g., visa country filters / carrier lists) */
+      if (typeof MutationObserver === "function") {
+        var mutTarget = document.querySelector(".visa-country-grid, .otb-carrier-grid");
+        if (mutTarget) {
+          new MutationObserver(function () {
+            var added = collectDiaryTargets();
+            added.forEach(function (el) {
+              markDiaryPending(el);
+              if (diaryIo) diaryIo.observe(el);
+            });
+          }).observe(mutTarget, { childList: true });
+        }
+      }
+    }
+
+    if (preloaderBlocked) {
+      var started = false;
+      function launchAfterPreloader() {
+        if (started) return;
+        started = true;
+        requestAnimationFrame(startObserving);
+      }
+      window.addEventListener("tn:preloaderDone", launchAfterPreloader, { once: true });
+      window.setTimeout(launchAfterPreloader, 3400);
+    } else {
+      requestAnimationFrame(startObserving);
+    }
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initScrollReveal);
@@ -4553,18 +5018,45 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
     initScrollReveal();
   }
 
-  /* Back-to-Top Button */
+  /* Back-to-Top Button with Thin Outer Scroll-Progress Line & Footer-Bottom Upward Pop */
   var bttBtn = document.getElementById("tn-back-to-top");
+  var bttFill = document.getElementById("tn-btt-fill");
+  var bttPerimeter = 171.97;
+  if (bttFill && typeof bttFill.getTotalLength === "function") {
+    try {
+      var measured = bttFill.getTotalLength();
+      if (measured > 0) bttPerimeter = measured;
+    } catch (_) {}
+    bttFill.style.strokeDasharray = bttPerimeter.toFixed(2);
+    bttFill.style.strokeDashoffset = bttPerimeter.toFixed(2);
+  }
   var bttPending = false;
   var bttVisible = false;
+  var bttAtBottom = false;
   function updateBackToTop() {
     bttPending = false;
     if (!bttBtn) return;
     var scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
-    var nextVisible = scrollY > 200;
+    var docH = Math.max(
+      document.documentElement ? document.documentElement.scrollHeight : 0,
+      document.body ? document.body.scrollHeight : 0
+    );
+    var winH = window.innerHeight || document.documentElement.clientHeight || 800;
+    var maxScroll = Math.max(0, docH - winH);
+    var ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+    var nextVisible = scrollY > 80;
     if (nextVisible !== bttVisible) {
       bttVisible = nextVisible;
       bttBtn.classList.toggle("is-visible", nextVisible);
+    }
+    if (bttFill) {
+      var dashOffset = bttPerimeter * (1 - ratio);
+      bttFill.style.strokeDashoffset = (ratio >= 0.994 ? 0 : dashOffset).toFixed(2);
+    }
+    var nextBottom = nextVisible && maxScroll > 20 && (scrollY >= maxScroll - 6 || ratio >= 0.994);
+    if (nextBottom !== bttAtBottom) {
+      bttAtBottom = nextBottom;
+      bttBtn.classList.toggle("is-at-bottom", nextBottom);
     }
   }
   function requestBttTick() {
@@ -4580,6 +5072,7 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
     updateBackToTop();
     window.addEventListener("scroll", requestBttTick, { passive: true });
     window.addEventListener("resize", requestBttTick, { passive: true });
+    window.addEventListener("load", requestBttTick, { passive: true });
   }
 })();
 </script>
@@ -4596,12 +5089,13 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
       if (pre && pre.parentNode && !pre.classList.contains("is-done") && window.__tnShowPreloader !== false) {
         pre.classList.add("is-logo-ready", "is-leaving");
         window.setTimeout(function () {
+          document.documentElement.classList.remove("tn-gate-black");
           pre.classList.add("is-done");
           try { window.dispatchEvent(new CustomEvent("tn:preloaderDone")); } catch (_) {}
         }, 300);
       }
     } catch (_) {}
-  }, 4200);
+  }, 4500);
 
   // 2. BFCache / back-navigation button unlock
   window.addEventListener("pageshow", function (e) {
