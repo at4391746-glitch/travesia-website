@@ -57,9 +57,11 @@
        - Home page (index.html): always repeats endlessly in both scroll directions
        - Other pages: reveal once per visit down to footer; stop re-animating if already visited
          in this session unless page/site is refreshed or closed & reopened */
-    var pathSeg = (window.location.pathname || "").toLowerCase().replace(/\/+$/, "").split("/").pop() || "index.html";
-    if (!pathSeg || pathSeg.indexOf(".html") === -1) pathSeg = "index.html";
-    var isHome = (pathSeg === "index.html");
+    var rawSeg = (window.location.pathname || "").toLowerCase().replace(/\/+$/, "").split("/").pop() || "index.html";
+    var pageKey = rawSeg.replace(/\.html$/, "") || "index";
+    if (pageKey === "travesia-fixed") pageKey = "index";
+    var isHome = (pageKey === "index");
+    var pathSeg = pageKey + ".html";
     if (!siteActive || navType === "reload") {
       sessionStorage.removeItem(DIARY_KEY);
     }
@@ -1862,34 +1864,43 @@
     .tn-pre-shadow { width: 158px; height: 14px; }
   }
   /* Premium 0.1s Left-to-Right Diary Open Scroll Reveal */
-  html, body {
-    overflow-x: clip !important;
+  body {
+    overflow-x: clip;
   }
   .tn-tx-ready [data-tn-tx="pending"] {
     opacity: 0 !important;
-    transform-origin: left center !important;
-    transform: perspective(1100px) translate3d(-18px, 0, 0) rotateY(-5deg) !important;
-    clip-path: inset(-16px 100% -16px -16px) !important;
-    -webkit-clip-path: inset(-16px 100% -16px -16px) !important;
+    transform: translate3d(-14px, 0, 0) !important;
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
     transition: none !important;
+  }
+  @keyframes tnDiaryReveal {
+    0% {
+      opacity: 0;
+      transform-origin: left center;
+      transform: perspective(1100px) translate3d(-18px, 0, 0) rotateY(-4.5deg);
+      clip-path: inset(-12px 100% -12px -12px);
+      -webkit-clip-path: inset(-12px 100% -12px -12px);
+    }
+    100% {
+      opacity: 1;
+      transform-origin: left center;
+      transform: perspective(1100px) translate3d(0, 0, 0) rotateY(0deg);
+      clip-path: inset(-12px -12px -12px -12px);
+      -webkit-clip-path: inset(-12px -12px -12px -12px);
+    }
   }
   .tn-tx-ready [data-tn-tx="shown"] {
     opacity: 1 !important;
     transform-origin: left center !important;
-    transform: perspective(1100px) translate3d(0, 0, 0) rotateY(0deg) !important;
-    clip-path: inset(-16px -16px -16px -16px) !important;
-    -webkit-clip-path: inset(-16px -16px -16px -16px) !important;
-    transition:
-      opacity 440ms cubic-bezier(0.22, 1, 0.36, 1) var(--tn-tx-delay, 0.1s),
-      transform 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--tn-tx-delay, 0.1s),
-      clip-path 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--tn-tx-delay, 0.1s),
-      -webkit-clip-path 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--tn-tx-delay, 0.1s);
+    animation: tnDiaryReveal 460ms cubic-bezier(0.22, 1, 0.36, 1) var(--tn-tx-delay, 0.1s) both !important;
   }
   .tn-tx-ready [data-tn-tx="settled"] {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
     -webkit-clip-path: none !important;
+    animation: none !important;
     transition: none !important;
   }
   @keyframes tnDiaryModalOpen {
@@ -2135,15 +2146,9 @@
     <a href="packages.html" id="mobile-nav-packages">Packages</a>
     <a href="hotel-car.html" id="mobile-nav-hotel-car">Hotel &amp; Car</a>
     <a href="visa.html">Visa</a>
+    <a href="ok-to-board.html">Ok To Board</a>
     <a href="about.html">About Us</a>
     <div class="tn-drawer-separate">
-      <div class="tn-drawer-sep-label">Airline Clearance &amp; Desk</div>
-      <a href="ok-to-board.html" class="tn-drawer-otb">
-        <span class="tn-drawer-ico" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
-        <span class="tn-drawer-otb-title">Ok To Board</span>
-        <span class="tn-drawer-otb-badge">OKT</span>
-        <i class="fa-solid fa-chevron-right tn-drawer-chev" aria-hidden="true"></i>
-      </a>
       <div class="tn-drawer-util-row">
         <a href="feedback.html" class="tn-drawer-util-btn">
           <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
@@ -2462,7 +2467,7 @@
       e.stopPropagation();
       e.stopImmediatePropagation();
       syncDrawerState(!dropdown.classList.contains("active"));
-    });
+    }, true);
     backdrop.addEventListener("click", function () { syncDrawerState(false); });
     dropdown.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("click", function () { syncDrawerState(false); });
@@ -5157,6 +5162,7 @@
   var playDiary = window.__tnPlayDiary !== false;
   var diaryIo = null;
   var settledTimers = new WeakMap();
+  var sweepScheduled = false;
 
   var DIARY_SELECTOR = [
     ".tn-hero__title--sub", ".tn-hero__title--main", ".tn-hero__desc", ".tn-hero__actions",
@@ -5169,7 +5175,7 @@
     ".tn-faq-aside", ".tn-faq-item", ".tn-testi-head", ".tn-testi-card",
     ".tk-tabs", ".tk-card",
     ".hc-tabs", ".hc-card",
-    ".visa-sec-head", ".visa-filter-row", ".visa-country-card", ".visa-detail-panel", ".visa-brief", ".visa-card", ".visa-standard-col", ".visa-faq-intro", ".visa-faq-item",
+    ".visa-sec-head", ".visa-filter-bar", ".visa-country-card", ".visa-detail-panel", ".visa-brief", ".visa-card", ".visa-standard-col", ".visa-faq-intro", ".visa-faq-item",
     ".otb-brief", ".otb-card", ".otb-sec-head", ".otb-carrier-grid", ".otb-detail-panel", ".otb-faq-intro", ".otb-faq-item",
     ".contact-header", ".contact-box", ".travesia-map-head", ".travesia-map-frame",
     ".section-header", ".feature-item", ".cta-section",
@@ -5189,7 +5195,7 @@
     clearSettleTimer(el);
     el.style.setProperty("--tn-tx-delay", (delayMs / 1000).toFixed(2) + "s");
     el.setAttribute("data-tn-tx", "shown");
-    var waitMs = delayMs + 520;
+    var waitMs = delayMs + 500;
     var tid = window.setTimeout(function () {
       if (el.getAttribute("data-tn-tx") === "shown") {
         el.setAttribute("data-tn-tx", "settled");
@@ -5197,6 +5203,11 @@
       settledTimers.delete(el);
     }, waitMs);
     settledTimers.set(el, tid);
+  }
+
+  function markDiarySettled(el) {
+    clearSettleTimer(el);
+    el.setAttribute("data-tn-tx", "settled");
   }
 
   function markDiaryPending(el) {
@@ -5243,101 +5254,119 @@
     }
   }
 
+  function sweepDiaryVisibility(initialRun) {
+    sweepScheduled = false;
+    var added = collectDiaryTargets();
+    if (added.length) {
+      added.forEach(function (el) {
+        markDiaryPending(el);
+        if (diaryIo) diaryIo.observe(el);
+      });
+    }
+    var curVh = window.innerHeight || document.documentElement.clientHeight || 800;
+    var entering = [];
+    trackedEls.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      var state = el.getAttribute("data-tn-tx");
+      if (r.width === 0 && r.height === 0) {
+        if (state === "pending") markDiarySettled(el);
+        return;
+      }
+      var inViewport = r.top < curVh * 0.98 && r.bottom > -20;
+      if (inViewport) {
+        if (state !== "shown" && state !== "settled") {
+          entering.push({ el: el, r: r });
+        }
+      } else if (!isHomePage) {
+        if (r.bottom <= -20 && state === "pending") {
+          markDiarySettled(el);
+        }
+      } else if (!initialRun) {
+        if ((r.bottom < -70 || r.top > curVh + 70) && state !== "pending") {
+          markDiaryPending(el);
+        }
+      }
+    });
+    if (entering.length) {
+      entering.sort(function (a, b) {
+        if (Math.abs(a.r.top - b.r.top) > 18) return a.r.top - b.r.top;
+        return a.r.left - b.r.left;
+      });
+      entering.forEach(function (item, idx) {
+        markDiaryShown(item.el, 100 + Math.min(idx, 4) * 55);
+      });
+    }
+  }
+
+  function requestDiarySweep() {
+    if (sweepScheduled) return;
+    sweepScheduled = true;
+    requestAnimationFrame(function () {
+      sweepDiaryVisibility(false);
+    });
+  }
+
   function initScrollReveal() {
     bindModalDiaryObservers();
-    if (reduceMotion || !playDiary || !("IntersectionObserver" in window)) return;
+    if (reduceMotion || !playDiary) return;
     collectDiaryTargets();
     if (!trackedEls.length) return;
 
-    trackedEls.forEach(function (el) {
-      markDiaryPending(el);
-    });
-    document.documentElement.classList.add("tn-tx-ready");
-
     var preloaderBlocked = isPreloaderActive && window.__tnShowPreloader !== false;
+    var started = false;
 
     function startObserving() {
-      if (diaryIo) return;
-      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
-      diaryIo = new IntersectionObserver(function (entries) {
-        var curVh = window.innerHeight || document.documentElement.clientHeight || 800;
-        var entering = [];
-        entries.forEach(function (entry) {
-          var el = entry.target;
-          if (entry.isIntersecting) {
-            entering.push(el);
-            if (!isHomePage) diaryIo.unobserve(el);
-          } else if (isHomePage) {
-            var r = entry.boundingClientRect;
-            if (r.bottom < -30 || r.top > curVh + 30) {
-              markDiaryPending(el);
-            }
-          }
-        });
-        if (entering.length) {
-          entering.sort(function (a, b) {
-            var ra = a.getBoundingClientRect();
-            var rb = b.getBoundingClientRect();
-            if (Math.abs(ra.top - rb.top) > 18) return ra.top - rb.top;
-            return ra.left - rb.left;
-          });
-          entering.forEach(function (el, idx) {
-            var st = el.getAttribute("data-tn-tx");
-            if (st === "shown" || st === "settled") return;
-            var delayMs = 100 + Math.min(idx, 4) * 65;
-            markDiaryShown(el, delayMs);
-          });
-        }
-      }, { threshold: 0.04, rootMargin: "0px 0px -16px 0px" });
-
-      /* Reveal initially visible elements immediately with 0.1s staggered left-to-right diary cadence */
-      var initialBatch = [];
+      if (started) return;
+      started = true;
+      collectDiaryTargets();
       trackedEls.forEach(function (el) {
         var r = el.getBoundingClientRect();
-        if (r.top < vh * 0.96 && r.bottom > 0) {
-          initialBatch.push(el);
+        if (r.width === 0 && r.height === 0) {
+          markDiarySettled(el);
+        } else {
+          markDiaryPending(el);
         }
       });
-      initialBatch.sort(function (a, b) {
-        var ra = a.getBoundingClientRect();
-        var rb = b.getBoundingClientRect();
-        if (Math.abs(ra.top - rb.top) > 18) return ra.top - rb.top;
-        return ra.left - rb.left;
-      });
-      initialBatch.forEach(function (el, idx) {
-        markDiaryShown(el, 100 + Math.min(idx, 5) * 65);
-      });
+      document.documentElement.classList.add("tn-tx-ready");
+      sweepDiaryVisibility(true);
 
-      trackedEls.forEach(function (el) {
-        if (isHomePage || el.getAttribute("data-tn-tx") === "pending") {
+      if ("IntersectionObserver" in window) {
+        diaryIo = new IntersectionObserver(function () {
+          requestDiarySweep();
+        }, { threshold: 0, rootMargin: "40px 0px 40px 0px" });
+        trackedEls.forEach(function (el) {
           diaryIo.observe(el);
-        }
-      });
-
-      /* Catch dynamically appended cards (e.g., visa country filters / carrier lists) */
-      if (typeof MutationObserver === "function") {
-        var mutTarget = document.querySelector(".visa-country-grid, .otb-carrier-grid");
-        if (mutTarget) {
-          new MutationObserver(function () {
-            var added = collectDiaryTargets();
-            added.forEach(function (el) {
-              markDiaryPending(el);
-              if (diaryIo) diaryIo.observe(el);
-            });
-          }).observe(mutTarget, { childList: true });
-        }
+        });
       }
+
+      window.addEventListener("scroll", requestDiarySweep, { passive: true });
+      window.addEventListener("resize", requestDiarySweep, { passive: true });
+      window.addEventListener("load", requestDiarySweep, { passive: true });
+      document.addEventListener("click", function (e) {
+        if (e.target && e.target.closest && e.target.closest(".tk-tab, .hc-tab, .visa-filter-btn, .otb-carrier-btn, .view-all-btn, #view-all-btn")) {
+          window.setTimeout(requestDiarySweep, 30);
+          window.setTimeout(requestDiarySweep, 180);
+        }
+      }, true);
+
+      if (typeof MutationObserver === "function") {
+        document.querySelectorAll(".visa-country-grid, .otb-carrier-grid").forEach(function (mutTarget) {
+          new MutationObserver(function () {
+            requestDiarySweep();
+          }).observe(mutTarget, { childList: true });
+        });
+      }
+
+      window.setTimeout(requestDiarySweep, 250);
+      window.setTimeout(requestDiarySweep, 800);
+      window.setTimeout(requestDiarySweep, 1800);
     }
 
     if (preloaderBlocked) {
-      var started = false;
-      function launchAfterPreloader() {
-        if (started) return;
-        started = true;
+      window.addEventListener("tn:preloaderDone", function () {
         requestAnimationFrame(startObserving);
-      }
-      window.addEventListener("tn:preloaderDone", launchAfterPreloader, { once: true });
-      window.setTimeout(launchAfterPreloader, 3400);
+      }, { once: true });
+      window.setTimeout(startObserving, 3300);
     } else {
       requestAnimationFrame(startObserving);
     }
