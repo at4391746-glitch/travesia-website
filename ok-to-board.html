@@ -1811,20 +1811,15 @@
     overflow: visible;
     pointer-events: none;
   }
-  @media (max-width: 480px) {
-    .tn-pre-stage { width: 220px; height: 148px; }
-    .tn-pre-medallion { width: 204px; height: 138px; }
-    .tn-pre-logo-box { width: 182px; }
-    .tn-pre-shadow { width: 172px; height: 14px; }
+  @media (max-width: 280px) {
+    .tn-pre-stage { transform: scale(0.92); }
   }
-    .tn-pre-medallion { width: 188px; height: 128px; }
-    .tn-pre-logo-box { width: 182px; }
-    .tn-pre-shadow { width: 158px; height: 14px; }
-  }
-  /* Premium 0.1s Soft Airy Left-to-Right Diary Open Scroll Reveal */
+  /* Premium 0.1s Left-to-Right Diary Open Scroll Reveal */
   body {
     overflow-x: clip;
   }
+  header.tn-header,
+  #dropdownMenu,
   footer.travesia-footer,
   footer.travesia-footer .tf-col,
   footer.travesia-footer .tf-bottom {
@@ -1837,37 +1832,31 @@
   }
   .tn-tx-ready [data-tn-tx="pending"] {
     opacity: 0 !important;
-    transform: translate3d(-10px, 0, 0) !important;
-    clip-path: none !important;
-    -webkit-clip-path: none !important;
+    transform: perspective(1200px) translate3d(-14px, 0, 0) rotateY(-4deg) !important;
+    clip-path: inset(-12px 100% -12px -12px) !important;
+    -webkit-clip-path: inset(-12px 100% -12px -12px) !important;
     transition: none !important;
   }
   @keyframes tnDiaryReveal {
     0% {
       opacity: 0;
       transform-origin: left center;
-      transform: perspective(1400px) translate3d(-12px, 2px, 0) rotateY(-2.4deg);
-      clip-path: inset(-12px 32% -12px -12px);
-      -webkit-clip-path: inset(-12px 32% -12px -12px);
-      filter: blur(1px);
-    }
-    55% {
-      opacity: 0.92;
-      filter: blur(0px);
+      transform: perspective(1200px) translate3d(-14px, 0, 0) rotateY(-4deg);
+      clip-path: inset(-12px 100% -12px -12px);
+      -webkit-clip-path: inset(-12px 100% -12px -12px);
     }
     100% {
       opacity: 1;
       transform-origin: left center;
-      transform: perspective(1400px) translate3d(0, 0, 0) rotateY(0deg);
+      transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg);
       clip-path: inset(-12px -12px -12px -12px);
       -webkit-clip-path: inset(-12px -12px -12px -12px);
-      filter: none;
     }
   }
   .tn-tx-ready [data-tn-tx="shown"] {
     opacity: 1 !important;
     transform-origin: left center !important;
-    animation: tnDiaryReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--tn-tx-delay, 0.1s) both !important;
+    animation: tnDiaryReveal 460ms cubic-bezier(0.22, 1, 0.36, 1) var(--tn-tx-delay, 0.1s) both !important;
   }
   .tn-tx-ready [data-tn-tx="settled"] {
     opacity: 1 !important;
@@ -1882,21 +1871,21 @@
     0% {
       opacity: 0;
       transform-origin: left center;
-      transform: perspective(1400px) translate3d(-16px, 0, 0) rotateY(-3.5deg);
-      clip-path: inset(-16px 36% -16px -16px);
-      -webkit-clip-path: inset(-16px 36% -16px -16px);
+      transform: perspective(1200px) translate3d(-16px, 0, 0) rotateY(-4.5deg);
+      clip-path: inset(-16px 100% -16px -16px);
+      -webkit-clip-path: inset(-16px 100% -16px -16px);
     }
     100% {
       opacity: 1;
       transform-origin: left center;
-      transform: perspective(1400px) translate3d(0, 0, 0) rotateY(0deg);
+      transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg);
       clip-path: inset(-16px -16px -16px -16px);
       -webkit-clip-path: inset(-16px -16px -16px -16px);
     }
   }
   html.tn-tx-ready #package-form-modal.show-modal .custom-form-container,
   html.tn-tx-ready #street-modal.show .street-card {
-    animation: tnDiaryModalOpen 420ms cubic-bezier(0.22, 1, 0.36, 1) 0.1s both !important;
+    animation: tnDiaryModalOpen 460ms cubic-bezier(0.22, 1, 0.36, 1) 0.1s both !important;
   }
   #tn-back-to-top {
     position: fixed !important;
@@ -2050,7 +2039,7 @@
           <feDropShadow dx="0" dy="1.8" stdDeviation="1.9" flood-color="#020617" flood-opacity="0.46"/>
         </filter>
       </defs>
-      <path id="tn-flight-path" d="M 182.6 46.3 C 216 32, 251 50, 251 87 A 121 81 0 0 1 130 168 A 121 81 0 0 1 9 87 A 121 81 0 0 1 130 6 A 121 81 0 0 1 251 87 A 121 81 0 0 1 130 168 A 121 81 0 0 1 26 114.4 C 19 98, 32 90, 70 78.5 C 108 73, 154 57.6, 182.6 46.3" stroke="none" fill="none"/>
+      <path id="tn-flight-path" d="M 182.6 46.3 C 214 38, 250 54, 250 87 A 120 80 0 0 1 130 167 A 120 80 0 0 1 10 87 A 120 80 0 0 1 130 7 A 120 80 0 0 1 250 87 A 120 80 0 0 1 130 167 A 120 80 0 0 1 17.6 114.4 C 19 98, 32 90, 70 78.5 C 108 73, 154 57.6, 182.6 46.3" stroke="none" fill="none"/>
       <g id="tn-smoke-trail" filter="url(#tnSmokeBlur)"></g>
       <g id="tn-flight-plane" transform="translate(-120,-120)" opacity="0" filter="url(#tnPlane3DShadow)">
         <!-- Swept Left Wing -->
@@ -2459,7 +2448,7 @@
         <p class="tf-office-line"><strong>Hours:</strong> Mon – Sat, 11 AM – 7 PM IST</p>
         <p class="tf-office-line">Office No. 11, Ground Floor, Shree Aarti CHS, A-19 Shanti Dham, Mira Road East, Thane – 401107</p>
         <a href="tel:+918422994807" class="tf-contact-link"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 84229 94807</a>
-        <a href="mailto:admin@travesia.in" class="tf-contact-link"><i class="fa-regular fa-envelope" aria-hidden="true"></i> admin@travesia.in</a>
+        <a href="mailto:admin@travesia.in" class="tf-contact-link"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Admin@Travesia.in</a>
       </div>
     </div>
   </div>
@@ -3496,7 +3485,7 @@
 <script id="tn-sitewide-ux-js">
 (function () {
   "use strict";
-  var TOTAL_PRELOADER_MS = 2800;
+  var TOTAL_PRELOADER_MS = 3000;
   var FLIGHT_DURATION_MS = 1860;
   var INACTIVITY_MS = 180000;
   var ACTIVITY_KEY = "tn_last_active_ts";
@@ -3583,7 +3572,7 @@
         { transform: "translate3d(-2.5px, -13px, 0) rotate(-11deg) scale(1.14)", offset: 0.36 },
         { transform: "translate3d(-1.5px, -10.5px, 0) rotate(-8deg) scale(1.10)", offset: 0.64 },
         { transform: "translate3d(0, 0, 0) rotate(0deg) scale(1)" }
-      ], { duration: 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
+      ], { duration: 900, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
       anim.onfinish = function () {
         if (pinCover) pinCover.style.opacity = "0";
       };
@@ -3689,9 +3678,9 @@
             sa.onfinish = function () { if (dot.parentNode) dot.parentNode.removeChild(dot); };
           }
         }
-        if (raw >= 0.96 && !pinTriggered) {
+        if (raw >= 0.94 && !pinTriggered) {
           pinTriggered = true;
-          pinTimer = window.setTimeout(triggerPinPop, 90);
+          pinTimer = window.setTimeout(triggerPinPop, 50);
         }
         if (raw < 1) {
           flightRaf = requestAnimationFrame(animateFlight);
@@ -3705,7 +3694,7 @@
       }
       flightRaf = requestAnimationFrame(animateFlight);
     } else if (!reduceMotion) {
-      pinTimer = window.setTimeout(triggerPinPop, 1880);
+      pinTimer = window.setTimeout(triggerPinPop, 1800);
     }
     finishTimer = window.setTimeout(finishPreloader, reduceMotion ? 320 : TOTAL_PRELOADER_MS - 240);
   }
@@ -3774,8 +3763,8 @@
     ".tn-cover-visual", ".tn-cover-copy",
     ".tn-about-back-wrap", ".tn-about-masthead", ".tn-about-feature-photo", ".tn-about-monolith", ".tn-about-ledger", ".tn-about-standards", ".tn-about-wide-photo",
     ".tn-faq-aside", ".tn-faq-item", ".tn-testi-head", ".tn-testi-card",
-    ".tk-tabs", ".tk-card",
-    ".hc-tabs", ".hc-card",
+    ".tk-mode-toggle", ".tk-tabs", ".tk-card",
+    ".hc-mode-toggle", ".hc-tabs", ".hc-card",
     ".visa-sec-head", ".visa-filter-bar", ".visa-country-card", ".visa-detail-panel", ".visa-brief", ".visa-card", ".visa-standard-col", ".visa-faq-intro", ".visa-faq-item",
     ".otb-brief", ".otb-card", ".otb-sec-head", ".otb-carrier-grid", ".otb-detail-panel", ".otb-faq-intro", ".otb-faq-item",
     ".contact-header", ".contact-box", ".travesia-map-head", ".travesia-map-frame",
@@ -3835,7 +3824,7 @@
     items.forEach(function (item, idx) {
       item.style.animation = "none";
       void item.offsetWidth;
-      item.style.animation = "tnDiaryModalOpen 420ms cubic-bezier(0.22, 1, 0.36, 1) " + (0.1 + Math.min(idx, 5) * 0.05).toFixed(2) + "s both";
+      item.style.animation = "tnDiaryModalOpen 460ms cubic-bezier(0.22, 1, 0.36, 1) " + (0.1 + Math.min(idx, 5) * 0.05).toFixed(2) + "s both";
     });
   }
 
