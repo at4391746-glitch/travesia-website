@@ -650,6 +650,7 @@
         background: #ffffff !important;
         border-bottom: 1px solid rgba(11, 19, 32, 0.10) !important;
         box-shadow: 0 4px 18px rgba(11, 19, 32, 0.07) !important;
+        overflow: hidden !important;
       }
       .tn-header__top {
         display: none !important;
@@ -730,14 +731,14 @@
       .tn-header__logo img,
       .tn-header__logo img.logo {
         display: block !important;
-        max-height: 65px !important;
-        height: 65px !important;
+        max-height: 76px !important;
+        height: 76px !important;
         width: auto !important;
-        max-width: 208px !important;
+        max-width: 244px !important;
         margin: 0 !important;
         object-fit: contain !important;
         object-position: left bottom !important;
-        transform: translateY(3.5px) !important;
+        transform: translateY(7.5px) !important;
         filter: none !important;
       }
       .tn-header__action {
@@ -1122,7 +1123,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    perspective: 1100px;
+    isolation: isolate;
   }
   .tn-pre-shadow {
     position: absolute;
@@ -1155,7 +1156,7 @@
       inset 0 2px 4px rgba(255, 255, 255, 1),
       inset 0 -3px 8px rgba(11, 19, 32, 0.08);
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translateY(0) scale(1);
     animation: none;
   }
   #tn-site-preloader.is-logo-ready .tn-pre-medallion {
@@ -1164,11 +1165,11 @@
   @keyframes tnPreOvalLift {
     from {
       opacity: 1;
-      transform: translate3d(0, 6px, 0) scale(0.97);
+      transform: translateY(6px) scale(0.97);
     }
     to {
       opacity: 1;
-      transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
+      transform: translateY(0) scale(1);
     }
   }
   .tn-pre-logo-box {
@@ -1245,9 +1246,9 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 20;
-    transform: translate3d(0, 0, 8px);
-    overflow: visible;
+    z-index: 50 !important;
+    transform: none !important;
+    overflow: visible !important;
     pointer-events: none;
   }
   @media (max-width: 280px) {
@@ -1459,19 +1460,20 @@
     <svg class="tn-pre-flight-svg" viewBox="0 0 260 174" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="tnPlaneWingGrad" x1="15%" y1="0%" x2="85%" y2="100%">
-          <stop offset="0%" stop-color="#7dd3fc"/>
-          <stop offset="42%" stop-color="#2563eb"/>
-          <stop offset="100%" stop-color="#1449a8"/>
+          <stop offset="0%" stop-color="#0E4CA4"/>
+          <stop offset="48%" stop-color="#042660"/>
+          <stop offset="100%" stop-color="#011230"/>
         </linearGradient>
         <linearGradient id="tnPlaneBodyGrad" x1="0%" y1="0%" x2="100%" y2="85%">
-          <stop offset="0%" stop-color="#bae6fd"/>
-          <stop offset="38%" stop-color="#3b82f6"/>
-          <stop offset="100%" stop-color="#174ea6"/>
+          <stop offset="0%" stop-color="#226ED4"/>
+          <stop offset="34%" stop-color="#063175"/>
+          <stop offset="74%" stop-color="#021942"/>
+          <stop offset="100%" stop-color="#010E26"/>
         </linearGradient>
         <linearGradient id="tnPlaneGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#d97706"/>
-          <stop offset="55%" stop-color="#fbbf24"/>
-          <stop offset="100%" stop-color="#fef08a"/>
+          <stop offset="0%" stop-color="#9A5B04"/>
+          <stop offset="50%" stop-color="#E29A14"/>
+          <stop offset="100%" stop-color="#FCD35A"/>
         </linearGradient>
         <radialGradient id="tnExhaustGrad" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#0b0e14" stop-opacity="0.96"/>
@@ -1489,30 +1491,30 @@
           <feGaussianBlur stdDeviation="2.35"/>
         </filter>
         <filter id="tnPlane3DShadow" x="-50%" y="-50%" width="200%" height="200%">
-          <feDropShadow dx="0" dy="0.8" stdDeviation="1.5" flood-color="#60a5fa" flood-opacity="0.32"/>
+          <feDropShadow dx="0" dy="0.8" stdDeviation="1.4" flood-color="#020B1C" flood-opacity="0.55"/>
         </filter>
       </defs>
       <path id="tn-flight-path" d="M 182.6 46.3 C 216 36, 253 52, 253 87 A 123 83 0 0 1 130 170 A 123 83 0 0 1 7 87 A 123 83 0 0 1 130 4 A 123 83 0 0 1 253 87 A 123 83 0 0 1 130 170 A 123 83 0 0 1 15.2 115.6 C 18 98, 32 90, 70 78.5 C 108 73, 154 57.6, 182.6 46.3" stroke="none" fill="none"/>
       <g id="tn-smoke-trail" filter="url(#tnSmokeBlur)"></g>
       <g id="tn-flight-plane" transform="translate(-120,-120)" opacity="0" filter="url(#tnPlane3DShadow)">
         <!-- Swept Left Wing -->
-        <path d="M3.8 -1.8 L-8.6 -18.8 L-12.6 -18.4 L-4.8 -1.9 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(224,242,254,0.92)" stroke-width="0.62" stroke-linejoin="round"/>
+        <path d="M3.8 -1.8 L-8.6 -18.8 L-12.6 -18.4 L-4.8 -1.9 Z" fill="url(#tnPlaneWingGrad)" stroke="#1D64C4" stroke-width="0.45" stroke-linejoin="round"/>
         <!-- Swept Right Wing -->
-        <path d="M3.8 1.8 L-8.6 18.8 L-12.6 18.4 L-4.8 1.9 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(224,242,254,0.92)" stroke-width="0.62" stroke-linejoin="round"/>
+        <path d="M3.8 1.8 L-8.6 18.8 L-12.6 18.4 L-4.8 1.9 Z" fill="url(#tnPlaneWingGrad)" stroke="#1D64C4" stroke-width="0.45" stroke-linejoin="round"/>
         <!-- Under-Wing Jet Engines -->
-        <ellipse cx="-1.8" cy="-7.6" rx="2.8" ry="1.35" fill="#1d4ed8" stroke="url(#tnPlaneGoldGrad)" stroke-width="0.62"/>
-        <ellipse cx="-1.8" cy="7.6" rx="2.8" ry="1.35" fill="#1d4ed8" stroke="url(#tnPlaneGoldGrad)" stroke-width="0.62"/>
+        <ellipse cx="-1.8" cy="-7.6" rx="2.8" ry="1.35" fill="#031A45" stroke="url(#tnPlaneGoldGrad)" stroke-width="0.68"/>
+        <ellipse cx="-1.8" cy="7.6" rx="2.8" ry="1.35" fill="#031A45" stroke="url(#tnPlaneGoldGrad)" stroke-width="0.68"/>
         <!-- Horizontal Stabilizers -->
-        <path d="M-12.8 -1.2 L-19.2 -8.2 L-21.8 -8.0 L-17.6 -1.1 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(224,242,254,0.88)" stroke-width="0.55" stroke-linejoin="round"/>
-        <path d="M-12.8 1.2 L-19.2 8.2 L-21.8 8.0 L-17.6 1.1 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(224,242,254,0.88)" stroke-width="0.55" stroke-linejoin="round"/>
-        <!-- Sleek Cobalt Fuselage -->
-        <path d="M22.5 0 C22.5 -1.9 17.5 -3.0 10.5 -3.0 L-13.2 -2.2 L-20.8 0 L-13.2 2.2 L10.5 3.0 C17.5 3.0 22.5 1.9 22.5 0 Z" fill="url(#tnPlaneBodyGrad)" stroke="rgba(240,249,255,0.95)" stroke-width="0.64" stroke-linejoin="round"/>
+        <path d="M-12.8 -1.2 L-19.2 -8.2 L-21.8 -8.0 L-17.6 -1.1 Z" fill="url(#tnPlaneWingGrad)" stroke="#1D64C4" stroke-width="0.42" stroke-linejoin="round"/>
+        <path d="M-12.8 1.2 L-19.2 8.2 L-21.8 8.0 L-17.6 1.1 Z" fill="url(#tnPlaneWingGrad)" stroke="#1D64C4" stroke-width="0.42" stroke-linejoin="round"/>
+        <!-- Sleek Royal-Navy Fuselage -->
+        <path d="M22.5 0 C22.5 -1.9 17.5 -3.0 10.5 -3.0 L-13.2 -2.2 L-20.8 0 L-13.2 2.2 L10.5 3.0 C17.5 3.0 22.5 1.9 22.5 0 Z" fill="url(#tnPlaneBodyGrad)" stroke="#246FD6" stroke-width="0.48" stroke-linejoin="round"/>
         <!-- Subtle Golden Keel Trim Matching Logo Swoosh -->
-        <path d="M19.8 0.9 C15.2 2.3 8.4 2.5 -11.5 1.7" stroke="url(#tnPlaneGoldGrad)" stroke-width="1.05" stroke-linecap="round"/>
+        <path d="M19.8 0.9 C15.2 2.3 8.4 2.5 -11.5 1.7" stroke="url(#tnPlaneGoldGrad)" stroke-width="1.15" stroke-linecap="round"/>
         <!-- Vertical Tail Fin -->
-        <path d="M-13.0 0 L-20.6 -4.6 L-21.8 -1.4 L-16.8 0 Z" fill="#2563eb" stroke="rgba(224,242,254,0.88)" stroke-width="0.52" stroke-linejoin="round"/>
+        <path d="M-13.0 0 L-20.6 -4.6 L-21.8 -1.4 L-16.8 0 Z" fill="#031E50" stroke="#1D64C4" stroke-width="0.45" stroke-linejoin="round"/>
         <!-- Cockpit Specular Glint -->
-        <path d="M16.2 -0.9 C18.2 -0.6 19.4 -0.2 19.6 0 C19.4 0.2 18.2 0.6 16.2 0.9 C16.9 0.3 16.9 -0.3 16.2 -0.9 Z" fill="rgba(224,242,254,0.95)"/>
+        <path d="M16.2 -0.9 C18.2 -0.6 19.4 -0.2 19.6 0 C19.4 0.2 18.2 0.6 16.2 0.9 C16.9 0.3 16.9 -0.3 16.2 -0.9 Z" fill="rgba(219, 234, 254, 0.90)"/>
       </g>
     </svg>
   </div>
@@ -2743,48 +2745,12 @@
       return true;
     }
 
-    var softCheckTimer = null;
     cityEl.addEventListener("input", function () {
       lockedCityValue = cityEl.value;
       hideError();
       hideSoftWarning();
       latestCheckId++;
-      clearTimeout(softCheckTimer);
       syncDraftOnEdit();
-
-      var typedCity = (cityEl.value || "").trim();
-      var dk = getDestKey(destEl.value);
-      if (!typedCity || !dk) return;
-
-      var immediateInputErr = getInputError(typedCity);
-      if (immediateInputErr) {
-        showError(immediateInputErr);
-        return;
-      }
-
-      var checkSnapshotId = latestCheckId;
-      softCheckTimer = setTimeout(async function () {
-        if (!modal.classList.contains("show-modal")) return;
-        if ((cityEl.value || "").trim() !== typedCity || getDestKey(destEl.value) !== dk) return;
-        var res = await checkCityOnMap(typedCity, dk);
-        if (checkSnapshotId !== latestCheckId) return;
-        if ((cityEl.value || "").trim() !== typedCity || getDestKey(destEl.value) !== dk) return;
-        if (res && res.ok) {
-          hideError();
-          if (res.lessCommon) {
-            showSoftWarning();
-          } else {
-            hideSoftWarning();
-          }
-        } else if (res) {
-          hideSoftWarning();
-          if (res.wrongCountry) {
-            showError("\"" + formatNiceCity(typedCity) + "\" is in " + res.wrongCountry + ". Enter a city name in " + getDestDisplayName(dk) + ".");
-          } else {
-            showError("Could not verify \"" + typedCity + "\" - Enter a valid city name");
-          }
-        }
-      }, 900);
     });
 
     cityEl.addEventListener("blur", function () {
@@ -3105,15 +3071,36 @@
     });
   }
 
-  /* Direct Gmail Compose for visible admin@travesia.in links on Desktop & Mobile */
+  /* Direct Compose for visible admin@travesia.in links (Web Gmail Compose on Desktop, pre-filled mailto Compose on Mobile) */
+  var TN_EMAIL_SUBJECT = "Trip Enquiry - Travesia";
+  var TN_EMAIL_BODY = "Hi Travesia,\n\nI want to plan a trip.\n\nDestination: \nTravel Date: \nGuests: \n\nThank you!";
   var TN_GMAIL_COMPOSE = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(CONFIG.email) +
-    "&su=" + encodeURIComponent("Trip Enquiry - Travesia") +
-    "&body=" + encodeURIComponent("Hi Travesia,\n\nI want to plan a trip.\n\nDestination: \nTravel Date: \nGuests: \n\nThank you!");
-  document.querySelectorAll('a[href^="mailto:admin@travesia.in" i], #dropdownMenu .menu-contact a[href*="mail.google.com"], footer.travesia-footer a[href*="mail.google.com"]').forEach(function (el) {
-    el.setAttribute("href", TN_GMAIL_COMPOSE);
-    el.setAttribute("target", "_blank");
-    el.setAttribute("rel", "noopener noreferrer");
-  });
+    "&su=" + encodeURIComponent(TN_EMAIL_SUBJECT) +
+    "&body=" + encodeURIComponent(TN_EMAIL_BODY);
+  var TN_MAILTO_COMPOSE = "mailto:" + CONFIG.email +
+    "?subject=" + encodeURIComponent(TN_EMAIL_SUBJECT) +
+    "&body=" + encodeURIComponent(TN_EMAIL_BODY);
+  var TN_IS_MOBILE = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || "") ||
+    (navigator.maxTouchPoints > 1 && Math.min(window.innerWidth || 9999, screen.width || 9999) <= 1024) ||
+    (window.matchMedia && window.matchMedia("(pointer: coarse)").matches && (window.innerWidth || 9999) <= 991);
+  function applyDomainMailLinks() {
+    document.querySelectorAll('a[href^="mailto:admin@travesia.in" i], a[href*="mail.google.com"][href*="travesia.in" i], #dropdownMenu .menu-contact a[href*="mail"], footer.travesia-footer a[href*="mail"]').forEach(function (el) {
+      if (TN_IS_MOBILE) {
+        el.setAttribute("href", TN_MAILTO_COMPOSE);
+        el.removeAttribute("target");
+        el.removeAttribute("rel");
+      } else {
+        el.setAttribute("href", TN_GMAIL_COMPOSE);
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener noreferrer");
+      }
+    });
+  }
+  applyDomainMailLinks();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyDomainMailLinks);
+  }
+  window.addEventListener("load", applyDomainMailLinks);
 
   /* Email + Phone Interactive Popups */
   var emailLink = document.getElementById("top-email-pill");
@@ -3145,10 +3132,11 @@
           '<button type="button" class="tcp-btn primary" id="tcp-main"><i class="fa-solid fa-paper-plane"></i> Send Email</button>' +
           '<button type="button" class="tcp-btn ghost" id="tcp-copy"><i class="fa-solid fa-copy"></i> Copy Email</button>';
         document.getElementById("tcp-main").onclick = function () {
-          var gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(CONFIG.email) +
-            "&su=" + encodeURIComponent("Trip Enquiry - Travesia") +
-            "&body=" + encodeURIComponent("Hi Travesia,\n\nI want to plan a trip.\n\nDestination: \nTravel Date: \nGuests: \n\nThank you!");
-          window.open(gmailUrl, "_blank", "noopener,noreferrer");
+          if (TN_IS_MOBILE) {
+            window.location.href = TN_MAILTO_COMPOSE;
+          } else {
+            window.open(TN_GMAIL_COMPOSE, "_blank", "noopener,noreferrer");
+          }
           hidePop();
         };
         document.getElementById("tcp-copy").onclick = function () {
