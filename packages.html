@@ -1243,9 +1243,10 @@
   }
   .tn-pre-flight-svg {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    top: -40px;
+    left: -40px;
+    width: 340px;
+    height: 254px;
     z-index: 50 !important;
     transform: none !important;
     overflow: visible !important;
@@ -1457,18 +1458,18 @@
         <img src="logo.png" alt="" class="tn-pre-pin-mover" id="tn-pin-mover" aria-hidden="true">
       </div>
     </div>
-    <svg class="tn-pre-flight-svg" viewBox="0 0 260 174" fill="none" aria-hidden="true">
+    <svg class="tn-pre-flight-svg" viewBox="-40 -40 340 254" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="tnPlaneWingGrad" x1="15%" y1="0%" x2="85%" y2="100%">
-          <stop offset="0%" stop-color="#0E4CA4"/>
-          <stop offset="48%" stop-color="#042660"/>
-          <stop offset="100%" stop-color="#011230"/>
+          <stop offset="0%" stop-color="#2E86F5"/>
+          <stop offset="48%" stop-color="#0D4AA2"/>
+          <stop offset="100%" stop-color="#062866"/>
         </linearGradient>
         <linearGradient id="tnPlaneBodyGrad" x1="0%" y1="0%" x2="100%" y2="85%">
-          <stop offset="0%" stop-color="#226ED4"/>
-          <stop offset="34%" stop-color="#063175"/>
-          <stop offset="74%" stop-color="#021942"/>
-          <stop offset="100%" stop-color="#010E26"/>
+          <stop offset="0%" stop-color="#4FA3FF"/>
+          <stop offset="34%" stop-color="#0E4EA8"/>
+          <stop offset="74%" stop-color="#062968"/>
+          <stop offset="100%" stop-color="#041D4E"/>
         </linearGradient>
         <linearGradient id="tnPlaneGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stop-color="#9A5B04"/>
@@ -1490,29 +1491,35 @@
         <filter id="tnSmokeBlur" filterUnits="userSpaceOnUse" x="-80" y="-80" width="420" height="340">
           <feGaussianBlur stdDeviation="2.35"/>
         </filter>
-        <filter id="tnPlane3DShadow" x="-50%" y="-50%" width="200%" height="200%">
-          <feDropShadow dx="0" dy="0.8" stdDeviation="1.4" flood-color="#020B1C" flood-opacity="0.55"/>
+        <filter id="tnPlane3DShadow" x="-60%" y="-60%" width="220%" height="220%">
+          <feDropShadow dx="0" dy="0.9" stdDeviation="1.1" flood-color="#020B1C" flood-opacity="0.48" result="darkDrop"/>
+          <feDropShadow dx="0" dy="0" stdDeviation="0.95" flood-color="#60A5FA" flood-opacity="0.46" result="rimGlow"/>
+          <feMerge>
+            <feMergeNode in="darkDrop"/>
+            <feMergeNode in="rimGlow"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
         </filter>
       </defs>
-      <path id="tn-flight-path" d="M 182.6 46.3 C 216 36, 253 52, 253 87 A 123 83 0 0 1 130 170 A 123 83 0 0 1 7 87 A 123 83 0 0 1 130 4 A 123 83 0 0 1 253 87 A 123 83 0 0 1 130 170 A 123 83 0 0 1 15.2 115.6 C 18 98, 32 90, 70 78.5 C 108 73, 154 57.6, 182.6 46.3" stroke="none" fill="none"/>
+      <path id="tn-flight-path" d="M 182.6 46.3 C 218 35, 255 52, 255 87 A 125 85 0 0 1 130 172 A 125 85 0 0 1 5 87 A 125 85 0 0 1 130 2 A 125 85 0 0 1 255 87 A 125 85 0 0 1 130 172 A 125 85 0 0 1 13.5 116.5 C 18 98, 32 90, 70 78.5 C 108 73, 154 57.6, 182.6 46.3" stroke="none" fill="none"/>
       <g id="tn-smoke-trail" filter="url(#tnSmokeBlur)"></g>
       <g id="tn-flight-plane" transform="translate(-120,-120)" opacity="0" filter="url(#tnPlane3DShadow)">
         <!-- Swept Left Wing -->
-        <path d="M3.8 -1.8 L-8.6 -18.8 L-12.6 -18.4 L-4.8 -1.9 Z" fill="url(#tnPlaneWingGrad)" stroke="#1D64C4" stroke-width="0.45" stroke-linejoin="round"/>
+        <path d="M3.8 -1.8 L-8.6 -18.8 L-12.6 -18.4 L-4.8 -1.9 Z" fill="url(#tnPlaneWingGrad)" stroke="#60A5FA" stroke-width="0.72" stroke-linejoin="round"/>
         <!-- Swept Right Wing -->
-        <path d="M3.8 1.8 L-8.6 18.8 L-12.6 18.4 L-4.8 1.9 Z" fill="url(#tnPlaneWingGrad)" stroke="#1D64C4" stroke-width="0.45" stroke-linejoin="round"/>
+        <path d="M3.8 1.8 L-8.6 18.8 L-12.6 18.4 L-4.8 1.9 Z" fill="url(#tnPlaneWingGrad)" stroke="#60A5FA" stroke-width="0.72" stroke-linejoin="round"/>
         <!-- Under-Wing Jet Engines -->
-        <ellipse cx="-1.8" cy="-7.6" rx="2.8" ry="1.35" fill="#031A45" stroke="url(#tnPlaneGoldGrad)" stroke-width="0.68"/>
-        <ellipse cx="-1.8" cy="7.6" rx="2.8" ry="1.35" fill="#031A45" stroke="url(#tnPlaneGoldGrad)" stroke-width="0.68"/>
+        <ellipse cx="-1.8" cy="-7.6" rx="2.8" ry="1.35" fill="#072D73" stroke="url(#tnPlaneGoldGrad)" stroke-width="0.72"/>
+        <ellipse cx="-1.8" cy="7.6" rx="2.8" ry="1.35" fill="#072D73" stroke="url(#tnPlaneGoldGrad)" stroke-width="0.72"/>
         <!-- Horizontal Stabilizers -->
-        <path d="M-12.8 -1.2 L-19.2 -8.2 L-21.8 -8.0 L-17.6 -1.1 Z" fill="url(#tnPlaneWingGrad)" stroke="#1D64C4" stroke-width="0.42" stroke-linejoin="round"/>
-        <path d="M-12.8 1.2 L-19.2 8.2 L-21.8 8.0 L-17.6 1.1 Z" fill="url(#tnPlaneWingGrad)" stroke="#1D64C4" stroke-width="0.42" stroke-linejoin="round"/>
+        <path d="M-12.8 -1.2 L-19.2 -8.2 L-21.8 -8.0 L-17.6 -1.1 Z" fill="url(#tnPlaneWingGrad)" stroke="#60A5FA" stroke-width="0.65" stroke-linejoin="round"/>
+        <path d="M-12.8 1.2 L-19.2 8.2 L-21.8 8.0 L-17.6 1.1 Z" fill="url(#tnPlaneWingGrad)" stroke="#60A5FA" stroke-width="0.65" stroke-linejoin="round"/>
         <!-- Sleek Royal-Navy Fuselage -->
-        <path d="M22.5 0 C22.5 -1.9 17.5 -3.0 10.5 -3.0 L-13.2 -2.2 L-20.8 0 L-13.2 2.2 L10.5 3.0 C17.5 3.0 22.5 1.9 22.5 0 Z" fill="url(#tnPlaneBodyGrad)" stroke="#246FD6" stroke-width="0.48" stroke-linejoin="round"/>
+        <path d="M22.5 0 C22.5 -1.9 17.5 -3.0 10.5 -3.0 L-13.2 -2.2 L-20.8 0 L-13.2 2.2 L10.5 3.0 C17.5 3.0 22.5 1.9 22.5 0 Z" fill="url(#tnPlaneBodyGrad)" stroke="#8CC8FF" stroke-width="0.68" stroke-linejoin="round"/>
         <!-- Subtle Golden Keel Trim Matching Logo Swoosh -->
-        <path d="M19.8 0.9 C15.2 2.3 8.4 2.5 -11.5 1.7" stroke="url(#tnPlaneGoldGrad)" stroke-width="1.15" stroke-linecap="round"/>
+        <path d="M19.8 0.9 C15.2 2.3 8.4 2.5 -11.5 1.7" stroke="url(#tnPlaneGoldGrad)" stroke-width="1.2" stroke-linecap="round"/>
         <!-- Vertical Tail Fin -->
-        <path d="M-13.0 0 L-20.6 -4.6 L-21.8 -1.4 L-16.8 0 Z" fill="#031E50" stroke="#1D64C4" stroke-width="0.45" stroke-linejoin="round"/>
+        <path d="M-13.0 0 L-20.6 -4.6 L-21.8 -1.4 L-16.8 0 Z" fill="#0A398A" stroke="#60A5FA" stroke-width="0.68" stroke-linejoin="round"/>
         <!-- Cockpit Specular Glint -->
         <path d="M16.2 -0.9 C18.2 -0.6 19.4 -0.2 19.6 0 C19.4 0.2 18.2 0.6 16.2 0.9 C16.9 0.3 16.9 -0.3 16.2 -0.9 Z" fill="rgba(219, 234, 254, 0.90)"/>
       </g>
@@ -3566,7 +3573,7 @@
           ? (0.82 - 0.05 * Math.sin(eased * Math.PI))
           : (0.82 + 0.24 * ((eased - 0.72) / 0.28));
         var op = 1;
-        if (raw < 0.05) op = Math.min(1, raw / 0.05);
+        if (raw < 0.015) op = Math.min(1, raw / 0.015);
         else if (raw > 0.93) op = Math.max(0, 1 - (raw - 0.93) / 0.07);
         flightPlane.setAttribute("opacity", op.toFixed(2));
         flightPlane.setAttribute("transform", "translate(" + pt.x.toFixed(1) + "," + pt.y.toFixed(1) + ") rotate(" + angle.toFixed(1) + ") scale(" + sc.toFixed(2) + ")");
@@ -4333,14 +4340,12 @@
   }
 
   /* 7. Subpage Photo Banners & Clean Typographic Headers */
-  .travesia-hero-feedback,
-  .page-hero {
+  .travesia-hero-feedback {
     position: relative !important;
     background-color: #0B1320 !important;
     overflow: hidden !important;
   }
-  .travesia-hero-feedback::before,
-  .page-hero::before {
+  .travesia-hero-feedback::before {
     content: "" !important;
     position: absolute !important;
     inset: 0 !important;
@@ -4350,22 +4355,57 @@
   .travesia-hero-feedback::after {
     display: none !important;
   }
-  .travesia-hero-feedback-inner,
-  .page-hero-content {
+  .travesia-hero-feedback-inner {
     position: relative !important;
     z-index: 2 !important;
   }
-  .travesia-hero-feedback-inner h1,
-  .page-hero h1 {
+  .travesia-hero-feedback-inner h1 {
     font-size: clamp(2.25rem, 4.2vw, 3.5rem) !important;
     line-height: 1.12 !important;
     letter-spacing: -0.02em !important;
     color: #FFFFFF !important;
     text-shadow: none !important;
   }
-  .travesia-hero-feedback-inner p,
-  .page-hero p {
+  .travesia-hero-feedback-inner p {
     color: rgba(226, 232, 240, 0.9) !important;
+    text-shadow: none !important;
+  }
+  .page-hero {
+    position: relative !important;
+    background: #F9F8F6 !important;
+    background-image: none !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+    height: auto !important;
+    padding: 58px 24px 44px !important;
+    overflow: hidden !important;
+  }
+  .page-hero::before {
+    display: none !important;
+    content: none !important;
+  }
+  .page-hero-content {
+    position: relative !important;
+    z-index: 2 !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+  }
+  .page-hero h1 {
+    font-family: 'Playfair Display', serif !important;
+    font-size: clamp(2.35rem, 4vw, 3.5rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.026em !important;
+    color: #0B1B36 !important;
+    margin: 0 0 12px 0 !important;
+    text-shadow: none !important;
+  }
+  .page-hero p {
+    font-family: 'Inter Tight', 'Roboto', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    line-height: 1.7 !important;
+    color: #3E4E68 !important;
+    margin: 0 auto !important;
     text-shadow: none !important;
   }
   /* Clean Architectural Typographic Header for Utility/Form Pages (ok-to-board, feedback) */
@@ -4440,26 +4480,31 @@
     width: 36px !important;
     height: 36px !important;
     border-radius: 8px !important;
-    background: rgba(255, 255, 255, 0.12) !important;
+    background: rgba(255, 255, 255, 0.14) !important;
     -webkit-backdrop-filter: blur(6px) !important;
     backdrop-filter: blur(6px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
     color: #FFFFFF !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     box-shadow: none !important;
-    transition: background-color 0.25s ease, border-color 0.25s ease !important;
+    transform: scale(1) !important;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
   .package-card .card-arrow i {
     transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
-  .package-card:hover .card-arrow {
-    background: rgba(255, 255, 255, 0.22) !important;
-    border-color: rgba(255, 255, 255, 0.5) !important;
+  .package-card:hover .card-arrow,
+  .package-card .card-arrow:hover {
+    background: #9F1239 !important;
+    background-color: #9F1239 !important;
+    border-color: #9F1239 !important;
     color: #FFFFFF !important;
+    transform: scale(1.06) !important;
   }
-  .package-card:hover .card-arrow i {
+  .package-card:hover .card-arrow i,
+  .package-card .card-arrow:hover i {
     transform: translateX(3px) !important;
   }
 
