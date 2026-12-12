@@ -102,8 +102,12 @@
       document.documentElement.classList.add("tn-gate-black");
       st.textContent = "html.tn-gate-black,html.tn-gate-black body{background:#000000!important;}html.tn-gate-black body>*:not(#tn-site-preloader){opacity:0!important;}";
     } else {
-      document.documentElement.classList.add("tn-skip-preloader");
-      st.textContent = "html,body{background-color:#F9F8F6;}";
+      document.documentElement.classList.add("tn-skip-preloader");      st.textContent = "html,body{background-color:#F9F8F6;}" + (window.__tnPlayDiary !== false && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? "html.tn-diary-prehide .tn-hero__title--sub,html.tn-diary-prehide .tn-hero__title--main,html.tn-diary-prehide .tn-hero__desc,html.tn-diary-prehide .tn-hero__actions,html.tn-diary-prehide .travesia-hero-feedback-inner h1,html.tn-diary-prehide .travesia-hero-feedback-inner p,html.tn-diary-prehide .page-hero-content h1,html.tn-diary-prehide .page-hero-content p,html.tn-diary-prehide .tn-page-eyebrow,html.tn-diary-prehide .tn-page-title,html.tn-diary-prehide .tn-page-lead,html.tn-diary-prehide .packages-header,html.tn-diary-prehide .tn-packages-viewport,html.tn-diary-prehide .packages-grid-expanded .package-card,html.tn-diary-prehide .tn-cover-visual,html.tn-diary-prehide .tn-cover-copy,html.tn-diary-prehide .tn-about-back-wrap,html.tn-diary-prehide .tn-about-masthead,html.tn-diary-prehide .tn-about-feature-photo,html.tn-diary-prehide .tn-about-monolith,html.tn-diary-prehide .tn-about-ledger,html.tn-diary-prehide .tn-about-standards,html.tn-diary-prehide .tn-about-wide-photo,html.tn-diary-prehide .tn-faq-aside,html.tn-diary-prehide .tn-faq-item,html.tn-diary-prehide .tn-testi-head,html.tn-diary-prehide .tn-testi-card,html.tn-diary-prehide .tk-mode-toggle,html.tn-diary-prehide .tk-tabs,html.tn-diary-prehide .tk-card,html.tn-diary-prehide .hc-mode-toggle,html.tn-diary-prehide .hc-tabs,html.tn-diary-prehide .hc-card,html.tn-diary-prehide .visa-sec-head,html.tn-diary-prehide .visa-filter-bar,html.tn-diary-prehide .visa-country-card,html.tn-diary-prehide .visa-detail-panel,html.tn-diary-prehide .visa-brief,html.tn-diary-prehide .visa-card,html.tn-diary-prehide .visa-standard-col,html.tn-diary-prehide .visa-faq-intro,html.tn-diary-prehide .visa-faq-item,html.tn-diary-prehide .otb-brief,html.tn-diary-prehide .otb-card,html.tn-diary-prehide .otb-sec-head,html.tn-diary-prehide .otb-carrier-grid,html.tn-diary-prehide .otb-detail-panel,html.tn-diary-prehide .otb-faq-intro,html.tn-diary-prehide .otb-faq-item,html.tn-diary-prehide .contact-header,html.tn-diary-prehide .contact-box,html.tn-diary-prehide .travesia-map-head,html.tn-diary-prehide .travesia-map-frame,html.tn-diary-prehide .section-header,html.tn-diary-prehide .feature-item,html.tn-diary-prehide .cta-section,html.tn-diary-prehide .modal{opacity:0!important;transform-origin:top left!important;transform:perspective(1200px) translate3d(-14px,-10px,0) rotateY(-4deg) rotateX(2.5deg)!important;clip-path:polygon(-4% -4%,-4% -4%,-44% 104%,-4% 104%)!important;-webkit-clip-path:polygon(-4% -4%,-4% -4%,-44% 104%,-4% 104%)!important;}html.tn-diary-prehide header.tn-header,html.tn-diary-prehide #dropdownMenu,html.tn-diary-prehide footer.travesia-footer,html.tn-diary-prehide .view-all-btn{opacity:1!important;transform:none!important;clip-path:none!important;-webkit-clip-path:none!important;}" : "");
+      if (window.__tnPlayDiary !== false && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        document.documentElement.classList.add("tn-diary-prehide");
+        window.setTimeout(function () { document.documentElement.classList.remove("tn-diary-prehide"); }, 1400);
+        window.addEventListener("pageshow", function () { document.documentElement.classList.remove("tn-diary-prehide"); });
+      }
     }
     (document.head || document.documentElement).appendChild(st);
   } catch (_) {
@@ -816,7 +820,7 @@
         align-items: flex-end !important;
         justify-content: flex-start !important;
         margin: 0 !important;
-        padding: 0 0 2px 0 !important;
+        padding: 0 !important;
         z-index: 4 !important;
         height: auto !important;
         width: auto !important;
@@ -832,14 +836,14 @@
       .tn-header__logo img,
       .tn-header__logo img.logo {
         display: block !important;
-        max-height: 64px !important;
-        height: 64px !important;
+        max-height: 65px !important;
+        height: 65px !important;
         width: auto !important;
-        max-width: 198px !important;
+        max-width: 208px !important;
         margin: 0 !important;
         object-fit: contain !important;
         object-position: left bottom !important;
-        transform: none !important;
+        transform: translateY(3.5px) !important;
         filter: none !important;
       }
       .tn-header__action {
@@ -958,7 +962,7 @@
         display: flex !important;
         align-items: center !important;
         justify-content: space-between !important;
-        padding: 4px 2px 12px 2px !important;
+        padding: 4px 2px 10px 8px !important;
         margin-bottom: 6px !important;
         border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
       }
@@ -997,6 +1001,10 @@
         color: rgba(255, 255, 255, 0.48) !important;
         padding: 2px 10px 4px !important;
         display: block !important;
+      }
+      #dropdownMenu .menu-logo .tn-drawer-kicker {
+        padding: 0 !important;
+        margin: 0 !important;
       }
       #dropdownMenu > a {
         display: flex !important;
@@ -1342,7 +1350,8 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 6;
+    z-index: 20;
+    transform: translate3d(0, 0, 8px);
     overflow: visible;
     pointer-events: none;
   }
@@ -1357,7 +1366,8 @@
   #dropdownMenu,
   footer.travesia-footer,
   footer.travesia-footer .tf-col,
-  footer.travesia-footer .tf-bottom {
+  footer.travesia-footer .tf-bottom,
+  .view-all-btn {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
@@ -1367,30 +1377,31 @@
   }
   .tn-tx-ready [data-tn-tx="pending"] {
     opacity: 0 !important;
-    transform: perspective(1200px) translate3d(-14px, 0, 0) rotateY(-4deg) !important;
-    clip-path: inset(-12px 100% -12px -12px) !important;
-    -webkit-clip-path: inset(-12px 100% -12px -12px) !important;
+    transform-origin: top left !important;
+    transform: perspective(1200px) translate3d(-14px, -10px, 0) rotateY(-4deg) rotateX(2.5deg) !important;
+    clip-path: polygon(-4% -4%, -4% -4%, -44% 104%, -4% 104%) !important;
+    -webkit-clip-path: polygon(-4% -4%, -4% -4%, -44% 104%, -4% 104%) !important;
     transition: none !important;
   }
   @keyframes tnDiaryReveal {
     0% {
       opacity: 0;
-      transform-origin: left center;
-      transform: perspective(1200px) translate3d(-14px, 0, 0) rotateY(-4deg);
-      clip-path: inset(-12px 100% -12px -12px);
-      -webkit-clip-path: inset(-12px 100% -12px -12px);
+      transform-origin: top left;
+      transform: perspective(1200px) translate3d(-14px, -10px, 0) rotateY(-4deg) rotateX(2.5deg);
+      clip-path: polygon(-4% -4%, -4% -4%, -44% 104%, -4% 104%);
+      -webkit-clip-path: polygon(-4% -4%, -4% -4%, -44% 104%, -4% 104%);
     }
     100% {
       opacity: 1;
-      transform-origin: left center;
-      transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg);
-      clip-path: inset(-12px -12px -12px -12px);
-      -webkit-clip-path: inset(-12px -12px -12px -12px);
+      transform-origin: top left;
+      transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg);
+      clip-path: polygon(-4% -4%, 144% -4%, 104% 104%, -4% 104%);
+      -webkit-clip-path: polygon(-4% -4%, 144% -4%, 104% 104%, -4% 104%);
     }
   }
   .tn-tx-ready [data-tn-tx="shown"] {
     opacity: 1 !important;
-    transform-origin: left center !important;
+    transform-origin: top left !important;
     animation: tnDiaryReveal 460ms cubic-bezier(0.22, 1, 0.36, 1) var(--tn-tx-delay, 0.1s) both !important;
   }
   .tn-tx-ready [data-tn-tx="settled"] {
@@ -1405,17 +1416,17 @@
   @keyframes tnDiaryModalOpen {
     0% {
       opacity: 0;
-      transform-origin: left center;
-      transform: perspective(1200px) translate3d(-16px, 0, 0) rotateY(-4.5deg);
-      clip-path: inset(-16px 100% -16px -16px);
-      -webkit-clip-path: inset(-16px 100% -16px -16px);
+      transform-origin: top left;
+      transform: perspective(1200px) translate3d(-16px, -11px, 0) rotateY(-4.5deg) rotateX(2.8deg);
+      clip-path: polygon(-5% -5%, -5% -5%, -46% 105%, -5% 105%);
+      -webkit-clip-path: polygon(-5% -5%, -5% -5%, -46% 105%, -5% 105%);
     }
     100% {
       opacity: 1;
-      transform-origin: left center;
-      transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg);
-      clip-path: inset(-16px -16px -16px -16px);
-      -webkit-clip-path: inset(-16px -16px -16px -16px);
+      transform-origin: top left;
+      transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg);
+      clip-path: polygon(-5% -5%, 146% -5%, 105% 105%, -5% 105%);
+      -webkit-clip-path: polygon(-5% -5%, 146% -5%, 105% 105%, -5% 105%);
     }
   }
   html.tn-tx-ready #package-form-modal.show-modal .custom-form-container,
@@ -1553,48 +1564,60 @@
     <svg class="tn-pre-flight-svg" viewBox="0 0 260 174" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="tnPlaneWingGrad" x1="15%" y1="0%" x2="85%" y2="100%">
-          <stop offset="0%" stop-color="#2b86f5"/>
-          <stop offset="48%" stop-color="#0b3b8c"/>
-          <stop offset="100%" stop-color="#031638"/>
+          <stop offset="0%" stop-color="#7dd3fc"/>
+          <stop offset="42%" stop-color="#2563eb"/>
+          <stop offset="100%" stop-color="#1449a8"/>
         </linearGradient>
         <linearGradient id="tnPlaneBodyGrad" x1="0%" y1="0%" x2="100%" y2="85%">
-          <stop offset="0%" stop-color="#3898ff"/>
-          <stop offset="42%" stop-color="#0b3f96"/>
-          <stop offset="100%" stop-color="#031533"/>
+          <stop offset="0%" stop-color="#bae6fd"/>
+          <stop offset="38%" stop-color="#3b82f6"/>
+          <stop offset="100%" stop-color="#174ea6"/>
         </linearGradient>
         <linearGradient id="tnPlaneGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#b45309"/>
-          <stop offset="55%" stop-color="#f59e0b"/>
-          <stop offset="100%" stop-color="#fde047"/>
+          <stop offset="0%" stop-color="#d97706"/>
+          <stop offset="55%" stop-color="#fbbf24"/>
+          <stop offset="100%" stop-color="#fef08a"/>
         </linearGradient>
-        <filter id="tnSmokeBlur" x="-60%" y="-60%" width="220%" height="220%">
-          <feGaussianBlur stdDeviation="1.15"/>
+        <radialGradient id="tnExhaustGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#0b0e14" stop-opacity="0.96"/>
+          <stop offset="36%" stop-color="#2d3544" stop-opacity="0.82"/>
+          <stop offset="68%" stop-color="#5a6578" stop-opacity="0.44"/>
+          <stop offset="100%" stop-color="#7c8799" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="tnExhaustCoreGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#030407" stop-opacity="0.98"/>
+          <stop offset="50%" stop-color="#161b24" stop-opacity="0.78"/>
+          <stop offset="82%" stop-color="#384152" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#4b5565" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="tnSmokeBlur" filterUnits="userSpaceOnUse" x="-80" y="-80" width="420" height="340">
+          <feGaussianBlur stdDeviation="2.35"/>
         </filter>
-        <filter id="tnPlane3DShadow" x="-40%" y="-40%" width="180%" height="180%">
-          <feDropShadow dx="0" dy="1.8" stdDeviation="1.9" flood-color="#020617" flood-opacity="0.46"/>
+        <filter id="tnPlane3DShadow" x="-50%" y="-50%" width="200%" height="200%">
+          <feDropShadow dx="0" dy="0.8" stdDeviation="1.5" flood-color="#60a5fa" flood-opacity="0.32"/>
         </filter>
       </defs>
-      <path id="tn-flight-path" d="M 182.6 46.3 C 214 38, 250 54, 250 87 A 120 80 0 0 1 130 167 A 120 80 0 0 1 10 87 A 120 80 0 0 1 130 7 A 120 80 0 0 1 250 87 A 120 80 0 0 1 130 167 A 120 80 0 0 1 17.6 114.4 C 19 98, 32 90, 70 78.5 C 108 73, 154 57.6, 182.6 46.3" stroke="none" fill="none"/>
+      <path id="tn-flight-path" d="M 182.6 46.3 C 216 36, 253 52, 253 87 A 123 83 0 0 1 130 170 A 123 83 0 0 1 7 87 A 123 83 0 0 1 130 4 A 123 83 0 0 1 253 87 A 123 83 0 0 1 130 170 A 123 83 0 0 1 15.2 115.6 C 18 98, 32 90, 70 78.5 C 108 73, 154 57.6, 182.6 46.3" stroke="none" fill="none"/>
       <g id="tn-smoke-trail" filter="url(#tnSmokeBlur)"></g>
       <g id="tn-flight-plane" transform="translate(-120,-120)" opacity="0" filter="url(#tnPlane3DShadow)">
         <!-- Swept Left Wing -->
-        <path d="M3.8 -1.8 L-8.6 -18.8 L-12.6 -18.4 L-4.8 -1.9 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(226,238,255,0.72)" stroke-width="0.42" stroke-linejoin="round"/>
+        <path d="M3.8 -1.8 L-8.6 -18.8 L-12.6 -18.4 L-4.8 -1.9 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(224,242,254,0.92)" stroke-width="0.62" stroke-linejoin="round"/>
         <!-- Swept Right Wing -->
-        <path d="M3.8 1.8 L-8.6 18.8 L-12.6 18.4 L-4.8 1.9 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(226,238,255,0.72)" stroke-width="0.42" stroke-linejoin="round"/>
+        <path d="M3.8 1.8 L-8.6 18.8 L-12.6 18.4 L-4.8 1.9 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(224,242,254,0.92)" stroke-width="0.62" stroke-linejoin="round"/>
         <!-- Under-Wing Jet Engines -->
-        <ellipse cx="-1.8" cy="-7.6" rx="2.8" ry="1.35" fill="#052354" stroke="url(#tnPlaneGoldGrad)" stroke-width="0.5"/>
-        <ellipse cx="-1.8" cy="7.6" rx="2.8" ry="1.35" fill="#052354" stroke="url(#tnPlaneGoldGrad)" stroke-width="0.5"/>
+        <ellipse cx="-1.8" cy="-7.6" rx="2.8" ry="1.35" fill="#1d4ed8" stroke="url(#tnPlaneGoldGrad)" stroke-width="0.62"/>
+        <ellipse cx="-1.8" cy="7.6" rx="2.8" ry="1.35" fill="#1d4ed8" stroke="url(#tnPlaneGoldGrad)" stroke-width="0.62"/>
         <!-- Horizontal Stabilizers -->
-        <path d="M-12.8 -1.2 L-19.2 -8.2 L-21.8 -8.0 L-17.6 -1.1 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(226,238,255,0.68)" stroke-width="0.38" stroke-linejoin="round"/>
-        <path d="M-12.8 1.2 L-19.2 8.2 L-21.8 8.0 L-17.6 1.1 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(226,238,255,0.68)" stroke-width="0.38" stroke-linejoin="round"/>
+        <path d="M-12.8 -1.2 L-19.2 -8.2 L-21.8 -8.0 L-17.6 -1.1 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(224,242,254,0.88)" stroke-width="0.55" stroke-linejoin="round"/>
+        <path d="M-12.8 1.2 L-19.2 8.2 L-21.8 8.0 L-17.6 1.1 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(224,242,254,0.88)" stroke-width="0.55" stroke-linejoin="round"/>
         <!-- Sleek Cobalt Fuselage -->
-        <path d="M22.5 0 C22.5 -1.9 17.5 -3.0 10.5 -3.0 L-13.2 -2.2 L-20.8 0 L-13.2 2.2 L10.5 3.0 C17.5 3.0 22.5 1.9 22.5 0 Z" fill="url(#tnPlaneBodyGrad)" stroke="rgba(241,245,249,0.78)" stroke-width="0.45" stroke-linejoin="round"/>
+        <path d="M22.5 0 C22.5 -1.9 17.5 -3.0 10.5 -3.0 L-13.2 -2.2 L-20.8 0 L-13.2 2.2 L10.5 3.0 C17.5 3.0 22.5 1.9 22.5 0 Z" fill="url(#tnPlaneBodyGrad)" stroke="rgba(240,249,255,0.95)" stroke-width="0.64" stroke-linejoin="round"/>
         <!-- Subtle Golden Keel Trim Matching Logo Swoosh -->
-        <path d="M19.8 0.9 C15.2 2.3 8.4 2.5 -11.5 1.7" stroke="url(#tnPlaneGoldGrad)" stroke-width="0.95" stroke-linecap="round"/>
+        <path d="M19.8 0.9 C15.2 2.3 8.4 2.5 -11.5 1.7" stroke="url(#tnPlaneGoldGrad)" stroke-width="1.05" stroke-linecap="round"/>
         <!-- Vertical Tail Fin -->
-        <path d="M-13.0 0 L-20.6 -4.6 L-21.8 -1.4 L-16.8 0 Z" fill="#1360c9" stroke="rgba(226,238,255,0.65)" stroke-width="0.35" stroke-linejoin="round"/>
+        <path d="M-13.0 0 L-20.6 -4.6 L-21.8 -1.4 L-16.8 0 Z" fill="#2563eb" stroke="rgba(224,242,254,0.88)" stroke-width="0.52" stroke-linejoin="round"/>
         <!-- Cockpit Specular Glint -->
-        <path d="M16.2 -0.9 C18.2 -0.6 19.4 -0.2 19.6 0 C19.4 0.2 18.2 0.6 16.2 0.9 C16.9 0.3 16.9 -0.3 16.2 -0.9 Z" fill="rgba(186,230,253,0.85)"/>
+        <path d="M16.2 -0.9 C18.2 -0.6 19.4 -0.2 19.6 0 C19.4 0.2 18.2 0.6 16.2 0.9 C16.9 0.3 16.9 -0.3 16.2 -0.9 Z" fill="rgba(224,242,254,0.95)"/>
       </g>
     </svg>
   </div>
@@ -1660,9 +1683,7 @@
   </header>
 
   <nav class="my-magic-menu" id="dropdownMenu" aria-label="Mobile Navigation">
-    <div class="menu-logo">
-      <a href="index.html"><img src="logo.png" alt="Travesia" decoding="sync" fetchpriority="high"></a>
-    </div>
+    <div class="menu-logo"></div>
     <a href="index.html">Home</a>
     <a href="tickets.html">Tickets</a>
     <a href="packages.html" id="mobile-nav-packages">Packages</a>
@@ -1684,7 +1705,7 @@
     </div>
     <div class="menu-contact">
       <a href="tel:+918422994807" class="tn-drawer-contact-link"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>+91 84229 94807</span></a>
-      <a href="mailto:admin@travesia.in" class="tn-drawer-contact-link"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>admin@travesia.in</span></a>
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=admin%40travesia.in&su=Trip%20Enquiry%20-%20Travesia&body=Hi%20Travesia%2C%0A%0AI%20want%20to%20plan%20a%20trip.%0A%0ADestination%3A%20%0ATravel%20Date%3A%20%0AGuests%3A%20%0A%0AThank%20you!" target="_blank" rel="noopener noreferrer" class="tn-drawer-contact-link"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Admin@Travesia.in</span></a>
     </div>
   </nav>
 
@@ -1912,7 +1933,7 @@ textarea{ padding-left:42px !important; }
   }
   var gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(CONFIG.email)
     + '&su=' + encodeURIComponent('Trip Enquiry - Travesia')
-    + '&body=' + encodeURIComponent('Hi Travesia,\n\nI want to plan a trip.\n\nDestination: \nTravel Date: \nGuests: ');
+    + '&body=' + encodeURIComponent('Hi Travesia,\n\nI want to plan a trip.\n\nDestination: \nTravel Date: \nGuests: \n\nThank you!');
   document.querySelectorAll('a, p, div, span').forEach(function(el){
     if(el.closest && (el.closest('.tn-header') || el.closest('#dropdownMenu'))) return;
     var txt = (el.textContent||'').trim();
@@ -2518,7 +2539,7 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
         <p class="tf-office-line"><strong>Hours:</strong> Mon – Sat, 11 AM – 7 PM IST</p>
         <p class="tf-office-line">Office No. 11, Ground Floor, Shree Aarti CHS, A-19 Shanti Dham, Mira Road East, Thane – 401107</p>
         <a href="tel:+918422994807" class="tf-contact-link"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 84229 94807</a>
-        <a href="mailto:admin@travesia.in" class="tf-contact-link"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Admin@Travesia.in</a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=admin%40travesia.in&su=Trip%20Enquiry%20-%20Travesia&body=Hi%20Travesia%2C%0A%0AI%20want%20to%20plan%20a%20trip.%0A%0ADestination%3A%20%0ATravel%20Date%3A%20%0AGuests%3A%20%0A%0AThank%20you!" target="_blank" rel="noopener noreferrer" class="tf-contact-link"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Admin@Travesia.in</a>
       </div>
     </div>
   </div>
@@ -2836,22 +2857,23 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
       document.body.appendChild(backdrop);
     }
     var logoRow = dropdown.querySelector(".menu-logo");
-    if (logoRow && !document.getElementById("tn-drawer-close")) {
-      var closeBtn = document.createElement("button");
-      closeBtn.type = "button";
-      closeBtn.id = "tn-drawer-close";
-      closeBtn.className = "tn-drawer-close";
-      closeBtn.setAttribute("aria-label", "Close Menu");
-      closeBtn.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
-      logoRow.appendChild(closeBtn);
-      closeBtn.addEventListener("click", function () { syncDrawerState(false); });
-    }
-    if (!dropdown.querySelector(".tn-drawer-kicker")) {
-      var kicker = document.createElement("span");
-      kicker.className = "tn-drawer-kicker";
-      kicker.textContent = "Navigate Travesia";
-      var firstLink = dropdown.querySelector("a");
-      if (firstLink && logoRow) logoRow.insertAdjacentElement("afterend", kicker);
+    if (logoRow) {
+      if (!dropdown.querySelector(".tn-drawer-kicker")) {
+        var kicker = document.createElement("span");
+        kicker.className = "tn-drawer-kicker";
+        kicker.textContent = "Navigate Travesia";
+        logoRow.insertBefore(kicker, logoRow.firstChild);
+      }
+      if (!document.getElementById("tn-drawer-close")) {
+        var closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.id = "tn-drawer-close";
+        closeBtn.className = "tn-drawer-close";
+        closeBtn.setAttribute("aria-label", "Close Menu");
+        closeBtn.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+        logoRow.appendChild(closeBtn);
+        closeBtn.addEventListener("click", function () { syncDrawerState(false); });
+      }
     }
     var DRAWER_ICONS = {
       home: "fa-solid fa-house",
@@ -2925,6 +2947,16 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
       if (e.key === "Escape" && dropdown.classList.contains("active")) syncDrawerState(false);
     });
   }
+
+  /* Direct Gmail Compose for visible admin@travesia.in links on Desktop & Mobile */
+  var TN_GMAIL_COMPOSE = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(CONFIG.email) +
+    "&su=" + encodeURIComponent("Trip Enquiry - Travesia") +
+    "&body=" + encodeURIComponent("Hi Travesia,\n\nI want to plan a trip.\n\nDestination: \nTravel Date: \nGuests: \n\nThank you!");
+  document.querySelectorAll('a[href^="mailto:admin@travesia.in" i], #dropdownMenu .menu-contact a[href*="mail.google.com"], footer.travesia-footer a[href*="mail.google.com"]').forEach(function (el) {
+    el.setAttribute("href", TN_GMAIL_COMPOSE);
+    el.setAttribute("target", "_blank");
+    el.setAttribute("rel", "noopener noreferrer");
+  });
 
   /* Email + Phone Interactive Popups */
   var emailLink = document.getElementById("top-email-pill");
@@ -4831,24 +4863,53 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
         flightPlane.setAttribute("opacity", op.toFixed(2));
         flightPlane.setAttribute("transform", "translate(" + pt.x.toFixed(1) + "," + pt.y.toFixed(1) + ") rotate(" + angle.toFixed(1) + ") scale(" + sc.toFixed(2) + ")");
 
-        if (smokeGroup && ts - lastSmoke > 24 && raw > 0.03 && raw < 0.93) {
+        if (smokeGroup && ts - lastSmoke > 8 && raw > 0.025 && raw < 0.94) {
           lastSmoke = ts;
-          var tailDist = 14.5 * sc;
-          var tx = pt.x - Math.cos(rad) * tailDist;
-          var ty = pt.y - Math.sin(rad) * tailDist;
-          var dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-          dot.setAttribute("cx", tx.toFixed(1));
-          dot.setAttribute("cy", ty.toFixed(1));
-          dot.setAttribute("r", eased > 0.76 ? "2.4" : "2.1");
-          dot.setAttribute("fill", eased > 0.76 ? "#334155" : "#1e293b");
-          dot.setAttribute("opacity", "0.52");
-          smokeGroup.appendChild(dot);
-          if (typeof dot.animate === "function") {
-            var sa = dot.animate([
-              { opacity: 0.52, r: eased > 0.76 ? 2.4 : 2.1 },
-              { opacity: 0, r: 0.8 }
-            ], { duration: 430, easing: "ease-out", fill: "forwards" });
-            sa.onfinish = function () { if (dot.parentNode) dot.parentNode.removeChild(dot); };
+          var tailDist = 17.8 * sc;
+          var bx = pt.x - Math.cos(rad) * tailDist;
+          var by = pt.y - Math.sin(rad) * tailDist;
+          var perpX = -Math.sin(rad);
+          var perpY = Math.cos(rad);
+          var sideDrift = (Math.random() - 0.5) * 5.6;
+          var sx = bx + perpX * (sideDrift * 0.42);
+          var sy = by + perpY * (sideDrift * 0.42);
+          var ex = bx - Math.cos(rad) * (13 + Math.random() * 8) + perpX * (sideDrift * 1.65);
+          var ey = by - Math.sin(rad) * (13 + Math.random() * 8) + perpY * (sideDrift * 1.65);
+          var puff = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          puff.setAttribute("cx", "0");
+          puff.setAttribute("cy", "0");
+          puff.setAttribute("r", (eased > 0.76 ? 5.6 : 4.9).toFixed(1));
+          puff.setAttribute("fill", "url(#tnExhaustGrad)");
+          puff.setAttribute("transform", "translate(" + sx.toFixed(1) + "," + sy.toFixed(1) + ") scale(0.68)");
+          puff.setAttribute("opacity", "0.92");
+          smokeGroup.appendChild(puff);
+          if (typeof puff.animate === "function") {
+            var sa = puff.animate([
+              { opacity: 0.92, transform: "translate(" + sx.toFixed(1) + "px, " + sy.toFixed(1) + "px) scale(0.68)" },
+              { opacity: 0.66, transform: "translate(" + ((sx + ex) * 0.48).toFixed(1) + "px, " + ((sy + ey) * 0.48).toFixed(1) + "px) scale(1.38)", offset: 0.42 },
+              { opacity: 0, transform: "translate(" + ex.toFixed(1) + "px, " + ey.toFixed(1) + "px) scale(2.15)" }
+            ], { duration: 640, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
+            sa.onfinish = function () { if (puff.parentNode) puff.parentNode.removeChild(puff); };
+          }
+          var corePuff = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          var csx = bx + perpX * (sideDrift * 0.2);
+          var csy = by + perpY * (sideDrift * 0.2);
+          var cex = bx - Math.cos(rad) * (9 + Math.random() * 5) + perpX * (sideDrift * 0.9);
+          var cey = by - Math.sin(rad) * (9 + Math.random() * 5) + perpY * (sideDrift * 0.9);
+          corePuff.setAttribute("cx", "0");
+          corePuff.setAttribute("cy", "0");
+          corePuff.setAttribute("r", (eased > 0.76 ? 3.8 : 3.2).toFixed(1));
+          corePuff.setAttribute("fill", "url(#tnExhaustCoreGrad)");
+          corePuff.setAttribute("transform", "translate(" + csx.toFixed(1) + "," + csy.toFixed(1) + ") scale(0.65)");
+          corePuff.setAttribute("opacity", "0.96");
+          smokeGroup.appendChild(corePuff);
+          if (typeof corePuff.animate === "function") {
+            var ca = corePuff.animate([
+              { opacity: 0.96, transform: "translate(" + csx.toFixed(1) + "px, " + csy.toFixed(1) + "px) scale(0.65)" },
+              { opacity: 0.64, transform: "translate(" + ((csx + cex) * 0.5).toFixed(1) + "px, " + ((csy + cey) * 0.5).toFixed(1) + "px) scale(1.15)", offset: 0.44 },
+              { opacity: 0, transform: "translate(" + cex.toFixed(1) + "px, " + cey.toFixed(1) + "px) scale(1.55)" }
+            ], { duration: 460, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
+            ca.onfinish = function () { if (corePuff.parentNode) corePuff.parentNode.removeChild(corePuff); };
           }
         }
         if (raw >= 0.94 && !pinTriggered) {
@@ -4932,7 +4993,7 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
     ".travesia-hero-feedback-inner h1", ".travesia-hero-feedback-inner p",
     ".page-hero-content h1", ".page-hero-content p",
     ".tn-page-eyebrow", ".tn-page-title", ".tn-page-lead",
-    ".packages-header", ".packages-grid .package-card", ".packages-grid-expanded .package-card", ".view-all-btn",
+    ".packages-header", ".tn-packages-viewport", ".packages-grid-expanded .package-card",
     ".tn-cover-visual", ".tn-cover-copy",
     ".tn-about-back-wrap", ".tn-about-masthead", ".tn-about-feature-photo", ".tn-about-monolith", ".tn-about-ledger", ".tn-about-standards", ".tn-about-wide-photo",
     ".tn-faq-aside", ".tn-faq-item", ".tn-testi-head", ".tn-testi-card",
@@ -5051,7 +5112,9 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
     });
     if (entering.length) {
       entering.sort(function (a, b) {
-        if (Math.abs(a.r.top - b.r.top) > 18) return a.r.top - b.r.top;
+        var crossA = a.r.top * 0.85 + a.r.left * 0.45;
+        var crossB = b.r.top * 0.85 + b.r.left * 0.45;
+        if (Math.abs(crossA - crossB) > 16) return crossA - crossB;
         return a.r.left - b.r.left;
       });
       entering.forEach(function (item, idx) {
@@ -5070,7 +5133,10 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
 
   function initScrollReveal() {
     bindModalDiaryObservers();
-    if (reduceMotion || !playDiary) return;
+    if (reduceMotion || !playDiary) {
+      document.documentElement.classList.remove("tn-diary-prehide");
+      return;
+    }
     collectDiaryTargets();
     if (!trackedEls.length) return;
 
@@ -5091,6 +5157,7 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
       });
       document.documentElement.classList.add("tn-tx-ready");
       sweepDiaryVisibility(true);
+      document.documentElement.classList.remove("tn-diary-prehide");
 
       if ("IntersectionObserver" in window) {
         diaryIo = new IntersectionObserver(function () {
@@ -5130,7 +5197,7 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
       }, { once: true });
       window.setTimeout(startObserving, 3300);
     } else {
-      requestAnimationFrame(startObserving);
+      startObserving();
     }
   }
   if (document.readyState === "loading") {
@@ -5900,6 +5967,77 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
   }
   .travesia-map-frame iframe {
     border-radius: 0 0 14.5px 14.5px !important;
+  }
+  @media (max-width: 900px) {
+    .contact-section {
+      padding: 32px 14px 36px !important;
+    }
+    .contact-box {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    .contact-info-side,
+    .contact-form-side {
+      width: 100% !important;
+      padding: 24px 18px !important;
+      box-sizing: border-box !important;
+    }
+    .contact-form-side .btn-send {
+      margin: 4px auto 0 auto !important;
+      justify-content: center !important;
+    }
+  }
+  @media (max-width: 767px) {
+    .travesia-map-section {
+      padding: 16px 14px 44px !important;
+    }
+    .travesia-map-head {
+      padding: 16px 14px !important;
+      gap: 12px !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      min-height: 0 !important;
+    }
+    .travesia-map-head > div:first-child {
+      width: 100% !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      display: block !important;
+    }
+    .travesia-map-head p {
+      font-size: 13.5px !important;
+      line-height: 1.45 !important;
+      align-items: flex-start !important;
+      gap: 8px !important;
+    }
+    .travesia-map-head p i {
+      margin-top: 3px !important;
+      flex-shrink: 0 !important;
+    }
+    .travesia-map-actions {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      flex-shrink: 1 !important;
+      white-space: normal !important;
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+    }
+    .travesia-map-actions .travesia-map-btn {
+      width: 100% !important;
+      min-width: 0 !important;
+      min-height: 40px !important;
+      padding: 9px 10px !important;
+      font-size: 12.5px !important;
+      justify-content: center !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
+    }
+    .travesia-map-actions a.travesia-map-btn[href^="tel:"] {
+      grid-column: 1 / -1 !important;
+    }
   }
 
   /* 13. Feedback Modal Clean Framing on Alabaster */

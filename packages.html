@@ -102,8 +102,12 @@
       document.documentElement.classList.add("tn-gate-black");
       st.textContent = "html.tn-gate-black,html.tn-gate-black body{background:#000000!important;}html.tn-gate-black body>*:not(#tn-site-preloader){opacity:0!important;}";
     } else {
-      document.documentElement.classList.add("tn-skip-preloader");
-      st.textContent = "html,body{background-color:#F9F8F6;}";
+      document.documentElement.classList.add("tn-skip-preloader");      st.textContent = "html,body{background-color:#F9F8F6;}" + (window.__tnPlayDiary !== false && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? "html.tn-diary-prehide .tn-hero__title--sub,html.tn-diary-prehide .tn-hero__title--main,html.tn-diary-prehide .tn-hero__desc,html.tn-diary-prehide .tn-hero__actions,html.tn-diary-prehide .travesia-hero-feedback-inner h1,html.tn-diary-prehide .travesia-hero-feedback-inner p,html.tn-diary-prehide .page-hero-content h1,html.tn-diary-prehide .page-hero-content p,html.tn-diary-prehide .tn-page-eyebrow,html.tn-diary-prehide .tn-page-title,html.tn-diary-prehide .tn-page-lead,html.tn-diary-prehide .packages-header,html.tn-diary-prehide .tn-packages-viewport,html.tn-diary-prehide .packages-grid-expanded .package-card,html.tn-diary-prehide .tn-cover-visual,html.tn-diary-prehide .tn-cover-copy,html.tn-diary-prehide .tn-about-back-wrap,html.tn-diary-prehide .tn-about-masthead,html.tn-diary-prehide .tn-about-feature-photo,html.tn-diary-prehide .tn-about-monolith,html.tn-diary-prehide .tn-about-ledger,html.tn-diary-prehide .tn-about-standards,html.tn-diary-prehide .tn-about-wide-photo,html.tn-diary-prehide .tn-faq-aside,html.tn-diary-prehide .tn-faq-item,html.tn-diary-prehide .tn-testi-head,html.tn-diary-prehide .tn-testi-card,html.tn-diary-prehide .tk-mode-toggle,html.tn-diary-prehide .tk-tabs,html.tn-diary-prehide .tk-card,html.tn-diary-prehide .hc-mode-toggle,html.tn-diary-prehide .hc-tabs,html.tn-diary-prehide .hc-card,html.tn-diary-prehide .visa-sec-head,html.tn-diary-prehide .visa-filter-bar,html.tn-diary-prehide .visa-country-card,html.tn-diary-prehide .visa-detail-panel,html.tn-diary-prehide .visa-brief,html.tn-diary-prehide .visa-card,html.tn-diary-prehide .visa-standard-col,html.tn-diary-prehide .visa-faq-intro,html.tn-diary-prehide .visa-faq-item,html.tn-diary-prehide .otb-brief,html.tn-diary-prehide .otb-card,html.tn-diary-prehide .otb-sec-head,html.tn-diary-prehide .otb-carrier-grid,html.tn-diary-prehide .otb-detail-panel,html.tn-diary-prehide .otb-faq-intro,html.tn-diary-prehide .otb-faq-item,html.tn-diary-prehide .contact-header,html.tn-diary-prehide .contact-box,html.tn-diary-prehide .travesia-map-head,html.tn-diary-prehide .travesia-map-frame,html.tn-diary-prehide .section-header,html.tn-diary-prehide .feature-item,html.tn-diary-prehide .cta-section,html.tn-diary-prehide .modal{opacity:0!important;transform-origin:top left!important;transform:perspective(1200px) translate3d(-14px,-10px,0) rotateY(-4deg) rotateX(2.5deg)!important;clip-path:polygon(-4% -4%,-4% -4%,-44% 104%,-4% 104%)!important;-webkit-clip-path:polygon(-4% -4%,-4% -4%,-44% 104%,-4% 104%)!important;}html.tn-diary-prehide header.tn-header,html.tn-diary-prehide #dropdownMenu,html.tn-diary-prehide footer.travesia-footer,html.tn-diary-prehide .view-all-btn{opacity:1!important;transform:none!important;clip-path:none!important;-webkit-clip-path:none!important;}" : "");
+      if (window.__tnPlayDiary !== false && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        document.documentElement.classList.add("tn-diary-prehide");
+        window.setTimeout(function () { document.documentElement.classList.remove("tn-diary-prehide"); }, 1400);
+        window.addEventListener("pageshow", function () { document.documentElement.classList.remove("tn-diary-prehide"); });
+      }
     }
     (document.head || document.documentElement).appendChild(st);
   } catch (_) {
@@ -710,7 +714,7 @@
         align-items: flex-end !important;
         justify-content: flex-start !important;
         margin: 0 !important;
-        padding: 0 0 2px 0 !important;
+        padding: 0 !important;
         z-index: 4 !important;
         height: auto !important;
         width: auto !important;
@@ -726,14 +730,14 @@
       .tn-header__logo img,
       .tn-header__logo img.logo {
         display: block !important;
-        max-height: 64px !important;
-        height: 64px !important;
+        max-height: 65px !important;
+        height: 65px !important;
         width: auto !important;
-        max-width: 198px !important;
+        max-width: 208px !important;
         margin: 0 !important;
         object-fit: contain !important;
         object-position: left bottom !important;
-        transform: none !important;
+        transform: translateY(3.5px) !important;
         filter: none !important;
       }
       .tn-header__action {
@@ -852,7 +856,7 @@
         display: flex !important;
         align-items: center !important;
         justify-content: space-between !important;
-        padding: 4px 2px 12px 2px !important;
+        padding: 4px 2px 10px 8px !important;
         margin-bottom: 6px !important;
         border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
       }
@@ -891,6 +895,10 @@
         color: rgba(255, 255, 255, 0.48) !important;
         padding: 2px 10px 4px !important;
         display: block !important;
+      }
+      #dropdownMenu .menu-logo .tn-drawer-kicker {
+        padding: 0 !important;
+        margin: 0 !important;
       }
       #dropdownMenu > a {
         display: flex !important;
@@ -1237,7 +1245,8 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 6;
+    z-index: 20;
+    transform: translate3d(0, 0, 8px);
     overflow: visible;
     pointer-events: none;
   }
@@ -1252,7 +1261,8 @@
   #dropdownMenu,
   footer.travesia-footer,
   footer.travesia-footer .tf-col,
-  footer.travesia-footer .tf-bottom {
+  footer.travesia-footer .tf-bottom,
+  .view-all-btn {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
@@ -1262,30 +1272,31 @@
   }
   .tn-tx-ready [data-tn-tx="pending"] {
     opacity: 0 !important;
-    transform: perspective(1200px) translate3d(-14px, 0, 0) rotateY(-4deg) !important;
-    clip-path: inset(-12px 100% -12px -12px) !important;
-    -webkit-clip-path: inset(-12px 100% -12px -12px) !important;
+    transform-origin: top left !important;
+    transform: perspective(1200px) translate3d(-14px, -10px, 0) rotateY(-4deg) rotateX(2.5deg) !important;
+    clip-path: polygon(-4% -4%, -4% -4%, -44% 104%, -4% 104%) !important;
+    -webkit-clip-path: polygon(-4% -4%, -4% -4%, -44% 104%, -4% 104%) !important;
     transition: none !important;
   }
   @keyframes tnDiaryReveal {
     0% {
       opacity: 0;
-      transform-origin: left center;
-      transform: perspective(1200px) translate3d(-14px, 0, 0) rotateY(-4deg);
-      clip-path: inset(-12px 100% -12px -12px);
-      -webkit-clip-path: inset(-12px 100% -12px -12px);
+      transform-origin: top left;
+      transform: perspective(1200px) translate3d(-14px, -10px, 0) rotateY(-4deg) rotateX(2.5deg);
+      clip-path: polygon(-4% -4%, -4% -4%, -44% 104%, -4% 104%);
+      -webkit-clip-path: polygon(-4% -4%, -4% -4%, -44% 104%, -4% 104%);
     }
     100% {
       opacity: 1;
-      transform-origin: left center;
-      transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg);
-      clip-path: inset(-12px -12px -12px -12px);
-      -webkit-clip-path: inset(-12px -12px -12px -12px);
+      transform-origin: top left;
+      transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg);
+      clip-path: polygon(-4% -4%, 144% -4%, 104% 104%, -4% 104%);
+      -webkit-clip-path: polygon(-4% -4%, 144% -4%, 104% 104%, -4% 104%);
     }
   }
   .tn-tx-ready [data-tn-tx="shown"] {
     opacity: 1 !important;
-    transform-origin: left center !important;
+    transform-origin: top left !important;
     animation: tnDiaryReveal 460ms cubic-bezier(0.22, 1, 0.36, 1) var(--tn-tx-delay, 0.1s) both !important;
   }
   .tn-tx-ready [data-tn-tx="settled"] {
@@ -1300,17 +1311,17 @@
   @keyframes tnDiaryModalOpen {
     0% {
       opacity: 0;
-      transform-origin: left center;
-      transform: perspective(1200px) translate3d(-16px, 0, 0) rotateY(-4.5deg);
-      clip-path: inset(-16px 100% -16px -16px);
-      -webkit-clip-path: inset(-16px 100% -16px -16px);
+      transform-origin: top left;
+      transform: perspective(1200px) translate3d(-16px, -11px, 0) rotateY(-4.5deg) rotateX(2.8deg);
+      clip-path: polygon(-5% -5%, -5% -5%, -46% 105%, -5% 105%);
+      -webkit-clip-path: polygon(-5% -5%, -5% -5%, -46% 105%, -5% 105%);
     }
     100% {
       opacity: 1;
-      transform-origin: left center;
-      transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg);
-      clip-path: inset(-16px -16px -16px -16px);
-      -webkit-clip-path: inset(-16px -16px -16px -16px);
+      transform-origin: top left;
+      transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg);
+      clip-path: polygon(-5% -5%, 146% -5%, 105% 105%, -5% 105%);
+      -webkit-clip-path: polygon(-5% -5%, 146% -5%, 105% 105%, -5% 105%);
     }
   }
   html.tn-tx-ready #package-form-modal.show-modal .custom-form-container,
@@ -1448,48 +1459,60 @@
     <svg class="tn-pre-flight-svg" viewBox="0 0 260 174" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="tnPlaneWingGrad" x1="15%" y1="0%" x2="85%" y2="100%">
-          <stop offset="0%" stop-color="#2b86f5"/>
-          <stop offset="48%" stop-color="#0b3b8c"/>
-          <stop offset="100%" stop-color="#031638"/>
+          <stop offset="0%" stop-color="#7dd3fc"/>
+          <stop offset="42%" stop-color="#2563eb"/>
+          <stop offset="100%" stop-color="#1449a8"/>
         </linearGradient>
         <linearGradient id="tnPlaneBodyGrad" x1="0%" y1="0%" x2="100%" y2="85%">
-          <stop offset="0%" stop-color="#3898ff"/>
-          <stop offset="42%" stop-color="#0b3f96"/>
-          <stop offset="100%" stop-color="#031533"/>
+          <stop offset="0%" stop-color="#bae6fd"/>
+          <stop offset="38%" stop-color="#3b82f6"/>
+          <stop offset="100%" stop-color="#174ea6"/>
         </linearGradient>
         <linearGradient id="tnPlaneGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#b45309"/>
-          <stop offset="55%" stop-color="#f59e0b"/>
-          <stop offset="100%" stop-color="#fde047"/>
+          <stop offset="0%" stop-color="#d97706"/>
+          <stop offset="55%" stop-color="#fbbf24"/>
+          <stop offset="100%" stop-color="#fef08a"/>
         </linearGradient>
-        <filter id="tnSmokeBlur" x="-60%" y="-60%" width="220%" height="220%">
-          <feGaussianBlur stdDeviation="1.15"/>
+        <radialGradient id="tnExhaustGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#0b0e14" stop-opacity="0.96"/>
+          <stop offset="36%" stop-color="#2d3544" stop-opacity="0.82"/>
+          <stop offset="68%" stop-color="#5a6578" stop-opacity="0.44"/>
+          <stop offset="100%" stop-color="#7c8799" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="tnExhaustCoreGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#030407" stop-opacity="0.98"/>
+          <stop offset="50%" stop-color="#161b24" stop-opacity="0.78"/>
+          <stop offset="82%" stop-color="#384152" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#4b5565" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="tnSmokeBlur" filterUnits="userSpaceOnUse" x="-80" y="-80" width="420" height="340">
+          <feGaussianBlur stdDeviation="2.35"/>
         </filter>
-        <filter id="tnPlane3DShadow" x="-40%" y="-40%" width="180%" height="180%">
-          <feDropShadow dx="0" dy="1.8" stdDeviation="1.9" flood-color="#020617" flood-opacity="0.46"/>
+        <filter id="tnPlane3DShadow" x="-50%" y="-50%" width="200%" height="200%">
+          <feDropShadow dx="0" dy="0.8" stdDeviation="1.5" flood-color="#60a5fa" flood-opacity="0.32"/>
         </filter>
       </defs>
-      <path id="tn-flight-path" d="M 182.6 46.3 C 214 38, 250 54, 250 87 A 120 80 0 0 1 130 167 A 120 80 0 0 1 10 87 A 120 80 0 0 1 130 7 A 120 80 0 0 1 250 87 A 120 80 0 0 1 130 167 A 120 80 0 0 1 17.6 114.4 C 19 98, 32 90, 70 78.5 C 108 73, 154 57.6, 182.6 46.3" stroke="none" fill="none"/>
+      <path id="tn-flight-path" d="M 182.6 46.3 C 216 36, 253 52, 253 87 A 123 83 0 0 1 130 170 A 123 83 0 0 1 7 87 A 123 83 0 0 1 130 4 A 123 83 0 0 1 253 87 A 123 83 0 0 1 130 170 A 123 83 0 0 1 15.2 115.6 C 18 98, 32 90, 70 78.5 C 108 73, 154 57.6, 182.6 46.3" stroke="none" fill="none"/>
       <g id="tn-smoke-trail" filter="url(#tnSmokeBlur)"></g>
       <g id="tn-flight-plane" transform="translate(-120,-120)" opacity="0" filter="url(#tnPlane3DShadow)">
         <!-- Swept Left Wing -->
-        <path d="M3.8 -1.8 L-8.6 -18.8 L-12.6 -18.4 L-4.8 -1.9 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(226,238,255,0.72)" stroke-width="0.42" stroke-linejoin="round"/>
+        <path d="M3.8 -1.8 L-8.6 -18.8 L-12.6 -18.4 L-4.8 -1.9 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(224,242,254,0.92)" stroke-width="0.62" stroke-linejoin="round"/>
         <!-- Swept Right Wing -->
-        <path d="M3.8 1.8 L-8.6 18.8 L-12.6 18.4 L-4.8 1.9 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(226,238,255,0.72)" stroke-width="0.42" stroke-linejoin="round"/>
+        <path d="M3.8 1.8 L-8.6 18.8 L-12.6 18.4 L-4.8 1.9 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(224,242,254,0.92)" stroke-width="0.62" stroke-linejoin="round"/>
         <!-- Under-Wing Jet Engines -->
-        <ellipse cx="-1.8" cy="-7.6" rx="2.8" ry="1.35" fill="#052354" stroke="url(#tnPlaneGoldGrad)" stroke-width="0.5"/>
-        <ellipse cx="-1.8" cy="7.6" rx="2.8" ry="1.35" fill="#052354" stroke="url(#tnPlaneGoldGrad)" stroke-width="0.5"/>
+        <ellipse cx="-1.8" cy="-7.6" rx="2.8" ry="1.35" fill="#1d4ed8" stroke="url(#tnPlaneGoldGrad)" stroke-width="0.62"/>
+        <ellipse cx="-1.8" cy="7.6" rx="2.8" ry="1.35" fill="#1d4ed8" stroke="url(#tnPlaneGoldGrad)" stroke-width="0.62"/>
         <!-- Horizontal Stabilizers -->
-        <path d="M-12.8 -1.2 L-19.2 -8.2 L-21.8 -8.0 L-17.6 -1.1 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(226,238,255,0.68)" stroke-width="0.38" stroke-linejoin="round"/>
-        <path d="M-12.8 1.2 L-19.2 8.2 L-21.8 8.0 L-17.6 1.1 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(226,238,255,0.68)" stroke-width="0.38" stroke-linejoin="round"/>
+        <path d="M-12.8 -1.2 L-19.2 -8.2 L-21.8 -8.0 L-17.6 -1.1 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(224,242,254,0.88)" stroke-width="0.55" stroke-linejoin="round"/>
+        <path d="M-12.8 1.2 L-19.2 8.2 L-21.8 8.0 L-17.6 1.1 Z" fill="url(#tnPlaneWingGrad)" stroke="rgba(224,242,254,0.88)" stroke-width="0.55" stroke-linejoin="round"/>
         <!-- Sleek Cobalt Fuselage -->
-        <path d="M22.5 0 C22.5 -1.9 17.5 -3.0 10.5 -3.0 L-13.2 -2.2 L-20.8 0 L-13.2 2.2 L10.5 3.0 C17.5 3.0 22.5 1.9 22.5 0 Z" fill="url(#tnPlaneBodyGrad)" stroke="rgba(241,245,249,0.78)" stroke-width="0.45" stroke-linejoin="round"/>
+        <path d="M22.5 0 C22.5 -1.9 17.5 -3.0 10.5 -3.0 L-13.2 -2.2 L-20.8 0 L-13.2 2.2 L10.5 3.0 C17.5 3.0 22.5 1.9 22.5 0 Z" fill="url(#tnPlaneBodyGrad)" stroke="rgba(240,249,255,0.95)" stroke-width="0.64" stroke-linejoin="round"/>
         <!-- Subtle Golden Keel Trim Matching Logo Swoosh -->
-        <path d="M19.8 0.9 C15.2 2.3 8.4 2.5 -11.5 1.7" stroke="url(#tnPlaneGoldGrad)" stroke-width="0.95" stroke-linecap="round"/>
+        <path d="M19.8 0.9 C15.2 2.3 8.4 2.5 -11.5 1.7" stroke="url(#tnPlaneGoldGrad)" stroke-width="1.05" stroke-linecap="round"/>
         <!-- Vertical Tail Fin -->
-        <path d="M-13.0 0 L-20.6 -4.6 L-21.8 -1.4 L-16.8 0 Z" fill="#1360c9" stroke="rgba(226,238,255,0.65)" stroke-width="0.35" stroke-linejoin="round"/>
+        <path d="M-13.0 0 L-20.6 -4.6 L-21.8 -1.4 L-16.8 0 Z" fill="#2563eb" stroke="rgba(224,242,254,0.88)" stroke-width="0.52" stroke-linejoin="round"/>
         <!-- Cockpit Specular Glint -->
-        <path d="M16.2 -0.9 C18.2 -0.6 19.4 -0.2 19.6 0 C19.4 0.2 18.2 0.6 16.2 0.9 C16.9 0.3 16.9 -0.3 16.2 -0.9 Z" fill="rgba(186,230,253,0.85)"/>
+        <path d="M16.2 -0.9 C18.2 -0.6 19.4 -0.2 19.6 0 C19.4 0.2 18.2 0.6 16.2 0.9 C16.9 0.3 16.9 -0.3 16.2 -0.9 Z" fill="rgba(224,242,254,0.95)"/>
       </g>
     </svg>
   </div>
@@ -1555,9 +1578,7 @@
   </header>
 
   <nav class="my-magic-menu" id="dropdownMenu" aria-label="Mobile Navigation">
-    <div class="menu-logo">
-      <a href="index.html"><img src="logo.png" alt="Travesia" decoding="sync" fetchpriority="high"></a>
-    </div>
+    <div class="menu-logo"></div>
     <a href="index.html">Home</a>
     <a href="tickets.html">Tickets</a>
     <a href="packages.html" id="mobile-nav-packages" class="tn-nav-active">Packages</a>
@@ -1579,7 +1600,7 @@
     </div>
     <div class="menu-contact">
       <a href="tel:+918422994807" class="tn-drawer-contact-link"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>+91 84229 94807</span></a>
-      <a href="mailto:admin@travesia.in" class="tn-drawer-contact-link"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>admin@travesia.in</span></a>
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=admin%40travesia.in&su=Trip%20Enquiry%20-%20Travesia&body=Hi%20Travesia%2C%0A%0AI%20want%20to%20plan%20a%20trip.%0A%0ADestination%3A%20%0ATravel%20Date%3A%20%0AGuests%3A%20%0A%0AThank%20you!" target="_blank" rel="noopener noreferrer" class="tn-drawer-contact-link"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Admin@Travesia.in</span></a>
     </div>
   </nav>
 
@@ -1866,7 +1887,7 @@
         <p class="tf-office-line"><strong>Hours:</strong> Mon – Sat, 11 AM – 7 PM IST</p>
         <p class="tf-office-line">Office No. 11, Ground Floor, Shree Aarti CHS, A-19 Shanti Dham, Mira Road East, Thane – 401107</p>
         <a href="tel:+918422994807" class="tf-contact-link"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 84229 94807</a>
-        <a href="mailto:admin@travesia.in" class="tf-contact-link"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Admin@Travesia.in</a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=admin%40travesia.in&su=Trip%20Enquiry%20-%20Travesia&body=Hi%20Travesia%2C%0A%0AI%20want%20to%20plan%20a%20trip.%0A%0ADestination%3A%20%0ATravel%20Date%3A%20%0AGuests%3A%20%0A%0AThank%20you!" target="_blank" rel="noopener noreferrer" class="tf-contact-link"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Admin@Travesia.in</a>
       </div>
     </div>
   </div>
@@ -1878,1514 +1899,162 @@
 <script src="https://infinitytripplanners.com/assets/js/bootstrap.min.js"></script>
 <script src="https://infinitytripplanners.com/assets/js/swiper-bundle.js"></script>
 <script src="script.js" onerror="window.__tnScriptJsMissing=true"></script>
-
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        
-        // 1. Modal & Destination Auto-fill Logic
-        const packageCards = document.querySelectorAll('.package-card');
-        const ctaBtn = document.getElementById('cta-open-form');
-        const modal = document.getElementById('package-form-modal');
-        const destinationInput = document.getElementById('destination');
-        const cityInput = document.getElementById('city'); 
-        
-        // 2. SMART CITY VALIDATION & SUGGESTIONS - ALL 12 DESTINATIONS
-        const citySuggestions = document.getElementById('city-suggestions');
-        const cityError = document.getElementById('city-error');
-        const cityErrorText = document.getElementById('city-error-text');
-        const softWarning = document.getElementById('city-soft-warning');
-        const cityInputGroup = document.getElementById('city-group');
-
-        const VALID_DESTINATIONS = [
-            "sri lanka","singapore","indonesia","japan","thailand","vietnam","uae","bhutan",
-            "himachal pradesh","kashmir","kerala","north east"
-        ];
-
-        const allowedCities = {
-            "sri lanka": ["Colombo", "Kandy", "Ella", "Galle", "Negombo", "Nuwara Eliya", "Sigiriya", "Mirissa"],
-            "singapore": ["Marina Bay", "Sentosa", "Orchard Road", "Chinatown", "Little India"],
-            "indonesia": ["Bali", "Jakarta", "Ubud", "Seminyak", "Surabaya", "Yogyakarta"],
-            "japan": ["Tokyo", "Kyoto", "Osaka", "Hiroshima", "Sapporo", "Nara"],
-            "thailand": ["Bangkok", "Phuket", "Krabi", "Chiang Mai", "Pattaya", "Koh Samui"],
-            "vietnam": ["Hanoi", "Halong Bay", "Ho Chi Minh City", "Da Nang", "Hoi An"],
-            "uae": ["Dubai", "Abu Dhabi", "Sharjah", "Ras Al Khaimah", "Ajman"],
-            "bhutan": ["Thimphu", "Paro", "Punakha", "Phobjikha Valley"],
-            "himachal pradesh": ["Shimla", "Manali", "Dharamshala", "Kasol", "Spiti"],
-            "kashmir": ["Srinagar", "Gulmarg", "Pahalgam", "Sonamarg", "Jammu"],
-            "kerala": ["Munnar", "Alleppey", "Kochi", "Kovalam", "Thekkady", "Wayanad"],
-            "north east": ["Darjeeling", "Gangtok", "Shillong", "Kaziranga", "Tawang", "Ziro", "Pelling", "Lachung", "Guwahati"]
-        };
-
-        function getDestKey(val){
-            const d = (val || "").toLowerCase().trim();
-            if(!d) return null;
-            let found = VALID_DESTINATIONS.find(k => k === d);
-            if(found) return found;
-            found = VALID_DESTINATIONS.find(k => d.includes(k));
-            return found || null;
-        }
-
-        // Function to update suggestions AND placeholder dynamically
-        function updateCityData(destValue) {
-            const key = getDestKey(destValue);
-            citySuggestions.innerHTML = ''; 
-            let defaultPlaceholder = "e.g. Enter City"; 
-            if(key && allowedCities[key]){
-                defaultPlaceholder = "e.g. " + allowedCities[key][0];
-                allowedCities[key].forEach(city => {
-                    const option = document.createElement('option');
-                    option.value = city;
-                    citySuggestions.appendChild(option);
-                });
-            }
-            cityInput.setAttribute('placeholder', defaultPlaceholder);
-        }
-
-        // Open Modal from any Card
-        packageCards.forEach(card => {
-            card.addEventListener('click', function(e) {
-                e.preventDefault(); 
-                const destName = this.getAttribute('data-destination');
-                if(modal) modal.classList.add('show-modal');
-                
-                if (destinationInput && destName) {
-                    destinationInput.value = destName;
-                    updateCityData(destName); 
-                }
-            });
-        });
-
-        // Open Modal from Bottom CTA
-        if(ctaBtn) {
-            ctaBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                if(modal) modal.classList.add('show-modal');
-                // No destination pre-filled here, so clear it
-                destinationInput.value = '';
-                updateCityData('');
-            });
-        }
-
-        // Update when typing manually into destination
-        destinationInput.addEventListener('input', function() {
-            updateCityData(this.value);
-            cityError.style.display = 'none';
-            if(softWarning) softWarning.style.display = 'none';
-            cityInputGroup.classList.remove('has-error');
-        });
-
-        // City = FREE + SMART - Show soft warning, NEVER BLOCK
-        cityInput.addEventListener('input', () => {
-            const destKey = getDestKey(destinationInput.value);
-            const cityVal = cityInput.value.trim().toLowerCase();
-            cityError.style.display = 'none';
-            cityInputGroup.classList.remove('has-error');
-
-            if(!destKey || !cityVal){
-                if(softWarning) softWarning.style.display = 'none';
-                return;
-            }
-            const isPopular = allowedCities[destKey].some(c => c.toLowerCase() === cityVal);
-            if(softWarning) softWarning.style.display = isPopular ? 'none' : 'block';
-        });
-
-        // Close Modal
-        const closeForm = document.getElementById('close-form');
-        if (closeForm) {
-            closeForm.addEventListener('click', () => {
-                modal.classList.remove('show-modal');
-            });
-        }
-        window.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                modal.classList.remove('show-modal');
-            }
-        });
-
-        // 3. Form Submit & WhatsApp Logic - HARD BLOCK ONLY DESTINATION
-        const quoteForm = document.getElementById('quote-form');
-        if (quoteForm) {
-            quoteForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-
-                const destKey = getDestKey(destinationInput.value);
-
-                // If destination is NOT in your 12 -> BLOCK with RED error
-                if(!destKey){
-                    cityErrorText.textContent = "We currently do not operate in this city.";
-                    cityError.style.display = 'flex';
-                    if(softWarning) softWarning.style.display = 'none';
-                    cityInputGroup.classList.add('has-error');
-                    destinationInput.style.animation = 'none';
-                    destinationInput.offsetHeight;
-                    destinationInput.style.animation = 'shake 0.4s ease';
-                    return;
-                }
-
-                // If destination is VALID -> ALWAYS ALLOW, even if city is new/small
-                const whatsappNumber = "918422994807"; // Replace with your WhatsApp number
-                const rooms = document.getElementById('rooms').value;
-                const guests = document.getElementById('guests').value;
-                const rating = document.getElementById('rating').value;
-                const date = document.getElementById('date').value;
-                const nights = document.getElementById('nights').value;
-
-                const message = `*New Package Inquiry - Travesia*%0A%0A` +
-                                `*Destination:* ${destinationInput.value}%0A` +
-                                `*City:* ${cityInput.value}%0A` +
-                                `*Rooms:* ${rooms}%0A` +
-                                `*Guests:* ${guests}%0A` +
-                                `*Hotel Rating:* ${rating}%0A` +
-                                `*Departure Date:* ${date}%0A` +
-                                `*Nights:* ${nights}`;
-
-                window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
-                
-                modal.classList.remove('show-modal');
-                quoteForm.reset(); 
-                cityError.style.display = 'none';
-                if(softWarning) softWarning.style.display = 'none';
-                cityInputGroup.classList.remove('has-error');
-                cityInput.setAttribute('placeholder', 'e.g. Enter City');
-            });
-        }
-    });
-</script>
-
-<script>
-// === BULLETPROOF OVERRIDE - MUST BE LAST SCRIPT IN packages.html ===
-(function(){
-  const modal = document.getElementById('package-form-modal');
-  const form = document.getElementById('quote-form');
-  const dest = document.getElementById('destination');
-  const city = document.getElementById('city');
-  const closeBtn = document.getElementById('close-form');
-  if(!modal || !form || !dest) return;
-
-  const KEYS = ["sri lanka","singapore","indonesia","japan","thailand","vietnam","uae","bhutan","himachal pradesh","kashmir","kerala","north east"];
-  function key(v){ v=(v||"").toLowerCase().trim(); if(!v) return null; return KEYS.find(k=>k===v) || KEYS.find(k=>v.includes(k)) || null; }
-  function all(){ try{ return JSON.parse(localStorage.getItem('travesia_drafts')||'{}')||{}; }catch(e){ return {}; } }
-  function get(k){ return k ? all()[k]||null : null; }
-  function save(){
-    const k=key(dest.value); if(!k) return;
-    const has=['city','rooms','guests','date','nights'].some(id=>{ const e=document.getElementById(id); return e&&(e.value||'').trim()!==''; });
-    if(!has) return;
-    const a=all();
-    a[k]={ destination:dest.value, city:city.value, rooms:document.getElementById('rooms').value, guests:document.getElementById('guests').value, rating:document.getElementById('rating').value, date:document.getElementById('date').value, nights:document.getElementById('nights').value };
-    try{ localStorage.setItem('travesia_drafts', JSON.stringify(a)); }catch(e){}
-  }
-  function hide(){ const el=document.getElementById('draft-restore-popup'); if(el) el.style.display='none'; }
-  function show(){
-    const k=key(dest.value); if(!k){ hide(); return; }
-    const d=get(k); if(!d){ hide(); return; }
-    // FRESH RULE: only show if ONLY destination is filled
-    const otherFilled=['city','rooms','guests','date','nights'].some(id=>{ const e=document.getElementById(id); return e&&(e.value||'').trim()!==''; });
-    if(otherFilled){ hide(); return; }
-    let el=document.getElementById('draft-restore-popup');
-    if(!el){
-      el=document.createElement('div');
-      el.id='draft-restore-popup';
-      el.style.cssText='display:none;margin:10px 0 12px 0;padding:10px 12px;border-radius:10px;background:#eef6ff;border:1px solid #bcd8ff;font-size:13px;color:#1a4a7a;cursor:pointer;align-items:center;justify-content:space-between;gap:8px;';
-      el.innerHTML='<span id="draft-restore-text"></span><span style="font-weight:700;color:#0b5ed7;white-space:nowrap;">Restore ↺</span>';
-      form.insertBefore(el, dest.parentNode.nextSibling);
-      el.addEventListener('click', ()=>{
-        const kk=key(dest.value); const dd=get(kk); if(!dd) return;
-        dest.value=dd.destination||''; city.value=dd.city||'';
-        ['rooms','guests','rating','date','nights'].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=dd[id]||''; });
-        hide();
-      });
-    }
-    document.getElementById('draft-restore-text').textContent='Continue where you left off for '+(d.destination||k)+'? Tap to restore your last details.';
-    el.style.display='flex';
-  }
-
-  // 1. CARD CLICK - CAPTURE phase, runs BEFORE inline script
-  document.querySelectorAll('.package-card[data-destination]').forEach(card=>{
-    card.addEventListener('click', ()=>{
-      // Save old draft if modal was open with data
-      if(modal.classList.contains('show-modal')) save();
-      form.reset();
-      hide();
-      // Let inline set destination, then check draft 50ms later
-      setTimeout(()=>{ show(); }, 60);
-    }, true);
-  });
-
-  // 2. CTA - same
-  const cta=document.getElementById('cta-open-form');
-  if(cta) cta.addEventListener('click', ()=>{ if(modal.classList.contains('show-modal')) save(); form.reset(); hide(); }, true);
-
-  // 3. CLOSE X + OUTSIDE - save then force fresh
-  if(closeBtn) closeBtn.addEventListener('click', ()=>{ save(); setTimeout(()=>{ form.reset(); hide(); }, 20); }, true);
-  window.addEventListener('click', (e)=>{ if(e.target===modal){ save(); setTimeout(()=>{ form.reset(); hide(); }, 20); } }, true);
-  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && modal.classList.contains('show-modal')){ save(); setTimeout(()=>{ form.reset(); hide(); }, 20); } });
-
-  // 4. TYPING - hide if >1 word in other fields, show again if cut to only destination
-  form.addEventListener('input', ()=>{ show(); });
-  dest.addEventListener('input', ()=>{ show(); });
-
-  // 5. SUBMIT - clear draft for that destination
-  form.addEventListener('submit', ()=>{
-    const k=key(dest.value); if(!k) return;
-    setTimeout(()=>{ try{ const a=all(); delete a[k]; localStorage.setItem('travesia_drafts', JSON.stringify(a)); }catch(e){} hide(); form.reset(); }, 100);
-  }, true);
-
-  // 6. SAFETY NET - if modal opens and form is NOT fresh (inline leaked old data), force fresh except destination
-  new MutationObserver(()=>{
-    if(modal.classList.contains('show-modal')){
-      setTimeout(()=>{
-        // If city/rooms/guests/date/nights are filled but we never clicked Restore, it means inline leaked old data -> wipe them
-        const leaked = ['city','rooms','guests','date','nights'].some(id=>{ const e=document.getElementById(id); return e&&(e.value||'').trim()!==''; });
-        const popup=document.getElementById('draft-restore-popup');
-        const restored = popup && popup.dataset.restored==='1';
-        if(leaked && !restored){
-          const keepDest = dest.value;
-          form.reset();
-          dest.value = keepDest;
-          hide();
-          show();
-        }
-      }, 70);
-    }
-  }).observe(modal, { attributes:true, attributeFilter:['class'] });
-})();
-</script>
-<!-- ADD ONLY - Force Correct WhatsApp Number On GET INSTANT QUOTES - Paste At Very End -->
-<script>
-(function(){
-  var MY_WHATSAPP = '918422994807'; // <-- YOUR number, digits only
-
-  var KEYS = ["sri lanka","singapore","indonesia","japan","thailand","vietnam","uae","bhutan","himachal pradesh","kashmir","kerala","north east"];
-  function getKey(v){
-    v = (v||"").toLowerCase().trim(); if(!v) return null;
-    return KEYS.find(k=>k===v) || KEYS.find(k=>v.includes(k)) || null;
-  }
-
-  // Capture = runs BEFORE script.js wrong-number handler
-  document.addEventListener('submit', function(e){
-    var form = e.target;
-    if(!form || form.id !== 'quote-form') return;
-
-    var destEl = document.getElementById('destination');
-    var destKey = getKey(destEl ? destEl.value : '');
-    // If destination invalid, DON'T block - let your old validation show red error
-    if(!destKey) return;
-
-    // If destination valid, STOP the old wrong-number handler and use YOUR number
-    e.preventDefault();
-    e.stopPropagation();
-    e.stopImmediatePropagation();
-
-    var city = document.getElementById('city')?.value || '';
-    var rooms = document.getElementById('rooms')?.value || '';
-    var guests = document.getElementById('guests')?.value || '';
-    var rating = document.getElementById('rating')?.value || '';
-    var date = document.getElementById('date')?.value || '';
-    var nights = document.getElementById('nights')?.value || '';
-
-    var msg = '*New Package Inquiry - Travesia*%0A%0A'
-      + '*Destination:* ' + encodeURIComponent(destEl.value) + '%0A'
-      + '*City:* ' + encodeURIComponent(city) + '%0A'
-      + '*Rooms:* ' + encodeURIComponent(rooms) + '%0A'
-      + '*Guests:* ' + encodeURIComponent(guests) + '%0A'
-      + '*Hotel Rating:* ' + encodeURIComponent(rating) + '%0A'
-      + '*Departure Date:* ' + encodeURIComponent(date) + '%0A'
-      + '*Nights:* ' + encodeURIComponent(nights);
-
-    window.open('https://wa.me/' + MY_WHATSAPP + '?text=' + msg, '_blank');
-
-    var modal = document.getElementById('package-form-modal');
-    if(modal) modal.classList.remove('show-modal');
-    form.reset();
-  }, true);
-})();
-</script>
-<!-- FINAL CITY VALIDATION - 8 COUNTRIES ONLY - PASTE AT VERY END -->
-<script>
-(function(){
-  var form = document.getElementById('quote-form');
-  var destEl = document.getElementById('destination');
-  var cityEl = document.getElementById('city');
-  var cityError = document.getElementById('city-error');
-  var cityErrorText = document.getElementById('city-error-text');
-  var softWarning = document.getElementById('city-soft-warning');
-  var cityGroup = document.getElementById('city-group');
-  var modal = document.getElementById('package-form-modal');
-  if(!form || !destEl || !cityEl) return;
-
-  var newForm = form.cloneNode(true);
-  form.parentNode.replaceChild(newForm, form);
-  form = newForm;
-  destEl = document.getElementById('destination');
-  cityEl = document.getElementById('city');
-  cityError = document.getElementById('city-error');
-  cityErrorText = document.getElementById('city-error-text');
-  softWarning = document.getElementById('city-soft-warning');
-  cityGroup = document.getElementById('city-group');
-
-  var MY_WHATSAPP = '918422994807';
-
-  var COUNTRY_MAP = {
-    "sri lanka": "Sri Lanka",
-    "singapore": "Singapore",
-    "indonesia": "Indonesia",
-    "japan": "Japan",
-    "thailand": "Thailand",
-    "vietnam": "Vietnam",
-    "uae": "United Arab Emirates",
-    "bhutan": "Bhutan"
-  };
-
-  function getDestKey(v){
-    v = (v||"").toLowerCase().trim();
-    if(!v) return null;
-    var all = ["sri lanka","singapore","indonesia","japan","thailand","vietnam","uae","bhutan","himachal pradesh","kashmir","kerala","north east"];
-    return all.find(k=>k===v) || all.find(k=>v.includes(k)) || null;
-  }
-  function isIndia(destKey){ return ["himachal pradesh","kashmir","kerala","north east"].indexOf(destKey) !== -1; }
-
-  function showError(msg){
-    if(cityErrorText) cityErrorText.textContent = msg;
-    if(cityError) cityError.style.display = 'flex';
-    if(softWarning) softWarning.style.display = 'none';
-    if(cityGroup) cityGroup.classList.add('has-error');
-    cityEl.style.animation = 'none'; cityEl.offsetHeight; cityEl.style.animation = 'shake 0.4s ease';
-  }
-  function hideError(){
-    if(cityError) cityError.style.display = 'none';
-    if(cityGroup) cityGroup.classList.remove('has-error');
-  }
-
-  function hasBadChars(city){
-    return !/^[A-Za-z\s\-'.]+$/.test(city);
-  }
-
-  // --- AUTOMATED MAP TRIGGER V3 - 195 COUNTRIES ---
-  async function checkCityOnMap(city, destKey){
-    var cityLow = city.toLowerCase().trim();
-    var countryName = COUNTRY_MAP[destKey];
-    function normalize(s){ return (s||"").toLowerCase().trim().replace(/\s+/g,' '); }
-    function namesMatch(place, typed){
-      var candidates = [];
-      if(place.address){
-        var a = place.address;
-        candidates.push(a.city, a.town, a.village, a.municipality, a.suburb, a.county, a.state_district, a.hamlet, a.neighbourhood);
-      }
-      if(place.properties){
-        candidates.push(place.properties.name, place.properties.city, place.properties.state);
-      }
-      if(place.name) candidates.push(place.name);
-      if(place.display_name) candidates.push(place.display_name.split(',')[0]);
-      for(var i=0;i<candidates.length;i++){
-        if(candidates[i] && normalize(candidates[i]) === normalize(typed)) return true;
-      }
-      return false;
-    }
-    function getCountryFrom(place){
-      if(place.address && place.address.country) return place.address.country;
-      if(place.properties && place.properties.country) return place.properties.country;
-      return '';
-    }
-    function isSameCountry(mapCountry, destKey){
-      var mc = normalize(mapCountry);
-      var dc = normalize(countryName);
-      if(destKey === 'uae') return mc.indexOf('arab emirates') !== -1 || mc === 'uae';
-      return mc === dc;
-    }
-    var engines = [
-      'https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=10&q=' + encodeURIComponent(city),
-      'https://photon.komoot.io/api/?q=' + encodeURIComponent(city) + '&limit=10'
-    ];
-    for(var e=0;e<engines.length;e++){
-      try{
-        var resp = await fetch(engines[e], { headers: { 'Accept': 'application/json' } });
-        var data = await resp.json();
-        var list = data.features ? data.features : data;
-        if(!list || list.length === 0) continue;
-        for(var i=0;i<list.length;i++){
-          var p = list[i];
-          if(!namesMatch(p, cityLow)) continue;
-          var ctry = getCountryFrom(p);
-          if(ctry && isSameCountry(ctry, destKey)){
-            return { ok: true };
-          }
-        }
-        for(var j=0;j<list.length;j++){
-          var p2 = list[j];
-          if(!namesMatch(p2, cityLow)) continue;
-          var ctry2 = getCountryFrom(p2);
-          if(ctry2){
-            return { ok: false, wrongCountry: ctry2 };
-          }
-        }
-      }catch(err){ continue; }
-    }
-    return { ok: false, notFound: true };
-  }
-
-  // --- FIXED: LET USER WRITE WHOLE TEXT, ERROR ONLY AFTER 3s PAUSE ---
-  var typingTimer = null;
-  cityEl.addEventListener('input', function(){
-    // While typing: hide error, do NOT check anything, let user finish
-    hideError();
-    if(softWarning) softWarning.style.display = 'none';
-    clearTimeout(typingTimer);
-
-    // Wait full 3 seconds after user STOPS typing, then check ALL criteria together
-    typingTimer = setTimeout(async function(){
-      var city = cityEl.value.trim();
-      var destKey = getDestKey(destEl.value);
-      if(!city || !destKey || isIndia(destKey)) return;
-
-      // Criteria 2 - numbers / special chars / short / gibberish pattern
-      if(hasBadChars(city) || city.replace(/[^A-Za-z]/g,'').length < 2){
-        showError('Could not verify... Enter a valid city name');
-        return;
-      }
-
-      // Criteria 1 - Automated map check for 195 countries, vice-versa for all 8
-      var res = await checkCityOnMap(city, destKey);
-      if(!res.ok){
-        if(res.wrongCountry){
-          var niceCity = city.charAt(0).toUpperCase() + city.slice(1);
-          showError(niceCity + ' is in ' + res.wrongCountry + '. Enter a city name in ' + COUNTRY_MAP[destKey] + '.');
-        } else {
-          showError('Could not verify... Enter a valid city name');
-        }
-      } else {
-        hideError();
-      }
-    }, 3000); // <-- 3 SECONDS AFTER STOP
-  });
-
-  // Also clear timer if user leaves field - don't show error for half-typed text
-  cityEl.addEventListener('blur', function(){
-    // Keep timer running, blur does not force error
-  });
-
-  // FINAL SUBMIT - checks instantly on submit, no 3s wait
-  form.addEventListener('submit', async function(e){
-    e.preventDefault();
-    clearTimeout(typingTimer);
-    var destVal = destEl.value.trim();
-    var cityVal = cityEl.value.trim();
-    var destKey = getDestKey(destVal);
-    if(!destKey){
-      showError('We currently do not operate in this destination.');
-      return;
-    }
-    if(isIndia(destKey)){
-      sendWhatsApp();
-      return;
-    }
-    if(!cityVal){ showError('Please enter a city name.'); return; }
-    if(hasBadChars(cityVal)){
-      showError('Could not verify... Enter a valid city name');
-      return;
-    }
-    if(cityVal.replace(/[^A-Za-z]/g,'').length < 2){
-      showError('Could not verify... Enter a valid city name');
-      return;
-    }
-    var btn = form.querySelector('.submit-btn');
-    var oldBtnText = btn ? btn.innerHTML : '';
-    if(btn){ btn.innerHTML = 'Verifying city...'; btn.disabled = true; }
-    var res = await checkCityOnMap(cityVal, destKey);
-    if(btn){ btn.innerHTML = oldBtnText; btn.disabled = false; }
-    if(!res.ok){
-      if(res.wrongCountry){
-        var niceCity2 = cityVal.charAt(0).toUpperCase() + cityVal.slice(1);
-        showError(niceCity2 + ' is in ' + res.wrongCountry + '. Enter a city name in ' + COUNTRY_MAP[destKey] + '.');
-      } else {
-        showError('Could not verify... Enter a valid city name');
-      }
-      return;
-    }
-    sendWhatsApp();
-  });
-
-  function sendWhatsApp(){
-    var rooms = document.getElementById('rooms') ? document.getElementById('rooms').value : '';
-    var guests = document.getElementById('guests') ? document.getElementById('guests').value : '';
-    var rating = document.getElementById('rating') ? document.getElementById('rating').value : '';
-    var date = document.getElementById('date') ? document.getElementById('date').value : '';
-    var nights = document.getElementById('nights') ? document.getElementById('nights').value : '';
-    var msg = '*New Package Inquiry - Travesia*%0A%0A'
-      + '*Destination:* ' + encodeURIComponent(destEl.value) + '%0A'
-      + '*City:* ' + encodeURIComponent(cityEl.value) + '%0A'
-      + '*Rooms:* ' + encodeURIComponent(rooms) + '%0A'
-      + '*Guests:* ' + encodeURIComponent(guests) + '%0A'
-      + '*Hotel Rating:* ' + encodeURIComponent(rating) + '%0A'
-      + '*Departure Date:* ' + encodeURIComponent(date) + '%0A'
-      + '*Nights:* ' + encodeURIComponent(nights);
-    window.open('https://wa.me/' + MY_WHATSAPP + '?text=' + msg, '_blank');
-    if(modal) modal.classList.remove('show-modal');
-    form.reset();
-    hideError();
-    if(softWarning) softWarning.style.display = 'none';
-  }
-})();
-</script>
-<!-- FINAL CITY VALIDATION - PASTE AT VERY END -->
-<script>
-(function(){
-  var form = document.getElementById('quote-form');
-  var destEl = document.getElementById('destination');
-  var cityEl = document.getElementById('city');
-  var cityError = document.getElementById('city-error');
-  var cityErrorText = document.getElementById('city-error-text');
-  var softWarning = document.getElementById('city-soft-warning');
-  var cityGroup = document.getElementById('city-group');
-  var modal = document.getElementById('package-form-modal');
-  if(!form || !destEl || !cityEl) return;
-
-  // Kill old handlers - so no other script can clear / submit behind us
-  var newForm = form.cloneNode(true);
-  form.parentNode.replaceChild(newForm, form);
-  form = newForm;
-  destEl = document.getElementById('destination');
-  cityEl = document.getElementById('city');
-  cityError = document.getElementById('city-error');
-  cityErrorText = document.getElementById('city-error-text');
-  softWarning = document.getElementById('city-soft-warning');
-  cityGroup = document.getElementById('city-group');
-
-  var MY_WHATSAPP = '918422994807';
-
-  var COUNTRY_MAP = {
-    "sri lanka": "Sri Lanka",
-    "singapore": "Singapore",
-    "indonesia": "Indonesia",
-    "japan": "Japan",
-    "thailand": "Thailand",
-    "vietnam": "Vietnam",
-    "uae": "United Arab Emirates",
-    "bhutan": "Bhutan"
-  };
-
-  function getDestKey(v){
-    v = (v||"").toLowerCase().trim();
-    if(!v) return null;
-    var all = ["sri lanka","singapore","indonesia","japan","thailand","vietnam","uae","bhutan","himachal pradesh","kashmir","kerala","north east"];
-    return all.find(k=>k===v) || all.find(k=>v.includes(k)) || null;
-  }
-  function isIndia(destKey){ return ["himachal pradesh","kashmir","kerala","north east"].indexOf(destKey) !== -1; }
-
-  // NEVER clears input. Only shows error text. Input stays filled.
-  function showError(msg){
-    if(cityErrorText) cityErrorText.textContent = msg;
-    if(cityError) cityError.style.display = 'flex';
-    if(softWarning) softWarning.style.display = 'none';
-    if(cityGroup) cityGroup.classList.add('has-error');
-    cityEl.style.animation = 'none'; cityEl.offsetHeight; cityEl.style.animation = 'shake 0.4s ease';
-    // DO NOT do cityEl.value = '' or form.reset() here - ever
-  }
-  function hideError(){
-    if(cityError) cityError.style.display = 'none';
-    if(cityGroup) cityGroup.classList.remove('has-error');
-    // DO NOT clear input here either
-  }
-
-  // --- YOUR CRITERIA: Only letters + space. Uppercase allowed. Numbers + Special = blocked ---
-  function hasNumber(city){ return /\d/.test(city); }
-  function hasSpecial(city){ return /[^A-Za-z\s]/.test(city); } // anything except A-Z, a-z, space
-
-  function getInputError(city){
-    // Returns exact reason, with their name in quotes - every single time
-    if(hasNumber(city)){
-      return 'Could not verify "' + city + '" - Numbers are not allowed. Enter a valid city name';
-    }
-    if(hasSpecial(city)){
-      return 'Could not verify "' + city + '" - Special characters are not allowed. Enter a valid city name';
-    }
-    if(city.replace(/[^A-Za-z]/g,'').length < 2){
-      return 'Could not verify "' + city + '" - Enter a valid city name';
-    }
-    return null;
-  }
-
-  // --- AUTOMATED MAP TRIGGER - 195 COUNTRIES, NO MANUAL LIST ---
-  async function checkCityOnMap(city, destKey){
-    var cityLow = city.toLowerCase().trim();
-    var countryName = COUNTRY_MAP[destKey];
-    function normalize(s){ return (s||"").toLowerCase().trim().replace(/\s+/g,' '); }
-    function namesMatch(place, typed){
-      var candidates = [];
-      if(place.address){
-        var a = place.address;
-        candidates.push(a.city, a.town, a.village, a.municipality, a.suburb, a.county, a.state_district, a.hamlet, a.neighbourhood);
-      }
-      if(place.properties){
-        candidates.push(place.properties.name, place.properties.city, place.properties.state);
-      }
-      if(place.name) candidates.push(place.name);
-      if(place.display_name) candidates.push(place.display_name.split(',')[0]);
-      for(var i=0;i<candidates.length;i++){
-        if(candidates[i] && normalize(candidates[i]) === normalize(typed)) return true;
-      }
-      return false;
-    }
-    function getCountryFrom(place){
-      if(place.address && place.address.country) return place.address.country;
-      if(place.properties && place.properties.country) return place.properties.country;
-      return '';
-    }
-    function isSameCountry(mapCountry){
-      var mc = normalize(mapCountry);
-      var dc = normalize(countryName);
-      if(destKey === 'uae') return mc.indexOf('arab emirates') !== -1 || mc === 'uae';
-      return mc === dc;
-    }
-    var engines = [
-      'https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=10&q=' + encodeURIComponent(city),
-      'https://photon.komoot.io/api/?q=' + encodeURIComponent(city) + '&limit=10'
-    ];
-    for(var e=0;e<engines.length;e++){
-      try{
-        var resp = await fetch(engines[e], { headers: { 'Accept': 'application/json' } });
-        var data = await resp.json();
-        var list = data.features ? data.features : data;
-        if(!list || list.length === 0) continue;
-        for(var i=0;i<list.length;i++){
-          if(!namesMatch(list[i], cityLow)) continue;
-          var ctry = getCountryFrom(list[i]);
-          if(ctry && isSameCountry(ctry)){
-            return { ok: true };
-          }
-        }
-        for(var j=0;j<list.length;j++){
-          if(!namesMatch(list[j], cityLow)) continue;
-          var ctry2 = getCountryFrom(list[j]);
-          if(ctry2){
-            return { ok: false, wrongCountry: ctry2 };
-          }
-        }
-      }catch(err){ continue; }
-    }
-    return { ok: false, notFound: true };
-  }
-
-  // --- RULE 1 + 2: LET THEM WRITE FULL TEXT, ERROR ONLY AFTER 2s STOP ---
-  var typingTimer = null;
-  cityEl.addEventListener('input', function(){
-    // While typing: hide old error text, but NEVER clear the input value
-    // User can write Tokyo fully, even if wrong, without interruption
-    hideError();
-    if(softWarning) softWarning.style.display = 'none';
-    clearTimeout(typingTimer);
-
-    // Only after user STOPS for 2 seconds, check everything
-    typingTimer = setTimeout(async function(){
-      var city = cityEl.value.trim();
-      var destKey = getDestKey(destEl.value);
-      if(!city || !destKey || isIndia(destKey)) return;
-
-      // First: Numbers / Special chars - with reason + their name
-      var inputErr = getInputError(city);
-      if(inputErr){
-        showError(inputErr);
-        return; // stays filled, stays blocked
-      }
-
-      // Second: Map check - wrong country or random letters
-      var res = await checkCityOnMap(city, destKey);
-      if(!res.ok){
-        if(res.wrongCountry){
-          // Keep their exact typed name, capitalised first letter only for display
-          var niceCity = city.charAt(0).toUpperCase() + city.slice(1);
-          showError('"' + niceCity + '" is in ' + res.wrongCountry + '. Enter a city name in ' + COUNTRY_MAP[destKey] + '.');
-        } else {
-          showError('Could not verify "' + city + '" - Enter a valid city name');
-        }
-      } else {
-        hideError();
-      }
-    }, 2000); // <-- 2 SECONDS AFTER STOP
-  });
-
-  // --- RULE 5 + 6: NEVER CLEAN, NEVER SUBMIT IF NOT FIXED ---
-  form.addEventListener('submit', async function(e){
-    e.preventDefault();
-    clearTimeout(typingTimer);
-
-    var destVal = destEl.value.trim();
-    var cityVal = cityEl.value.trim();
-    var destKey = getDestKey(destVal);
-
-    if(!destKey){
-      showError('We currently do not operate in this destination.');
-      return; // no reset, no clear
-    }
-    if(isIndia(destKey)){
-      sendWhatsApp();
-      return;
-    }
-    if(!cityVal){ showError('Please enter a city name.'); return; }
-
-    // Same reason-based errors on submit - instantly, no 2s wait
-    var inputErr = getInputError(cityVal);
-    if(inputErr){ showError(inputErr); return; }
-
-    var btn = form.querySelector('.submit-btn');
-    var oldBtnText = btn ? btn.innerHTML : '';
-    if(btn){ btn.innerHTML = 'Verifying city...'; btn.disabled = true; }
-    var res = await checkCityOnMap(cityVal, destKey);
-    if(btn){ btn.innerHTML = oldBtnText; btn.disabled = false; }
-
-    if(!res.ok){
-      if(res.wrongCountry){
-        var niceCity2 = cityVal.charAt(0).toUpperCase() + cityVal.slice(1);
-        showError('"' + niceCity2 + '" is in ' + res.wrongCountry + '. Enter a city name in ' + COUNTRY_MAP[destKey] + '.');
-      } else {
-        showError('Could not verify "' + cityVal + '" - Enter a valid city name');
-      }
-      return; // BLOCKED - input stays filled, user must fix themselves
-    }
-
-    // Only here, after ALL pass, we send + reset
-    sendWhatsApp();
-  });
-
-  function sendWhatsApp(){
-    var rooms = document.getElementById('rooms') ? document.getElementById('rooms').value : '';
-    var guests = document.getElementById('guests') ? document.getElementById('guests').value : '';
-    var rating = document.getElementById('rating') ? document.getElementById('rating').value : '';
-    var date = document.getElementById('date') ? document.getElementById('date').value : '';
-    var nights = document.getElementById('nights') ? document.getElementById('nights').value : '';
-    var msg = '*New Package Inquiry - Travesia*%0A%0A'
-            + '*Destination:* ' + encodeURIComponent(destEl.value) + '%0A'
-            + '*City:* ' + encodeURIComponent(cityEl.value) + '%0A'
-            + '*Rooms:* ' + encodeURIComponent(rooms) + '%0A'
-            + '*Guests:* ' + encodeURIComponent(guests) + '%0A'
-            + '*Hotel Rating:* ' + encodeURIComponent(rating) + '%0A'
-            + '*Departure Date:* ' + encodeURIComponent(date) + '%0A'
-            + '*Nights:* ' + encodeURIComponent(nights);
-    window.open('https://wa.me/' + MY_WHATSAPP + '?text=' + msg, '_blank');
-    if(modal) modal.classList.remove('show-modal');
-    form.reset();
-    hideError();
-    if(softWarning) softWarning.style.display = 'none';
-  }
-})();
-</script>
-<!-- FINAL CITY VALIDATION - WITH CITY KEEPER - NEVER CLEARS -->
-<script>
-(function(){
-  var form = document.getElementById('quote-form');
-  var destEl = document.getElementById('destination');
-  var cityEl = document.getElementById('city');
-  var cityError = document.getElementById('city-error');
-  var cityErrorText = document.getElementById('city-error-text');
-  var softWarning = document.getElementById('city-soft-warning');
-  var cityGroup = document.getElementById('city-group');
-  var modal = document.getElementById('package-form-modal');
-  if(!form || !destEl || !cityEl) return;
-
-  // --- CITY KEEPER: Save city, restore if anyone tries to clear it ---
-  var savedCity = '';
-  var savedDest = '';
-  var isShowingError = false;
-
-  // Save on every keystroke
-  document.addEventListener('input', function(e){
-    if(e.target && e.target.id === 'city'){
-      savedCity = e.target.value;
-    }
-    if(e.target && e.target.id === 'destination'){
-      savedDest = e.target.value;
-    }
-  }, true);
-
-  // If ANY script calls form.reset() while error is showing, put city back
-  var origReset = form.reset.bind(form);
-  form.reset = function(){
-    // Only allow real reset AFTER successful WhatsApp send
-    // If error is showing, block the reset and restore city
-    if(isShowingError){
-      var cur = cityEl.value;
-      if(!cur && savedCity){
-        cityEl.value = savedCity;
-      }
-      return;
-    }
-    origReset();
-  };
-
-  // Kill old form handlers
-  var newForm = form.cloneNode(true);
-  form.parentNode.replaceChild(newForm, form);
-  form = newForm;
-  destEl = document.getElementById('destination');
-  cityEl = document.getElementById('city');
-  cityError = document.getElementById('city-error');
-  cityErrorText = document.getElementById('city-error-text');
-  softWarning = document.getElementById('city-soft-warning');
-  cityGroup = document.getElementById('city-group');
-
-  // Re-attach keeper to new form element
-  var origReset2 = form.reset.bind(form);
-  form.reset = function(){
-    if(isShowingError){
-      if(!cityEl.value && savedCity) cityEl.value = savedCity;
-      return;
-    }
-    origReset2();
-  };
-
-  // If something else clears the input via DOM, restore it within 50ms
-  setInterval(function(){
-    if(isShowingError && savedCity && !cityEl.value){
-      cityEl.value = savedCity;
-    }
-    if(isShowingError && savedCity && cityEl.value !== savedCity){
-      // Don't overwrite if user is currently fixing it - only restore if it became empty
-      // So we only restore empty -> saved, not different text
-    }
-  }, 100);
-
-  var MY_WHATSAPP = '918422994807';
-
-  var COUNTRY_MAP = {
-    "sri lanka": "Sri Lanka",
-    "singapore": "Singapore",
-    "indonesia": "Indonesia",
-    "japan": "Japan",
-    "thailand": "Thailand",
-    "vietnam": "Vietnam",
-    "uae": "United Arab Emirates",
-    "bhutan": "Bhutan"
-  };
-
-  function getDestKey(v){
-    v = (v||"").toLowerCase().trim();
-    if(!v) return null;
-    var all = ["sri lanka","singapore","indonesia","japan","thailand","vietnam","uae","bhutan","himachal pradesh","kashmir","kerala","north east"];
-    return all.find(k=>k===v) || all.find(k=>v.includes(k)) || null;
-  }
-  function isIndia(destKey){ return ["himachal pradesh","kashmir","kerala","north east"].indexOf(destKey) !== -1; }
-
-  function showError(msg){
-    isShowingError = true;
-    savedCity = cityEl.value; // lock current text before showing error
-    if(cityErrorText) cityErrorText.textContent = msg;
-    if(cityError) cityError.style.display = 'flex';
-    if(softWarning) softWarning.style.display = 'none';
-    if(cityGroup) cityGroup.classList.add('has-error');
-    cityEl.style.animation = 'none'; cityEl.offsetHeight; cityEl.style.animation = 'shake 0.4s ease';
-    // NEVER cityEl.value = '' here
-  }
-  function hideError(){
-    isShowingError = false;
-    if(cityError) cityError.style.display = 'none';
-    if(cityGroup) cityGroup.classList.remove('has-error');
-    // NEVER clear input here
-  }
-
-  function hasNumber(city){ return /\d/.test(city); }
-  function hasSpecial(city){ return /[^A-Za-z\s]/.test(city); }
-  function getInputError(city){
-    if(hasNumber(city)){
-      return 'Could not verify "' + city + '" - Numbers are not allowed. Enter a valid city name';
-    }
-    if(hasSpecial(city)){
-      return 'Could not verify "' + city + '" - Special characters are not allowed. Enter a valid city name';
-    }
-    if(city.replace(/[^A-Za-z]/g,'').length < 2){
-      return 'Could not verify "' + city + '" - Enter a valid city name';
-    }
-    return null;
-  }
-
-  async function checkCityOnMap(city, destKey){
-    var cityLow = city.toLowerCase().trim();
-    var cityForMap = cityLow.charAt(0).toUpperCase() + cityLow.slice(1);
-    var countryName = COUNTRY_MAP[destKey];
-    function normalize(s){ return (s||"").toLowerCase().trim().replace(/\s+/g,' '); }
-    function namesMatch(place, typed){
-      var candidates = [];
-      if(place.address){
-        var a = place.address;
-        candidates.push(a.city, a.town, a.village, a.municipality, a.suburb, a.county, a.state_district, a.hamlet, a.neighbourhood);
-      }
-      if(place.properties){
-        candidates.push(place.properties.name, place.properties.city, place.properties.state);
-      }
-      if(place.name) candidates.push(place.name);
-      if(place.display_name) candidates.push(place.display_name.split(',')[0]);
-      for(var i=0;i<candidates.length;i++){
-        if(candidates[i] && normalize(candidates[i]) === normalize(typed)) return true;
-      }
-      return false;
-    }
-    function getCountryFrom(place){
-      if(place.address && place.address.country) return place.address.country;
-      if(place.properties && place.properties.country) return place.properties.country;
-      return '';
-    }
-    function isSameCountry(mapCountry){
-      var mc = normalize(mapCountry);
-      var dc = normalize(countryName);
-      if(destKey === 'uae') return mc.indexOf('arab emirates') !== -1 || mc === 'uae';
-      return mc === dc;
-    }
-    var engines = [
-      'https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=10&q=' + encodeURIComponent(cityForMap),
-      'https://photon.komoot.io/api/?q=' + encodeURIComponent(cityForMap) + '&limit=10'
-    ];
-    for(var e=0;e<engines.length;e++){
-      try{
-        var resp = await fetch(engines[e], { headers: { 'Accept': 'application/json' } });
-        var data = await resp.json();
-        var list = data.features ? data.features : data;
-        if(!list || list.length === 0) continue;
-        for(var i=0;i<list.length;i++){
-          if(!namesMatch(list[i], cityLow)) continue;
-          var ctry = getCountryFrom(list[i]);
-          if(ctry && isSameCountry(ctry)){
-            return { ok: true };
-          }
-        }
-        for(var j=0;j<list.length;j++){
-          if(!namesMatch(list[j], cityLow)) continue;
-          var ctry2 = getCountryFrom(list[j]);
-          if(ctry2){
-            return { ok: false, wrongCountry: ctry2 };
-          }
-        }
-      }catch(err){ continue; }
-    }
-    return { ok: false, notFound: true };
-  }
-
-  // Let user write FULL text, error only after 2s stop
-  var typingTimer = null;
-  cityEl.addEventListener('input', function(){
-    savedCity = cityEl.value; // keep saving
-    hideError();
-    if(softWarning) softWarning.style.display = 'none';
-    clearTimeout(typingTimer);
-    typingTimer = setTimeout(async function(){
-      var city = cityEl.value.trim();
-      var destKey = getDestKey(destEl.value);
-      if(!city || !destKey || isIndia(destKey)) return;
-      var inputErr = getInputError(city);
-      if(inputErr){ showError(inputErr); return; }
-      var res = await checkCityOnMap(city, destKey);
-      if(!res.ok){
-        if(res.wrongCountry){
-          var niceCity = city.charAt(0).toUpperCase() + city.slice(1);
-          showError('"' + niceCity + '" is in ' + res.wrongCountry + '. Enter a city name in ' + COUNTRY_MAP[destKey] + '.');
-        } else {
-          showError('Could not verify "' + city + '" - Enter a valid city name');
-        }
-      } else {
-        hideError();
-      }
-    }, 2000);
-  });
-
-  form.addEventListener('submit', async function(e){
-    e.preventDefault();
-    clearTimeout(typingTimer);
-    var destVal = destEl.value.trim();
-    var cityVal = cityEl.value.trim();
-    var destKey = getDestKey(destVal);
-    if(!destKey){ showError('We currently do not operate in this destination.'); return; }
-    if(isIndia(destKey)){ sendWhatsApp(); return; }
-    if(!cityVal){ showError('Please enter a city name.'); return; }
-    var inputErr = getInputError(cityVal);
-    if(inputErr){ showError(inputErr); return; }
-    var btn = form.querySelector('.submit-btn');
-    var oldBtnText = btn ? btn.innerHTML : '';
-    if(btn){ btn.innerHTML = 'Verifying city...'; btn.disabled = true; }
-    var res = await checkCityOnMap(cityVal, destKey);
-    if(btn){ btn.innerHTML = oldBtnText; btn.disabled = false; }
-    if(!res.ok){
-      if(res.wrongCountry){
-        var niceCity2 = cityVal.charAt(0).toUpperCase() + cityVal.slice(1);
-        showError('"' + niceCity2 + '" is in ' + res.wrongCountry + '. Enter a city name in ' + COUNTRY_MAP[destKey] + '.');
-      } else {
-        showError('Could not verify "' + cityVal + '" - Enter a valid city name');
-      }
-      return; // BLOCKED, input stays filled
-    }
-    sendWhatsApp();
-  });
-
-  function sendWhatsApp(){
-    isShowingError = false; // only now we allow reset
-    var rooms = document.getElementById('rooms') ? document.getElementById('rooms').value : '';
-    var guests = document.getElementById('guests') ? document.getElementById('guests').value : '';
-    var rating = document.getElementById('rating') ? document.getElementById('rating').value : '';
-    var date = document.getElementById('date') ? document.getElementById('date').value : '';
-    var nights = document.getElementById('nights') ? document.getElementById('nights').value : '';
-    var msg = '*New Package Inquiry - Travesia*%0A%0A'
-      + '*Destination:* ' + encodeURIComponent(destEl.value) + '%0A'
-      + '*City:* ' + encodeURIComponent(cityEl.value) + '%0A'
-      + '*Rooms:* ' + encodeURIComponent(rooms) + '%0A'
-      + '*Guests:* ' + encodeURIComponent(guests) + '%0A'
-      + '*Hotel Rating:* ' + encodeURIComponent(rating) + '%0A'
-      + '*Departure Date:* ' + encodeURIComponent(date) + '%0A'
-      + '*Nights:* ' + encodeURIComponent(nights);
-    window.open('https://wa.me/' + MY_WHATSAPP + '?text=' + msg, '_blank');
-    if(modal) modal.classList.remove('show-modal');
-    // Real reset only after success - use original reset
-    savedCity = '';
-    form.reset();
-    hideError();
-    if(softWarning) softWarning.style.display = 'none';
-  }
-})();
-</script>
-<!-- FINAL CITY VALIDATION - WITH MODAL CLOSE RESET -->
-<script>
-(function(){
-  var form = document.getElementById('quote-form');
-  var destEl = document.getElementById('destination');
-  var cityEl = document.getElementById('city');
-  var cityError = document.getElementById('city-error');
-  var cityErrorText = document.getElementById('city-error-text');
-  var softWarning = document.getElementById('city-soft-warning');
-  var cityGroup = document.getElementById('city-group');
-  var modal = document.getElementById('package-form-modal');
-  if(!form || !destEl || !cityEl) return;
-
-  var savedCity = '';
-  var isShowingError = false;
-  var isSending = false; // true only during successful WhatsApp send
-
-  document.addEventListener('input', function(e){
-    if(e.target && e.target.id === 'city'){ savedCity = e.target.value; }
-  }, true);
-
-  var origReset = form.reset.bind(form);
-  form.reset = function(){
-    if(isShowingError && !isSending){
-      if(!cityEl.value && savedCity) cityEl.value = savedCity;
-      return;
-    }
-    origReset();
-  };
-
-  var newForm = form.cloneNode(true);
-  form.parentNode.replaceChild(newForm, form);
-  form = newForm;
-  destEl = document.getElementById('destination');
-  cityEl = document.getElementById('city');
-  cityError = document.getElementById('city-error');
-  cityErrorText = document.getElementById('city-error-text');
-  softWarning = document.getElementById('city-soft-warning');
-  cityGroup = document.getElementById('city-group');
-
-  var origReset2 = form.reset.bind(form);
-  form.reset = function(){
-    if(isShowingError && !isSending){
-      if(!cityEl.value && savedCity) cityEl.value = savedCity;
-      return;
-    }
-    origReset2();
-  };
-
-  setInterval(function(){
-    if(isShowingError && !isSending && savedCity && !cityEl.value){
-      cityEl.value = savedCity;
-    }
-  }, 100);
-
-  var MY_WHATSAPP = '918422994807';
-
-  var COUNTRY_MAP = {
-    "sri lanka": "Sri Lanka",
-    "singapore": "Singapore",
-    "indonesia": "Indonesia",
-    "japan": "Japan",
-    "thailand": "Thailand",
-    "vietnam": "Vietnam",
-    "uae": "United Arab Emirates",
-    "bhutan": "Bhutan"
-  };
-
-  function getDestKey(v){
-    v = (v||"").toLowerCase().trim();
-    if(!v) return null;
-    var all = ["sri lanka","singapore","indonesia","japan","thailand","vietnam","uae","bhutan","himachal pradesh","kashmir","kerala","north east"];
-    return all.find(k=>k===v) || all.find(k=>v.includes(k)) || null;
-  }
-  function isIndia(destKey){ return ["himachal pradesh","kashmir","kerala","north east"].indexOf(destKey) !== -1; }
-
-  function showError(msg){
-    isShowingError = true;
-    savedCity = cityEl.value;
-    if(cityErrorText) cityErrorText.textContent = msg;
-    if(cityError) cityError.style.display = 'flex';
-    if(softWarning) softWarning.style.display = 'none';
-    if(cityGroup) cityGroup.classList.add('has-error');
-    cityEl.style.animation = 'none'; cityEl.offsetHeight; cityEl.style.animation = 'shake 0.4s ease';
-  }
-  function hideError(){
-    isShowingError = false;
-    if(cityError) cityError.style.display = 'none';
-    if(cityGroup) cityGroup.classList.remove('has-error');
-  }
-
-  // --- NEW: CLOSE MODAL = VANISH ERROR + FRESH FORM FOR NEXT PERSON ---
-  function clearForNextOpen(){
-    isShowingError = false;
-    isSending = true; // allow real reset now
-    savedCity = '';
-    try{ origReset2(); }catch(e){ try{ form.reset(); }catch(e2){} }
-    // Fallback: manually clear if reset blocked
-    cityEl.value = '';
-    if(destEl) destEl.value = '';
-    hideError();
-    if(softWarning) softWarning.style.display = 'none';
-    isSending = false;
-  }
-
-  // 1. Close button inside modal (any close / X button)
-  document.addEventListener('click', function(e){
-    var t = e.target;
-    if(!t) return;
-    var isClose = t.closest && (t.closest('.close-modal') || t.closest('.modal-close') || t.closest('[data-close]') || t.closest('.close'));
-    if(isClose && modal && modal.contains(t)){
-      clearForNextOpen();
-    }
-    // 2. Click outside modal content = close
-    if(t === modal){
-      clearForNextOpen();
-    }
-  }, true);
-
-  // 3. ESC key = close
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && modal && modal.classList.contains('show-modal')){
-      clearForNextOpen();
-    }
-  });
-
-  // 4. If your code removes show-modal class to close, watch it
-  if(modal && window.MutationObserver){
-    var mo = new MutationObserver(function(){
-      if(!modal.classList.contains('show-modal')){
-        // Modal just closed - clear for next open
-        // Small delay so WhatsApp send (which also closes) doesn't double-clear incorrectly - it already cleared
-        setTimeout(function(){
-          if(!modal.classList.contains('show-modal')){
-            clearForNextOpen();
-          }
-        }, 50);
-      }
-    });
-    mo.observe(modal, { attributes: true, attributeFilter: ['class'] });
-  }
-
-  function hasNumber(city){ return /\d/.test(city); }
-  function hasSpecial(city){ return /[^A-Za-z\s]/.test(city); }
-  function getInputError(city){
-    if(hasNumber(city)){
-      return 'Could not verify "' + city + '" - Numbers are not allowed. Enter a valid city name';
-    }
-    if(hasSpecial(city)){
-      return 'Could not verify "' + city + '" - Special characters are not allowed. Enter a valid city name';
-    }
-    if(city.replace(/[^A-Za-z]/g,'').length < 2){
-      return 'Could not verify "' + city + '" - Enter a valid city name';
-    }
-    return null;
-  }
-
-  async function checkCityOnMap(city, destKey){
-    var cityLow = city.toLowerCase().trim();
-    var cityForMap = cityLow.charAt(0).toUpperCase() + cityLow.slice(1);
-    var countryName = COUNTRY_MAP[destKey];
-    function normalize(s){ return (s||"").toLowerCase().trim().replace(/\s+/g,' '); }
-    function namesMatch(place, typed){
-      var candidates = [];
-      if(place.address){
-        var a = place.address;
-        candidates.push(a.city, a.town, a.village, a.municipality, a.suburb, a.county, a.state_district, a.hamlet, a.neighbourhood);
-      }
-      if(place.properties){
-        candidates.push(place.properties.name, place.properties.city, place.properties.state);
-      }
-      if(place.name) candidates.push(place.name);
-      if(place.display_name) candidates.push(place.display_name.split(',')[0]);
-      for(var i=0;i<candidates.length;i++){
-        if(candidates[i] && normalize(candidates[i]) === normalize(typed)) return true;
-      }
-      return false;
-    }
-    function getCountryFrom(place){
-      if(place.address && place.address.country) return place.address.country;
-      if(place.properties && place.properties.country) return place.properties.country;
-      return '';
-    }
-    function isSameCountry(mapCountry){
-      var mc = normalize(mapCountry);
-      var dc = normalize(countryName);
-      if(destKey === 'uae') return mc.indexOf('arab emirates') !== -1 || mc === 'uae';
-      return mc === dc;
-    }
-    var engines = [
-      'https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=10&q=' + encodeURIComponent(cityForMap),
-      'https://photon.komoot.io/api/?q=' + encodeURIComponent(cityForMap) + '&limit=10'
-    ];
-    for(var e=0;e<engines.length;e++){
-      try{
-        var resp = await fetch(engines[e], { headers: { 'Accept': 'application/json' } });
-        var data = await resp.json();
-        var list = data.features ? data.features : data;
-        if(!list || list.length === 0) continue;
-        for(var i=0;i<list.length;i++){
-          if(!namesMatch(list[i], cityLow)) continue;
-          var ctry = getCountryFrom(list[i]);
-          if(ctry && isSameCountry(ctry)){
-            return { ok: true };
-          }
-        }
-        for(var j=0;j<list.length;j++){
-          if(!namesMatch(list[j], cityLow)) continue;
-          var ctry2 = getCountryFrom(list[j]);
-          if(ctry2){
-            return { ok: false, wrongCountry: ctry2 };
-          }
-        }
-      }catch(err){ continue; }
-    }
-    return { ok: false, notFound: true };
-  }
-
-  var typingTimer = null;
-  cityEl.addEventListener('input', function(){
-    savedCity = cityEl.value;
-    hideError();
-    if(softWarning) softWarning.style.display = 'none';
-    clearTimeout(typingTimer);
-    typingTimer = setTimeout(async function(){
-      var city = cityEl.value.trim();
-      var destKey = getDestKey(destEl.value);
-      if(!city || !destKey || isIndia(destKey)) return;
-      var inputErr = getInputError(city);
-      if(inputErr){ showError(inputErr); return; }
-      var res = await checkCityOnMap(city, destKey);
-      if(!res.ok){
-        if(res.wrongCountry){
-          var niceCity = city.charAt(0).toUpperCase() + city.slice(1);
-          showError('"' + niceCity + '" is in ' + res.wrongCountry + '. Enter a city name in ' + COUNTRY_MAP[destKey] + '.');
-        } else {
-          showError('Could not verify "' + city + '" - Enter a valid city name');
-        }
-      } else {
-        hideError();
-      }
-    }, 2000);
-  });
-
-  form.addEventListener('submit', async function(e){
-    e.preventDefault();
-    clearTimeout(typingTimer);
-    var destVal = destEl.value.trim();
-    var cityVal = cityEl.value.trim();
-    var destKey = getDestKey(destVal);
-    if(!destKey){ showError('We currently do not operate in this destination.'); return; }
-    if(isIndia(destKey)){ sendWhatsApp(); return; }
-    if(!cityVal){ showError('Please enter a city name.'); return; }
-    var inputErr = getInputError(cityVal);
-    if(inputErr){ showError(inputErr); return; }
-    var btn = form.querySelector('.submit-btn');
-    var oldBtnText = btn ? btn.innerHTML : '';
-    if(btn){ btn.innerHTML = 'Verifying city...'; btn.disabled = true; }
-    var res = await checkCityOnMap(cityVal, destKey);
-    if(btn){ btn.innerHTML = oldBtnText; btn.disabled = false; }
-    if(!res.ok){
-      if(res.wrongCountry){
-        var niceCity2 = cityVal.charAt(0).toUpperCase() + cityVal.slice(1);
-        showError('"' + niceCity2 + '" is in ' + res.wrongCountry + '. Enter a city name in ' + COUNTRY_MAP[destKey] + '.');
-      } else {
-        showError('Could not verify "' + cityVal + '" - Enter a valid city name');
-      }
-      return;
-    }
-    sendWhatsApp();
-  });
-
-  function sendWhatsApp(){
-    isShowingError = false;
-    isSending = true;
-    var rooms = document.getElementById('rooms') ? document.getElementById('rooms').value : '';
-    var guests = document.getElementById('guests') ? document.getElementById('guests').value : '';
-    var rating = document.getElementById('rating') ? document.getElementById('rating').value : '';
-    var date = document.getElementById('date') ? document.getElementById('date').value : '';
-    var nights = document.getElementById('nights') ? document.getElementById('nights').value : '';
-    var msg = '*New Package Inquiry - Travesia*%0A%0A'
-      + '*Destination:* ' + encodeURIComponent(destEl.value) + '%0A'
-      + '*City:* ' + encodeURIComponent(cityEl.value) + '%0A'
-      + '*Rooms:* ' + encodeURIComponent(rooms) + '%0A'
-      + '*Guests:* ' + encodeURIComponent(guests) + '%0A'
-      + '*Hotel Rating:* ' + encodeURIComponent(rating) + '%0A'
-      + '*Departure Date:* ' + encodeURIComponent(date) + '%0A'
-      + '*Nights:* ' + encodeURIComponent(nights);
-    window.open('https://wa.me/' + MY_WHATSAPP + '?text=' + msg, '_blank');
-    if(modal) modal.classList.remove('show-modal');
-    savedCity = '';
-    try{ origReset2(); }catch(e){}
-    hideError();
-    if(softWarning) softWarning.style.display = 'none';
-    isSending = false;
-  }
-})();
-</script>
-<script>
+<script id="tn-strict-packages-validation">
 (function () {
+  "use strict";
+
   function initTravesiaModal() {
-    var oldModal = document.getElementById('package-form-modal');
+    if (window.__tnPackagesModalInit) return;
+    window.__tnPackagesModalInit = true;
+
+    var oldModal = document.getElementById("package-form-modal");
     if (!oldModal) return;
 
     var modal = oldModal.cloneNode(true);
     oldModal.parentNode.replaceChild(modal, oldModal);
 
-    document.querySelectorAll('.package-card[data-destination]').forEach(function (card) {
+    document.querySelectorAll(".package-card[data-destination]").forEach(function (card) {
       var freshCard = card.cloneNode(true);
       card.parentNode.replaceChild(freshCard, card);
     });
 
-    var oldCta = document.getElementById('cta-open-form');
+    var oldCta = document.getElementById("cta-open-form");
     if (oldCta && oldCta.parentNode) {
       var freshCta = oldCta.cloneNode(true);
       oldCta.parentNode.replaceChild(freshCta, oldCta);
     }
 
-    var form = document.getElementById('quote-form');
-    var destEl = document.getElementById('destination');
-    var cityEl = document.getElementById('city');
-    var roomsEl = document.getElementById('rooms');
-    var guestsEl = document.getElementById('guests');
-    var ratingEl = document.getElementById('rating');
-    var dateEl = document.getElementById('date');
-    var nightsEl = document.getElementById('nights');
-    var destGroup = document.getElementById('dest-group');
-    var destError = document.getElementById('dest-error');
-    var destErrorText = document.getElementById('dest-error-text');
-    var citySuggestions = document.getElementById('city-suggestions');
-    var cityError = document.getElementById('city-error');
-    var cityErrorText = document.getElementById('city-error-text');
-    var softWarning = document.getElementById('city-soft-warning');
-    var cityGroup = document.getElementById('city-group');
-    var closeBtn = document.getElementById('close-form');
-    var ctaBtn = document.getElementById('cta-open-form');
-    var submitBtn = form ? form.querySelector('.submit-btn') : null;
-    var defaultSubmitHtml = submitBtn ? submitBtn.innerHTML : '';
+    var form = document.getElementById("quote-form");
+    var destEl = document.getElementById("destination");
+    var cityEl = document.getElementById("city");
+    var roomsEl = document.getElementById("rooms");
+    var guestsEl = document.getElementById("guests");
+    var ratingEl = document.getElementById("rating");
+    var dateEl = document.getElementById("date");
+    var nightsEl = document.getElementById("nights");
+    var destGroup = document.getElementById("dest-group");
+    var destError = document.getElementById("dest-error");
+    var destErrorText = document.getElementById("dest-error-text");
+    var citySuggestions = document.getElementById("city-suggestions");
+    var cityError = document.getElementById("city-error");
+    var cityErrorText = document.getElementById("city-error-text");
+    var softWarning = document.getElementById("city-soft-warning");
+    var cityGroup = document.getElementById("city-group");
+    var closeBtn = document.getElementById("close-form");
+    var ctaBtn = document.getElementById("cta-open-form");
+    var submitBtn = form ? form.querySelector(".submit-btn") : null;
+    var defaultSubmitHtml = submitBtn ? submitBtn.innerHTML : "";
 
     if (!form || !destEl || !cityEl) return;
 
-    var MY_WHATSAPP = '918422994807';
-    var DRAFTS_STORAGE_KEY = 'travesia_intl_drafts_v1';
+    var MY_WHATSAPP = "918422994807";
+    var DRAFTS_STORAGE_KEY = "travesia_intl_drafts_v1";
 
     var ALL_DESTINATIONS = [
-      'sri lanka', 'singapore', 'indonesia', 'japan', 'thailand', 'vietnam', 'uae', 'bhutan',
-      'himachal pradesh', 'kashmir', 'kerala', 'north east', 'india'
+      "sri lanka", "singapore", "indonesia", "japan", "thailand", "vietnam", "uae", "bhutan",
+      "himachal pradesh", "kashmir", "kerala", "north east", "india"
     ];
 
-    var INDIA_KEYS = ['himachal pradesh', 'kashmir', 'kerala', 'north east'];
+    var INDIA_KEYS = ["himachal pradesh", "kashmir", "kerala", "north east"];
 
     var COUNTRY_MAP = {
-      'sri lanka': 'Sri Lanka',
-      'singapore': 'Singapore',
-      'indonesia': 'Indonesia',
-      'japan': 'Japan',
-      'thailand': 'Thailand',
-      'vietnam': 'Vietnam',
-      'uae': 'United Arab Emirates',
-      'bhutan': 'Bhutan',
-      'india': 'India'
+      "sri lanka": "Sri Lanka",
+      "singapore": "Singapore",
+      "indonesia": "Indonesia",
+      "japan": "Japan",
+      "thailand": "Thailand",
+      "vietnam": "Vietnam",
+      "uae": "United Arab Emirates",
+      "bhutan": "Bhutan",
+      "india": "India"
     };
 
     var COUNTRY_CODE = {
-      'sri lanka': 'lk',
-      'singapore': 'sg',
-      'indonesia': 'id',
-      'japan': 'jp',
-      'thailand': 'th',
-      'vietnam': 'vn',
-      'uae': 'ae',
-      'bhutan': 'bt',
-      'india': 'in'
+      "sri lanka": "lk",
+      "singapore": "sg",
+      "indonesia": "id",
+      "japan": "jp",
+      "thailand": "th",
+      "vietnam": "vn",
+      "uae": "ae",
+      "bhutan": "bt",
+      "india": "in"
     };
 
     var INDIA_DISPLAY_MAP = {
-      'himachal pradesh': 'Himachal Pradesh',
-      'kashmir': 'Kashmir',
-      'kerala': 'Kerala',
-      'north east': 'North East'
+      "himachal pradesh": "Himachal Pradesh",
+      "kashmir": "Kashmir",
+      "kerala": "Kerala",
+      "north east": "North East"
     };
 
     var INDIA_STATES_MAP = {
-      'himachal pradesh': ['himachal pradesh'],
-      'kashmir': ['jammu and kashmir', 'jammu & kashmir'],
-      'kerala': ['kerala'],
-      'north east': [
-        'arunachal pradesh',
-        'assam',
-        'manipur',
-        'meghalaya',
-        'mizoram',
-        'nagaland',
-        'sikkim',
-        'tripura'
+      "himachal pradesh": ["himachal pradesh"],
+      "kashmir": ["jammu and kashmir", "jammu & kashmir"],
+      "kerala": ["kerala"],
+      "north east": [
+        "arunachal pradesh",
+        "assam",
+        "manipur",
+        "meghalaya",
+        "mizoram",
+        "nagaland",
+        "sikkim",
+        "tripura"
       ]
     };
 
     var ALLOWED_CITIES = {
-      'sri lanka': ['Colombo', 'Kandy', 'Ella', 'Galle', 'Negombo', 'Nuwara Eliya', 'Sigiriya', 'Mirissa'],
-      'singapore': ['Marina Bay', 'Sentosa', 'Orchard Road', 'Chinatown', 'Little India'],
-      'indonesia': ['Bali', 'Jakarta', 'Ubud', 'Seminyak', 'Surabaya', 'Yogyakarta'],
-      'japan': ['Tokyo', 'Kyoto', 'Osaka', 'Hiroshima', 'Sapporo', 'Nara'],
-      'thailand': ['Bangkok', 'Phuket', 'Krabi', 'Chiang Mai', 'Pattaya', 'Koh Samui'],
-      'vietnam': ['Hanoi', 'Halong Bay', 'Ho Chi Minh City', 'Da Nang', 'Hoi An'],
-      'uae': ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ras Al Khaimah', 'Ajman'],
-      'bhutan': ['Thimphu', 'Paro', 'Punakha', 'Phobjikha Valley'],
-      'himachal pradesh': ['Shimla', 'Manali', 'Dharamshala', 'Kasol', 'Spiti'],
-      'kashmir': ['Srinagar', 'Gulmarg', 'Pahalgam', 'Sonamarg', 'Jammu'],
-      'kerala': ['Munnar', 'Alleppey', 'Kochi', 'Kovalam', 'Thekkady', 'Wayanad'],
-      'north east': ['Darjeeling', 'Gangtok', 'Shillong', 'Kaziranga', 'Tawang', 'Ziro', 'Pelling', 'Lachung', 'Guwahati'],
-      'india': ['Goa', 'Jaipur', 'Udaipur', 'Agra', 'Mumbai', 'New Delhi', 'Varanasi', 'Rishikesh', 'Leh', 'Andaman', 'Coorg', 'Ooty', 'Pondicherry', 'Hampi', 'Bengaluru']
+      "sri lanka": ["Colombo", "Kandy", "Ella", "Galle", "Negombo", "Nuwara Eliya", "Sigiriya", "Mirissa"],
+      "singapore": ["Marina Bay", "Sentosa", "Orchard Road", "Chinatown", "Little India"],
+      "indonesia": ["Bali", "Jakarta", "Ubud", "Seminyak", "Surabaya", "Yogyakarta"],
+      "japan": ["Tokyo", "Kyoto", "Osaka", "Hiroshima", "Sapporo", "Nara"],
+      "thailand": ["Bangkok", "Phuket", "Krabi", "Chiang Mai", "Pattaya", "Koh Samui"],
+      "vietnam": ["Hanoi", "Halong Bay", "Ho Chi Minh City", "Da Nang", "Hoi An"],
+      "uae": ["Dubai", "Abu Dhabi", "Sharjah", "Ras Al Khaimah", "Ajman"],
+      "bhutan": ["Thimphu", "Paro", "Punakha", "Phobjikha Valley"],
+      "himachal pradesh": ["Shimla", "Manali", "Dharamshala", "Kasol", "Spiti"],
+      "kashmir": ["Srinagar", "Gulmarg", "Pahalgam", "Sonamarg", "Jammu"],
+      "kerala": ["Munnar", "Alleppey", "Kochi", "Kovalam", "Thekkady", "Wayanad"],
+      "north east": ["Darjeeling", "Gangtok", "Shillong", "Kaziranga", "Tawang", "Ziro", "Pelling", "Lachung", "Guwahati"],
+      "india": ["Goa", "Jaipur", "Udaipur", "Agra", "Mumbai", "New Delhi", "Varanasi", "Rishikesh", "Leh", "Andaman", "Coorg", "Ooty", "Pondicherry", "Hampi", "Bengaluru"]
     };
 
     var COMMON_CITIES = {
-      'sri lanka': ['Colombo', 'Kandy', 'Ella', 'Galle', 'Negombo', 'Nuwara Eliya', 'Sigiriya', 'Mirissa', 'Bentota', 'Hikkaduwa', 'Unawatuna', 'Trincomalee', 'Arugam Bay', 'Anuradhapura', 'Polonnaruwa', 'Dambulla', 'Yala', 'Jaffna'],
-      'singapore': ['Singapore', 'Marina Bay', 'Sentosa', 'Orchard Road', 'Orchard', 'Chinatown', 'Little India', 'Clarke Quay', 'Bugis', 'Changi', 'Jurong', 'Woodlands', 'Tampines'],
-      'indonesia': ['Bali', 'Jakarta', 'Ubud', 'Seminyak', 'Surabaya', 'Yogyakarta', 'Jogja', 'Bandung', 'Kuta', 'Canggu', 'Nusa Dua', 'Jimbaran', 'Sanur', 'Uluwatu', 'Denpasar', 'Nusa Penida', 'Lombok', 'Gili Trawangan', 'Labuan Bajo', 'Komodo', 'Medan', 'Batam', 'Bintan'],
-      'japan': ['Tokyo', 'Kyoto', 'Osaka', 'Hiroshima', 'Sapporo', 'Nara', 'Yokohama', 'Nagoya', 'Fukuoka', 'Kobe', 'Hakone', 'Kamakura', 'Nikko', 'Takayama', 'Kanazawa', 'Okinawa', 'Naha', 'Nagasaki', 'Sendai', 'Mount Fuji', 'Niseko', 'Shinjuku', 'Shibuya'],
-      'thailand': ['Bangkok', 'Phuket', 'Krabi', 'Chiang Mai', 'Pattaya', 'Koh Samui', 'Samui', 'Chiang Rai', 'Hua Hin', 'Ayutthaya', 'Ao Nang', 'Phi Phi', 'Koh Phi Phi', 'Koh Phangan', 'Koh Tao', 'Koh Lanta', 'Koh Chang', 'Kanchanaburi'],
-      'vietnam': ['Hanoi', 'Halong Bay', 'Ha Long', 'Ha Long Bay', 'Ho Chi Minh City', 'Saigon', 'Da Nang', 'Danang', 'Hoi An', 'Nha Trang', 'Phu Quoc', 'Sapa', 'Sa Pa', 'Hue', 'Dalat', 'Da Lat', 'Mui Ne', 'Ninh Binh', 'Can Tho', 'Vung Tau'],
-      'uae': ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ras Al Khaimah', 'Ajman', 'Fujairah', 'Al Ain', 'Umm Al Quwain', 'Palm Jumeirah'],
-      'bhutan': ['Thimphu', 'Paro', 'Punakha', 'Phobjikha Valley', 'Phobjikha', 'Bumthang', 'Trongsa', 'Wangdue Phodrang', 'Phuentsholing'],
-      'himachal pradesh': ['Shimla', 'Manali', 'Dharamshala', 'Dharamsala', 'McLeod Ganj', 'Mcleodganj', 'Kasol', 'Spiti', 'Spiti Valley', 'Kaza', 'Dalhousie', 'Khajjiar', 'Kullu', 'Bir', 'Bir Billing', 'Kasauli', 'Solan', 'Chail', 'Kufri', 'Palampur', 'Kinnaur', 'Keylong', 'Tirthan Valley', 'Narkanda'],
-      'kashmir': ['Srinagar', 'Gulmarg', 'Pahalgam', 'Sonamarg', 'Jammu', 'Patnitop', 'Katra', 'Vaishno Devi', 'Doodhpathri', 'Yousmarg', 'Anantnag'],
-      'kerala': ['Munnar', 'Alleppey', 'Alappuzha', 'Kochi', 'Cochin', 'Ernakulam', 'Kovalam', 'Thekkady', 'Wayanad', 'Trivandrum', 'Thiruvananthapuram', 'Kumarakom', 'Varkala', 'Kozhikode', 'Calicut', 'Thrissur', 'Athirappilly', 'Vagamon', 'Bekal', 'Fort Kochi'],
-      'north east': ['Darjeeling', 'Gangtok', 'Shillong', 'Kaziranga', 'Tawang', 'Ziro', 'Pelling', 'Lachung', 'Lachen', 'Guwahati', 'Kalimpong', 'Kurseong', 'Cherrapunji', 'Sohra', 'Kohima', 'Imphal', 'Agartala', 'Aizawl', 'Itanagar', 'Majuli', 'Ravangla', 'Namchi'],
-      'india': [
-        'Goa', 'Panaji', 'Calangute', 'Baga', 'Jaipur', 'Udaipur', 'Jodhpur', 'Jaisalmer', 'Pushkar', 'Bikaner', 'Mount Abu', 'Ranthambore', 'Ajmer',
-        'Agra', 'Mathura', 'Vrindavan', 'Varanasi', 'Lucknow', 'Ayodhya', 'Prayagraj',
-        'Rishikesh', 'Haridwar', 'Mussoorie', 'Nainital', 'Dehradun', 'Jim Corbett', 'Corbett', 'Almora', 'Auli', 'Kedarnath', 'Badrinath',
-        'Mumbai', 'Pune', 'Lonavala', 'Mahabaleshwar', 'Panchgani', 'Alibaug', 'Nashik', 'Shirdi', 'Aurangabad', 'Nagpur', 'Matheran',
-        'New Delhi', 'Delhi', 'Gurugram', 'Gurgaon', 'Noida', 'Chandigarh', 'Amritsar', 'Ludhiana',
-        'Shimla', 'Manali', 'Dharamshala', 'McLeod Ganj', 'Kasol', 'Spiti', 'Spiti Valley', 'Dalhousie', 'Kullu',
-        'Srinagar', 'Gulmarg', 'Pahalgam', 'Sonamarg', 'Jammu', 'Katra', 'Leh', 'Ladakh', 'Nubra Valley', 'Pangong',
-        'Munnar', 'Alleppey', 'Alappuzha', 'Kochi', 'Cochin', 'Kovalam', 'Thekkady', 'Wayanad', 'Trivandrum', 'Thiruvananthapuram', 'Kumarakom', 'Varkala', 'Kozhikode',
-        'Darjeeling', 'Gangtok', 'Shillong', 'Kaziranga', 'Guwahati', 'Kalimpong', 'Cherrapunji', 'Kohima', 'Imphal', 'Agartala', 'Aizawl', 'Itanagar',
-        'Bengaluru', 'Bangalore', 'Mysuru', 'Mysore', 'Coorg', 'Madikeri', 'Hampi', 'Gokarna', 'Chikmagalur', 'Mangalore', 'Mangaluru',
-        'Chennai', 'Ooty', 'Kodaikanal', 'Madurai', 'Rameswaram', 'Kanyakumari', 'Mahabalipuram', 'Pondicherry', 'Puducherry', 'Coimbatore', 'Coonoor',
-        'Hyderabad', 'Visakhapatnam', 'Vizag', 'Tirupati', 'Vijayawada',
-        'Kolkata', 'Siliguri', 'Sundarbans', 'Digha', 'Puri', 'Konark', 'Bhubaneswar',
-        'Ahmedabad', 'Surat', 'Vadodara', 'Dwarka', 'Somnath', 'Kutch', 'Rann of Kutch', 'Bhuj', 'Gir', 'Daman', 'Diu',
-        'Indore', 'Bhopal', 'Ujjain', 'Khajuraho', 'Jabalpur', 'Gwalior', 'Kanha', 'Bandhavgarh',
-        'Ranchi', 'Patna', 'Bodh Gaya', 'Andaman', 'Port Blair', 'Havelock', 'Havelock Island', 'Neil Island', 'Lakshadweep'
+      "sri lanka": ["Colombo", "Kandy", "Ella", "Galle", "Negombo", "Nuwara Eliya", "Sigiriya", "Mirissa", "Bentota", "Hikkaduwa", "Unawatuna", "Trincomalee", "Arugam Bay", "Anuradhapura", "Polonnaruwa", "Dambulla", "Yala", "Jaffna", "Matara", "Kalutara", "Hambantota", "Pasikudah", "Passikudah", "Tangalle", "Weligama", "Hatton", "Haputale", "Batticaloa", "Kurunegala", "Ratnapura", "Badulla", "Matale", "Chilaw", "Bandarawela", "Ahangama"],
+      "singapore": ["Singapore", "Marina Bay", "Sentosa", "Orchard Road", "Orchard", "Chinatown", "Little India", "Clarke Quay", "Bugis", "Changi", "Jurong", "Woodlands", "Tampines"],
+      "indonesia": ["Bali", "Jakarta", "Ubud", "Seminyak", "Surabaya", "Yogyakarta", "Jogja", "Bandung", "Kuta", "Canggu", "Nusa Dua", "Jimbaran", "Sanur", "Uluwatu", "Denpasar", "Nusa Penida", "Lombok", "Gili Trawangan", "Labuan Bajo", "Komodo", "Medan", "Batam", "Bintan"],
+      "japan": ["Tokyo", "Kyoto", "Osaka", "Hiroshima", "Sapporo", "Nara", "Yokohama", "Nagoya", "Fukuoka", "Kobe", "Hakone", "Kamakura", "Nikko", "Takayama", "Kanazawa", "Okinawa", "Naha", "Nagasaki", "Sendai", "Mount Fuji", "Niseko", "Shinjuku", "Shibuya"],
+      "thailand": ["Bangkok", "Phuket", "Krabi", "Chiang Mai", "Pattaya", "Koh Samui", "Samui", "Chiang Rai", "Hua Hin", "Ayutthaya", "Ao Nang", "Phi Phi", "Koh Phi Phi", "Koh Phangan", "Koh Tao", "Koh Lanta", "Koh Chang", "Kanchanaburi"],
+      "vietnam": ["Hanoi", "Halong Bay", "Ha Long", "Ha Long Bay", "Ho Chi Minh City", "Saigon", "Da Nang", "Danang", "Hoi An", "Nha Trang", "Phu Quoc", "Sapa", "Sa Pa", "Hue", "Dalat", "Da Lat", "Mui Ne", "Ninh Binh", "Can Tho", "Vung Tau"],
+      "uae": ["Dubai", "Abu Dhabi", "Sharjah", "Ras Al Khaimah", "Ajman", "Fujairah", "Al Ain", "Umm Al Quwain", "Palm Jumeirah"],
+      "bhutan": ["Thimphu", "Paro", "Punakha", "Phobjikha Valley", "Phobjikha", "Bumthang", "Trongsa", "Wangdue Phodrang", "Phuentsholing"],
+      "himachal pradesh": ["Shimla", "Manali", "Dharamshala", "Dharamsala", "McLeod Ganj", "Mcleodganj", "Kasol", "Spiti", "Spiti Valley", "Kaza", "Dalhousie", "Khajjiar", "Kullu", "Bir", "Bir Billing", "Kasauli", "Solan", "Chail", "Kufri", "Palampur", "Kinnaur", "Keylong", "Tirthan Valley", "Narkanda", "Mandi", "Nahan", "Kangra", "Chamba"],
+      "kashmir": ["Srinagar", "Gulmarg", "Pahalgam", "Sonamarg", "Jammu", "Patnitop", "Katra", "Vaishno Devi", "Doodhpathri", "Yousmarg", "Anantnag", "Baramulla", "Sopore", "Pulwama", "Kupwara"],
+      "kerala": ["Munnar", "Alleppey", "Alappuzha", "Kochi", "Cochin", "Ernakulam", "Kovalam", "Thekkady", "Wayanad", "Trivandrum", "Thiruvananthapuram", "Kumarakom", "Varkala", "Kozhikode", "Calicut", "Thrissur", "Athirappilly", "Vagamon", "Bekal", "Fort Kochi", "Kollam", "Kannur", "Palakkad", "Kottayam", "Guruvayur"],
+      "north east": ["Darjeeling", "Sikkim", "Gangtok", "Shillong", "Kaziranga", "Tawang", "Ziro", "Pelling", "Lachung", "Lachen", "Guwahati", "Kalimpong", "Kurseong", "Mirik", "Siliguri", "Cherrapunji", "Sohra", "Kohima", "Imphal", "Agartala", "Aizawl", "Itanagar", "Majuli", "Ravangla", "Namchi"],
+      "india": [
+        "Goa", "Panaji", "Calangute", "Baga", "Jaipur", "Udaipur", "Jodhpur", "Jaisalmer", "Pushkar", "Bikaner", "Mount Abu", "Ranthambore", "Ajmer",
+        "Agra", "Mathura", "Vrindavan", "Varanasi", "Lucknow", "Ayodhya", "Prayagraj",
+        "Rishikesh", "Haridwar", "Mussoorie", "Nainital", "Dehradun", "Jim Corbett", "Corbett", "Almora", "Auli", "Kedarnath", "Badrinath",
+        "Mumbai", "Pune", "Lonavala", "Mahabaleshwar", "Panchgani", "Alibaug", "Nashik", "Shirdi", "Aurangabad", "Nagpur", "Matheran",
+        "New Delhi", "Delhi", "Gurugram", "Gurgaon", "Noida", "Chandigarh", "Amritsar", "Ludhiana",
+        "Shimla", "Manali", "Dharamshala", "Dharamsala", "McLeod Ganj", "Kasol", "Spiti", "Spiti Valley", "Dalhousie", "Kullu",
+        "Srinagar", "Gulmarg", "Pahalgam", "Sonamarg", "Jammu", "Katra", "Leh", "Ladakh", "Nubra Valley", "Pangong",
+        "Munnar", "Alleppey", "Alappuzha", "Kochi", "Cochin", "Ernakulam", "Kovalam", "Thekkady", "Wayanad", "Trivandrum", "Thiruvananthapuram", "Kumarakom", "Varkala", "Kozhikode",
+        "Darjeeling", "Gangtok", "Shillong", "Kaziranga", "Guwahati", "Kalimpong", "Cherrapunji", "Kohima", "Imphal", "Agartala", "Aizawl", "Itanagar",
+        "Bengaluru", "Bangalore", "Mysuru", "Mysore", "Coorg", "Madikeri", "Hampi", "Gokarna", "Chikmagalur", "Mangalore", "Mangaluru",
+        "Chennai", "Ooty", "Kodaikanal", "Madurai", "Rameswaram", "Kanyakumari", "Mahabalipuram", "Pondicherry", "Puducherry", "Coimbatore", "Coonoor",
+        "Hyderabad", "Visakhapatnam", "Vizag", "Tirupati", "Vijayawada",
+        "Kolkata", "Siliguri", "Sundarbans", "Digha", "Puri", "Konark", "Bhubaneswar",
+        "Ahmedabad", "Surat", "Vadodara", "Dwarka", "Somnath", "Kutch", "Rann of Kutch", "Bhuj", "Gir", "Daman", "Diu",
+        "Indore", "Bhopal", "Ujjain", "Khajuraho", "Jabalpur", "Gwalior", "Kanha", "Bandhavgarh",
+        "Ranchi", "Patna", "Bodh Gaya", "Andaman", "Port Blair", "Havelock", "Havelock Island", "Neil Island", "Lakshadweep"
       ]
     };
 
     var isShowingError = false;
-    var lockedCityValue = '';
+    var lockedCityValue = "";
     var origReset = form.reset.bind(form);
     form.reset = function () {
       if (isShowingError) {
@@ -3395,19 +2064,25 @@
       origReset();
     };
 
+    function normalize(s) {
+      return (s || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\u0111/g, "d")
+        .replace(/\u0110/g, "D")
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, " ");
+    }
+
+    // Strict Destination Match: ONLY the 12 packages + India (exact normalized equality, case-insensitive)
     function getDestKey(val) {
-      var v = (val || '').toLowerCase().trim();
+      var v = normalize(val);
       if (!v) return null;
-      if (v === 'united arab emirates' || v.indexOf('united arab emirates') !== -1) return 'uae';
+      if (/\d/.test(v) || /[^a-z\s]/.test(v)) return null;
+      if (v === "united arab emirates") return "uae";
       for (var i = 0; i < ALL_DESTINATIONS.length; i++) {
         if (ALL_DESTINATIONS[i] === v) return ALL_DESTINATIONS[i];
-      }
-      for (var j = 0; j < ALL_DESTINATIONS.length; j++) {
-        if (ALL_DESTINATIONS[j] === 'india') {
-          if (/\bindia\b/.test(v)) return 'india';
-        } else if (v.indexOf(ALL_DESTINATIONS[j]) !== -1) {
-          return ALL_DESTINATIONS[j];
-        }
       }
       return null;
     }
@@ -3418,104 +2093,94 @@
 
     function getDestDisplayName(destKey) {
       if (isIndia(destKey)) return INDIA_DISPLAY_MAP[destKey];
-      return COUNTRY_MAP[destKey];
-    }
-
-    function normalize(s) {
-      return (s || '')
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/\u0111/g, 'd')
-        .replace(/\u0110/g, 'D')
-        .toLowerCase()
-        .trim()
-        .replace(/\s+/g, ' ');
-    }
-
-    function compact(s) {
-      return normalize(s).replace(/\s+/g, '');
+      return COUNTRY_MAP[destKey] || destKey;
     }
 
     function formatNiceCity(city) {
       return city.trim().split(/\s+/).map(function (w) {
-        return w ? w.charAt(0).toUpperCase() + w.slice(1) : '';
-      }).join(' ');
+        return w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : "";
+      }).join(" ");
     }
 
     function updateCitySuggestions(destValue) {
       var key = getDestKey(destValue);
-      if (citySuggestions) citySuggestions.innerHTML = '';
-      var placeholder = 'e.g. Enter City';
+      if (citySuggestions) citySuggestions.innerHTML = "";
+      var placeholder = "e.g. Enter City";
       if (key && ALLOWED_CITIES[key]) {
-        placeholder = 'e.g. ' + ALLOWED_CITIES[key][0];
+        placeholder = "e.g. " + ALLOWED_CITIES[key][0];
         if (citySuggestions) {
           ALLOWED_CITIES[key].forEach(function (c) {
-            var opt = document.createElement('option');
+            var opt = document.createElement("option");
             opt.value = c;
             citySuggestions.appendChild(opt);
           });
         }
       }
-      cityEl.setAttribute('placeholder', placeholder);
+      cityEl.setAttribute("placeholder", placeholder);
     }
 
     function showDestError(msg) {
       isShowingError = true;
       lockedCityValue = cityEl.value;
       if (destErrorText) destErrorText.textContent = msg;
-      if (destError) destError.style.display = 'flex';
-      if (softWarning) softWarning.style.display = 'none';
-      if (destGroup) destGroup.classList.add('has-error');
-      destEl.style.animation = 'none';
-      destEl.offsetHeight;
-      destEl.style.animation = 'shake 0.4s ease';
+      if (destError) destError.style.display = "flex";
+      if (softWarning) softWarning.style.display = "none";
+      if (destGroup) destGroup.classList.add("has-error");
+      destEl.style.animation = "none";
+      void destEl.offsetHeight;
+      destEl.style.animation = "shake 0.4s ease";
     }
 
     function hideDestError() {
-      if (!cityError || cityError.style.display === 'none') isShowingError = false;
-      if (destError) destError.style.display = 'none';
-      if (destGroup) destGroup.classList.remove('has-error');
+      if (!cityError || cityError.style.display === "none") isShowingError = false;
+      if (destError) destError.style.display = "none";
+      if (destGroup) destGroup.classList.remove("has-error");
     }
 
     function showError(msg) {
       isShowingError = true;
       lockedCityValue = cityEl.value;
       if (cityErrorText) cityErrorText.textContent = msg;
-      if (cityError) cityError.style.display = 'flex';
-      if (softWarning) softWarning.style.display = 'none';
-      if (cityGroup) cityGroup.classList.add('has-error');
-      cityEl.style.animation = 'none';
-      cityEl.offsetHeight;
-      cityEl.style.animation = 'shake 0.4s ease';
+      if (cityError) cityError.style.display = "flex";
+      if (softWarning) softWarning.style.display = "none";
+      if (cityGroup) cityGroup.classList.add("has-error");
+      cityEl.style.animation = "none";
+      void cityEl.offsetHeight;
+      cityEl.style.animation = "shake 0.4s ease";
     }
 
     function showSoftWarning() {
-      if (softWarning && (!cityError || cityError.style.display === 'none') && (!destError || destError.style.display === 'none')) {
-        softWarning.style.display = 'flex';
+      if (softWarning && (!cityError || cityError.style.display === "none") && (!destError || destError.style.display === "none")) {
+        softWarning.style.display = "flex";
       }
     }
 
     function hideSoftWarning() {
-      if (softWarning) softWarning.style.display = 'none';
+      if (softWarning) softWarning.style.display = "none";
     }
 
     function hideError() {
-      if (!destError || destError.style.display === 'none') isShowingError = false;
-      if (cityError) cityError.style.display = 'none';
-      if (cityGroup) cityGroup.classList.remove('has-error');
+      if (!destError || destError.style.display === "none") isShowingError = false;
+      if (cityError) cityError.style.display = "none";
+      if (cityGroup) cityGroup.classList.remove("has-error");
     }
 
+    // Strict input filter: ONLY uppercase/lowercase letters & spaces, no numbers, no special chars, no repeating gibberish
     function getInputError(rawCity) {
-      var city = (rawCity || '').trim();
-      if (!city) return 'Please enter a city name.';
+      var city = (rawCity || "").trim();
+      if (!city) return "Please enter a city name.";
       if (/\d/.test(city)) {
-        return 'Could not verify "' + city + '" - Numbers are not allowed. Enter a valid city name';
+        return "Could not verify \"" + city + "\" - Numbers are not allowed. Enter a valid city name";
       }
       if (/[^A-Za-z\s]/.test(city)) {
-        return 'Could not verify "' + city + '" - Special characters are not allowed. Enter a valid city name';
+        return "Could not verify \"" + city + "\" - Special characters are not allowed. Enter a valid city name";
       }
-      if (city.replace(/[^A-Za-z]/g, '').length < 2) {
-        return 'Could not verify "' + city + '" - Enter a valid city name';
+      var lettersOnly = city.replace(/[^A-Za-z]/g, "");
+      if (lettersOnly.length < 2) {
+        return "Could not verify \"" + city + "\" - Enter a valid city name";
+      }
+      if (/^([a-z])\1+$/i.test(lettersOnly)) {
+        return "Could not verify \"" + city + "\" - Enter a valid city name";
       }
       return null;
     }
@@ -3525,8 +2190,8 @@
 
     function readAllDrafts() {
       try {
-        var parsed = JSON.parse(localStorage.getItem(DRAFTS_STORAGE_KEY) || '{}');
-        return parsed && typeof parsed === 'object' ? parsed : {};
+        var parsed = JSON.parse(localStorage.getItem(DRAFTS_STORAGE_KEY) || "{}");
+        return parsed && typeof parsed === "object" ? parsed : {};
       } catch (e) {
         return {};
       }
@@ -3540,8 +2205,7 @@
 
     function getSavedDraft(destKey) {
       if (!destKey) return null;
-      var all = readAllDrafts();
-      return all[destKey] || null;
+      return readAllDrafts()[destKey] || null;
     }
 
     function deleteDraft(destKey) {
@@ -3554,24 +2218,24 @@
 
     function hasAnyOtherFieldValue() {
       return [cityEl, roomsEl, guestsEl, dateEl, nightsEl].some(function (el) {
-        return el && (el.value || '').trim() !== '';
+        return el && (el.value || "").trim() !== "";
       });
     }
 
     function captureCurrentDraftObj() {
       return {
-        destination: destEl.value || '',
-        city: cityEl.value || '',
-        rooms: roomsEl ? (roomsEl.value || '') : '',
-        guests: guestsEl ? (guestsEl.value || '') : '',
-        rating: ratingEl ? (ratingEl.value || '3 Star') : '3 Star',
-        date: dateEl ? (dateEl.value || '') : '',
-        nights: nightsEl ? (nightsEl.value || '') : ''
+        destination: destEl.value || "",
+        city: cityEl.value || "",
+        rooms: roomsEl ? (roomsEl.value || "") : "",
+        guests: guestsEl ? (guestsEl.value || "") : "",
+        rating: ratingEl ? (ratingEl.value || "3 Star") : "3 Star",
+        date: dateEl ? (dateEl.value || "") : "",
+        nights: nightsEl ? (nightsEl.value || "") : ""
       };
     }
 
     function flushDraftNow() {
-      if (!modal.classList.contains('show-modal')) return;
+      if (!modal.classList.contains("show-modal")) return;
       var dk = getDestKey(destEl.value);
       if (dk && hasAnyOtherFieldValue()) {
         var all = readAllDrafts();
@@ -3581,19 +2245,19 @@
     }
 
     function ensureRestoreElement() {
-      var existing = document.getElementById('travesia-restore-box');
+      var existing = document.getElementById("travesia-restore-box");
       if (existing) return existing;
-      var el = document.createElement('div');
-      el.id = 'travesia-restore-box';
-      el.style.cssText = 'display:none;margin:-4px 0 14px 0;padding:10px 12px;border-radius:8px;background:#eef6ff;border:1px solid #bcd8ff;font-size:12.5px;color:#1a4a7a;cursor:pointer;align-items:center;justify-content:space-between;gap:10px;';
-      el.innerHTML = '<span id="travesia-restore-text"></span><span style="font-weight:700;color:#0b5ed7;white-space:nowrap;">Restore &#8634;</span>';
+      var el = document.createElement("div");
+      el.id = "travesia-restore-box";
+      el.style.cssText = "display:none;margin:-4px 0 14px 0;padding:10px 12px;border-radius:8px;background:#eef6ff;border:1px solid #bcd8ff;font-size:12.5px;color:#1a4a7a;cursor:pointer;align-items:center;justify-content:space-between;gap:10px;";
+      el.innerHTML = "<span id=\"travesia-restore-text\"></span><span style=\"font-weight:700;color:#0b5ed7;white-space:nowrap;\">Restore &#8634;</span>";
 
-      var destGroup = destEl.closest('.input-group') || destEl.parentNode;
-      if (destGroup && destGroup.parentNode) {
-        destGroup.parentNode.insertBefore(el, destGroup.nextSibling);
+      var destGrp = destEl.closest(".input-group") || destEl.parentNode;
+      if (destGrp && destGrp.parentNode) {
+        destGrp.parentNode.insertBefore(el, destGrp.nextSibling);
       }
 
-      el.addEventListener('click', function () {
+      el.addEventListener("click", function () {
         var dk = getDestKey(destEl.value);
         if (!dk) return;
         var draft = sessionBaselineDraft[dk] || getSavedDraft(dk);
@@ -3601,20 +2265,20 @@
 
         restoredInSession[dk] = true;
         destEl.value = draft.destination || destEl.value;
-        cityEl.value = draft.city || '';
-        if (roomsEl) roomsEl.value = draft.rooms || '';
-        if (guestsEl) guestsEl.value = draft.guests || '';
-        if (ratingEl) ratingEl.value = draft.rating || '3 Star';
-        if (dateEl) dateEl.value = draft.date || '';
-        if (nightsEl) nightsEl.value = draft.nights || '';
+        cityEl.value = draft.city || "";
+        if (roomsEl) roomsEl.value = draft.rooms || "";
+        if (guestsEl) guestsEl.value = draft.guests || "";
+        if (ratingEl) ratingEl.value = draft.rating || "3 Star";
+        if (dateEl) dateEl.value = draft.date || "";
+        if (nightsEl) nightsEl.value = draft.nights || "";
 
         updateCitySuggestions(destEl.value);
         hideDestError();
         hideError();
-        if (softWarning) softWarning.style.display = 'none';
+        if (softWarning) softWarning.style.display = "none";
         hideRestorePopup();
 
-        var restoredCity = (cityEl.value || '').trim();
+        var restoredCity = (cityEl.value || "").trim();
         if (restoredCity && !getInputError(restoredCity)) {
           checkCityOnMap(restoredCity, dk).then(function (r) {
             if (r && r.ok && r.lessCommon && normalize(cityEl.value) === normalize(restoredCity) && getDestKey(destEl.value) === dk) {
@@ -3628,8 +2292,8 @@
     }
 
     function hideRestorePopup() {
-      var el = document.getElementById('travesia-restore-box');
-      if (el) el.style.setProperty('display', 'none', 'important');
+      var el = document.getElementById("travesia-restore-box");
+      if (el) el.style.setProperty("display", "none", "important");
     }
 
     function refreshRestorePopup() {
@@ -3650,13 +2314,13 @@
       }
 
       var el = ensureRestoreElement();
-      var textEl = document.getElementById('travesia-restore-text');
+      var textEl = document.getElementById("travesia-restore-text");
       var label = getDestDisplayName(dk) || draft.destination || dk;
-      if (dk === 'uae') label = 'UAE';
+      if (dk === "uae") label = "UAE";
       if (textEl) {
-        textEl.textContent = 'Continue where you left off for ' + label + '? Tap to restore your last details.';
+        textEl.textContent = "Continue where you left off for " + label + "? Tap to restore your last details.";
       }
-      el.style.setProperty('display', 'flex', 'important');
+      el.style.setProperty("display", "flex", "important");
     }
 
     function syncDraftOnEdit() {
@@ -3688,37 +2352,39 @@
       }
     }
 
-    window.addEventListener('beforeunload', flushDraftNow);
-    window.addEventListener('pagehide', flushDraftNow);
+    window.addEventListener("beforeunload", flushDraftNow);
+    window.addEventListener("pagehide", flushDraftNow);
 
     function isSameCountry(mapCountry, mapCode, destKey) {
       var expectedCode = COUNTRY_CODE[destKey];
       if (mapCode && mapCode.toLowerCase() === expectedCode) return true;
       var mc = normalize(mapCountry);
       var dc = normalize(COUNTRY_MAP[destKey]);
-      if (destKey === 'uae') return mc.indexOf('arab emirates') !== -1 || mc === 'uae';
+      if (destKey === "uae") return mc.indexOf("arab emirates") !== -1 || mc === "uae";
       return mc === dc;
     }
 
-    function isValidNominatimPlace(place, typedNorm) {
-      var cls = (place.class || '').toLowerCase();
-      var type = (place.type || '').toLowerCase();
-      var addrType = (place.addresstype || '').toLowerCase();
-      if (addrType === 'country' || type === 'country') return typedNorm === 'singapore';
-      if (cls === 'place') return true;
-      if (cls === 'boundary' && type === 'administrative') return true;
-      if (cls === 'natural' && ['bay', 'island', 'valley', 'peninsula', 'beach'].indexOf(type) !== -1) return true;
-      var a = place.address;
-      if (a) {
-        var fields = [a.city, a.town, a.village, a.municipality, a.suburb, a.county, a.state_district, a.hamlet, a.neighbourhood, a.island];
-        for (var i = 0; i < fields.length; i++) {
-          if (fields[i] && (normalize(fields[i]) === typedNorm || (compact(typedNorm).length >= 5 && compact(fields[i]) === compact(typedNorm)))) {
-            return true;
-          }
-        }
+    function isIndiaPlace(mapCountry, mapCode) {
+      if (mapCode && mapCode.toLowerCase() === "in") return true;
+      return normalize(mapCountry) === "india";
+    }
+
+    function isTargetIndiaRegion(placeAddr, destKey) {
+      var st = normalize(placeAddr && placeAddr.state ? placeAddr.state : "");
+      var dist = normalize(placeAddr && placeAddr.state_district ? placeAddr.state_district : "");
+      if (destKey === "north east" && (dist.indexOf("darjeeling") !== -1 || dist.indexOf("kalimpong") !== -1)) {
+        return true;
+      }
+      if (!st) return false;
+      var allowedStates = INDIA_STATES_MAP[destKey] || [];
+      for (var i = 0; i < allowedStates.length; i++) {
+        if (st === allowedStates[i] || st.indexOf(allowedStates[i]) !== -1) return true;
       }
       return false;
     }
+
+    var STRICT_CITY_TYPES = ["city", "town", "village", "municipality", "borough", "township"];
+    var OTHER_LOC_TYPES = ["city", "town", "village", "municipality", "borough", "township", "state_district", "district"];
 
     function expandCandidateVariants(raw) {
       if (!raw) return [];
@@ -3728,153 +2394,97 @@
         for (var i = 0; i < parenMatches.length; i++) {
           list.push(parenMatches[i].slice(1, -1));
         }
-        list.push(raw.replace(/\([^)]*\)/g, '').trim());
+        list.push(raw.replace(/\([^)]*\)/g, "").trim());
       }
       return list.filter(Boolean);
     }
 
-    function matchesNominatimName(place, typedNorm) {
-      var rawCandidates = [place.name, place.display_name ? place.display_name.split(',')[0] : ''];
-      if (place.address) {
-        var a = place.address;
-        rawCandidates.push(a.city, a.town, a.village, a.municipality, a.suburb, a.county, a.state_district, a.hamlet, a.neighbourhood, a.island, a.state);
-      }
-      var candidates = [];
+    function matchesPrimaryPlaceName(rawCandidates, typedNorm) {
       for (var r = 0; r < rawCandidates.length; r++) {
+        if (!rawCandidates[r]) continue;
         var expanded = expandCandidateVariants(rawCandidates[r]);
         for (var e = 0; e < expanded.length; e++) {
-          candidates.push(expanded[e]);
-        }
-      }
-      var typedCompact = compact(typedNorm);
-      for (var i = 0; i < candidates.length; i++) {
-        if (!candidates[i]) continue;
-        if (normalize(candidates[i]) === typedNorm) return true;
-        if (typedCompact.length >= 5 && compact(candidates[i]) === typedCompact) return true;
-      }
-      return false;
-    }
-
-    function isValidPhotonPlace(feat, typedNorm) {
-      var p = feat && feat.properties;
-      if (!p) return false;
-      var osmKey = (p.osm_key || '').toLowerCase();
-      var osmVal = (p.osm_value || '').toLowerCase();
-      var type = (p.type || '').toLowerCase();
-      if (type === 'country') return typedNorm === 'singapore';
-      if (osmKey === 'place') return true;
-      if (osmKey === 'boundary' && osmVal === 'administrative') return true;
-      if (osmKey === 'natural' && ['bay', 'island', 'valley', 'peninsula', 'beach'].indexOf(osmVal) !== -1) return true;
-      if (['city', 'town', 'village', 'hamlet', 'suburb', 'district', 'locality', 'borough', 'county', 'state'].indexOf(type) !== -1) return true;
-      var fields = [p.city, p.district, p.locality, p.county, p.state];
-      for (var i = 0; i < fields.length; i++) {
-        if (fields[i] && (normalize(fields[i]) === typedNorm || (compact(typedNorm).length >= 5 && compact(fields[i]) === compact(typedNorm)))) {
-          return true;
+          if (normalize(expanded[e]) === typedNorm) return true;
         }
       }
       return false;
     }
 
-    function matchesPhotonName(feat, typedNorm) {
-      var p = feat && feat.properties;
-      if (!p) return false;
-      var rawCandidates = [p.name, p.city, p.district, p.locality, p.county, p.state];
-      var candidates = [];
-      for (var r = 0; r < rawCandidates.length; r++) {
-        var expanded = expandCandidateVariants(rawCandidates[r]);
-        for (var e = 0; e < expanded.length; e++) {
-          candidates.push(expanded[e]);
-        }
+    function isStrictCityNominatimPlace(place, typedNorm, allowDistrictOther) {
+      if (!place) return false;
+      var cls = (place.class || "").toLowerCase();
+      var type = (place.type || "").toLowerCase();
+      var addrType = (place.addresstype || "").toLowerCase();
+      var imp = typeof place.importance === "number" ? place.importance : 0;
+      var a = place.address || {};
+
+      if (addrType === "country" || type === "country") {
+        return typedNorm === "singapore";
       }
-      var typedCompact = compact(typedNorm);
-      for (var i = 0; i < candidates.length; i++) {
-        if (!candidates[i]) continue;
-        if (normalize(candidates[i]) === typedNorm) return true;
-        if (typedCompact.length >= 5 && compact(candidates[i]) === typedCompact) return true;
+      if (addrType === "state" || type === "state" || type === "province" || type === "region") {
+        return false;
       }
-      return false;
-    }
-
-    function isIndiaPlace(mapCountry, mapCode) {
-      if (mapCode && mapCode.toLowerCase() === 'in') return true;
-      return normalize(mapCountry) === 'india';
-    }
-
-    function isTargetIndiaState(stateName, destKey) {
-      var st = normalize(stateName || '');
-      if (!st) return false;
-      var allowedStates = INDIA_STATES_MAP[destKey] || [];
-      for (var i = 0; i < allowedStates.length; i++) {
-        if (st === allowedStates[i] || st.indexOf(allowedStates[i]) !== -1) return true;
-      }
-      return false;
-    }
-
-    function isValidIndiaNominatimPlace(place, typedNorm, allowState) {
-      var cls = (place.class || '').toLowerCase();
-      var type = (place.type || '').toLowerCase();
-      var addrType = (place.addresstype || '').toLowerCase();
-
-      if (addrType === 'country' || type === 'country') return false;
-      if (addrType === 'state' && !allowState) return false;
-
-      if (['amenity', 'shop', 'building', 'highway', 'railway'].indexOf(cls) !== -1) {
+      if (["amenity", "shop", "building", "highway", "railway", "leisure", "tourism", "historic"].indexOf(cls) !== -1) {
         return false;
       }
 
-      if (cls === 'place') return true;
-      if (cls === 'boundary' && ['administrative', 'national_park', 'protected_area', 'local_authority'].indexOf(type) !== -1) return true;
-      if (cls === 'natural' || cls === 'water' || cls === 'waterway' || cls === 'mountain_pass') return true;
-      if (cls === 'leisure' && ['park', 'nature_reserve', 'garden'].indexOf(type) !== -1) return true;
-      if (cls === 'tourism' && ['attraction', 'viewpoint', 'museum', 'theme_park', 'zoo', 'alpine_hut'].indexOf(type) !== -1) return true;
-      if (cls === 'historic' && ['monument', 'fort', 'palace', 'ruins', 'temple', 'memorial'].indexOf(type) !== -1) return true;
-
-      var a = place.address;
-      if (a) {
-        var fields = [a.city, a.town, a.village, a.municipality, a.suburb, a.county, a.state_district, a.hamlet, a.neighbourhood, a.island];
-        for (var i = 0; i < fields.length; i++) {
-          if (fields[i] && (normalize(fields[i]) === typedNorm || (compact(typedNorm).length >= 5 && compact(fields[i]) === compact(typedNorm)))) {
-            return true;
-          }
+      var validType = false;
+      if (cls === "place" && STRICT_CITY_TYPES.indexOf(type) !== -1) {
+        validType = true;
+      } else if (cls === "boundary" && type === "administrative" && (allowDistrictOther ? OTHER_LOC_TYPES : STRICT_CITY_TYPES).indexOf(addrType) !== -1) {
+        validType = true;
+      } else if ((cls === "place" && (type === "island" || type === "suburb")) || (cls === "natural" && (type === "island" || type === "bay"))) {
+        if (imp >= 0.45 || STRICT_CITY_TYPES.indexOf(addrType) !== -1) {
+          validType = true;
         }
       }
-      return false;
+      if (!validType) return false;
+
+      return matchesPrimaryPlaceName([
+        place.name,
+        place.display_name ? place.display_name.split(",")[0] : "",
+        a.city,
+        a.town,
+        a.village,
+        a.municipality
+      ], typedNorm);
     }
 
-    function isValidIndiaPhotonPlace(feat, typedNorm, allowState) {
+    function rankNominatimScore(place) {
+      var t = ((place && (place.addresstype || place.type)) || "").toLowerCase();
+      var base = typeof place.importance === "number" ? place.importance : 0.2;
+      var bonus = t === "city" ? 0.50 : t === "town" ? 0.35 : t === "municipality" ? 0.30 : t === "village" ? 0.15 : t === "state_district" ? 0.25 : 0;
+      return base + bonus;
+    }
+
+    function isStrictPhotonPlace(feat, typedNorm) {
       var p = feat && feat.properties;
       if (!p) return false;
-      var osmKey = (p.osm_key || '').toLowerCase();
-      var osmVal = (p.osm_value || '').toLowerCase();
-      var type = (p.type || '').toLowerCase();
+      var osmKey = (p.osm_key || "").toLowerCase();
+      var osmVal = (p.osm_value || "").toLowerCase();
+      var type = (p.type || "").toLowerCase();
 
-      if (type === 'country') return false;
-      if (type === 'state' && !allowState) return false;
+      if (type === "country") return typedNorm === "singapore";
+      if (type === "state" || type === "county") return false;
+      if (["amenity", "shop", "building", "highway", "railway", "street", "house"].indexOf(osmKey) !== -1) return false;
 
-      if (['amenity', 'shop', 'building', 'highway', 'railway'].indexOf(osmKey) !== -1) {
-        return false;
-      }
+      var isCityLevel = (osmKey === "place" && STRICT_CITY_TYPES.indexOf(osmVal) !== -1) ||
+        (osmKey === "boundary" && osmVal === "administrative" && STRICT_CITY_TYPES.indexOf(type) !== -1);
+      if (!isCityLevel) return false;
 
-      if (osmKey === 'place') return true;
-      if (osmKey === 'boundary' && ['administrative', 'national_park', 'protected_area'].indexOf(osmVal) !== -1) return true;
-      if (['natural', 'water', 'waterway', 'mountain_pass'].indexOf(osmKey) !== -1) return true;
-      if (osmKey === 'leisure' && ['park', 'nature_reserve', 'garden'].indexOf(osmVal) !== -1) return true;
-      if (osmKey === 'tourism' && ['attraction', 'viewpoint', 'museum', 'theme_park', 'zoo', 'alpine_hut'].indexOf(osmVal) !== -1) return true;
-      if (osmKey === 'historic') return true;
-      if (['city', 'town', 'village', 'hamlet', 'suburb', 'district', 'locality', 'borough', 'county'].indexOf(type) !== -1) return true;
-      if (type === 'state' && allowState) return true;
-
-      var fields = [p.city, p.district, p.locality, p.county];
-      for (var i = 0; i < fields.length; i++) {
-        if (fields[i] && (normalize(fields[i]) === typedNorm || (compact(typedNorm).length >= 5 && compact(fields[i]) === compact(typedNorm)))) {
-          return true;
-        }
-      }
-      return false;
+      return matchesPrimaryPlaceName([p.name, p.city], typedNorm);
     }
 
-    var mapCache = {};
-    var inflightChecks = {};
+    function isMajorNominatimPlace(place) {
+      if (!place) return false;
+      var addrType = (place.addresstype || "").toLowerCase();
+      var type = (place.type || "").toLowerCase();
+      if (addrType === "city" || type === "city") {
+        return typeof place.importance !== "number" || place.importance >= 0.42;
+      }
+      if (typeof place.importance === "number" && place.importance >= 0.62) return true;
+      return false;
+    }
 
     function isCommonCity(typedNorm, destKey) {
       var inAllowed = (ALLOWED_CITIES[destKey] || []).some(function (c) {
@@ -3886,151 +2496,95 @@
       });
     }
 
-    function isMajorNominatimPlace(place) {
-      if (!place) return false;
-      var addrType = (place.addresstype || '').toLowerCase();
-      var type = (place.type || '').toLowerCase();
-      if (addrType === 'city' || type === 'city') {
-        return typeof place.importance !== 'number' || place.importance >= 0.45;
+    var mapCache = {};
+    var inflightChecks = {};
+
+    async function fetchJsonSafe(url) {
+      try {
+        var r = await fetch(url, { headers: { "Accept": "application/json" } });
+        if (!r.ok) return null;
+        return await r.json();
+      } catch (e) {
+        return null;
       }
-      if (typeof place.importance === 'number' && place.importance >= 0.65) return true;
-      return false;
     }
 
-    function isMajorPhotonPlace(feat) {
-      var p = feat && feat.properties;
-      if (!p) return false;
-      var type = (p.type || '').toLowerCase();
-      var osmVal = (p.osm_value || '').toLowerCase();
-      return type === 'city' || osmVal === 'city';
-    }
-
-    async function checkIndiaCityOnMap(city, destKey, cacheKey) {
+    async function checkIndiaRegionalCityOnMap(city, destKey, cacheKey) {
       var typedNorm = normalize(city);
       var queryCity = formatNiceCity(city);
-      var allowStateName = destKey === 'north east';
+      var stateHint = destKey === "kashmir" ? "Jammu and Kashmir" : (destKey === "north east" ? "India" : INDIA_DISPLAY_MAP[destKey]);
 
-      var nomQueries = [];
-      if (destKey === 'north east') {
-        nomQueries.push(
-          'https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&accept-language=en&limit=10&countrycodes=in&q=' + encodeURIComponent(queryCity)
-        );
-      } else {
-        var stateHint = destKey === 'kashmir' ? 'Jammu and Kashmir' : INDIA_DISPLAY_MAP[destKey];
-        nomQueries.push(
-          'https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&accept-language=en&limit=8&countrycodes=in&q=' + encodeURIComponent(queryCity + ', ' + stateHint),
-          'https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&accept-language=en&limit=8&countrycodes=in&q=' + encodeURIComponent(queryCity)
-        );
+      var nomInHintUrl = "https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&accept-language=en&limit=8&countrycodes=in&q=" + encodeURIComponent(destKey === "north east" ? queryCity : (queryCity + ", " + stateHint));
+      var nomInUrl = "https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&accept-language=en&limit=8&countrycodes=in&q=" + encodeURIComponent(queryCity);
+      var nomGlobalUrl = "https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&accept-language=en&limit=10&q=" + encodeURIComponent(queryCity);
+
+      var results = await Promise.all([
+        fetchJsonSafe(nomInHintUrl),
+        fetchJsonSafe(nomInUrl),
+        fetchJsonSafe(nomGlobalUrl)
+      ]);
+      var nomAll = [].concat(results[0] || [], results[1] || [], results[2] || []);
+
+      var bestTarget = null;
+      var bestOther = null;
+
+      for (var i = 0; i < nomAll.length; i++) {
+        var p = nomAll[i];
+        var addr = p.address || {};
+        if (isIndiaPlace(addr.country, addr.country_code)) {
+          if (isTargetIndiaRegion(addr, destKey)) {
+            if (isStrictCityNominatimPlace(p, typedNorm, false)) {
+              if (!bestTarget || rankNominatimScore(p) > rankNominatimScore(bestTarget)) bestTarget = p;
+            }
+          } else if (isStrictCityNominatimPlace(p, typedNorm, true)) {
+            if (!bestOther || rankNominatimScore(p) > rankNominatimScore(bestOther)) bestOther = p;
+          }
+        } else if (addr.country && isStrictCityNominatimPlace(p, typedNorm, true)) {
+          if (!bestOther || rankNominatimScore(p) > rankNominatimScore(bestOther)) bestOther = p;
+        }
       }
 
-      for (var q = 0; q < nomQueries.length; q++) {
-        try {
-          var resp = await fetch(nomQueries[q], { headers: { 'Accept': 'application/json' } });
-          if (!resp.ok) continue;
-          var data = await resp.json();
-          for (var i = 0; i < data.length; i++) {
-            if (!isValidIndiaNominatimPlace(data[i], typedNorm, allowStateName)) continue;
-            if (!matchesNominatimName(data[i], typedNorm)) continue;
-            var ctry = data[i].address ? data[i].address.country : '';
-            var code = data[i].address ? data[i].address.country_code : '';
-            var st = data[i].address ? data[i].address.state : '';
-            if (isIndiaPlace(ctry, code) && isTargetIndiaState(st, destKey)) {
-              mapCache[cacheKey] = { ok: true, lessCommon: !isCommonCity(typedNorm, destKey) && !isMajorNominatimPlace(data[i]) };
-              return mapCache[cacheKey];
-            }
-          }
-        } catch (e) {}
+      if (bestTarget && (!bestOther || rankNominatimScore(bestTarget) >= rankNominatimScore(bestOther) - 0.05)) {
+        mapCache[cacheKey] = { ok: true, lessCommon: !isCommonCity(typedNorm, destKey) && !isMajorNominatimPlace(bestTarget) };
+        return mapCache[cacheKey];
+      }
+      if (bestOther && bestOther.address) {
+        var oa = bestOther.address;
+        var wrongLoc = isIndiaPlace(oa.country, oa.country_code) ? (oa.state || oa.country) : oa.country;
+        mapCache[cacheKey] = { ok: false, wrongCountry: wrongLoc };
+        return mapCache[cacheKey];
       }
 
-      var phStateHint = destKey === 'north east' ? 'India' : ((destKey === 'kashmir' ? 'Jammu and Kashmir' : INDIA_DISPLAY_MAP[destKey]) + ', India');
-      try {
-        var phUrl = 'https://photon.komoot.io/api/?q=' + encodeURIComponent(queryCity + ', ' + phStateHint) + '&lang=en&limit=8';
-        var resp2 = await fetch(phUrl, { headers: { 'Accept': 'application/json' } });
-        if (resp2.ok) {
-          var data2 = await resp2.json();
-          var feats2 = data2.features || [];
-          for (var j = 0; j < feats2.length; j++) {
-            if (!isValidIndiaPhotonPlace(feats2[j], typedNorm, allowStateName)) continue;
-            if (!matchesPhotonName(feats2[j], typedNorm)) continue;
-            var c2 = feats2[j].properties ? feats2[j].properties.country : '';
-            var cc2 = feats2[j].properties ? feats2[j].properties.countrycode : '';
-            var st2 = feats2[j].properties ? feats2[j].properties.state : '';
-            if (isIndiaPlace(c2, cc2) && isTargetIndiaState(st2, destKey)) {
-              mapCache[cacheKey] = { ok: true, lessCommon: !isCommonCity(typedNorm, destKey) && !isMajorPhotonPlace(feats2[j]) };
-              return mapCache[cacheKey];
+      // Photon secondary verification (strict city/town/village only, only if Nominatim had no results)
+      if (!nomAll.length) {
+        var phTargetData = await fetchJsonSafe("https://photon.komoot.io/api/?q=" + encodeURIComponent(queryCity + ", " + stateHint) + "&lang=en&limit=8");
+        var phGlobalData = await fetchJsonSafe("https://photon.komoot.io/api/?q=" + encodeURIComponent(queryCity) + "&lang=en&limit=8");
+        var phAll = [].concat((phTargetData && phTargetData.features) || [], (phGlobalData && phGlobalData.features) || []);
+        var phTarget = null;
+        var phOther = null;
+        for (var j = 0; j < phAll.length; j++) {
+          var f = phAll[j];
+          if (!isStrictPhotonPlace(f, typedNorm)) continue;
+          var props = f.properties || {};
+          if (isIndiaPlace(props.country, props.countrycode)) {
+            if (isTargetIndiaRegion({ state: props.state, state_district: props.county }, destKey)) {
+              if (!phTarget) phTarget = props;
+            } else if (!phOther) {
+              phOther = props.state || props.country;
             }
+          } else if (props.country && !phOther) {
+            phOther = props.country;
           }
         }
-      } catch (e) {}
-
-      try {
-        var nomGlobalUrl = 'https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&accept-language=en&limit=10&q=' + encodeURIComponent(queryCity);
-        var resp3 = await fetch(nomGlobalUrl, { headers: { 'Accept': 'application/json' } });
-        if (resp3.ok) {
-          var data3 = await resp3.json();
-          for (var k = 0; k < data3.length; k++) {
-            if (!isValidIndiaNominatimPlace(data3[k], typedNorm, true)) continue;
-            if (!matchesNominatimName(data3[k], typedNorm)) continue;
-            var c3 = data3[k].address ? data3[k].address.country : '';
-            var cc3 = data3[k].address ? data3[k].address.country_code : '';
-            var st3 = data3[k].address ? data3[k].address.state : '';
-            if (isIndiaPlace(c3, cc3) && isTargetIndiaState(st3, destKey)) {
-              mapCache[cacheKey] = { ok: true, lessCommon: !isCommonCity(typedNorm, destKey) && !isMajorNominatimPlace(data3[k]) };
-              return mapCache[cacheKey];
-            }
-          }
-          for (var m = 0; m < data3.length; m++) {
-            if (!isValidIndiaNominatimPlace(data3[m], typedNorm, true)) continue;
-            if (!matchesNominatimName(data3[m], typedNorm)) continue;
-            var c3b = data3[m].address ? data3[m].address.country : '';
-            var cc3b = data3[m].address ? data3[m].address.country_code : '';
-            var st3b = data3[m].address ? data3[m].address.state : '';
-            if (isIndiaPlace(c3b, cc3b) && st3b) {
-              mapCache[cacheKey] = { ok: false, wrongCountry: st3b };
-              return mapCache[cacheKey];
-            }
-            if (c3b) {
-              mapCache[cacheKey] = { ok: false, wrongCountry: c3b };
-              return mapCache[cacheKey];
-            }
-          }
+        if (phTarget && !phOther) {
+          mapCache[cacheKey] = { ok: true, lessCommon: !isCommonCity(typedNorm, destKey) && ((phTarget.osm_value || "").toLowerCase() !== "city") };
+          return mapCache[cacheKey];
         }
-      } catch (e) {}
-
-      try {
-        var phGlobalUrl = 'https://photon.komoot.io/api/?q=' + encodeURIComponent(queryCity) + '&lang=en&limit=10';
-        var resp4 = await fetch(phGlobalUrl, { headers: { 'Accept': 'application/json' } });
-        if (resp4.ok) {
-          var data4 = await resp4.json();
-          var feats4 = data4.features || [];
-          for (var n = 0; n < feats4.length; n++) {
-            if (!isValidIndiaPhotonPlace(feats4[n], typedNorm, true)) continue;
-            if (!matchesPhotonName(feats4[n], typedNorm)) continue;
-            var c4 = feats4[n].properties ? feats4[n].properties.country : '';
-            var cc4 = feats4[n].properties ? feats4[n].properties.countrycode : '';
-            var st4 = feats4[n].properties ? feats4[n].properties.state : '';
-            if (isIndiaPlace(c4, cc4) && isTargetIndiaState(st4, destKey)) {
-              mapCache[cacheKey] = { ok: true, lessCommon: !isCommonCity(typedNorm, destKey) && !isMajorPhotonPlace(feats4[n]) };
-              return mapCache[cacheKey];
-            }
-          }
-          for (var p = 0; p < feats4.length; p++) {
-            if (!isValidIndiaPhotonPlace(feats4[p], typedNorm, true)) continue;
-            if (!matchesPhotonName(feats4[p], typedNorm)) continue;
-            var c4b = feats4[p].properties ? feats4[p].properties.country : '';
-            var cc4b = feats4[p].properties ? feats4[p].properties.countrycode : '';
-            var st4b = feats4[p].properties ? feats4[p].properties.state : '';
-            if (isIndiaPlace(c4b, cc4b) && st4b) {
-              mapCache[cacheKey] = { ok: false, wrongCountry: st4b };
-              return mapCache[cacheKey];
-            }
-            if (c4b) {
-              mapCache[cacheKey] = { ok: false, wrongCountry: c4b };
-              return mapCache[cacheKey];
-            }
-          }
+        if (phOther) {
+          mapCache[cacheKey] = { ok: false, wrongCountry: phOther };
+          return mapCache[cacheKey];
         }
-      } catch (e) {}
+      }
 
       mapCache[cacheKey] = { ok: false, notFound: true };
       return mapCache[cacheKey];
@@ -4038,126 +2592,83 @@
 
     async function checkCityOnMap(city, destKey) {
       var typedNorm = normalize(city);
-      var cacheKey = destKey + '|' + typedNorm;
+      var cacheKey = destKey + "|" + typedNorm;
       if (mapCache[cacheKey]) return mapCache[cacheKey];
       if (inflightChecks[cacheKey]) return inflightChecks[cacheKey];
 
       var promise = (async function () {
-        var ownMatch = (ALLOWED_CITIES[destKey] || []).some(function (c) {
-          return normalize(c) === typedNorm;
-        });
-        if (ownMatch) {
+        if (isCommonCity(typedNorm, destKey)) {
           mapCache[cacheKey] = { ok: true, lessCommon: false };
           return mapCache[cacheKey];
         }
 
         if (isIndia(destKey)) {
-          return checkIndiaCityOnMap(city, destKey, cacheKey);
+          return checkIndiaRegionalCityOnMap(city, destKey, cacheKey);
         }
 
         var countryName = COUNTRY_MAP[destKey];
         var countryCode = COUNTRY_CODE[destKey];
         var queryCity = formatNiceCity(city);
-        var isPanIndia = destKey === 'india';
 
-        function isValidDestNomPlace(place) {
-          return isPanIndia ? isValidIndiaNominatimPlace(place, typedNorm, true) : isValidNominatimPlace(place, typedNorm);
+        var nomCountryUrl = "https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&accept-language=en&limit=8&countrycodes=" + countryCode + "&q=" + encodeURIComponent(queryCity);
+        var nomGlobalUrl = "https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&accept-language=en&limit=10&q=" + encodeURIComponent(queryCity);
+
+        var results = await Promise.all([
+          fetchJsonSafe(nomCountryUrl),
+          fetchJsonSafe(nomGlobalUrl)
+        ]);
+        var nomAll = [].concat(results[0] || [], results[1] || []);
+
+        var bestTarget = null;
+        var bestOther = null;
+
+        for (var i = 0; i < nomAll.length; i++) {
+          var p = nomAll[i];
+          var addr = p.address || {};
+          if (isSameCountry(addr.country, addr.country_code, destKey)) {
+            if (isStrictCityNominatimPlace(p, typedNorm, false)) {
+              if (!bestTarget || rankNominatimScore(p) > rankNominatimScore(bestTarget)) bestTarget = p;
+            }
+          } else if (addr.country && isStrictCityNominatimPlace(p, typedNorm, true)) {
+            if (!bestOther || rankNominatimScore(p) > rankNominatimScore(bestOther)) bestOther = p;
+          }
         }
-        function isValidDestPhotPlace(feat) {
-          return isPanIndia ? isValidIndiaPhotonPlace(feat, typedNorm, true) : isValidPhotonPlace(feat, typedNorm);
+
+        if (bestTarget && (!bestOther || rankNominatimScore(bestTarget) >= rankNominatimScore(bestOther) - 0.05)) {
+          mapCache[cacheKey] = { ok: true, lessCommon: !isCommonCity(typedNorm, destKey) && !isMajorNominatimPlace(bestTarget) };
+          return mapCache[cacheKey];
+        }
+        if (bestOther && bestOther.address && bestOther.address.country) {
+          mapCache[cacheKey] = { ok: false, wrongCountry: bestOther.address.country };
+          return mapCache[cacheKey];
         }
 
-        try {
-          var nomCountryUrl = 'https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&accept-language=en&limit=8&countrycodes=' + countryCode + '&q=' + encodeURIComponent(queryCity);
-          var resp1 = await fetch(nomCountryUrl, { headers: { 'Accept': 'application/json' } });
-          if (resp1.ok) {
-            var data1 = await resp1.json();
-            for (var i = 0; i < data1.length; i++) {
-              if (!isValidDestNomPlace(data1[i])) continue;
-              if (!matchesNominatimName(data1[i], typedNorm)) continue;
-              var c1 = data1[i].address ? data1[i].address.country : '';
-              var cc1 = data1[i].address ? data1[i].address.country_code : '';
-              if (isSameCountry(c1, cc1, destKey)) {
-                mapCache[cacheKey] = { ok: true, lessCommon: !isCommonCity(typedNorm, destKey) && !isMajorNominatimPlace(data1[i]) };
-                return mapCache[cacheKey];
-              }
+        // Photon strict fallback ONLY if Nominatim returned nothing (fail-closed otherwise)
+        if (!nomAll.length) {
+          var phCountryData = await fetchJsonSafe("https://photon.komoot.io/api/?q=" + encodeURIComponent(queryCity + ", " + countryName) + "&lang=en&limit=8");
+          var phGlobalData = await fetchJsonSafe("https://photon.komoot.io/api/?q=" + encodeURIComponent(queryCity) + "&lang=en&limit=8");
+          var phAll = [].concat((phCountryData && phCountryData.features) || [], (phGlobalData && phGlobalData.features) || []);
+          var phTarget = null;
+          var phOtherCountry = null;
+          for (var j = 0; j < phAll.length; j++) {
+            var f = phAll[j];
+            if (!isStrictPhotonPlace(f, typedNorm)) continue;
+            var props = f.properties || {};
+            if (isSameCountry(props.country, props.countrycode, destKey)) {
+              if (!phTarget) phTarget = props;
+            } else if (props.country && !phOtherCountry) {
+              phOtherCountry = props.country;
             }
           }
-        } catch (e) {}
-
-        try {
-          var phCountryUrl = 'https://photon.komoot.io/api/?q=' + encodeURIComponent(queryCity + ', ' + countryName) + '&lang=en&limit=8';
-          var resp2 = await fetch(phCountryUrl, { headers: { 'Accept': 'application/json' } });
-          if (resp2.ok) {
-            var data2 = await resp2.json();
-            var feats2 = data2.features || [];
-            for (var j = 0; j < feats2.length; j++) {
-              if (!isValidDestPhotPlace(feats2[j])) continue;
-              if (!matchesPhotonName(feats2[j], typedNorm)) continue;
-              var c2 = feats2[j].properties ? feats2[j].properties.country : '';
-              var cc2 = feats2[j].properties ? feats2[j].properties.countrycode : '';
-              if (isSameCountry(c2, cc2, destKey)) {
-                mapCache[cacheKey] = { ok: true, lessCommon: !isCommonCity(typedNorm, destKey) && !isMajorPhotonPlace(feats2[j]) };
-                return mapCache[cacheKey];
-              }
-            }
+          if (phTarget && !phOtherCountry) {
+            mapCache[cacheKey] = { ok: true, lessCommon: !isCommonCity(typedNorm, destKey) && ((phTarget.osm_value || "").toLowerCase() !== "city") };
+            return mapCache[cacheKey];
           }
-        } catch (e) {}
-
-        try {
-          var nomGlobalUrl = 'https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&accept-language=en&limit=10&q=' + encodeURIComponent(queryCity);
-          var resp3 = await fetch(nomGlobalUrl, { headers: { 'Accept': 'application/json' } });
-          if (resp3.ok) {
-            var data3 = await resp3.json();
-            for (var k = 0; k < data3.length; k++) {
-              if (!isValidDestNomPlace(data3[k])) continue;
-              if (!matchesNominatimName(data3[k], typedNorm)) continue;
-              var c3 = data3[k].address ? data3[k].address.country : '';
-              var cc3 = data3[k].address ? data3[k].address.country_code : '';
-              if (c3 && isSameCountry(c3, cc3, destKey)) {
-                mapCache[cacheKey] = { ok: true, lessCommon: !isCommonCity(typedNorm, destKey) && !isMajorNominatimPlace(data3[k]) };
-                return mapCache[cacheKey];
-              }
-            }
-            for (var m = 0; m < data3.length; m++) {
-              if (!isValidDestNomPlace(data3[m])) continue;
-              if (!matchesNominatimName(data3[m], typedNorm)) continue;
-              var wrong3 = data3[m].address ? data3[m].address.country : '';
-              if (wrong3) {
-                mapCache[cacheKey] = { ok: false, wrongCountry: wrong3 };
-                return mapCache[cacheKey];
-              }
-            }
+          if (phOtherCountry) {
+            mapCache[cacheKey] = { ok: false, wrongCountry: phOtherCountry };
+            return mapCache[cacheKey];
           }
-        } catch (e) {}
-
-        try {
-          var phGlobalUrl = 'https://photon.komoot.io/api/?q=' + encodeURIComponent(queryCity) + '&lang=en&limit=10';
-          var resp4 = await fetch(phGlobalUrl, { headers: { 'Accept': 'application/json' } });
-          if (resp4.ok) {
-            var data4 = await resp4.json();
-            var feats4 = data4.features || [];
-            for (var n = 0; n < feats4.length; n++) {
-              if (!isValidDestPhotPlace(feats4[n])) continue;
-              if (!matchesPhotonName(feats4[n], typedNorm)) continue;
-              var c4 = feats4[n].properties ? feats4[n].properties.country : '';
-              var cc4 = feats4[n].properties ? feats4[n].properties.countrycode : '';
-              if (c4 && isSameCountry(c4, cc4, destKey)) {
-                mapCache[cacheKey] = { ok: true, lessCommon: !isCommonCity(typedNorm, destKey) && !isMajorPhotonPlace(feats4[n]) };
-                return mapCache[cacheKey];
-              }
-            }
-            for (var p = 0; p < feats4.length; p++) {
-              if (!isValidDestPhotPlace(feats4[p])) continue;
-              if (!matchesPhotonName(feats4[p], typedNorm)) continue;
-              var wrong4 = feats4[p].properties ? feats4[p].properties.country : '';
-              if (wrong4) {
-                mapCache[cacheKey] = { ok: false, wrongCountry: wrong4 };
-                return mapCache[cacheKey];
-              }
-            }
-          }
-        } catch (e) {}
+        }
 
         mapCache[cacheKey] = { ok: false, notFound: true };
         return mapCache[cacheKey];
@@ -4176,13 +2687,13 @@
 
     async function runCityValidation(showEmptyErr) {
       var myId = ++latestCheckId;
-      var cityVal = (cityEl.value || '').trim();
+      var cityVal = (cityEl.value || "").trim();
       var destKey = getDestKey(destEl.value);
 
       if (!destKey) {
         if (showEmptyErr) {
           hideError();
-          showDestError('We currently do not operate in this city');
+          showDestError("We currently do not operate in this city");
         } else {
           hideDestError();
           hideError();
@@ -4193,7 +2704,7 @@
 
       if (!cityVal) {
         if (showEmptyErr) {
-          showError('Please enter a city name.');
+          showError("Please enter a city name.");
         }
         return false;
       }
@@ -4210,15 +2721,15 @@
       if (activeValidationPromise === checkPromise) activeValidationPromise = null;
 
       if (myId !== latestCheckId) return false;
-      if ((cityEl.value || '').trim() !== cityVal || getDestKey(destEl.value) !== destKey) {
+      if ((cityEl.value || "").trim() !== cityVal || getDestKey(destEl.value) !== destKey) {
         return false;
       }
 
-      if (!res.ok) {
-        if (res.wrongCountry) {
-          showError('"' + formatNiceCity(cityVal) + '" is in ' + res.wrongCountry + '. Enter a city name in ' + getDestDisplayName(destKey) + '.');
+      if (!res || !res.ok) {
+        if (res && res.wrongCountry) {
+          showError("\"" + formatNiceCity(cityVal) + "\" is in " + res.wrongCountry + ". Enter a city name in " + getDestDisplayName(destKey) + ".");
         } else {
-          showError('Could not verify "' + cityVal + '" - Enter a valid city name');
+          showError("Could not verify \"" + cityVal + "\" - Enter a valid city name");
         }
         return false;
       }
@@ -4233,82 +2744,103 @@
     }
 
     var softCheckTimer = null;
-    cityEl.addEventListener('input', function () {
+    cityEl.addEventListener("input", function () {
       lockedCityValue = cityEl.value;
+      hideError();
       hideSoftWarning();
       latestCheckId++;
       clearTimeout(softCheckTimer);
       syncDraftOnEdit();
 
-      var typedCity = (cityEl.value || '').trim();
+      var typedCity = (cityEl.value || "").trim();
       var dk = getDestKey(destEl.value);
-      if (typedCity && dk && !getInputError(typedCity)) {
-        var checkSnapshotId = latestCheckId;
-        softCheckTimer = setTimeout(async function () {
-          if (!modal.classList.contains('show-modal')) return;
-          if ((cityEl.value || '').trim() !== typedCity || getDestKey(destEl.value) !== dk) return;
-          var res = await checkCityOnMap(typedCity, dk);
-          if (checkSnapshotId !== latestCheckId) return;
-          if ((cityEl.value || '').trim() !== typedCity || getDestKey(destEl.value) !== dk) return;
-          if (res && res.ok) {
-            hideError();
-            if (res.lessCommon) {
-              showSoftWarning();
-            } else {
-              hideSoftWarning();
-            }
+      if (!typedCity || !dk) return;
+
+      var immediateInputErr = getInputError(typedCity);
+      if (immediateInputErr) {
+        showError(immediateInputErr);
+        return;
+      }
+
+      var checkSnapshotId = latestCheckId;
+      softCheckTimer = setTimeout(async function () {
+        if (!modal.classList.contains("show-modal")) return;
+        if ((cityEl.value || "").trim() !== typedCity || getDestKey(destEl.value) !== dk) return;
+        var res = await checkCityOnMap(typedCity, dk);
+        if (checkSnapshotId !== latestCheckId) return;
+        if ((cityEl.value || "").trim() !== typedCity || getDestKey(destEl.value) !== dk) return;
+        if (res && res.ok) {
+          hideError();
+          if (res.lessCommon) {
+            showSoftWarning();
           } else {
             hideSoftWarning();
           }
-        }, 900);
-      }
+        } else if (res) {
+          hideSoftWarning();
+          if (res.wrongCountry) {
+            showError("\"" + formatNiceCity(typedCity) + "\" is in " + res.wrongCountry + ". Enter a city name in " + getDestDisplayName(dk) + ".");
+          } else {
+            showError("Could not verify \"" + typedCity + "\" - Enter a valid city name");
+          }
+        }
+      }, 900);
     });
 
-    cityEl.addEventListener('blur', function () {
-      if (!modal.classList.contains('show-modal')) return;
-      if ((cityEl.value || '').trim()) {
+    cityEl.addEventListener("blur", function () {
+      if (!modal.classList.contains("show-modal")) return;
+      if ((cityEl.value || "").trim()) {
         runCityValidation(false);
       }
     });
 
     [roomsEl, guestsEl, ratingEl, dateEl, nightsEl].forEach(function (el) {
       if (!el) return;
-      el.addEventListener('input', syncDraftOnEdit);
-      el.addEventListener('change', syncDraftOnEdit);
+      el.addEventListener("input", syncDraftOnEdit);
+      el.addEventListener("change", syncDraftOnEdit);
     });
 
-    destEl.addEventListener('input', function () {
+    destEl.addEventListener("input", function () {
       hideDestError();
       updateCitySuggestions(destEl.value);
-      if (softWarning) softWarning.style.display = 'none';
+      if (softWarning) softWarning.style.display = "none";
       latestCheckId++;
       var dk = getDestKey(destEl.value);
       if (dk && !(dk in sessionBaselineDraft)) {
         sessionBaselineDraft[dk] = getSavedDraft(dk);
       }
       refreshRestorePopup();
-      if ((cityEl.value || '').trim()) {
+      if ((cityEl.value || "").trim()) {
         runCityValidation(false);
+      }
+    });
+
+    destEl.addEventListener("blur", function () {
+      if (!modal.classList.contains("show-modal")) return;
+      var rawDest = (destEl.value || "").trim();
+      if (rawDest && !getDestKey(rawDest)) {
+        hideError();
+        showDestError("We currently do not operate in this city");
       }
     });
 
     function openModalFresh(destName) {
       isShowingError = false;
-      lockedCityValue = '';
+      lockedCityValue = "";
       latestCheckId++;
       sessionBaselineDraft = {};
       restoredInSession = {};
       origReset();
       hideDestError();
       hideError();
-      if (softWarning) softWarning.style.display = 'none';
+      if (softWarning) softWarning.style.display = "none";
 
       if (destName) {
         destEl.value = destName;
         updateCitySuggestions(destName);
       } else {
-        destEl.value = '';
-        updateCitySuggestions('');
+        destEl.value = "";
+        updateCitySuggestions("");
       }
 
       var dk = getDestKey(destEl.value);
@@ -4316,43 +2848,43 @@
         sessionBaselineDraft[dk] = getSavedDraft(dk);
       }
       refreshRestorePopup();
-      modal.classList.add('show-modal');
+      modal.classList.add("show-modal");
     }
 
     function closeModalSafely() {
       flushDraftNow();
-      modal.classList.remove('show-modal');
+      modal.classList.remove("show-modal");
     }
 
-    document.querySelectorAll('.package-card[data-destination]').forEach(function (card) {
-      card.addEventListener('click', function (e) {
+    document.querySelectorAll(".package-card[data-destination]").forEach(function (card) {
+      card.addEventListener("click", function (e) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        var destName = this.getAttribute('data-destination') || '';
+        var destName = this.getAttribute("data-destination") || "";
         openModalFresh(destName);
       }, true);
     });
 
     if (ctaBtn) {
-      ctaBtn.addEventListener('click', function (e) {
+      ctaBtn.addEventListener("click", function (e) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        openModalFresh('');
+        openModalFresh("");
       }, true);
     }
 
     if (closeBtn) {
-      closeBtn.addEventListener('click', function () {
+      closeBtn.addEventListener("click", function () {
         closeModalSafely();
       });
     }
 
-    window.addEventListener('click', function (e) {
+    window.addEventListener("click", function (e) {
       if (e.target === modal) closeModalSafely();
     });
 
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modal.classList.contains('show-modal')) {
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modal.classList.contains("show-modal")) {
         closeModalSafely();
       }
     });
@@ -4360,7 +2892,7 @@
     var isSubmitting = false;
 
     function handleSubmit(e) {
-      if (!e.target || e.target.id !== 'quote-form') return;
+      if (!e.target || e.target.id !== "quote-form") return;
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation();
@@ -4370,14 +2902,14 @@
       var destKey = getDestKey(destEl.value);
       if (!destKey) {
         hideError();
-        showDestError('We currently do not operate in this city');
+        showDestError("We currently do not operate in this city");
         return;
       }
       hideDestError();
 
-      var cityVal = (cityEl.value || '').trim();
+      var cityVal = (cityEl.value || "").trim();
       if (!cityVal) {
-        showError('Please enter a city name.');
+        showError("Please enter a city name.");
         return;
       }
 
@@ -4388,12 +2920,9 @@
       }
 
       var typedNorm = normalize(cityVal);
-      var cacheKey = destKey + '|' + typedNorm;
+      var cacheKey = destKey + "|" + typedNorm;
       var cached = mapCache[cacheKey];
-      var ownMatch = (ALLOWED_CITIES[destKey] || []).some(function (c) {
-        return normalize(c) === typedNorm;
-      });
-      if (ownMatch || (cached && cached.ok)) {
+      if (isCommonCity(typedNorm, destKey) || (cached && cached.ok)) {
         hideError();
         if (cached && cached.lessCommon) showSoftWarning();
         else hideSoftWarning();
@@ -4402,15 +2931,15 @@
       }
       if (cached && !cached.ok) {
         if (cached.wrongCountry) {
-          showError('"' + formatNiceCity(cityVal) + '" is in ' + cached.wrongCountry + '. Enter a city name in ' + getDestDisplayName(destKey) + '.');
+          showError("\"" + formatNiceCity(cityVal) + "\" is in " + cached.wrongCountry + ". Enter a city name in " + getDestDisplayName(destKey) + ".");
         } else {
-          showError('Could not verify "' + cityVal + '" - Enter a valid city name');
+          showError("Could not verify \"" + cityVal + "\" - Enter a valid city name");
         }
         return;
       }
 
       isSubmitting = true;
-      if (submitBtn) submitBtn.innerHTML = 'Verifying city...';
+      if (submitBtn) submitBtn.innerHTML = "Verifying city...";
 
       (async function () {
         try {
@@ -4427,21 +2956,21 @@
       })();
     }
 
-    window.addEventListener('submit', handleSubmit, true);
+    window.addEventListener("submit", handleSubmit, true);
 
     function sendWhatsApp(destKey) {
       isShowingError = false;
-      lockedCityValue = '';
-      var msg = '*New Package Inquiry - Travesia*%0A%0A'
-        + '*Destination:* ' + encodeURIComponent(destEl.value) + '%0A'
-        + '*City:* ' + encodeURIComponent(cityEl.value) + '%0A'
-        + '*Rooms:* ' + encodeURIComponent(roomsEl ? roomsEl.value : '') + '%0A'
-        + '*Guests:* ' + encodeURIComponent(guestsEl ? guestsEl.value : '') + '%0A'
-        + '*Hotel Rating:* ' + encodeURIComponent(ratingEl ? ratingEl.value : '') + '%0A'
-        + '*Departure Date:* ' + encodeURIComponent(dateEl ? dateEl.value : '') + '%0A'
-        + '*Nights:* ' + encodeURIComponent(nightsEl ? nightsEl.value : '');
+      lockedCityValue = "";
+      var msg = "*New Package Inquiry - Travesia*%0A%0A"
+        + "*Destination:* " + encodeURIComponent(destEl.value) + "%0A"
+        + "*City:* " + encodeURIComponent(cityEl.value) + "%0A"
+        + "*Rooms:* " + encodeURIComponent(roomsEl ? roomsEl.value : "") + "%0A"
+        + "*Guests:* " + encodeURIComponent(guestsEl ? guestsEl.value : "") + "%0A"
+        + "*Hotel Rating:* " + encodeURIComponent(ratingEl ? ratingEl.value : "") + "%0A"
+        + "*Departure Date:* " + encodeURIComponent(dateEl ? dateEl.value : "") + "%0A"
+        + "*Nights:* " + encodeURIComponent(nightsEl ? nightsEl.value : "");
 
-      window.open('https://wa.me/' + MY_WHATSAPP + '?text=' + msg, '_blank');
+      window.open("https://wa.me/" + MY_WHATSAPP + "?text=" + msg, "_blank");
 
       if (destKey) {
         deleteDraft(destKey);
@@ -4449,24 +2978,22 @@
       }
       hideRestorePopup();
 
-      modal.classList.remove('show-modal');
+      modal.classList.remove("show-modal");
       origReset();
       hideDestError();
       hideError();
-      if (softWarning) softWarning.style.display = 'none';
-      updateCitySuggestions('');
+      if (softWarning) softWarning.style.display = "none";
+      updateCitySuggestions("");
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      setTimeout(initTravesiaModal, 0);
-    });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTravesiaModal);
   } else {
-    setTimeout(initTravesiaModal, 0);
+    initTravesiaModal();
   }
 })();
-</script>   
+</script>
 <script id="travesia-header-runtime">
 (function () {
   "use strict";
@@ -4487,22 +3014,23 @@
       document.body.appendChild(backdrop);
     }
     var logoRow = dropdown.querySelector(".menu-logo");
-    if (logoRow && !document.getElementById("tn-drawer-close")) {
-      var closeBtn = document.createElement("button");
-      closeBtn.type = "button";
-      closeBtn.id = "tn-drawer-close";
-      closeBtn.className = "tn-drawer-close";
-      closeBtn.setAttribute("aria-label", "Close Menu");
-      closeBtn.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
-      logoRow.appendChild(closeBtn);
-      closeBtn.addEventListener("click", function () { syncDrawerState(false); });
-    }
-    if (!dropdown.querySelector(".tn-drawer-kicker")) {
-      var kicker = document.createElement("span");
-      kicker.className = "tn-drawer-kicker";
-      kicker.textContent = "Navigate Travesia";
-      var firstLink = dropdown.querySelector("a");
-      if (firstLink && logoRow) logoRow.insertAdjacentElement("afterend", kicker);
+    if (logoRow) {
+      if (!dropdown.querySelector(".tn-drawer-kicker")) {
+        var kicker = document.createElement("span");
+        kicker.className = "tn-drawer-kicker";
+        kicker.textContent = "Navigate Travesia";
+        logoRow.insertBefore(kicker, logoRow.firstChild);
+      }
+      if (!document.getElementById("tn-drawer-close")) {
+        var closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.id = "tn-drawer-close";
+        closeBtn.className = "tn-drawer-close";
+        closeBtn.setAttribute("aria-label", "Close Menu");
+        closeBtn.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+        logoRow.appendChild(closeBtn);
+        closeBtn.addEventListener("click", function () { syncDrawerState(false); });
+      }
     }
     var DRAWER_ICONS = {
       home: "fa-solid fa-house",
@@ -4576,6 +3104,16 @@
       if (e.key === "Escape" && dropdown.classList.contains("active")) syncDrawerState(false);
     });
   }
+
+  /* Direct Gmail Compose for visible admin@travesia.in links on Desktop & Mobile */
+  var TN_GMAIL_COMPOSE = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(CONFIG.email) +
+    "&su=" + encodeURIComponent("Trip Enquiry - Travesia") +
+    "&body=" + encodeURIComponent("Hi Travesia,\n\nI want to plan a trip.\n\nDestination: \nTravel Date: \nGuests: \n\nThank you!");
+  document.querySelectorAll('a[href^="mailto:admin@travesia.in" i], #dropdownMenu .menu-contact a[href*="mail.google.com"], footer.travesia-footer a[href*="mail.google.com"]').forEach(function (el) {
+    el.setAttribute("href", TN_GMAIL_COMPOSE);
+    el.setAttribute("target", "_blank");
+    el.setAttribute("rel", "noopener noreferrer");
+  });
 
   /* Email + Phone Interactive Popups */
   var emailLink = document.getElementById("top-email-pill");
@@ -5045,24 +3583,53 @@
         flightPlane.setAttribute("opacity", op.toFixed(2));
         flightPlane.setAttribute("transform", "translate(" + pt.x.toFixed(1) + "," + pt.y.toFixed(1) + ") rotate(" + angle.toFixed(1) + ") scale(" + sc.toFixed(2) + ")");
 
-        if (smokeGroup && ts - lastSmoke > 24 && raw > 0.03 && raw < 0.93) {
+        if (smokeGroup && ts - lastSmoke > 8 && raw > 0.025 && raw < 0.94) {
           lastSmoke = ts;
-          var tailDist = 14.5 * sc;
-          var tx = pt.x - Math.cos(rad) * tailDist;
-          var ty = pt.y - Math.sin(rad) * tailDist;
-          var dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-          dot.setAttribute("cx", tx.toFixed(1));
-          dot.setAttribute("cy", ty.toFixed(1));
-          dot.setAttribute("r", eased > 0.76 ? "2.4" : "2.1");
-          dot.setAttribute("fill", eased > 0.76 ? "#334155" : "#1e293b");
-          dot.setAttribute("opacity", "0.52");
-          smokeGroup.appendChild(dot);
-          if (typeof dot.animate === "function") {
-            var sa = dot.animate([
-              { opacity: 0.52, r: eased > 0.76 ? 2.4 : 2.1 },
-              { opacity: 0, r: 0.8 }
-            ], { duration: 430, easing: "ease-out", fill: "forwards" });
-            sa.onfinish = function () { if (dot.parentNode) dot.parentNode.removeChild(dot); };
+          var tailDist = 17.8 * sc;
+          var bx = pt.x - Math.cos(rad) * tailDist;
+          var by = pt.y - Math.sin(rad) * tailDist;
+          var perpX = -Math.sin(rad);
+          var perpY = Math.cos(rad);
+          var sideDrift = (Math.random() - 0.5) * 5.6;
+          var sx = bx + perpX * (sideDrift * 0.42);
+          var sy = by + perpY * (sideDrift * 0.42);
+          var ex = bx - Math.cos(rad) * (13 + Math.random() * 8) + perpX * (sideDrift * 1.65);
+          var ey = by - Math.sin(rad) * (13 + Math.random() * 8) + perpY * (sideDrift * 1.65);
+          var puff = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          puff.setAttribute("cx", "0");
+          puff.setAttribute("cy", "0");
+          puff.setAttribute("r", (eased > 0.76 ? 5.6 : 4.9).toFixed(1));
+          puff.setAttribute("fill", "url(#tnExhaustGrad)");
+          puff.setAttribute("transform", "translate(" + sx.toFixed(1) + "," + sy.toFixed(1) + ") scale(0.68)");
+          puff.setAttribute("opacity", "0.92");
+          smokeGroup.appendChild(puff);
+          if (typeof puff.animate === "function") {
+            var sa = puff.animate([
+              { opacity: 0.92, transform: "translate(" + sx.toFixed(1) + "px, " + sy.toFixed(1) + "px) scale(0.68)" },
+              { opacity: 0.66, transform: "translate(" + ((sx + ex) * 0.48).toFixed(1) + "px, " + ((sy + ey) * 0.48).toFixed(1) + "px) scale(1.38)", offset: 0.42 },
+              { opacity: 0, transform: "translate(" + ex.toFixed(1) + "px, " + ey.toFixed(1) + "px) scale(2.15)" }
+            ], { duration: 640, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
+            sa.onfinish = function () { if (puff.parentNode) puff.parentNode.removeChild(puff); };
+          }
+          var corePuff = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          var csx = bx + perpX * (sideDrift * 0.2);
+          var csy = by + perpY * (sideDrift * 0.2);
+          var cex = bx - Math.cos(rad) * (9 + Math.random() * 5) + perpX * (sideDrift * 0.9);
+          var cey = by - Math.sin(rad) * (9 + Math.random() * 5) + perpY * (sideDrift * 0.9);
+          corePuff.setAttribute("cx", "0");
+          corePuff.setAttribute("cy", "0");
+          corePuff.setAttribute("r", (eased > 0.76 ? 3.8 : 3.2).toFixed(1));
+          corePuff.setAttribute("fill", "url(#tnExhaustCoreGrad)");
+          corePuff.setAttribute("transform", "translate(" + csx.toFixed(1) + "," + csy.toFixed(1) + ") scale(0.65)");
+          corePuff.setAttribute("opacity", "0.96");
+          smokeGroup.appendChild(corePuff);
+          if (typeof corePuff.animate === "function") {
+            var ca = corePuff.animate([
+              { opacity: 0.96, transform: "translate(" + csx.toFixed(1) + "px, " + csy.toFixed(1) + "px) scale(0.65)" },
+              { opacity: 0.64, transform: "translate(" + ((csx + cex) * 0.5).toFixed(1) + "px, " + ((csy + cey) * 0.5).toFixed(1) + "px) scale(1.15)", offset: 0.44 },
+              { opacity: 0, transform: "translate(" + cex.toFixed(1) + "px, " + cey.toFixed(1) + "px) scale(1.55)" }
+            ], { duration: 460, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
+            ca.onfinish = function () { if (corePuff.parentNode) corePuff.parentNode.removeChild(corePuff); };
           }
         }
         if (raw >= 0.94 && !pinTriggered) {
@@ -5146,7 +3713,7 @@
     ".travesia-hero-feedback-inner h1", ".travesia-hero-feedback-inner p",
     ".page-hero-content h1", ".page-hero-content p",
     ".tn-page-eyebrow", ".tn-page-title", ".tn-page-lead",
-    ".packages-header", ".packages-grid .package-card", ".packages-grid-expanded .package-card", ".view-all-btn",
+    ".packages-header", ".tn-packages-viewport", ".packages-grid-expanded .package-card",
     ".tn-cover-visual", ".tn-cover-copy",
     ".tn-about-back-wrap", ".tn-about-masthead", ".tn-about-feature-photo", ".tn-about-monolith", ".tn-about-ledger", ".tn-about-standards", ".tn-about-wide-photo",
     ".tn-faq-aside", ".tn-faq-item", ".tn-testi-head", ".tn-testi-card",
@@ -5265,7 +3832,9 @@
     });
     if (entering.length) {
       entering.sort(function (a, b) {
-        if (Math.abs(a.r.top - b.r.top) > 18) return a.r.top - b.r.top;
+        var crossA = a.r.top * 0.85 + a.r.left * 0.45;
+        var crossB = b.r.top * 0.85 + b.r.left * 0.45;
+        if (Math.abs(crossA - crossB) > 16) return crossA - crossB;
         return a.r.left - b.r.left;
       });
       entering.forEach(function (item, idx) {
@@ -5284,7 +3853,10 @@
 
   function initScrollReveal() {
     bindModalDiaryObservers();
-    if (reduceMotion || !playDiary) return;
+    if (reduceMotion || !playDiary) {
+      document.documentElement.classList.remove("tn-diary-prehide");
+      return;
+    }
     collectDiaryTargets();
     if (!trackedEls.length) return;
 
@@ -5305,6 +3877,7 @@
       });
       document.documentElement.classList.add("tn-tx-ready");
       sweepDiaryVisibility(true);
+      document.documentElement.classList.remove("tn-diary-prehide");
 
       if ("IntersectionObserver" in window) {
         diaryIo = new IntersectionObserver(function () {
@@ -5344,7 +3917,7 @@
       }, { once: true });
       window.setTimeout(startObserving, 3300);
     } else {
-      requestAnimationFrame(startObserving);
+      startObserving();
     }
   }
   if (document.readyState === "loading") {
