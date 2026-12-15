@@ -26,6 +26,7 @@
   var INACTIVITY_MS = 180000;
   var ACTIVITY_KEY = "tn_last_active_ts";
   var DIARY_KEY = "tn_diary_visited_pages";
+  var PRELOADER_SEEN_KEY = "tn_preloader_seen";
   var WIN_PREFIX = "TN_CTX:";
   var now = Date.now();
 
@@ -91,7 +92,6 @@
 
   // Storage-resilient preloader state (with window.name fallback when storage is 100% full)
   var wCtx = readWinCtx();
-  var forceRaw = safeGet(window.sessionStorage, "tn_force_preloader") || (wCtx.forcePre ? "1" : "");
   safeDel(window.sessionStorage, "tn_force_preloader");
 
   var hopRaw = safeGet(window.sessionStorage, "tn_internal_hop") || (wCtx.hopTs ? String(wCtx.hopTs) : "");
@@ -105,11 +105,16 @@
   var wasInactiveLong = lastActiveTs > 0 && (now - lastActiveTs) >= INACTIVITY_MS;
 
   var siteActive = (safeGet(window.sessionStorage, "tn_site_active") === "1") || (wCtx.active === 1);
+  var preloaderSeen = (safeGet(window.sessionStorage, PRELOADER_SEEN_KEY) === "1") || (wCtx.preloaderSeen === 1);
 
-  if (forceRaw === "1" || navType === "reload" || !siteActive || wasInactiveLong) {
-    show = true;
-  } else if (navType === "back_forward") {
+  if (navType === "back_forward") {
     show = false;
+  } else if (navType === "reload" || wasInactiveLong) {
+    show = true;
+  } else if (isHome && preloaderSeen) {
+    show = false;
+  } else if (!siteActive) {
+    show = true;
   } else if (hasFreshHop || sameOriginRef) {
     show = false;
   } else {
@@ -117,7 +122,13 @@
   }
 
   safeSet(window.sessionStorage, "tn_site_active", "1");
+  if (show || preloaderSeen) {
+    safeSet(window.sessionStorage, PRELOADER_SEEN_KEY, "1");
+  }
   var ctxUpdate = { active: 1, forcePre: null, hopTs: null };
+  if (show || preloaderSeen) {
+    ctxUpdate.preloaderSeen = 1;
+  }
   if (show || hasFreshHop) {
     safeSet(window.localStorage, ACTIVITY_KEY, String(now));
     ctxUpdate.lastActiveTs = now;
@@ -196,19 +207,11 @@
           return;
         }
       }
-      var isBrandLogo = !!a.closest(".tn-header__logo, .menu-logo, .tf-logo-link");
       var nowClick = Date.now();
       safeSet(window.localStorage, ACTIVITY_KEY, String(nowClick));
-      if (isBrandLogo) {
-        safeSet(window.sessionStorage, "tn_force_preloader", "1");
-        safeDel(window.sessionStorage, "tn_internal_hop");
-        writeWinCtx({ active: 1, forcePre: 1, hopTs: null, lastActiveTs: nowClick });
-        document.documentElement.classList.add("tn-gate-black");
-      } else {
-        safeDel(window.sessionStorage, "tn_force_preloader");
-        safeSet(window.sessionStorage, "tn_internal_hop", String(nowClick));
-        writeWinCtx({ active: 1, forcePre: null, hopTs: nowClick, lastActiveTs: nowClick });
-      }
+      safeDel(window.sessionStorage, "tn_force_preloader");
+      safeSet(window.sessionStorage, "tn_internal_hop", String(nowClick));
+      writeWinCtx({ active: 1, preloaderSeen: 1, forcePre: null, hopTs: nowClick, lastActiveTs: nowClick });
     } catch (_) {}
   }, true);
 })();
@@ -265,19 +268,7 @@
       var isInternalPage = /\.html(?:[?#].*)?$/i.test(href) || Boolean(k && ROUTES[k]);
       if (!isInternalPage) return;
       var dest = (k && ROUTES[k] && (href === ROUTES[k] || href === "/" + ROUTES[k] || href === "/" + k || href === k)) ? ROUTES[k] : href;
-      var isLogoEarly = !!(link.closest && link.closest(".tn-header__logo, .menu-logo, .tf-logo-link"));
-      if (isLogoEarly) {
-        try {
-          document.documentElement.classList.add("tn-gate-black");
-          var _ev = document.getElementById("tn-logo-blackout");
-          if (!_ev) {
-            _ev = document.createElement("div");
-            _ev.id = "tn-logo-blackout";
-            _ev.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#0B1320;pointer-events:none;";
-            (document.body || document.documentElement).appendChild(_ev);
-          }
-        } catch (_) {}
-      }
+      // Returning to Home preserves instant session-gated load without blackout overlay
       e.preventDefault();
       e.stopPropagation();
       e.stopImmediatePropagation();
@@ -2382,6 +2373,7 @@
     </div>
   </nav>
 
+<div class="tn-feedback-glass-band" data-tn-glass-section data-tn-theme="light" data-tn-bg="linen">
 <section class="tn-page-header tn-page-header--center" aria-labelledby="fb-page-heading">
   <div class="tn-page-header-inner">
     <span class="tn-page-eyebrow">Client Stories</span>
@@ -2435,6 +2427,7 @@
   <textarea placeholder="Tell us more about your experience..." maxlength="500"></textarea>
   <div class="count">0 / 500</div>
   <button>Submit &nbsp;›</button>
+</div>
 </div>
 
 <!-- FOOTER - SAME AS BEFORE, NOT TOUCHED -->
@@ -3345,36 +3338,19 @@
       var isBrandLogo = !!link.closest(".tn-header__logo, .menu-logo, .tf-logo-link");
       var nowNav = Date.now();
       try {
-        if (isBrandLogo) {
-          sessionStorage.setItem("tn_force_preloader", "1");
-          sessionStorage.removeItem("tn_internal_hop");
-        } else {
-          sessionStorage.removeItem("tn_force_preloader");
-          sessionStorage.setItem("tn_internal_hop", String(nowNav));
-        }
+        sessionStorage.removeItem("tn_force_preloader");
+        sessionStorage.setItem("tn_internal_hop", String(nowNav));
       } catch (_) {}
       try {
         if (window.__tnWinCtx && window.__tnWinCtx.write) {
-          window.__tnWinCtx.write(isBrandLogo ? { active: 1, forcePre: 1, hopTs: null, lastActiveTs: nowNav } : { active: 1, forcePre: null, hopTs: nowNav, lastActiveTs: nowNav });
+          window.__tnWinCtx.write({ active: 1, preloaderSeen: 1, forcePre: null, hopTs: nowNav, lastActiveTs: nowNav });
         }
       } catch (_) {}
       applyActiveKey(key);
       if (isBrandLogo) {
         try {
-          document.documentElement.classList.add("tn-gate-black");
-          var _v = document.getElementById("tn-logo-blackout");
-          if (!_v) {
-            _v = document.createElement("div");
-            _v.id = "tn-logo-blackout";
-            _v.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#0B1320;pointer-events:none;";
-            (document.body || document.documentElement).appendChild(_v);
-          }
-        } catch (_) {}
-      }
-      if (isBrandLogo) {
-        try {
           if (new URL(href, window.location.href).href === window.location.href) {
-            window.location.reload();
+            window.scrollTo({ top: 0, behavior: "smooth" });
             return;
           }
         } catch (_) {}
@@ -3856,7 +3832,7 @@
         if (state === "pending") markDiarySettled(el);
         return;
       }
-      var inViewport = r.top < (curVh + 110) && r.bottom > -40;
+      var inViewport = r.top <= (curVh + 120) && r.bottom >= -40;
       if (inViewport) {
         if (state !== "shown" && state !== "settled") {
           entering.push({ el: el, r: r });
@@ -3866,7 +3842,7 @@
           markDiarySettled(el);
         }
       } else if (!initialRun) {
-        if ((r.bottom < -160 || r.top > curVh + 160) && state !== "pending") {
+        if ((r.bottom < -260 || r.top > curVh + 260) && state !== "pending") {
           markDiaryPending(el);
         }
       }
@@ -3879,7 +3855,9 @@
         return a.r.left - b.r.left;
       });
       entering.forEach(function (item, idx) {
-        markDiaryShown(item.el, 100 + Math.min(idx, 3) * 35);
+        var alreadyInView = !initialRun && item.r.top < (curVh - 40);
+        var delay = alreadyInView ? 0 : (100 + Math.min(idx, 2) * 35);
+        markDiaryShown(item.el, delay);
       });
     }
   }
@@ -3924,9 +3902,25 @@
       document.documentElement.classList.remove("tn-diary-prehide");
 
       if ("IntersectionObserver" in window) {
-        diaryIo = new IntersectionObserver(function () {
-          requestDiarySweep();
-        }, { threshold: 0, rootMargin: "120px 0px 120px 0px" });
+        diaryIo = new IntersectionObserver(function (entries) {
+          var hit = false;
+          var vhNow = window.innerHeight || document.documentElement.clientHeight || 800;
+          if (entries && entries.length) {
+            for (var i = 0; i < entries.length; i++) {
+              var ent = entries[i];
+              if (ent && ent.isIntersecting) {
+                hit = true;
+                var target = ent.target;
+                var st = target.getAttribute("data-tn-tx");
+                if (st !== "shown" && st !== "settled") {
+                  var fastDelay = (!isHomePage || (ent.boundingClientRect && ent.boundingClientRect.top < vhNow - 40)) ? 0 : 100;
+                  markDiaryShown(target, fastDelay);
+                }
+              }
+            }
+          }
+          if (hit) sweepDiaryVisibility(false);
+        }, { rootMargin: "0px 0px 120px 0px", threshold: 0.02 });
         trackedEls.forEach(function (el) {
           diaryIo.observe(el);
         });
@@ -5765,5 +5759,244 @@
     }
   }
 </style>
+<style id="tn-section-glass-bg-css">
+  :root {
+    --tn-bg-linen: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%20viewBox%3D%220%200%20160%20160%22%3E%3Cdefs%3E%3Cpattern%20id%3D%22w%22%20width%3D%2216%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%23ebe4d8%22%2F%3E%3Cpath%20d%3D%22M0%204h16M0%2012h16%22%20stroke%3D%22%23ded4c5%22%20stroke-width%3D%221%22%20opacity%3D%220.65%22%2F%3E%3Cpath%20d%3D%22M4%200v16M12%200v16%22%20stroke%3D%22%23d6cbb9%22%20stroke-width%3D%221%22%20opacity%3D%220.55%22%2F%3E%3Cpath%20d%3D%22M0%208h16M8%200v16%22%20stroke%3D%22%23f7f3ec%22%20stroke-width%3D%220.6%22%20opacity%3D%220.7%22%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%22g%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.82%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D%22table%22%20tableValues%3D%220%200.08%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20fill%3D%22url(%23w)%22%2F%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20filter%3D%22url(%23g)%22%2F%3E%3C%2Fsvg%3E");
+  }
+
+  /* ===== EDGE-TO-EDGE GLASS WINDOW & DIRECTIONAL SCRIM SYSTEM ===== */
+  [data-tn-glass-section] {
+    position: relative !important;
+    width: 100% !important;
+    max-width: none !important;
+    isolation: isolate;
+    overflow-x: clip !important;
+  }
+
+  .tn-pkg-glass-band,
+  .tn-contact-glass-band,
+  .tn-feedback-glass-band {
+    display: flow-root !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  [data-tn-glass-section][data-tn-theme="light"] {
+    background: #F9F8F6 !important;
+    background-color: #F9F8F6 !important;
+    --tn-glass-op: 0.28;
+  }
+
+  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="slate"] {
+    --tn-glass-op: 0.22;
+  }
+
+  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="linen"] {
+    --tn-glass-op: 0.36;
+  }
+
+  [data-tn-glass-section][data-tn-theme="dark"] {
+    background: #0B1320 !important;
+    background-color: #0B1320 !important;
+    --tn-glass-op: 0.44;
+  }
+
+  [data-tn-glass-section] > *:not(.tn-sec-glass-stage) {
+    position: relative;
+    z-index: 2;
+  }
+
+  .tn-sec-glass-stage {
+    position: absolute !important;
+    inset: 0 !important;
+    overflow: clip !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+
+  .tn-sec-glass-img {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 112vh !important;
+    height: 112lvh !important;
+    background-position: center center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    opacity: calc(var(--tn-glass-op, 0.28) * var(--tn-glass-vis, 1));
+    transform: translate3d(0, var(--tn-glass-shift, -6vh), 0) scale(1.03);
+    will-change: transform, opacity;
+    transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-tn-glass-section][data-tn-theme="light"] .tn-sec-glass-img {
+    filter: grayscale(100%) contrast(1.06) brightness(1.03);
+  }
+
+  [data-tn-glass-section][data-tn-theme="dark"] .tn-sec-glass-img {
+    filter: saturate(0.76) contrast(1.06) brightness(0.92);
+  }
+
+  .tn-sec-glass-stage::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+  }
+
+  [data-tn-glass-section][data-tn-theme="light"] .tn-sec-glass-stage::after {
+    background: linear-gradient(
+      112deg,
+      rgba(249, 248, 246, 0.88) 0%,
+      rgba(249, 248, 246, 0.78) 48%,
+      rgba(249, 248, 246, 0.65) 100%
+    ) !important;
+  }
+
+  [data-tn-glass-section][data-tn-theme="dark"] .tn-sec-glass-stage::after {
+    background: linear-gradient(
+      96deg,
+      rgba(11, 19, 32, 0.88) 0%,
+      rgba(11, 19, 32, 0.74) 52%,
+      rgba(11, 19, 32, 0.60) 100%
+    ) !important;
+  }
+
+  .tn-sec-glass-img.tn-bg-linen {
+    background-image: var(--tn-bg-linen);
+    background-size: 180px 180px !important;
+    background-repeat: repeat !important;
+  }
+
+  /* Open outer section containers edge-to-edge so background scrim sweeps wall-to-wall */
+  #tickets-cover-section > .tn-cover-container,
+  #tickets-cover-section > .tn-cover-container:hover,
+  #hotel-car-cover-section > .tn-cover-container,
+  #hotel-car-cover-section > .tn-cover-container:hover,
+  #about-us-section > .tn-ed-container,
+  #about-us-section > .tn-ed-container:hover,
+  #faq-section > .tn-ed-container,
+  #faq-section > .tn-ed-container:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  /* Keep inner bands transparent so edge-to-edge section canvas shines through */
+  .tn-pkg-glass-band > section.container,
+  .tn-pkg-glass-band > section.why-choose-us,
+  .tn-contact-glass-band > section.contact-section,
+  .tn-contact-glass-band > section.travesia-map-section,
+  .tn-feedback-glass-band > section.tn-page-header {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tn-sec-glass-img {
+      position: absolute !important;
+      inset: 0 !important;
+      height: 100% !important;
+      transform: none !important;
+      opacity: var(--tn-glass-op, 0.28) !important;
+      transition: none !important;
+    }
+  }
+</style>
+<script id="tn-section-glass-bg-js">
+(function () {
+  var sections = Array.prototype.slice.call(
+    document.querySelectorAll("[data-tn-glass-section]")
+  );
+  if (!sections.length) return;
+
+  for (var i = 0; i < sections.length; i++) {
+    var sec = sections[i];
+    if (!sec.querySelector(":scope > .tn-sec-glass-stage")) {
+      var bgKey = sec.getAttribute("data-tn-bg") || "packages";
+      var stage = document.createElement("div");
+      stage.className = "tn-sec-glass-stage";
+      stage.setAttribute("aria-hidden", "true");
+      var img = document.createElement("div");
+      img.className = "tn-sec-glass-img tn-bg-" + bgKey;
+      stage.appendChild(img);
+      sec.insertBefore(stage, sec.firstChild);
+    }
+  }
+
+  var reduceMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) return;
+
+  var activeSet = new Set(sections);
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        for (var j = 0; j < entries.length; j++) {
+          if (entries[j].isIntersecting) {
+            activeSet.add(entries[j].target);
+          } else {
+            activeSet.delete(entries[j].target);
+          }
+        }
+        scheduleTick();
+      },
+      { rootMargin: "180px 0px 180px 0px", threshold: 0 }
+    );
+    for (var k = 0; k < sections.length; k++) {
+      io.observe(sections[k]);
+    }
+  }
+
+  var rafPending = false;
+  function updateGlassFrames() {
+    rafPending = false;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    activeSet.forEach(function (sec) {
+      var rect = sec.getBoundingClientRect();
+      if (rect.bottom < -180 || rect.top > vh + 180) return;
+
+      var center = rect.top + rect.height * 0.5;
+      var norm = (center - vh * 0.5) / Math.max(vh * 0.85, 360);
+      if (norm < -1) norm = -1;
+      if (norm > 1) norm = 1;
+
+      var drift = -(norm * vh * 0.035);
+      var shift = -rect.top - vh * 0.06 + drift;
+
+      var overlapTop = rect.top > 0 ? rect.top : 0;
+      var overlapBot = rect.bottom < vh ? rect.bottom : vh;
+      var overlapH = overlapBot > overlapTop ? overlapBot - overlapTop : 0;
+      var refH = rect.height < vh ? (rect.height > 120 ? rect.height : 120) : vh;
+      var fill = overlapH / refH;
+      if (fill < 0) fill = 0;
+      if (fill > 1) fill = 1;
+      var eased = Math.sin(fill * Math.PI * 0.5);
+      var vis = 0.26 + 0.74 * eased;
+
+      sec.style.setProperty("--tn-glass-shift", shift.toFixed(2) + "px");
+      sec.style.setProperty("--tn-glass-vis", vis.toFixed(3));
+    });
+  }
+
+  function scheduleTick() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(updateGlassFrames);
+  }
+
+  window.addEventListener("scroll", scheduleTick, { passive: true });
+  window.addEventListener("resize", scheduleTick, { passive: true });
+  updateGlassFrames();
+})();
+</script>
 </body>
 </html>
