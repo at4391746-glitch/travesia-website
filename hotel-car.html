@@ -6559,25 +6559,25 @@
   [data-tn-glass-section][data-tn-theme="light"] {
     background: #F9F8F6 !important;
     background-color: #F9F8F6 !important;
-    --tn-glass-op: 0.28;
+    --tn-glass-op: 0.50;
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="linen"] {
-    --tn-glass-op: 0.22;
+    --tn-glass-op: 0.26;
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="about"] {
-    --tn-glass-op: 0.25;
+    --tn-glass-op: 0.54;
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="slate"] {
-    --tn-glass-op: 0.28;
+    --tn-glass-op: 0.52;
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="tickets"] {
-    --tn-glass-op: 0.28;
+    --tn-glass-op: 0.58;
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="packages"] {
-    --tn-glass-op: 0.30;
+    --tn-glass-op: 0.56;
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="contact"] {
-    --tn-glass-op: 0.42;
+    --tn-glass-op: 0.46;
   }
   [data-tn-glass-section][data-tn-theme="dark"] {
     background: #0B1320 !important;
@@ -6585,7 +6585,10 @@
     --tn-glass-op: 0.76;
   }
   [data-tn-glass-section][data-tn-theme="dark"][data-tn-bg="tickets"] {
-    --tn-glass-op: 0.66;
+    --tn-glass-op: 0.80;
+  }
+  [data-tn-glass-section][data-tn-theme="dark"][data-tn-bg="slate"] {
+    --tn-glass-op: 0.82;
   }
   [data-tn-glass-section] > *:not(.tn-sec-glass-stage) {
     position: relative;
@@ -6610,35 +6613,35 @@
     background-position: center center !important;
     background-size: cover !important;
     background-repeat: no-repeat !important;
-    opacity: var(--tn-glass-op, 0.28) !important;
+    opacity: var(--tn-glass-op, 0.50) !important;
     transform: none !important;
     will-change: auto !important;
     z-index: 0 !important;
   }
   [data-tn-glass-section][data-tn-theme="light"] .tn-sec-glass-img {
-    filter: grayscale(100%) contrast(0.98) brightness(1.08);
+    filter: grayscale(100%) contrast(1.12) brightness(0.97);
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="packages"] .tn-sec-glass-img {
-    filter: grayscale(100%) contrast(1.02) brightness(1.06);
+    filter: grayscale(100%) contrast(1.14) brightness(0.96);
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="tickets"] .tn-sec-glass-img {
-    filter: grayscale(100%) contrast(0.96) brightness(1.10);
+    filter: grayscale(100%) contrast(1.16) brightness(0.95);
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="linen"] .tn-sec-glass-img {
-    filter: grayscale(100%) contrast(0.88) brightness(1.13) blur(0.6px);
+    filter: grayscale(100%) contrast(0.92) brightness(1.10) blur(0.4px);
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="contact"] .tn-sec-glass-img {
     background-position: center 22% !important;
-    filter: grayscale(100%) contrast(1.10) brightness(1.02);
+    filter: grayscale(100%) contrast(1.12) brightness(1.00);
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="about"] .tn-sec-glass-img {
-    filter: grayscale(100%) contrast(0.92) brightness(1.09) blur(0.4px);
+    filter: grayscale(100%) contrast(1.14) brightness(0.96) blur(0.2px);
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="slate"] .tn-sec-glass-img {
-    filter: grayscale(100%) contrast(1.00) brightness(1.12) blur(0.3px);
+    filter: grayscale(100%) contrast(1.14) brightness(0.97) blur(0.2px);
   }
   [data-tn-glass-section][data-tn-theme="dark"] .tn-sec-glass-img {
-    filter: saturate(0.84) contrast(1.08) brightness(1.00);
+    filter: saturate(0.84) contrast(1.10) brightness(1.02);
   }
   [data-tn-glass-section][data-tn-theme="dark"][data-tn-bg="slate"] .tn-sec-glass-img {
     filter: saturate(0.80) contrast(1.16) brightness(1.08);
@@ -6653,9 +6656,9 @@
   [data-tn-glass-section][data-tn-theme="light"] .tn-sec-glass-stage::after {
     background: linear-gradient(
       112deg,
-      rgba(249, 248, 246, 0.88) 0%,
-      rgba(249, 248, 246, 0.78) 48%,
-      rgba(249, 248, 246, 0.65) 100%
+      rgba(249, 248, 246, 0.84) 0%,
+      rgba(249, 248, 246, 0.72) 48%,
+      rgba(249, 248, 246, 0.56) 100%
     ) !important;
   }
   [data-tn-glass-section][data-tn-theme="dark"] .tn-sec-glass-stage::after {
@@ -6704,7 +6707,7 @@
       inset: 0 !important;
       height: 100% !important;
       transform: none !important;
-      opacity: var(--tn-glass-op, 0.28) !important;
+      opacity: var(--tn-glass-op, 0.50) !important;
       transition: none !important;
     }
   }
