@@ -2761,15 +2761,6 @@
 
             <form id="hotel-quote-form" novalidate>
               <div class="hc-field">
-                <label for="hotel-guest-name">Guest Name <span style="font-weight:400; color:#94a3b8;">(Optional)</span></label>
-                <input id="hotel-guest-name" type="text" class="hc-input" placeholder="e.g. Aarav Sharma">
-                <div id="hotel-guest-error" class="hc-error-msg" style="display:none;">
-                  <i class="fa-solid fa-circle-exclamation"></i>
-                  <span id="hotel-guest-error-text"></span>
-                </div>
-              </div>
-
-              <div class="hc-field">
                 <label for="hotel-city-input">Enter City Name</label>
                 <input
                   id="hotel-city-input"
@@ -2902,25 +2893,14 @@
                 </div>
               </div>
 
-              <div class="hc-field-row-2">
-                <div class="hc-field">
-                  <label for="car-guest-name">Enter Guest Name</label>
-                  <input id="car-guest-name" type="text" class="hc-input" placeholder="e.g. Rohan Verma" required>
-                  <div id="car-guest-error" class="hc-error-msg" style="display:none;">
-                    <i class="fa-solid fa-circle-exclamation"></i>
-                    <span id="car-guest-error-text"></span>
-                  </div>
-                </div>
-
-                <div class="hc-field">
-                  <label for="car-departure-city">Departure City <span style="color:#e74c3c;">*</span></label>
-                  <select id="car-departure-city" class="hc-select">
-                    <option value="Lucknow" selected>Lucknow</option>
-                    <option value="Banaras">Banaras (Varanasi)</option>
-                    <option value="Mumbai">Mumbai</option>
-                    <option value="Delhi">Delhi</option>
-                  </select>
-                </div>
+              <div class="hc-field">
+                <label for="car-departure-city">Departure City <span style="color:#e74c3c;">*</span></label>
+                <select id="car-departure-city" class="hc-select">
+                  <option value="Lucknow" selected>Lucknow</option>
+                  <option value="Banaras">Banaras (Varanasi)</option>
+                  <option value="Mumbai">Mumbai</option>
+                  <option value="Delhi">Delhi</option>
+                </select>
               </div>
 
               <p id="car-trip-note" class="hc-trip-note">For a round trip, the vehicle returns to your departure city. Travel anywhere in India.</p>
@@ -3886,9 +3866,6 @@
           });
         }
 
-        var hGuest = document.getElementById('hotel-guest-name');
-        var hGuestErr = document.getElementById('hotel-guest-error');
-        var hGuestErrText = document.getElementById('hotel-guest-error-text');
         var hCity = document.getElementById('hotel-city-input');
         var hArea = document.getElementById('hotel-preferred-area');
         var hMeal = document.getElementById('hotel-meal-plan');
@@ -3912,7 +3889,6 @@
 
         function getHotelSnapshot() {
           return {
-            guestName: hGuest.value,
             city: hCity.value,
             preferredArea: hArea.value,
             mealPlan: hMeal.value,
@@ -3926,7 +3902,7 @@
         }
 
         function hasHotelAny(s) {
-          return !!s && [s.guestName, s.city, s.preferredArea, s.rooms, s.guests, s.checkIn, s.checkOut, s.nights].some(function (v) { return (v || '').trim() !== ''; });
+          return !!s && [s.city, s.preferredArea, s.rooms, s.guests, s.checkIn, s.checkOut, s.nights].some(function (v) { return (v || '').trim() !== ''; });
         }
 
         var rawHotelDraft = readDraft(HOTEL_DRAFT_KEY);
@@ -3951,18 +3927,6 @@
           }
         }
         updateHotelRestoreUI();
-
-        function showHotelGuestError(msg) {
-          if (msg) {
-            if (hGuestErrText) hGuestErrText.textContent = msg;
-            if (hGuestErr) hGuestErr.style.display = 'flex';
-            if (hGuest) hGuest.classList.add('hc-invalid');
-          } else {
-            if (hGuestErrText) hGuestErrText.textContent = '';
-            if (hGuestErr) hGuestErr.style.display = 'none';
-            if (hGuest) hGuest.classList.remove('hc-invalid');
-          }
-        }
 
         function showHotelCityError(msg) {
           if (msg) {
@@ -3992,7 +3956,6 @@
           hotelCheckSeq++;
           hotelRestored = true;
           hRestoreBtn.style.setProperty('display', 'none', 'important');
-          hGuest.value = d.guestName || '';
           hCity.value = d.city || '';
           hArea.value = d.preferredArea || '';
           hMeal.value = d.mealPlan || 'Breakfast Included';
@@ -4006,19 +3969,11 @@
           hCheckOut.min = getNextDayStr(safeIn || todayStr);
           var calc = calcNights(safeIn, safeOut);
           hNights.value = d.nights || (calc > 0 ? String(calc) : '');
-          showHotelGuestError(null);
           showHotelCityError(null);
           showHotelDateError(null);
           var tc = (hCity.value || '').trim();
           if (tc && !getCityInputError(tc)) void checkGlobalCityOnMap(tc);
         });
-
-        attachNameSegmentGuard(hGuest, showHotelGuestError, updateHotelRestoreUI);
-        hGuest.addEventListener('blur', function () {
-          if (!hGuest.value.trim()) return;
-          showHotelGuestError(getNameSegmentError(hGuest.value));
-        });
-        hGuest.addEventListener('change', updateHotelRestoreUI);
 
         [hArea, hMeal, hRooms, hGuests, hRating].forEach(function (el) {
           el.addEventListener('input', updateHotelRestoreUI);
@@ -4095,7 +4050,6 @@
           var nightsValue = nightsCount > 0 ? String(nightsCount) : s.nights;
           var msg =
             '*New Hotel Inquiry - Travesia*%0A%0A' +
-            ((s.guestName || '').trim() ? '*Guest Name:* ' + encodeURIComponent(s.guestName.trim()) + '%0A' : '') +
             '*City:* ' + encodeURIComponent(formatNiceCity(s.city)) + '%0A' +
             '*Preferred Hotel / Area:* ' + encodeURIComponent((s.preferredArea || '').trim() || 'Any Central Area') + '%0A' +
             '*Rooms:* ' + encodeURIComponent(s.rooms) + '%0A' +
@@ -4112,7 +4066,6 @@
           hMeal.value = 'Breakfast Included';
           hRating.value = '3 Star';
           hCheckOut.min = getNextDayStr(todayStr);
-          showHotelGuestError(null);
           showHotelCityError(null);
           showHotelDateError(null);
         }
@@ -4125,14 +4078,6 @@
             hotelForm.reportValidity();
             return;
           }
-
-          var hGuestErrMsg = getNameSegmentError(hGuest.value);
-          if (hGuestErrMsg) {
-            showHotelGuestError(hGuestErrMsg);
-            hGuest.focus();
-            return;
-          }
-          showHotelGuestError(null);
 
           var trimmed = hCity.value.trim();
           if (!trimmed) {
@@ -4198,9 +4143,6 @@
         var carForm = document.getElementById('car-quote-form');
         var tripRadios = document.querySelectorAll('input[name="car-trip-type"]');
         var carTripNote = document.getElementById('car-trip-note');
-        var cGuest = document.getElementById('car-guest-name');
-        var cGuestErr = document.getElementById('car-guest-error');
-        var cGuestErrText = document.getElementById('car-guest-error-text');
         var cDepCity = document.getElementById('car-departure-city');
         var cPickupLoc = document.getElementById('car-pickup-location');
         var cDestFieldWrap = document.getElementById('car-dest-field-wrap');
@@ -4361,7 +4303,6 @@
         function getCarSnapshot() {
           return {
             tripType: activeTripType,
-            guestName: cGuest.value,
             departureCity: cDepCity.value,
             pickupLocation: cPickupLoc.value,
             destinationCity: cDestInput.value,
@@ -4376,7 +4317,7 @@
         }
 
         function hasCarAny(s) {
-          return !!s && [s.guestName, s.pickupLocation, s.destinationCity, s.localDropArea, s.pickupDate].some(function (v) { return (v || '').trim() !== ''; });
+          return !!s && [s.pickupLocation, s.destinationCity, s.localDropArea, s.pickupDate].some(function (v) { return (v || '').trim() !== ''; });
         }
 
         var carBaseline = hasCarAny(rawCarDraft) ? rawCarDraft : null;
@@ -4397,18 +4338,6 @@
           }
         }
         updateCarRestoreUI();
-
-        function showCarGuestError(msg) {
-          if (msg) {
-            if (cGuestErrText) cGuestErrText.textContent = msg;
-            if (cGuestErr) cGuestErr.style.display = 'flex';
-            if (cGuest) cGuest.classList.add('hc-invalid');
-          } else {
-            if (cGuestErrText) cGuestErrText.textContent = '';
-            if (cGuestErr) cGuestErr.style.display = 'none';
-            if (cGuest) cGuest.classList.remove('hc-invalid');
-          }
-        }
 
         function showCarDestError(msg) {
           if (msg) {
@@ -4449,7 +4378,6 @@
           carRestored = true;
           cRestoreBtn.style.setProperty('display', 'none', 'important');
           activeTripType = TRIP_CONFIG[d.tripType] ? d.tripType : 'Round Trip';
-          cGuest.value = d.guestName || '';
           var restoreCity = FIXED_DEPARTURE_CITIES[d.departureCity] ? d.departureCity : 'Lucknow';
           cDepCity.value = restoreCity;
           syncPickupPlaceholder();
@@ -4462,7 +4390,6 @@
           cPickupDate.value = d.pickupDate && d.pickupDate >= todayStr ? d.pickupDate : '';
           cDays.value = d.days || '1';
           syncTripTypeUI();
-          showCarGuestError(null);
           showCarDestError(null);
           showCarDateError(null);
           var td = (cDestInput.value || '').trim();
@@ -4500,13 +4427,6 @@
           }
           updateCarRestoreUI();
         });
-
-        attachNameSegmentGuard(cGuest, showCarGuestError, updateCarRestoreUI);
-        cGuest.addEventListener('blur', function () {
-          if (!cGuest.value.trim()) return;
-          showCarGuestError(getNameSegmentError(cGuest.value));
-        });
-        cGuest.addEventListener('change', updateCarRestoreUI);
 
         [cPickupLoc, cReturnInput, cLocalPkg, cLocalDrop, cModel, cDays].forEach(function (el) {
           el.addEventListener('input', updateCarRestoreUI);
@@ -4556,7 +4476,6 @@
           var msg =
             '*New Car Hiring Inquiry - Travesia*%0A%0A' +
             '*Trip Type:* ' + encodeURIComponent(s.tripType) + '%0A' +
-            '*Guest Name:* ' + encodeURIComponent(s.guestName.trim()) + '%0A' +
             '*Departure City:* ' + encodeURIComponent(s.departureCity) + '%0A' +
             '*Pickup Location:* ' + encodeURIComponent(s.pickupLocation.trim()) + '%0A' +
             routeBlock +
@@ -4576,7 +4495,6 @@
           cLocalPkg.value = '8 Hrs / 80 Km';
           cDays.value = '1';
           syncTripTypeUI();
-          showCarGuestError(null);
           showCarDestError(null);
           showCarDateError(null);
         }
@@ -4590,18 +4508,10 @@
             return;
           }
 
-          if (!cGuest.value.trim() || !cPickupLoc.value.trim() || !cPickupDate.value || !cDays.value) {
+          if (!cPickupLoc.value.trim() || !cPickupDate.value || !cDays.value) {
             carForm.reportValidity();
             return;
           }
-
-          var cGuestErrMsg = getNameSegmentError(cGuest.value);
-          if (cGuestErrMsg) {
-            showCarGuestError(cGuestErrMsg);
-            cGuest.focus();
-            return;
-          }
-          showCarGuestError(null);
 
           if (activeTripType === 'Local Rental' && !cLocalDrop.value.trim()) {
             carForm.reportValidity();
@@ -4715,6 +4625,8 @@
   var isPreloaderActive = false;
   var lastActivityTs = Date.now();
   var lastStorageSyncTs = lastActivityTs;
+  var pendingWakeReplay = false;
+  var lastWatchdogTs = lastActivityTs;
 
   function safeLocalGet(k) {
     try { return window.localStorage ? window.localStorage.getItem(k) : null; } catch (_) { return null; }
@@ -4784,6 +4696,8 @@
     doneTimer = window.setTimeout(function () {
       preloader.classList.add("is-done");
       isPreloaderActive = false;
+      pendingWakeReplay = false;
+      lastWatchdogTs = Date.now();
       if (flightRaf) { cancelAnimationFrame(flightRaf); flightRaf = 0; }
       if (smokeGroup) smokeGroup.innerHTML = "";
       markActive(Date.now(), true);
@@ -4825,9 +4739,12 @@
     }
     clearPreloaderTimers();
     isPreloaderActive = true;
+    pendingWakeReplay = false;
+    lastWatchdogTs = Date.now();
     markActive(Date.now(), true);
     document.documentElement.classList.remove("tn-skip-preloader");
     document.documentElement.classList.add("tn-gate-black");
+    preloader.style.removeProperty("display");
     preloader.classList.remove("is-done", "is-leaving", "is-logo-ready");
     if (smokeGroup) smokeGroup.innerHTML = "";
     if (flightPlane) {
@@ -4985,9 +4902,16 @@
   runPreloader(false);
 
   function checkInactivityAndReplay(shouldMarkActive) {
+    if (isPreloaderActive) return false;
     var now = Date.now();
     var elapsed = now - getLastActiveTs();
-    if (elapsed >= INACTIVITY_MS) {
+    if (pendingWakeReplay || elapsed >= INACTIVITY_MS) {
+      if (document.hidden) {
+        pendingWakeReplay = true;
+        return true;
+      }
+      pendingWakeReplay = false;
+      lastWatchdogTs = now;
       markActive(now, true);
       replayPreloader();
       return true;
@@ -4998,29 +4922,54 @@
 
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden) {
+      lastWatchdogTs = Date.now();
+      checkInactivityAndReplay(false);
+    }
+  });
+
+  document.addEventListener("resume", function () {
+    var now = Date.now();
+    if (now - getLastActiveTs() >= INACTIVITY_MS || now - lastWatchdogTs >= 45000) {
+      pendingWakeReplay = true;
+    }
+    lastWatchdogTs = now;
+    if (!document.hidden) {
       checkInactivityAndReplay(false);
     }
   });
 
   window.addEventListener("focus", function () {
+    lastWatchdogTs = Date.now();
     checkInactivityAndReplay(false);
   });
 
-  ["pointerdown", "keydown", "touchstart"].forEach(function (evtName) {
+  ["pointerdown", "keydown", "touchstart", "mousemove", "wheel", "scroll"].forEach(function (evtName) {
     window.addEventListener(evtName, function () {
       checkInactivityAndReplay(true);
     }, { passive: true, capture: true });
   });
 
-  window.addEventListener("scroll", function () {
-    markActive(Date.now(), false);
-  }, { passive: true });
-
   window.addEventListener("pageshow", function (e) {
-    if (!e || !e.persisted) return;
     releaseBlackGate();
-    checkInactivityAndReplay(false);
+    lastWatchdogTs = Date.now();
+    if ((e && e.persisted) || pendingWakeReplay || (Date.now() - getLastActiveTs()) >= INACTIVITY_MS) {
+      checkInactivityAndReplay(false);
+    }
   });
+
+  window.setInterval(function () {
+    if (isPreloaderActive) {
+      lastWatchdogTs = Date.now();
+      return;
+    }
+    var now = Date.now();
+    var tickGap = now - lastWatchdogTs;
+    lastWatchdogTs = now;
+    if (tickGap >= INACTIVITY_MS || (!document.hidden && tickGap >= 45000)) {
+      pendingWakeReplay = true;
+    }
+    checkInactivityAndReplay(false);
+  }, 1000);
 
   /* Premium 0.1s Left-to-Right Diary Open Scroll Reveal */
   var trackedEls = [];
@@ -6559,36 +6508,36 @@
   [data-tn-glass-section][data-tn-theme="light"] {
     background: #F9F8F6 !important;
     background-color: #F9F8F6 !important;
-    --tn-glass-op: 0.50;
-  }
-  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="linen"] {
-    --tn-glass-op: 0.26;
-  }
-  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="about"] {
-    --tn-glass-op: 0.54;
-  }
-  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="slate"] {
-    --tn-glass-op: 0.52;
-  }
-  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="tickets"] {
     --tn-glass-op: 0.58;
   }
+  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="linen"] {
+    --tn-glass-op: 0.28;
+  }
+  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="about"] {
+    --tn-glass-op: 0.64;
+  }
+  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="slate"] {
+    --tn-glass-op: 0.62;
+  }
+  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="tickets"] {
+    --tn-glass-op: 0.68;
+  }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="packages"] {
-    --tn-glass-op: 0.56;
+    --tn-glass-op: 0.66;
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="contact"] {
-    --tn-glass-op: 0.46;
+    --tn-glass-op: 0.72;
   }
   [data-tn-glass-section][data-tn-theme="dark"] {
     background: #0B1320 !important;
     background-color: #0B1320 !important;
-    --tn-glass-op: 0.76;
-  }
-  [data-tn-glass-section][data-tn-theme="dark"][data-tn-bg="tickets"] {
     --tn-glass-op: 0.80;
   }
+  [data-tn-glass-section][data-tn-theme="dark"][data-tn-bg="tickets"] {
+    --tn-glass-op: 0.85;
+  }
   [data-tn-glass-section][data-tn-theme="dark"][data-tn-bg="slate"] {
-    --tn-glass-op: 0.82;
+    --tn-glass-op: 0.86;
   }
   [data-tn-glass-section] > *:not(.tn-sec-glass-stage) {
     position: relative;
@@ -6619,32 +6568,32 @@
     z-index: 0 !important;
   }
   [data-tn-glass-section][data-tn-theme="light"] .tn-sec-glass-img {
-    filter: grayscale(100%) contrast(1.12) brightness(0.97);
-  }
-  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="packages"] .tn-sec-glass-img {
-    filter: grayscale(100%) contrast(1.14) brightness(0.96);
-  }
-  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="tickets"] .tn-sec-glass-img {
     filter: grayscale(100%) contrast(1.16) brightness(0.95);
   }
+  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="packages"] .tn-sec-glass-img {
+    filter: grayscale(100%) contrast(1.18) brightness(0.94);
+  }
+  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="tickets"] .tn-sec-glass-img {
+    filter: grayscale(100%) contrast(1.22) brightness(0.93);
+  }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="linen"] .tn-sec-glass-img {
-    filter: grayscale(100%) contrast(0.92) brightness(1.10) blur(0.4px);
+    filter: grayscale(100%) contrast(0.94) brightness(1.08) blur(0.4px);
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="contact"] .tn-sec-glass-img {
     background-position: center 22% !important;
-    filter: grayscale(100%) contrast(1.12) brightness(1.00);
+    filter: grayscale(100%) contrast(1.32) brightness(0.93);
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="about"] .tn-sec-glass-img {
-    filter: grayscale(100%) contrast(1.14) brightness(0.96) blur(0.2px);
+    filter: grayscale(100%) contrast(1.18) brightness(0.94) blur(0.2px);
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="slate"] .tn-sec-glass-img {
-    filter: grayscale(100%) contrast(1.14) brightness(0.97) blur(0.2px);
+    filter: grayscale(100%) contrast(1.18) brightness(0.95) blur(0.2px);
   }
   [data-tn-glass-section][data-tn-theme="dark"] .tn-sec-glass-img {
-    filter: saturate(0.84) contrast(1.10) brightness(1.02);
+    filter: saturate(0.84) contrast(1.12) brightness(1.04);
   }
   [data-tn-glass-section][data-tn-theme="dark"][data-tn-bg="slate"] .tn-sec-glass-img {
-    filter: saturate(0.80) contrast(1.16) brightness(1.08);
+    filter: saturate(0.80) contrast(1.18) brightness(1.09);
   }
   .tn-sec-glass-stage::after {
     content: "" !important;
@@ -6656,9 +6605,9 @@
   [data-tn-glass-section][data-tn-theme="light"] .tn-sec-glass-stage::after {
     background: linear-gradient(
       112deg,
-      rgba(249, 248, 246, 0.84) 0%,
-      rgba(249, 248, 246, 0.72) 48%,
-      rgba(249, 248, 246, 0.56) 100%
+      rgba(249, 248, 246, 0.80) 0%,
+      rgba(249, 248, 246, 0.68) 48%,
+      rgba(249, 248, 246, 0.50) 100%
     ) !important;
   }
   [data-tn-glass-section][data-tn-theme="dark"] .tn-sec-glass-stage::after {

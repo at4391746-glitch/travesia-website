@@ -4542,6 +4542,8 @@
   var isPreloaderActive = false;
   var lastActivityTs = Date.now();
   var lastStorageSyncTs = lastActivityTs;
+  var pendingWakeReplay = false;
+  var lastWatchdogTs = lastActivityTs;
 
   function safeLocalGet(k) {
     try { return window.localStorage ? window.localStorage.getItem(k) : null; } catch (_) { return null; }
@@ -4611,6 +4613,8 @@
     doneTimer = window.setTimeout(function () {
       preloader.classList.add("is-done");
       isPreloaderActive = false;
+      pendingWakeReplay = false;
+      lastWatchdogTs = Date.now();
       if (flightRaf) { cancelAnimationFrame(flightRaf); flightRaf = 0; }
       if (smokeGroup) smokeGroup.innerHTML = "";
       markActive(Date.now(), true);
@@ -4652,9 +4656,12 @@
     }
     clearPreloaderTimers();
     isPreloaderActive = true;
+    pendingWakeReplay = false;
+    lastWatchdogTs = Date.now();
     markActive(Date.now(), true);
     document.documentElement.classList.remove("tn-skip-preloader");
     document.documentElement.classList.add("tn-gate-black");
+    preloader.style.removeProperty("display");
     preloader.classList.remove("is-done", "is-leaving", "is-logo-ready");
     if (smokeGroup) smokeGroup.innerHTML = "";
     if (flightPlane) {
@@ -4812,9 +4819,16 @@
   runPreloader(false);
 
   function checkInactivityAndReplay(shouldMarkActive) {
+    if (isPreloaderActive) return false;
     var now = Date.now();
     var elapsed = now - getLastActiveTs();
-    if (elapsed >= INACTIVITY_MS) {
+    if (pendingWakeReplay || elapsed >= INACTIVITY_MS) {
+      if (document.hidden) {
+        pendingWakeReplay = true;
+        return true;
+      }
+      pendingWakeReplay = false;
+      lastWatchdogTs = now;
       markActive(now, true);
       replayPreloader();
       return true;
@@ -4825,29 +4839,54 @@
 
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden) {
+      lastWatchdogTs = Date.now();
+      checkInactivityAndReplay(false);
+    }
+  });
+
+  document.addEventListener("resume", function () {
+    var now = Date.now();
+    if (now - getLastActiveTs() >= INACTIVITY_MS || now - lastWatchdogTs >= 45000) {
+      pendingWakeReplay = true;
+    }
+    lastWatchdogTs = now;
+    if (!document.hidden) {
       checkInactivityAndReplay(false);
     }
   });
 
   window.addEventListener("focus", function () {
+    lastWatchdogTs = Date.now();
     checkInactivityAndReplay(false);
   });
 
-  ["pointerdown", "keydown", "touchstart"].forEach(function (evtName) {
+  ["pointerdown", "keydown", "touchstart", "mousemove", "wheel", "scroll"].forEach(function (evtName) {
     window.addEventListener(evtName, function () {
       checkInactivityAndReplay(true);
     }, { passive: true, capture: true });
   });
 
-  window.addEventListener("scroll", function () {
-    markActive(Date.now(), false);
-  }, { passive: true });
-
   window.addEventListener("pageshow", function (e) {
-    if (!e || !e.persisted) return;
     releaseBlackGate();
-    checkInactivityAndReplay(false);
+    lastWatchdogTs = Date.now();
+    if ((e && e.persisted) || pendingWakeReplay || (Date.now() - getLastActiveTs()) >= INACTIVITY_MS) {
+      checkInactivityAndReplay(false);
+    }
   });
+
+  window.setInterval(function () {
+    if (isPreloaderActive) {
+      lastWatchdogTs = Date.now();
+      return;
+    }
+    var now = Date.now();
+    var tickGap = now - lastWatchdogTs;
+    lastWatchdogTs = now;
+    if (tickGap >= INACTIVITY_MS || (!document.hidden && tickGap >= 45000)) {
+      pendingWakeReplay = true;
+    }
+    checkInactivityAndReplay(false);
+  }, 1000);
 
   /* Premium 0.1s Left-to-Right Diary Open Scroll Reveal */
   var trackedEls = [];
@@ -6139,36 +6178,36 @@
   [data-tn-glass-section][data-tn-theme="light"] {
     background: #F9F8F6 !important;
     background-color: #F9F8F6 !important;
-    --tn-glass-op: 0.50;
-  }
-  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="linen"] {
-    --tn-glass-op: 0.26;
-  }
-  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="about"] {
-    --tn-glass-op: 0.54;
-  }
-  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="slate"] {
-    --tn-glass-op: 0.52;
-  }
-  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="tickets"] {
     --tn-glass-op: 0.58;
   }
+  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="linen"] {
+    --tn-glass-op: 0.28;
+  }
+  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="about"] {
+    --tn-glass-op: 0.64;
+  }
+  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="slate"] {
+    --tn-glass-op: 0.62;
+  }
+  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="tickets"] {
+    --tn-glass-op: 0.68;
+  }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="packages"] {
-    --tn-glass-op: 0.56;
+    --tn-glass-op: 0.66;
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="contact"] {
-    --tn-glass-op: 0.46;
+    --tn-glass-op: 0.72;
   }
   [data-tn-glass-section][data-tn-theme="dark"] {
     background: #0B1320 !important;
     background-color: #0B1320 !important;
-    --tn-glass-op: 0.76;
-  }
-  [data-tn-glass-section][data-tn-theme="dark"][data-tn-bg="tickets"] {
     --tn-glass-op: 0.80;
   }
+  [data-tn-glass-section][data-tn-theme="dark"][data-tn-bg="tickets"] {
+    --tn-glass-op: 0.85;
+  }
   [data-tn-glass-section][data-tn-theme="dark"][data-tn-bg="slate"] {
-    --tn-glass-op: 0.82;
+    --tn-glass-op: 0.86;
   }
   [data-tn-glass-section] > *:not(.tn-sec-glass-stage) {
     position: relative;
@@ -6199,32 +6238,32 @@
     z-index: 0 !important;
   }
   [data-tn-glass-section][data-tn-theme="light"] .tn-sec-glass-img {
-    filter: grayscale(100%) contrast(1.12) brightness(0.97);
-  }
-  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="packages"] .tn-sec-glass-img {
-    filter: grayscale(100%) contrast(1.14) brightness(0.96);
-  }
-  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="tickets"] .tn-sec-glass-img {
     filter: grayscale(100%) contrast(1.16) brightness(0.95);
   }
+  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="packages"] .tn-sec-glass-img {
+    filter: grayscale(100%) contrast(1.18) brightness(0.94);
+  }
+  [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="tickets"] .tn-sec-glass-img {
+    filter: grayscale(100%) contrast(1.22) brightness(0.93);
+  }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="linen"] .tn-sec-glass-img {
-    filter: grayscale(100%) contrast(0.92) brightness(1.10) blur(0.4px);
+    filter: grayscale(100%) contrast(0.94) brightness(1.08) blur(0.4px);
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="contact"] .tn-sec-glass-img {
     background-position: center 22% !important;
-    filter: grayscale(100%) contrast(1.12) brightness(1.00);
+    filter: grayscale(100%) contrast(1.32) brightness(0.93);
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="about"] .tn-sec-glass-img {
-    filter: grayscale(100%) contrast(1.14) brightness(0.96) blur(0.2px);
+    filter: grayscale(100%) contrast(1.18) brightness(0.94) blur(0.2px);
   }
   [data-tn-glass-section][data-tn-theme="light"][data-tn-bg="slate"] .tn-sec-glass-img {
-    filter: grayscale(100%) contrast(1.14) brightness(0.97) blur(0.2px);
+    filter: grayscale(100%) contrast(1.18) brightness(0.95) blur(0.2px);
   }
   [data-tn-glass-section][data-tn-theme="dark"] .tn-sec-glass-img {
-    filter: saturate(0.84) contrast(1.10) brightness(1.02);
+    filter: saturate(0.84) contrast(1.12) brightness(1.04);
   }
   [data-tn-glass-section][data-tn-theme="dark"][data-tn-bg="slate"] .tn-sec-glass-img {
-    filter: saturate(0.80) contrast(1.16) brightness(1.08);
+    filter: saturate(0.80) contrast(1.18) brightness(1.09);
   }
   .tn-sec-glass-stage::after {
     content: "" !important;
@@ -6236,9 +6275,9 @@
   [data-tn-glass-section][data-tn-theme="light"] .tn-sec-glass-stage::after {
     background: linear-gradient(
       112deg,
-      rgba(249, 248, 246, 0.84) 0%,
-      rgba(249, 248, 246, 0.72) 48%,
-      rgba(249, 248, 246, 0.56) 100%
+      rgba(249, 248, 246, 0.80) 0%,
+      rgba(249, 248, 246, 0.68) 48%,
+      rgba(249, 248, 246, 0.50) 100%
     ) !important;
   }
   [data-tn-glass-section][data-tn-theme="dark"] .tn-sec-glass-stage::after {
