@@ -5575,7 +5575,11 @@
   runPreloader(false);
 
   function detectSleepOrIdle(now) {
-    return (now - lastActivityTs) >= INACTIVITY_MS;
+    if (hiddenAtTs > 0 && (now - hiddenAtTs) >= INACTIVITY_MS) return true;
+    if (frozenAtTs > 0 && (now - frozenAtTs) >= INACTIVITY_MS) return true;
+    if (lastIntervalWallTs > 0 && (now - lastIntervalWallTs) >= INACTIVITY_MS) return true;
+    if (document.hidden && (now - lastActivityTs) >= INACTIVITY_MS) return true;
+    return false;
   }
 
   function checkInactivityAndReplay(shouldMarkActive) {
@@ -5604,11 +5608,15 @@
     var now = Date.now();
     if (document.hidden) {
       if (!hiddenAtTs) hiddenAtTs = now;
+      markActive(now, true);
     } else {
       var didReplay = checkInactivityAndReplay(false);
       hiddenAtTs = 0;
       frozenAtTs = 0;
-      if (!didReplay) syncClocks(now);
+      if (!didReplay && !isPreloaderActive) {
+        syncClocks(now);
+        markActive(now, true);
+      }
     }
   });
   document.addEventListener("freeze", function () {
@@ -5659,7 +5667,13 @@
       syncClocks(now);
       return;
     }
-    checkInactivityAndReplay(false);
+    if (document.hidden) {
+      checkInactivityAndReplay(false);
+      return;
+    }
+    if (!checkInactivityAndReplay(false)) {
+      markActive(now, false);
+    }
   }, 1000);
 
   /* Premium 0.1s Left-to-Right Diary Open Scroll Reveal */
