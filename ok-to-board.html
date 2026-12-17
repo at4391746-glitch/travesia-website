@@ -23,7 +23,7 @@
   <script id="tn-preloader-gate">
 (function () {
   var show = true;
-  var INACTIVITY_MS = 180000;
+  var INACTIVITY_MS = 240000;
   var ACTIVITY_KEY = "tn_last_active_ts";
   var DIARY_KEY = "tn_diary_visited_pages";
   var PRELOADER_SEEN_KEY = "tn_preloader_seen";
@@ -104,8 +104,21 @@
   var lastActiveTs = lastActiveRaw ? parseInt(lastActiveRaw, 10) : 0;
   var wasInactiveLong = lastActiveTs > 0 && (now - lastActiveTs) >= INACTIVITY_MS;
 
-  var siteActive = (safeGet(window.sessionStorage, "tn_site_active") === "1") || (wCtx.active === 1);
-  var preloaderSeen = (safeGet(window.sessionStorage, PRELOADER_SEEN_KEY) === "1") || (wCtx.preloaderSeen === 1);
+  var ssAvailable = false;
+  try {
+    if (window.sessionStorage) {
+      window.sessionStorage.setItem("tn_ss_probe", "1");
+      window.sessionStorage.removeItem("tn_ss_probe");
+      ssAvailable = true;
+    }
+  } catch (_) {}
+
+  var siteActive = ssAvailable
+    ? (safeGet(window.sessionStorage, "tn_site_active") === "1")
+    : (wCtx.active === 1);
+  var preloaderSeen = ssAvailable
+    ? (safeGet(window.sessionStorage, PRELOADER_SEEN_KEY) === "1")
+    : (wCtx.preloaderSeen === 1);
 
   if (navType === "back_forward") {
     show = false;
@@ -118,15 +131,15 @@
   } else if (hasFreshHop || sameOriginRef) {
     show = false;
   } else {
-    show = false;
+    show = true;
   }
 
   safeSet(window.sessionStorage, "tn_site_active", "1");
-  if (show || preloaderSeen) {
+  if (show || preloaderSeen || navType === "back_forward") {
     safeSet(window.sessionStorage, PRELOADER_SEEN_KEY, "1");
   }
   var ctxUpdate = { active: 1, forcePre: null, hopTs: null };
-  if (show || preloaderSeen) {
+  if (show || preloaderSeen || navType === "back_forward") {
     ctxUpdate.preloaderSeen = 1;
   }
   if (show || hasFreshHop) {
@@ -138,7 +151,7 @@
      - Home page (index.html): always repeats endlessly in both scroll directions
      - Other pages: reveal once per visit down to footer; stop re-animating if already visited
        in this session unless page/site is refreshed or closed & reopened */
-  if (!siteActive || navType === "reload") {
+  if ((!siteActive && navType !== "back_forward") || navType === "reload") {
     safeDel(window.sessionStorage, DIARY_KEY);
     ctxUpdate.diary = {};
   }
@@ -208,12 +221,31 @@
         }
       }
       var nowClick = Date.now();
+      window.__tnInternalNavTs = nowClick;
       safeSet(window.localStorage, ACTIVITY_KEY, String(nowClick));
       safeDel(window.sessionStorage, "tn_force_preloader");
       safeSet(window.sessionStorage, "tn_internal_hop", String(nowClick));
       writeWinCtx({ active: 1, preloaderSeen: 1, forcePre: null, hopTs: nowClick, lastActiveTs: nowClick });
     } catch (_) {}
   }, true);
+
+  window.addEventListener("pagehide", function (e) {
+    try {
+      if (e && e.persisted) return;
+      var nowHide = Date.now();
+      var hopNowRaw = safeGet(window.sessionStorage, "tn_internal_hop");
+      var hopNowTs = hopNowRaw ? parseInt(hopNowRaw, 10) : 0;
+      var isInternalNav =
+        (window.__tnInternalNavTs && (nowHide - window.__tnInternalNavTs) < 5000) ||
+        (hopNowTs > 0 && (nowHide - hopNowTs) < 5000);
+      if (!isInternalNav) {
+        safeDel(window.sessionStorage, "tn_site_active");
+        safeDel(window.sessionStorage, PRELOADER_SEEN_KEY);
+        safeDel(window.sessionStorage, "tn_internal_hop");
+        writeWinCtx({ active: null, preloaderSeen: null, hopTs: null });
+      }
+    } catch (_) {}
+  });
 })();
 </script>
   <script id="tn-early-nav-guard">
@@ -3275,7 +3307,6 @@
           <p class="otb-sec-eyebrow">Carrier Guidelines</p>
           <h2 class="otb-sec-title">Ok To Board Rules by Airline</h2>
         </div>
-        <p class="otb-sec-sub">Select an airline below to review exact document requirements, verification turnaround windows, and check-in advisories.</p>
       </div>
 
       <div class="otb-explorer">
@@ -3295,9 +3326,6 @@
           <p class="otb-faq-intro-copy">
             Airlines verify visas directly against Gulf immigration records before check-in opens. Understanding these essentials prevents last-minute boarding refusals at Indian departure terminals.
           </p>
-          <div class="otb-faq-tip">
-            <strong>Quick Pre-Check:</strong> Confirm your passport holds at least 6 months validity from travel date and that your ticket name matches your passport MRZ line letter-for-letter.
-          </div>
           <div class="otb-faq-query-link">
             <span><strong>Having a query?</strong> Get direct answers from our desk.</span>
             <a href="contact.html" class="otb-faq-query-cta">Let&rsquo;s Talk <i class="fa-solid fa-arrow-right"></i></a>
@@ -4523,7 +4551,7 @@
   "use strict";
   var TOTAL_PRELOADER_MS = 2890;
   var FLIGHT_DURATION_MS = 1860;
-  var INACTIVITY_MS = 180000;
+  var INACTIVITY_MS = 240000;
   var ACTIVITY_KEY = "tn_last_active_ts";
   var WIN_PREFIX = "TN_CTX:";
   var preloader = document.getElementById("tn-site-preloader");
@@ -4829,13 +4857,7 @@
   runPreloader(false);
 
   function detectSleepOrIdle(now) {
-    var idleElapsed = now - lastActivityTs;
-    var tickGap = now - lastIntervalWallTs;
-    var clockDrift = hasPerf ? ((now - wallEpoch) - (perfNow() - monoEpoch)) : 0;
-    var under5MinHidden = !hiddenAtTs || (now - hiddenAtTs) < 300000;
-    var freezeGap = frozenAtTs > 0 ? (now - frozenAtTs) : 0;
-    var slept = clockDrift >= 12000 || freezeGap >= 12000 || (under5MinHidden && tickGap >= 15000) || tickGap >= 75000;
-    return slept || idleElapsed >= INACTIVITY_MS;
+    return (now - lastActivityTs) >= INACTIVITY_MS;
   }
 
   function checkInactivityAndReplay(shouldMarkActive) {
@@ -4876,7 +4898,7 @@
   });
   document.addEventListener("resume", function () {
     var now = Date.now();
-    if (detectSleepOrIdle(now) || (now - lastIntervalWallTs) >= 12000) {
+    if (detectSleepOrIdle(now)) {
       pendingWakeReplay = true;
     }
     if (!document.hidden) {
@@ -4906,7 +4928,7 @@
   window.addEventListener("pageshow", function (e) {
     releaseBlackGate();
     var now = Date.now();
-    if ((e && e.persisted) || pendingWakeReplay || detectSleepOrIdle(now)) {
+    if (pendingWakeReplay || detectSleepOrIdle(now)) {
       pendingWakeReplay = true;
       checkInactivityAndReplay(false);
     } else {
@@ -6381,5 +6403,15 @@
     }
   }
 })();</script>
+<style id="tn-visa-otb-subtext-clarity">
+  .otb-sec-eyebrow {
+    color: rgba(11, 19, 32, 0.78) !important;
+    text-shadow: 0 1px 0 rgba(249, 248, 246, 0.65);
+  }
+  .otb-faq-intro-copy {
+    color: rgba(15, 23, 42, 0.82) !important;
+    text-shadow: 0 1px 0 rgba(249, 248, 246, 0.55);
+  }
+</style>
 </body>
 </html>
