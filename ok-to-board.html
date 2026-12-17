@@ -3202,7 +3202,6 @@
           <div>
             <div class="otb-card-head">
               <h2 class="otb-card-title">Ok To Board Request</h2>
-              <span class="otb-card-meta">Direct WhatsApp Verification</span>
             </div>
 
             <button type="button" id="otb-restore-btn" class="otb-restore-btn" style="display:none;">
@@ -4540,11 +4539,26 @@
   var doneTimer = 0;
   var pinTimer = 0;
   var isPreloaderActive = false;
+  var hasPerf = typeof window.performance !== "undefined" && typeof window.performance.now === "function";
+  function perfNow() {
+    return hasPerf ? window.performance.now() : 0;
+  }
   var lastActivityTs = Date.now();
   var lastStorageSyncTs = lastActivityTs;
   var pendingWakeReplay = false;
-  var lastWatchdogTs = lastActivityTs;
-
+  var lastIntervalWallTs = lastActivityTs;
+  var wallEpoch = lastActivityTs;
+  var monoEpoch = perfNow();
+  var hiddenAtTs = document.hidden ? lastActivityTs : 0;
+  var frozenAtTs = 0;
+  var lastMouseX = -1;
+  var lastMouseY = -1;
+  function syncClocks(now) {
+    var t = now || Date.now();
+    lastIntervalWallTs = t;
+    wallEpoch = t;
+    monoEpoch = perfNow();
+  }
   function safeLocalGet(k) {
     try { return window.localStorage ? window.localStorage.getItem(k) : null; } catch (_) { return null; }
   }
@@ -4557,19 +4571,10 @@
       window.name = WIN_PREFIX + JSON.stringify(obj);
     } catch (_) {}
   }
-
   safeLocalSet(ACTIVITY_KEY, String(lastActivityTs));
-
   function getLastActiveTs() {
-    var ts = lastActivityTs;
-    var raw = safeLocalGet(ACTIVITY_KEY);
-    if (raw) {
-      var parsed = parseInt(raw, 10);
-      if (parsed > ts) ts = parsed;
-    }
-    return ts;
+    return lastActivityTs;
   }
-
   function markActive(ts, forceSync) {
     var t = ts || Date.now();
     lastActivityTs = t;
@@ -4614,7 +4619,9 @@
       preloader.classList.add("is-done");
       isPreloaderActive = false;
       pendingWakeReplay = false;
-      lastWatchdogTs = Date.now();
+      hiddenAtTs = 0;
+      frozenAtTs = 0;
+      syncClocks(Date.now());
       if (flightRaf) { cancelAnimationFrame(flightRaf); flightRaf = 0; }
       if (smokeGroup) smokeGroup.innerHTML = "";
       markActive(Date.now(), true);
@@ -4657,11 +4664,14 @@
     clearPreloaderTimers();
     isPreloaderActive = true;
     pendingWakeReplay = false;
-    lastWatchdogTs = Date.now();
+    hiddenAtTs = 0;
+    frozenAtTs = 0;
+    syncClocks(Date.now());
     markActive(Date.now(), true);
     document.documentElement.classList.remove("tn-skip-preloader");
     document.documentElement.classList.add("tn-gate-black");
     preloader.style.removeProperty("display");
+    preloader.style.opacity = "1";
     preloader.classList.remove("is-done", "is-leaving", "is-logo-ready");
     if (smokeGroup) smokeGroup.innerHTML = "";
     if (flightPlane) {
@@ -4677,6 +4687,7 @@
       }
     }
     void preloader.offsetWidth;
+    preloader.style.removeProperty("opacity");
 
     function onLogoLoad() {
       if (preLogo) preLogo.classList.add("is-ready");
@@ -4815,75 +4826,98 @@
     if (isPreloaderActive) return;
     runPreloader(true);
   }
-
   runPreloader(false);
+
+  function detectSleepOrIdle(now) {
+    var idleElapsed = now - lastActivityTs;
+    var tickGap = now - lastIntervalWallTs;
+    var clockDrift = hasPerf ? ((now - wallEpoch) - (perfNow() - monoEpoch)) : 0;
+    var under5MinHidden = !hiddenAtTs || (now - hiddenAtTs) < 300000;
+    var freezeGap = frozenAtTs > 0 ? (now - frozenAtTs) : 0;
+    var slept = clockDrift >= 12000 || freezeGap >= 12000 || (under5MinHidden && tickGap >= 15000) || tickGap >= 75000;
+    return slept || idleElapsed >= INACTIVITY_MS;
+  }
 
   function checkInactivityAndReplay(shouldMarkActive) {
     if (isPreloaderActive) return false;
     var now = Date.now();
-    var elapsed = now - getLastActiveTs();
-    if (pendingWakeReplay || elapsed >= INACTIVITY_MS) {
+    if (pendingWakeReplay || detectSleepOrIdle(now)) {
       if (document.hidden) {
         pendingWakeReplay = true;
+        syncClocks(now);
         return true;
       }
       pendingWakeReplay = false;
-      lastWatchdogTs = now;
+      hiddenAtTs = 0;
+      frozenAtTs = 0;
+      syncClocks(now);
       markActive(now, true);
       replayPreloader();
       return true;
     }
-    if (shouldMarkActive) markActive(now, false);
+    syncClocks(now);
+    if (shouldMarkActive && !document.hidden) markActive(now, false);
     return false;
   }
 
   document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) {
-      lastWatchdogTs = Date.now();
-      checkInactivityAndReplay(false);
+    var now = Date.now();
+    if (document.hidden) {
+      if (!hiddenAtTs) hiddenAtTs = now;
+    } else {
+      var didReplay = checkInactivityAndReplay(false);
+      hiddenAtTs = 0;
+      frozenAtTs = 0;
+      if (!didReplay) syncClocks(now);
     }
   });
-
+  document.addEventListener("freeze", function () {
+    frozenAtTs = Date.now();
+  });
   document.addEventListener("resume", function () {
     var now = Date.now();
-    if (now - getLastActiveTs() >= INACTIVITY_MS || now - lastWatchdogTs >= 45000) {
+    if (detectSleepOrIdle(now) || (now - lastIntervalWallTs) >= 12000) {
       pendingWakeReplay = true;
     }
-    lastWatchdogTs = now;
     if (!document.hidden) {
       checkInactivityAndReplay(false);
     }
   });
-
   window.addEventListener("focus", function () {
-    lastWatchdogTs = Date.now();
-    checkInactivityAndReplay(false);
+    if (!document.hidden) {
+      checkInactivityAndReplay(false);
+    }
   });
-
-  ["pointerdown", "keydown", "touchstart", "mousemove", "wheel", "scroll"].forEach(function (evtName) {
-    window.addEventListener(evtName, function () {
+  ["pointerdown", "keydown", "touchstart", "wheel", "scroll", "mousemove"].forEach(function (evtName) {
+    window.addEventListener(evtName, function (e) {
+      if (isPreloaderActive || document.hidden) return;
+      if (evtName === "mousemove" && e) {
+        var cx = typeof e.clientX === "number" ? e.clientX : -1;
+        var cy = typeof e.clientY === "number" ? e.clientY : -1;
+        if (lastMouseX !== -1 && Math.abs(cx - lastMouseX) < 4 && Math.abs(cy - lastMouseY) < 4) {
+          return;
+        }
+        lastMouseX = cx;
+        lastMouseY = cy;
+      }
       checkInactivityAndReplay(true);
     }, { passive: true, capture: true });
   });
-
   window.addEventListener("pageshow", function (e) {
     releaseBlackGate();
-    lastWatchdogTs = Date.now();
-    if ((e && e.persisted) || pendingWakeReplay || (Date.now() - getLastActiveTs()) >= INACTIVITY_MS) {
+    var now = Date.now();
+    if ((e && e.persisted) || pendingWakeReplay || detectSleepOrIdle(now)) {
+      pendingWakeReplay = true;
       checkInactivityAndReplay(false);
+    } else {
+      syncClocks(now);
     }
   });
-
   window.setInterval(function () {
-    if (isPreloaderActive) {
-      lastWatchdogTs = Date.now();
-      return;
-    }
     var now = Date.now();
-    var tickGap = now - lastWatchdogTs;
-    lastWatchdogTs = now;
-    if (tickGap >= INACTIVITY_MS || (!document.hidden && tickGap >= 45000)) {
-      pendingWakeReplay = true;
+    if (isPreloaderActive) {
+      syncClocks(now);
+      return;
     }
     checkInactivityAndReplay(false);
   }, 1000);
