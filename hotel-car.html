@@ -185,7 +185,8 @@
     st.id = "tn-early-gate-style";
     if (show) {
       document.documentElement.classList.add("tn-gate-black");
-      st.textContent = "html.tn-gate-black,html.tn-gate-black body{background:#0B1320!important;}html.tn-gate-black body>*:not(#tn-site-preloader){opacity:0!important;}" + (playDiary && !reducePre ? DIARY_HIDE_TARGETS : "");
+      document.documentElement.classList.add("tn-preloading");
+      st.textContent = "html.tn-gate-black,html.tn-gate-black body{background:#0B1320!important;}html.tn-preloading,html.tn-preloading body{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none!important;}html.tn-gate-black body>*:not(#tn-site-preloader){opacity:0!important;}" + (playDiary && !reducePre ? DIARY_HIDE_TARGETS : "");
       if (playDiary && !reducePre) {
         document.documentElement.classList.add("tn-diary-prehide");
       }
@@ -2264,6 +2265,12 @@
     <body>
     <!-- ADD ONLY - Travesia 2.5s 3D Flight Preloader, Unbordered Back-to-Top Arrow & Outer-Text 0.1s Reveal -->
     <style id="tn-sitewide-ux-css">
+  html.tn-preloading,
+  html.tn-preloading body {
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+    touch-action: none !important;
+  }
   html.tn-skip-preloader #tn-site-preloader {
     display: none !important;
   }
@@ -2282,6 +2289,8 @@
     transform: scale(1);
     transition: opacity 0.24s ease-out;
     pointer-events: auto;
+    overscroll-behavior: none !important;
+    touch-action: none !important;
   }
   #tn-site-preloader.is-leaving {
     opacity: 0 !important;
@@ -4664,6 +4673,51 @@
   var doneTimer = 0;
   var pinTimer = 0;
   var isPreloaderActive = false;
+  var lockedScrollX = 0;
+  var lockedScrollY = 0;
+  function lockPreloaderScreen() {
+    lockedScrollX = window.scrollX || window.pageXOffset || 0;
+    lockedScrollY = window.scrollY || window.pageYOffset || 0;
+    document.documentElement.classList.add("tn-preloading");
+    try {
+      if (document.activeElement && document.activeElement !== document.body && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
+    } catch (_) {}
+  }
+  function unlockPreloaderScreen() {
+    document.documentElement.classList.remove("tn-preloading");
+  }
+  function blockWhilePreloading(e) {
+    if (!isPreloaderActive) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+  }
+  function blockKeyWhilePreloading(e) {
+    if (!isPreloaderActive) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+  }
+  function clampScrollWhilePreloading() {
+    if (!isPreloaderActive) return;
+    var curX = window.scrollX || window.pageXOffset || 0;
+    var curY = window.scrollY || window.pageYOffset || 0;
+    if (Math.abs(curY - lockedScrollY) > 1 || Math.abs(curX - lockedScrollX) > 1) {
+      window.scrollTo(lockedScrollX, lockedScrollY);
+    }
+  }
+  window.addEventListener("wheel", blockWhilePreloading, { passive: false, capture: true });
+  window.addEventListener("touchmove", blockWhilePreloading, { passive: false, capture: true });
+  window.addEventListener("touchstart", blockWhilePreloading, { passive: false, capture: true });
+  window.addEventListener("pointerdown", blockWhilePreloading, { capture: true });
+  window.addEventListener("mousedown", blockWhilePreloading, { capture: true });
+  window.addEventListener("click", blockWhilePreloading, { capture: true });
+  window.addEventListener("keydown", blockKeyWhilePreloading, { passive: false, capture: true });
+  window.addEventListener("scroll", clampScrollWhilePreloading, { passive: true, capture: true });
+  window.addEventListener("tn:preloaderDone", unlockPreloaderScreen);
   var hasPerf = typeof window.performance !== "undefined" && typeof window.performance.now === "function";
   function perfNow() {
     return hasPerf ? window.performance.now() : 0;
@@ -4739,6 +4793,8 @@
     if (!preloader) {
       armDiaryNowSafe();
       releaseBlackGate();
+      unlockPreloaderScreen();
+      isPreloaderActive = false;
       return;
     }
     armDiaryNowSafe();
@@ -4747,6 +4803,7 @@
     doneTimer = window.setTimeout(function () {
       preloader.classList.add("is-done");
       isPreloaderActive = false;
+      unlockPreloaderScreen();
       pendingWakeReplay = false;
       hiddenAtTs = 0;
       frozenAtTs = 0;
@@ -4787,12 +4844,14 @@
     if (!preloader || (!forceShow && window.__tnShowPreloader === false)) {
       if (preloader) preloader.classList.add("is-done");
       releaseBlackGate();
+      unlockPreloaderScreen();
       isPreloaderActive = false;
       try { window.dispatchEvent(new CustomEvent("tn:preloaderDone")); } catch (_) {}
       return;
     }
     clearPreloaderTimers();
     isPreloaderActive = true;
+    lockPreloaderScreen();
     pendingWakeReplay = false;
     hiddenAtTs = 0;
     frozenAtTs = 0;
@@ -5109,6 +5168,7 @@
   });
   window.addEventListener("pageshow", function (e) {
     releaseBlackGate();
+    if (!isPreloaderActive) unlockPreloaderScreen();
     var now = Date.now();
     if (pendingWakeReplay || detectSleepOrIdle(now)) {
       pendingWakeReplay = true;
@@ -5464,6 +5524,7 @@
           pre.classList.add("is-logo-ready", "is-leaving");
           window.setTimeout(function () {
             document.documentElement.classList.remove("tn-gate-black");
+            document.documentElement.classList.remove("tn-preloading");
             pre.classList.add("is-done");
             try { window.dispatchEvent(new CustomEvent("tn:preloaderDone")); } catch (_) {}
           }, 300);

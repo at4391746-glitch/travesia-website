@@ -185,7 +185,8 @@
     st.id = "tn-early-gate-style";
     if (show) {
       document.documentElement.classList.add("tn-gate-black");
-      st.textContent = "html.tn-gate-black,html.tn-gate-black body{background:#0B1320!important;}html.tn-gate-black body>*:not(#tn-site-preloader){opacity:0!important;}" + (playDiary && !reducePre ? DIARY_HIDE_TARGETS : "");
+      document.documentElement.classList.add("tn-preloading");
+      st.textContent = "html.tn-gate-black,html.tn-gate-black body{background:#0B1320!important;}html.tn-preloading,html.tn-preloading body{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none!important;}html.tn-gate-black body>*:not(#tn-site-preloader){opacity:0!important;}" + (playDiary && !reducePre ? DIARY_HIDE_TARGETS : "");
       if (playDiary && !reducePre) {
         document.documentElement.classList.add("tn-diary-prehide");
       }
@@ -449,7 +450,7 @@
     }
 
     /* NEW ERROR UI */
-    #city-error, #dest-error {
+    #city-error, #dest-error, #date-error, #custom-duration-error {
         color: #e74c3c !important; font-size: 12px; margin-top: 5px;
         display: flex; align-items: center; gap: 5px; animation: fadeInError 0.3s ease;
     }
@@ -2310,6 +2311,12 @@
 <body>
 <!-- ADD ONLY - Travesia 2.5s 3D Flight Preloader, Unbordered Back-to-Top Arrow & Outer-Text 0.1s Reveal -->
 <style id="tn-sitewide-ux-css">
+  html.tn-preloading,
+  html.tn-preloading body {
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+    touch-action: none !important;
+  }
   html.tn-skip-preloader #tn-site-preloader {
     display: none !important;
   }
@@ -2328,6 +2335,8 @@
     transform: scale(1);
     transition: opacity 0.24s ease-out;
     pointer-events: auto;
+    overscroll-behavior: none !important;
+    touch-action: none !important;
   }
   #tn-site-preloader.is-leaving {
     opacity: 0 !important;
@@ -3007,7 +3016,7 @@
                         </div>
                         <div class="tn-stepper-controls">
                             <button type="button" class="tn-stepper-btn" data-guest-step="children" data-delta="-1" aria-label="Decrease children">-</button>
-                            <span class="tn-stepper-count" id="guests-children-count">1</span>
+                            <span class="tn-stepper-count" id="guests-children-count">0</span>
                             <button type="button" class="tn-stepper-btn" data-guest-step="children" data-delta="1" aria-label="Increase children">+</button>
                         </div>
                     </div>
@@ -3042,7 +3051,7 @@
             </div>
         </div>
         <div class="form-row">
-            <div class="input-group"><label>Departure Date</label><input type="date" id="date" required></div>
+            <div class="input-group" id="date-group"><label>Departure Date</label><input type="date" id="date" required><div id="date-error" style="display: none;"><i class="fa-solid fa-circle-exclamation"></i> <span id="date-error-text"></span></div></div>
             <div class="input-group" id="duration-group">
                 <label>Duration</label>
                 <select id="duration" required>
@@ -3058,6 +3067,7 @@
         <div class="input-group" id="custom-duration-group" style="display: none;">
             <label>Custom Duration</label>
             <input type="text" id="custom-duration" placeholder="e.g. 7N/8D">
+            <div id="custom-duration-error" style="display: none;"><i class="fa-solid fa-circle-exclamation"></i> <span id="custom-duration-error-text"></span></div>
         </div>
         <div class="input-group" id="package-type-group">
             <label>Package Type</label>
@@ -3072,7 +3082,7 @@
             </select>
         </div>
         <div class="input-group" id="vibe-group">
-            <label>Trip Vibe <span class="tn-label-sub">Pick Up To 3 Vibes</span></label>
+            <label>Trip Vibe (Optional)<span class="tn-label-sub">Pick Up To 3 Vibes</span></label>
             <div class="tn-vibe-wrap" id="vibe-wrap">
                 <button type="button" class="tn-vibe-trigger" id="vibe-trigger" aria-expanded="false" aria-haspopup="listbox">
                     <span id="vibe-display-text" class="is-placeholder">Select Trip Vibes</span>
@@ -3272,6 +3282,11 @@
     var vibeMenu = document.getElementById("vibe-menu");
     var vibeWarning = document.getElementById("vibe-limit-warning");
     var budgetEl = document.getElementById("budget");
+    var dateGroup = document.getElementById("date-group");
+    var dateError = document.getElementById("date-error");
+    var dateErrorText = document.getElementById("date-error-text");
+    var customDurationError = document.getElementById("custom-duration-error");
+    var customDurationErrorText = document.getElementById("custom-duration-error-text");
     var destGroup = document.getElementById("dest-group");
     var destError = document.getElementById("dest-error");
     var destErrorText = document.getElementById("dest-error-text");
@@ -3460,14 +3475,17 @@
       }
       if (customDurationEl) {
         customDurationEl.required = isCustom;
-        if (!isCustom) customDurationEl.value = "";
+        if (!isCustom) {
+          customDurationEl.value = "";
+          hideCustomDurationError();
+        }
       }
     }
 
     function renderVibesUI() {
       if (vibeDisplayText) {
         if (!selectedVibes.length) {
-          vibeDisplayText.textContent = "Select trip vibes";
+          vibeDisplayText.textContent = "Select Trip Vibes";
           vibeDisplayText.classList.add("is-placeholder");
         } else {
           vibeDisplayText.textContent = selectedVibes.join(", ");
@@ -3496,6 +3514,8 @@
       if (ratingEl) ratingEl.value = "4 Star";
       syncRoomsDisabledState();
 
+      syncMinDepartureDate();
+      hideDateError();
       if (durationEl) durationEl.value = "2N/3D";
       syncCustomDurationState();
 
@@ -3576,6 +3596,125 @@
       cityEl.setAttribute("placeholder", placeholder);
     }
 
+    function getTomorrowDateStr() {
+      var d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + 1);
+      var y = d.getFullYear();
+      var m = d.getMonth() + 1;
+      var day = d.getDate();
+      return y + "-" + (m < 10 ? "0" + m : String(m)) + "-" + (day < 10 ? "0" + day : String(day));
+    }
+
+    function syncMinDepartureDate() {
+      if (dateEl) dateEl.setAttribute("min", getTomorrowDateStr());
+    }
+
+    function showDateError(msg) {
+      isShowingError = true;
+      lockedCityValue = cityEl.value;
+      if (dateErrorText) dateErrorText.textContent = msg;
+      if (dateError) dateError.style.display = "flex";
+      if (dateGroup) dateGroup.classList.add("has-error");
+      if (dateEl) {
+        dateEl.style.animation = "none";
+        void dateEl.offsetHeight;
+        dateEl.style.animation = "shake 0.4s ease";
+      }
+    }
+
+    function hideDateError() {
+      if ((!cityError || cityError.style.display === "none") && (!destError || destError.style.display === "none") && (!customDurationError || customDurationError.style.display === "none")) {
+        isShowingError = false;
+      }
+      if (dateError) dateError.style.display = "none";
+      if (dateGroup) dateGroup.classList.remove("has-error");
+    }
+
+    function getDateError(rawDate) {
+      var v = (rawDate || "").trim();
+      if (!v) return "Please select a departure date.";
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return "Please select a valid departure date.";
+      if (v < getTomorrowDateStr()) return "Please choose a departure date from tomorrow onwards.";
+      return null;
+    }
+
+    function showCustomDurationError(msg) {
+      isShowingError = true;
+      lockedCityValue = cityEl.value;
+      if (customDurationErrorText) customDurationErrorText.textContent = msg;
+      if (customDurationError) customDurationError.style.display = "flex";
+      if (customDurationGroup) customDurationGroup.classList.add("has-error");
+      if (customDurationEl) {
+        customDurationEl.style.animation = "none";
+        void customDurationEl.offsetHeight;
+        customDurationEl.style.animation = "shake 0.4s ease";
+      }
+    }
+
+    function hideCustomDurationError() {
+      if ((!cityError || cityError.style.display === "none") && (!destError || destError.style.display === "none") && (!dateError || dateError.style.display === "none")) {
+        isShowingError = false;
+      }
+      if (customDurationError) customDurationError.style.display = "none";
+      if (customDurationGroup) customDurationGroup.classList.remove("has-error");
+    }
+
+    var ALLOWED_DURATION_UNITS = {
+      n: 1, nt: 1, nts: 1, night: 1, nights: 1,
+      d: 1, dy: 1, dys: 1, day: 1, days: 1,
+      w: 1, wk: 1, wks: 1, week: 1, weeks: 1,
+      m: 1, mo: 1, mos: 1, mth: 1, mths: 1, month: 1, months: 1,
+      h: 1, hr: 1, hrs: 1, hour: 1, hours: 1
+    };
+    var DURATION_CONNECTORS = { and: 1, to: 1 };
+
+    function getCustomDurationError(rawVal) {
+      var val = (rawVal || "").trim();
+      if (!val) return "Please enter a valid custom duration (e.g. 7N/8D).";
+      if (!/^[\x20-\x7E\u2013\u2014]+$/.test(val)) {
+        return "Enter a valid duration (e.g. 7N/8D or 7 Nights / 8 Days).";
+      }
+      var tokens = val.match(/\d+(?:\.\d+)?|[A-Za-z]+|[^\s]/g) || [];
+      if (!tokens.length) return "Enter a valid duration (e.g. 7N/8D or 7 Nights / 8 Days).";
+      var numCount = 0;
+      var prevAlphaNum = "";
+      var expectingAfterConnector = false;
+      for (var i = 0; i < tokens.length; i++) {
+        var t = tokens[i];
+        if (/^\d+(?:\.\d+)?$/.test(t)) {
+          var num = parseFloat(t);
+          if (!isFinite(num) || num <= 0 || num > 365) {
+            return "Enter a valid duration (e.g. 7N/8D or 7 Nights / 8 Days).";
+          }
+          numCount++;
+          prevAlphaNum = "num";
+          expectingAfterConnector = false;
+        } else if (/^[A-Za-z]+$/.test(t)) {
+          var low = t.toLowerCase();
+          if (ALLOWED_DURATION_UNITS[low]) {
+            if (prevAlphaNum !== "num") {
+              return "Enter a valid duration (e.g. 7N/8D or 7 Nights / 8 Days).";
+            }
+            prevAlphaNum = "unit";
+            expectingAfterConnector = false;
+          } else if (DURATION_CONNECTORS[low]) {
+            if (!prevAlphaNum || expectingAfterConnector) {
+              return "Enter a valid duration (e.g. 7N/8D or 7 Nights / 8 Days).";
+            }
+            prevAlphaNum = "conn";
+            expectingAfterConnector = true;
+          } else {
+            return "Random words or letters are not allowed in Custom Duration.";
+          }
+        }
+      }
+      if (numCount === 0 || expectingAfterConnector) {
+        return "Enter a valid duration (e.g. 7N/8D or 7 Nights / 8 Days).";
+      }
+      return null;
+    }
+
     function showDestError(msg) {
       isShowingError = true;
       lockedCityValue = cityEl.value;
@@ -3589,7 +3728,7 @@
     }
 
     function hideDestError() {
-      if (!cityError || cityError.style.display === "none") isShowingError = false;
+      if ((!cityError || cityError.style.display === "none") && (!dateError || dateError.style.display === "none") && (!customDurationError || customDurationError.style.display === "none")) isShowingError = false;
       if (destError) destError.style.display = "none";
       if (destGroup) destGroup.classList.remove("has-error");
     }
@@ -3617,7 +3756,7 @@
     }
 
     function hideError() {
-      if (!destError || destError.style.display === "none") isShowingError = false;
+      if ((!destError || destError.style.display === "none") && (!dateError || dateError.style.display === "none") && (!customDurationError || customDurationError.style.display === "none")) isShowingError = false;
       if (cityError) cityError.style.display = "none";
       if (cityGroup) cityGroup.classList.remove("has-error");
     }
@@ -3748,7 +3887,9 @@
         if (ratingEl) ratingEl.value = draft.rating || "4 Star";
         syncRoomsDisabledState();
         if (roomsEl && !roomsEl.disabled) roomsEl.value = draft.rooms || "";
-        if (dateEl) dateEl.value = draft.date || "";
+        syncMinDepartureDate();
+        if (dateEl) dateEl.value = (draft.date && !getDateError(draft.date)) ? draft.date : "";
+        hideDateError();
 
         if (durationEl) {
           var durVal = draft.duration || "";
@@ -3764,6 +3905,7 @@
         if (customDurationEl && durationEl && durationEl.value === "Custom") {
           customDurationEl.value = draft.customDuration || (draft.nights ? (draft.nights + "N") : "");
         }
+        hideCustomDurationError();
         if (packageTypeEl) packageTypeEl.value = draft.packageType || "";
         selectedVibes = Array.isArray(draft.vibes) ? draft.vibes.slice(0, 3) : [];
         if (vibeWarning) vibeWarning.style.display = "none";
@@ -4262,6 +4404,49 @@
       el.addEventListener("change", syncDraftOnEdit);
     });
 
+    if (dateEl) {
+      dateEl.addEventListener("input", function () {
+        hideDateError();
+      });
+      dateEl.addEventListener("change", function () {
+        if (!modal.classList.contains("show-modal")) return;
+        syncMinDepartureDate();
+        var v = (dateEl.value || "").trim();
+        if (v) {
+          var err = getDateError(v);
+          if (err) showDateError(err);
+          else hideDateError();
+        } else {
+          hideDateError();
+        }
+      });
+      dateEl.addEventListener("blur", function () {
+        if (!modal.classList.contains("show-modal")) return;
+        var v = (dateEl.value || "").trim();
+        if (v) {
+          var err = getDateError(v);
+          if (err) showDateError(err);
+          else hideDateError();
+        }
+      });
+    }
+
+    if (customDurationEl) {
+      customDurationEl.addEventListener("input", function () {
+        hideCustomDurationError();
+      });
+      customDurationEl.addEventListener("blur", function () {
+        if (!modal.classList.contains("show-modal")) return;
+        if (!durationEl || durationEl.value !== "Custom") return;
+        var v = (customDurationEl.value || "").trim();
+        if (v) {
+          var err = getCustomDurationError(v);
+          if (err) showCustomDurationError(err);
+          else hideCustomDurationError();
+        }
+      });
+    }
+
     if (ratingEl) {
       ratingEl.addEventListener("change", function () {
         syncRoomsDisabledState();
@@ -4370,8 +4555,11 @@
       restoredInSession = {};
       origReset();
       resetCustomModalControls();
+      syncMinDepartureDate();
       hideDestError();
       hideError();
+      hideDateError();
+      hideCustomDurationError();
       if (softWarning) softWarning.style.display = "none";
 
       if (destName) {
@@ -4463,6 +4651,25 @@
       if (inputErr) {
         showError(inputErr);
         return;
+      }
+
+      syncMinDepartureDate();
+      var dateErr = getDateError(dateEl ? dateEl.value : "");
+      if (dateErr) {
+        showDateError(dateErr);
+        if (dateEl) dateEl.focus();
+        return;
+      }
+      hideDateError();
+
+      if (durationEl && durationEl.value === "Custom") {
+        var durErr = getCustomDurationError(customDurationEl ? customDurationEl.value : "");
+        if (durErr) {
+          showCustomDurationError(durErr);
+          if (customDurationEl) customDurationEl.focus();
+          return;
+        }
+        hideCustomDurationError();
       }
 
       var typedNorm = normalize(cityVal);
@@ -5017,6 +5224,51 @@
   var doneTimer = 0;
   var pinTimer = 0;
   var isPreloaderActive = false;
+  var lockedScrollX = 0;
+  var lockedScrollY = 0;
+  function lockPreloaderScreen() {
+    lockedScrollX = window.scrollX || window.pageXOffset || 0;
+    lockedScrollY = window.scrollY || window.pageYOffset || 0;
+    document.documentElement.classList.add("tn-preloading");
+    try {
+      if (document.activeElement && document.activeElement !== document.body && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
+    } catch (_) {}
+  }
+  function unlockPreloaderScreen() {
+    document.documentElement.classList.remove("tn-preloading");
+  }
+  function blockWhilePreloading(e) {
+    if (!isPreloaderActive) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+  }
+  function blockKeyWhilePreloading(e) {
+    if (!isPreloaderActive) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+  }
+  function clampScrollWhilePreloading() {
+    if (!isPreloaderActive) return;
+    var curX = window.scrollX || window.pageXOffset || 0;
+    var curY = window.scrollY || window.pageYOffset || 0;
+    if (Math.abs(curY - lockedScrollY) > 1 || Math.abs(curX - lockedScrollX) > 1) {
+      window.scrollTo(lockedScrollX, lockedScrollY);
+    }
+  }
+  window.addEventListener("wheel", blockWhilePreloading, { passive: false, capture: true });
+  window.addEventListener("touchmove", blockWhilePreloading, { passive: false, capture: true });
+  window.addEventListener("touchstart", blockWhilePreloading, { passive: false, capture: true });
+  window.addEventListener("pointerdown", blockWhilePreloading, { capture: true });
+  window.addEventListener("mousedown", blockWhilePreloading, { capture: true });
+  window.addEventListener("click", blockWhilePreloading, { capture: true });
+  window.addEventListener("keydown", blockKeyWhilePreloading, { passive: false, capture: true });
+  window.addEventListener("scroll", clampScrollWhilePreloading, { passive: true, capture: true });
+  window.addEventListener("tn:preloaderDone", unlockPreloaderScreen);
   var hasPerf = typeof window.performance !== "undefined" && typeof window.performance.now === "function";
   function perfNow() {
     return hasPerf ? window.performance.now() : 0;
@@ -5092,6 +5344,8 @@
     if (!preloader) {
       armDiaryNowSafe();
       releaseBlackGate();
+      unlockPreloaderScreen();
+      isPreloaderActive = false;
       return;
     }
     armDiaryNowSafe();
@@ -5100,6 +5354,7 @@
     doneTimer = window.setTimeout(function () {
       preloader.classList.add("is-done");
       isPreloaderActive = false;
+      unlockPreloaderScreen();
       pendingWakeReplay = false;
       hiddenAtTs = 0;
       frozenAtTs = 0;
@@ -5140,12 +5395,14 @@
     if (!preloader || (!forceShow && window.__tnShowPreloader === false)) {
       if (preloader) preloader.classList.add("is-done");
       releaseBlackGate();
+      unlockPreloaderScreen();
       isPreloaderActive = false;
       try { window.dispatchEvent(new CustomEvent("tn:preloaderDone")); } catch (_) {}
       return;
     }
     clearPreloaderTimers();
     isPreloaderActive = true;
+    lockPreloaderScreen();
     pendingWakeReplay = false;
     hiddenAtTs = 0;
     frozenAtTs = 0;
@@ -5462,6 +5719,7 @@
   });
   window.addEventListener("pageshow", function (e) {
     releaseBlackGate();
+    if (!isPreloaderActive) unlockPreloaderScreen();
     var now = Date.now();
     if (pendingWakeReplay || detectSleepOrIdle(now)) {
       pendingWakeReplay = true;
@@ -5817,6 +6075,7 @@
         pre.classList.add("is-logo-ready", "is-leaving");
         window.setTimeout(function () {
           document.documentElement.classList.remove("tn-gate-black");
+          document.documentElement.classList.remove("tn-preloading");
           pre.classList.add("is-done");
           try { window.dispatchEvent(new CustomEvent("tn:preloaderDone")); } catch (_) {}
         }, 300);
