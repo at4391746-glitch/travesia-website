@@ -120,9 +120,11 @@
     ? (safeGet(window.sessionStorage, PRELOADER_SEEN_KEY) === "1")
     : (wCtx.preloaderSeen === 1);
 
-  if (navType === "back_forward") {
+  if (wasInactiveLong) {
+    show = true;
+  } else if (navType === "back_forward") {
     show = false;
-  } else if (navType === "reload" || wasInactiveLong) {
+  } else if (navType === "reload") {
     show = true;
   } else if (isHome && preloaderSeen) {
     show = false;
@@ -4112,7 +4114,7 @@
               </div>
               <div class="tn-about-monolith-item">
                 <span class="tn-about-monolith-key">Core Scope</span>
-                <span class="tn-about-monolith-val">Visas &middot; Airfare &middot; Packages</span>
+                <span class="tn-about-monolith-val">Visas &middot; OTB &middot; Airfare &middot; Packages</span>
               </div>
               <div class="tn-about-monolith-item">
                 <span class="tn-about-monolith-key">Desk Hours</span>
@@ -4422,33 +4424,131 @@
             </div>
         </div>
         
-        <div class="form-row">
-            <div class="input-group">
-                <label>Rooms</label>
-                <input type="number" id="rooms" placeholder="e.g. 1" min="1" required>
-            </div>
-            <div class="input-group">
-                <label>Guests</label>
-                <input type="number" id="guests" placeholder="e.g. 2" min="1" required>
+        <div class="input-group" id="guests-group">
+            <label>Guests <span class="tn-label-sub">Adults + Children</span></label>
+            <div class="tn-guests-box" id="guests-box">
+                <button type="button" class="tn-guests-trigger" id="guests-trigger" aria-expanded="false">
+                    <span id="guests-display-text" class="is-placeholder">e.g. 2 Adults</span>
+                    <i class="fa-solid fa-chevron-down tn-chevron" aria-hidden="true"></i>
+                </button>
+                <div class="tn-guests-panel" id="guests-panel">
+                    <div class="tn-guest-row">
+                        <div class="tn-guest-meta">
+                            <span class="tn-guest-name">Adults</span>
+                            <span class="tn-guest-age">12+ yrs</span>
+                        </div>
+                        <div class="tn-stepper-controls">
+                            <button type="button" class="tn-stepper-btn" data-guest-step="adults" data-delta="-1" aria-label="Decrease adults">-</button>
+                            <span class="tn-stepper-count" id="guests-adults-count">2</span>
+                            <button type="button" class="tn-stepper-btn" data-guest-step="adults" data-delta="1" aria-label="Increase adults">+</button>
+                        </div>
+                    </div>
+                    <div class="tn-guest-row">
+                        <div class="tn-guest-meta">
+                            <span class="tn-guest-name">Children</span>
+                            <span class="tn-guest-age">2-11 yrs</span>
+                        </div>
+                        <div class="tn-stepper-controls">
+                            <button type="button" class="tn-stepper-btn" data-guest-step="children" data-delta="-1" aria-label="Decrease children">-</button>
+                            <span class="tn-stepper-count" id="guests-children-count">1</span>
+                            <button type="button" class="tn-stepper-btn" data-guest-step="children" data-delta="1" aria-label="Increase children">+</button>
+                        </div>
+                    </div>
+                    <div class="tn-guest-row">
+                        <div class="tn-guest-meta">
+                            <span class="tn-guest-name">Infants</span>
+                            <span class="tn-guest-age">Below 2</span>
+                        </div>
+                        <div class="tn-stepper-controls">
+                            <button type="button" class="tn-stepper-btn" data-guest-step="infants" data-delta="-1" aria-label="Decrease infants">-</button>
+                            <span class="tn-stepper-count" id="guests-infants-count">0</span>
+                            <button type="button" class="tn-stepper-btn" data-guest-step="infants" data-delta="1" aria-label="Increase infants">+</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="form-row">
-            <div class="input-group">
+            <div class="input-group" id="rating-group">
                 <label>Hotel Rating</label>
                 <select id="rating">
                     <option value="3 Star">3 Star</option>
-                    <option value="4 Star">4 Star</option>
+                    <option value="4 Star" selected>4 Star</option>
                     <option value="5 Star">5 Star</option>
+                    <option value="Luxury">Luxury</option>
+                    <option value="No Hotel Needed">No Hotel Needed</option>
                 </select>
             </div>
+            <div class="input-group" id="rooms-group">
+                <label>Rooms</label>
+                <input type="number" id="rooms" placeholder="e.g. 1" min="1" required>
+            </div>
+        </div>
+        <div class="form-row">
             <div class="input-group">
                 <label>Departure Date</label>
                 <input type="date" id="date" required>
             </div>
+            <div class="input-group" id="duration-group">
+                <label>Duration</label>
+                <select id="duration" required>
+                    <option value="2N/3D" selected>2N/3D</option>
+                    <option value="3N/4D">3N/4D</option>
+                    <option value="4N/5D">4N/5D</option>
+                    <option value="5N/6D">5N/6D</option>
+                    <option value="6N/7D">6N/7D</option>
+                    <option value="Custom">Custom</option>
+                </select>
+            </div>
         </div>
-        <div class="input-group">
-            <label>No of Nights</label>
-            <input type="number" id="nights" placeholder="e.g. 4" min="1" required>
+        <div class="input-group" id="custom-duration-group" style="display: none;">
+            <label>Custom Duration</label>
+            <input type="text" id="custom-duration" placeholder="e.g. 7N/8D">
+        </div>
+        <div class="input-group" id="package-type-group">
+            <label>Package Type</label>
+            <select id="package-type" required>
+                <option value="" selected disabled>Select package type</option>
+                <option value="Honeymoon">Honeymoon</option>
+                <option value="Family">Family</option>
+                <option value="Friends">Friends</option>
+                <option value="Solo">Solo</option>
+                <option value="Luxury">Luxury</option>
+                <option value="Budget">Budget</option>
+            </select>
+        </div>
+        <div class="input-group" id="vibe-group">
+            <label>Trip Vibe <span class="tn-label-sub">Pick up to 3 vibes</span></label>
+            <div class="tn-vibe-wrap" id="vibe-wrap">
+                <button type="button" class="tn-vibe-trigger" id="vibe-trigger" aria-expanded="false" aria-haspopup="listbox">
+                    <span id="vibe-display-text" class="is-placeholder">Select trip vibes</span>
+                    <i class="fa-solid fa-chevron-down tn-chevron" aria-hidden="true"></i>
+                </button>
+                <div class="tn-vibe-menu" id="vibe-menu" role="listbox" aria-multiselectable="true">
+                    <button type="button" class="tn-vibe-option" data-vibe="Adventure" role="option" aria-selected="false"><span class="tn-vibe-check"></span><span>Adventure</span></button>
+                    <button type="button" class="tn-vibe-option" data-vibe="Beach" role="option" aria-selected="false"><span class="tn-vibe-check"></span><span>Beach</span></button>
+                    <button type="button" class="tn-vibe-option" data-vibe="Shopping" role="option" aria-selected="false"><span class="tn-vibe-check"></span><span>Shopping</span></button>
+                    <button type="button" class="tn-vibe-option" data-vibe="Nightlife" role="option" aria-selected="false"><span class="tn-vibe-check"></span><span>Nightlife</span></button>
+                    <button type="button" class="tn-vibe-option" data-vibe="Nature" role="option" aria-selected="false"><span class="tn-vibe-check"></span><span>Nature</span></button>
+                    <button type="button" class="tn-vibe-option" data-vibe="Pilgrimage" role="option" aria-selected="false"><span class="tn-vibe-check"></span><span>Pilgrimage</span></button>
+                    <button type="button" class="tn-vibe-option" data-vibe="Family Fun" role="option" aria-selected="false"><span class="tn-vibe-check"></span><span>Family Fun</span></button>
+                </div>
+            </div>
+            <div id="vibe-limit-warning" class="tn-vibe-warning" style="display: none;">
+                <i class="fa-solid fa-circle-info" style="color: #d97706; flex-shrink: 0;"></i>
+                <span>More Vibes Deserve More Days - Let's Tailor It On WhatsApp</span>
+            </div>
+        </div>
+        <div class="input-group" id="budget-group">
+            <label>Budget (Optional)</label>
+            <select id="budget">
+                <option value="">Select budget (optional)</option>
+                <option value="Under ₹50K">Under ₹50K</option>
+                <option value="₹50K - ₹1L">₹50K - ₹1L</option>
+                <option value="₹1L - ₹2L">₹1L - ₹2L</option>
+                <option value="₹2L+ / Flexible">₹2L+ / Flexible</option>
+            </select>
+            <div class="tn-field-hint">Per Person</div>
         </div>
         <button type="submit" class="submit-btn">
             <i class="fa-brands fa-whatsapp" style="font-size: 20px; margin-right: 8px;"></i> GET INSTANT QUOTES
@@ -4490,6 +4590,296 @@
         75% { transform: translateX(-5px); }
     }
 </style>
+<style id="tn-pkg-modal-overhaul-css">
+  #package-form-modal .custom-form-container {
+    max-width: 520px !important;
+    padding: 30px 28px 26px !important;
+    border-radius: 12px !important;
+    border: 1px solid #E2E8F0 !important;
+    box-shadow: 0 24px 60px rgba(11, 19, 32, 0.16) !important;
+  }
+  #package-form-modal .custom-form-container .input-group label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  #package-form-modal .tn-label-sub {
+    font-size: 11px;
+    font-weight: 500;
+    color: #64748B;
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+  #package-form-modal .tn-field-hint {
+    font-size: 11.5px;
+    font-weight: 400;
+    color: #64748B;
+    margin-top: 5px;
+    line-height: 1.35;
+  }
+  #package-form-modal .tn-guests-box {
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    background: #FFFFFF;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+  #package-form-modal .tn-guests-box.is-open {
+    border-color: #94A3B8;
+  }
+  #package-form-modal .tn-guests-trigger {
+    width: 100%;
+    height: 46px;
+    min-height: 46px;
+    padding: 0 14px;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #0B1320 !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    text-align: left;
+    box-shadow: none !important;
+    outline: none;
+  }
+  #package-form-modal .tn-guests-trigger #guests-display-text.is-placeholder {
+    color: #64748B;
+    font-weight: 400;
+  }
+  #package-form-modal .tn-guests-trigger #guests-display-text {
+    color: #0B1320;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #package-form-modal .tn-chevron {
+    font-size: 11px;
+    color: #64748B;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  #package-form-modal .tn-guests-box.is-open .tn-chevron,
+  #package-form-modal .tn-vibe-wrap.is-open .tn-chevron {
+    transform: rotate(180deg);
+  }
+  #package-form-modal .tn-guests-panel {
+    display: none;
+    border-top: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    padding: 4px 14px;
+  }
+  #package-form-modal .tn-guests-box.is-open .tn-guests-panel {
+    display: block;
+    animation: fadeInError 0.18s ease;
+  }
+  #package-form-modal .tn-guest-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  #package-form-modal .tn-guest-row + .tn-guest-row {
+    border-top: 1px solid #E2E8F0;
+  }
+  #package-form-modal .tn-guest-name {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #0B1320;
+    line-height: 1.25;
+  }
+  #package-form-modal .tn-guest-age {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 400;
+    color: #64748B;
+    margin-top: 2px;
+    line-height: 1.2;
+  }
+  #package-form-modal .tn-stepper-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  #package-form-modal .tn-stepper-btn {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 6px;
+    border: 1px solid #CBD5E1 !important;
+    background: #FFFFFF !important;
+    color: #0B1320 !important;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: none !important;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  #package-form-modal .tn-stepper-btn:hover:not(:disabled) {
+    border-color: #0B1320 !important;
+    background: #F1F5F9 !important;
+  }
+  #package-form-modal .tn-stepper-btn:disabled {
+    opacity: 0.36;
+    cursor: not-allowed;
+  }
+  #package-form-modal .tn-stepper-count {
+    min-width: 18px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0B1320;
+    font-variant-numeric: tabular-nums;
+  }
+  #package-form-modal .input-group.is-disabled label {
+    color: #94A3B8 !important;
+  }
+  #package-form-modal .input-group.is-disabled input#rooms {
+    background-color: #F1F5F9 !important;
+    border-color: #E2E8F0 !important;
+    color: #94A3B8 !important;
+    opacity: 0.72 !important;
+    cursor: not-allowed !important;
+  }
+  #package-form-modal .tn-vibe-wrap {
+    position: relative;
+  }
+  #package-form-modal .tn-vibe-trigger {
+    width: 100%;
+    height: 48px;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 8px !important;
+    background: #FFFFFF !important;
+    color: #0B1320 !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    box-shadow: none !important;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  #package-form-modal .tn-vibe-wrap.is-open .tn-vibe-trigger {
+    border-color: #94A3B8 !important;
+  }
+  #package-form-modal .tn-vibe-trigger #vibe-display-text.is-placeholder {
+    color: #64748B;
+    font-weight: 400;
+  }
+  #package-form-modal .tn-vibe-trigger #vibe-display-text {
+    color: #0B1320;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #package-form-modal .tn-vibe-menu {
+    display: none;
+    margin-top: 6px;
+    padding: 8px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    background: #F8FAFC;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #package-form-modal .tn-vibe-wrap.is-open .tn-vibe-menu {
+    display: grid;
+    animation: fadeInError 0.18s ease;
+  }
+  #package-form-modal .tn-vibe-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px !important;
+    border: 1px solid transparent !important;
+    background: #FFFFFF !important;
+    color: #0B1320 !important;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  #package-form-modal .tn-vibe-option:hover {
+    border-color: #CBD5E1 !important;
+    background: #FFFFFF !important;
+  }
+  #package-form-modal .tn-vibe-option.is-selected {
+    border-color: #0B1320 !important;
+    background: #F1F5F9 !important;
+    font-weight: 600;
+  }
+  #package-form-modal .tn-vibe-check {
+    width: 15px;
+    height: 15px;
+    border-radius: 4px;
+    border: 1.5px solid #94A3B8;
+    background: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  #package-form-modal .tn-vibe-option.is-selected .tn-vibe-check {
+    background: #0B1320;
+    border-color: #0B1320;
+  }
+  #package-form-modal .tn-vibe-option.is-selected .tn-vibe-check::after {
+    content: "";
+    width: 4px;
+    height: 8px;
+    border: solid #FFFFFF;
+    border-width: 0 1.8px 1.8px 0;
+    transform: rotate(45deg) translate(-0.5px, -0.5px);
+  }
+  #package-form-modal .tn-vibe-warning {
+    display: none;
+    align-items: center;
+    gap: 7px;
+    color: #92400e;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1px solid #fde68a;
+    font-size: 12px;
+    margin-top: 6px;
+    font-weight: 500;
+    padding: 8px 11px;
+    border-radius: 7px;
+    box-shadow: 0 2px 6px rgba(180, 83, 9, 0.08);
+    animation: fadeInError 0.25s ease;
+  }
+  @media (max-width: 768px) {
+    #package-form-modal .custom-form-container {
+      padding: 34px 18px 22px !important;
+    }
+  }
+</style>
 <!-- ADD ONLY - SAME Blue Restore Box INSIDE Modal for 3 Sample Packages - Home Page - Same as 12 Packages Page -->
 <script>
 // === BULLETPROOF OVERRIDE FOR HOME - SAME AS packages.html - MUST BE LAST SCRIPT IN index.html ===
@@ -4499,26 +4889,240 @@
   const dest = document.getElementById('destination');
   const city = document.getElementById('city');
   const closeBtn = document.getElementById('close-form');
+  const roomsEl = document.getElementById('rooms');
+  const roomsGroup = document.getElementById('rooms-group');
+  const ratingEl = document.getElementById('rating');
+  const dateEl = document.getElementById('date');
+  const durationEl = document.getElementById('duration');
+  const customDurationGroup = document.getElementById('custom-duration-group');
+  const customDurationEl = document.getElementById('custom-duration');
+  const packageTypeEl = document.getElementById('package-type');
+  const budgetEl = document.getElementById('budget');
+  const guestsBox = document.getElementById('guests-box');
+  const guestsTrigger = document.getElementById('guests-trigger');
+  const guestsDisplayText = document.getElementById('guests-display-text');
+  const guestsAdultsCount = document.getElementById('guests-adults-count');
+  const guestsChildrenCount = document.getElementById('guests-children-count');
+  const guestsInfantsCount = document.getElementById('guests-infants-count');
+  const vibeWrap = document.getElementById('vibe-wrap');
+  const vibeTrigger = document.getElementById('vibe-trigger');
+  const vibeDisplayText = document.getElementById('vibe-display-text');
+  const vibeMenu = document.getElementById('vibe-menu');
+  const vibeWarning = document.getElementById('vibe-limit-warning');
   if(!modal || !form || !dest) return;
+
+  let guestsState = { adults: 2, children: 1, infants: 0, touched: false };
+  let selectedVibes = [];
+
+  function formatGuestsText() {
+    if (!guestsState.touched) return '2 Adults';
+    const parts = [guestsState.adults + ' ' + (guestsState.adults === 1 ? 'Adult' : 'Adults')];
+    if (guestsState.children > 0) parts.push(guestsState.children + ' ' + (guestsState.children === 1 ? 'Child' : 'Children'));
+    if (guestsState.infants > 0) parts.push(guestsState.infants + ' ' + (guestsState.infants === 1 ? 'Infant' : 'Infants'));
+    return parts.join(', ');
+  }
+
+  function renderGuestsUI() {
+    if (guestsAdultsCount) guestsAdultsCount.textContent = String(guestsState.adults);
+    if (guestsChildrenCount) guestsChildrenCount.textContent = String(guestsState.children);
+    if (guestsInfantsCount) guestsInfantsCount.textContent = String(guestsState.infants);
+    if (guestsBox) {
+      guestsBox.querySelectorAll('[data-guest-step]').forEach(btn => {
+        const k = btn.getAttribute('data-guest-step');
+        const delta = parseInt(btn.getAttribute('data-delta') || '0', 10);
+        const minV = k === 'adults' ? 1 : 0;
+        const maxV = k === 'adults' ? 20 : 12;
+        btn.disabled = (delta < 0 && guestsState[k] <= minV) || (delta > 0 && guestsState[k] >= maxV);
+      });
+    }
+    if (guestsDisplayText) {
+      if (!guestsState.touched) {
+        guestsDisplayText.textContent = 'e.g. 2 Adults';
+        guestsDisplayText.classList.add('is-placeholder');
+      } else {
+        guestsDisplayText.textContent = formatGuestsText();
+        guestsDisplayText.classList.remove('is-placeholder');
+      }
+    }
+  }
+
+  function syncRoomsDisabledState() {
+    const noHotel = !!(ratingEl && ratingEl.value === 'No Hotel Needed');
+    if (roomsGroup) roomsGroup.classList.toggle('is-disabled', noHotel);
+    if (roomsEl) {
+      if (noHotel) {
+        roomsEl.disabled = true;
+        roomsEl.required = false;
+        roomsEl.value = '';
+        roomsEl.placeholder = 'Not needed';
+      } else {
+        roomsEl.disabled = false;
+        roomsEl.required = true;
+        roomsEl.placeholder = 'e.g. 1';
+      }
+    }
+  }
+
+  function syncCustomDurationState() {
+    const isCustom = !!(durationEl && durationEl.value === 'Custom');
+    if (customDurationGroup) customDurationGroup.style.display = isCustom ? 'flex' : 'none';
+    if (customDurationEl) {
+      customDurationEl.required = isCustom;
+      if (!isCustom) customDurationEl.value = '';
+    }
+  }
+
+  function renderVibesUI() {
+    if (vibeDisplayText) {
+      if (!selectedVibes.length) {
+        vibeDisplayText.textContent = 'Select trip vibes';
+        vibeDisplayText.classList.add('is-placeholder');
+      } else {
+        vibeDisplayText.textContent = selectedVibes.join(', ');
+        vibeDisplayText.classList.remove('is-placeholder');
+      }
+    }
+    if (vibeMenu) {
+      vibeMenu.querySelectorAll('.tn-vibe-option').forEach(opt => {
+        const v = opt.getAttribute('data-vibe');
+        const active = selectedVibes.indexOf(v) !== -1;
+        opt.classList.toggle('is-selected', active);
+        opt.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+    if (vibeWarning && selectedVibes.length < 3) vibeWarning.style.display = 'none';
+  }
+
+  function resetCustomControls() {
+    guestsState = { adults: 2, children: 1, infants: 0, touched: false };
+    if (guestsBox) guestsBox.classList.remove('is-open');
+    if (guestsTrigger) guestsTrigger.setAttribute('aria-expanded', 'false');
+    renderGuestsUI();
+    if (ratingEl) ratingEl.value = '4 Star';
+    syncRoomsDisabledState();
+    if (durationEl) durationEl.value = '2N/3D';
+    syncCustomDurationState();
+    if (packageTypeEl) packageTypeEl.value = '';
+    selectedVibes = [];
+    if (vibeWrap) vibeWrap.classList.remove('is-open');
+    if (vibeTrigger) vibeTrigger.setAttribute('aria-expanded', 'false');
+    if (vibeWarning) vibeWarning.style.display = 'none';
+    renderVibesUI();
+    if (budgetEl) budgetEl.value = '';
+  }
+
+  const origReset = form.reset.bind(form);
+  form.reset = function () {
+    origReset();
+    resetCustomControls();
+  };
+
+  window.__tnPkgModalState = {
+    getGuestsText: formatGuestsText,
+    reset: resetCustomControls,
+    getVibes: () => selectedVibes.slice(0, 3)
+  };
+
+  if (guestsTrigger && guestsBox) {
+    guestsTrigger.addEventListener('click', () => {
+      const willOpen = !guestsBox.classList.contains('is-open');
+      guestsBox.classList.toggle('is-open', willOpen);
+      guestsTrigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      if (willOpen && !guestsState.touched) {
+        guestsState.touched = true;
+        renderGuestsUI();
+        show();
+      }
+    });
+    guestsBox.querySelectorAll('[data-guest-step]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.getAttribute('data-guest-step');
+        const delta = parseInt(btn.getAttribute('data-delta') || '0', 10);
+        const minV = k === 'adults' ? 1 : 0;
+        const maxV = k === 'adults' ? 20 : 12;
+        guestsState[k] = Math.min(maxV, Math.max(minV, guestsState[k] + delta));
+        guestsState.touched = true;
+        renderGuestsUI();
+        show();
+      });
+    });
+  }
+
+  if (ratingEl) ratingEl.addEventListener('change', () => { syncRoomsDisabledState(); show(); });
+  if (durationEl) durationEl.addEventListener('change', () => { syncCustomDurationState(); show(); });
+
+  if (vibeTrigger && vibeWrap && vibeMenu) {
+    vibeTrigger.addEventListener('click', () => {
+      const willOpen = !vibeWrap.classList.contains('is-open');
+      vibeWrap.classList.toggle('is-open', willOpen);
+      vibeTrigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+    vibeMenu.querySelectorAll('.tn-vibe-option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        const v = opt.getAttribute('data-vibe');
+        if (!v) return;
+        const idx = selectedVibes.indexOf(v);
+        if (idx !== -1) {
+          selectedVibes.splice(idx, 1);
+          if (vibeWarning) vibeWarning.style.display = 'none';
+        } else if (selectedVibes.length >= 3) {
+          if (vibeWarning) vibeWarning.style.display = 'flex';
+          return;
+        } else {
+          selectedVibes.push(v);
+          if (vibeWarning) vibeWarning.style.display = 'none';
+        }
+        renderVibesUI();
+        show();
+      });
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (vibeWrap && vibeWrap.classList.contains('is-open') && !vibeWrap.contains(e.target)) {
+      vibeWrap.classList.remove('is-open');
+      if (vibeTrigger) vibeTrigger.setAttribute('aria-expanded', 'false');
+    }
+  });
 
   const KEYS = ["sri lanka","singapore","indonesia","japan","thailand","vietnam","uae","bhutan","himachal pradesh","kashmir","kerala","north east"];
   function key(v){ v=(v||"").toLowerCase().trim(); if(!v) return null; return KEYS.find(k=>k===v) || KEYS.find(k=>v.includes(k)) || null; }
   function all(){ try{ return JSON.parse(localStorage.getItem('travesia_drafts')||'{}')||{}; }catch(e){ return {}; } }
   function get(k){ return k ? all()[k]||null : null; }
+  function hasExtraFilled(){
+    const base = ['city','rooms','date','custom-duration','package-type','budget'].some(id=>{ const e=document.getElementById(id); return e&&!e.disabled&&(e.value||'').trim()!==''; });
+    if (base || guestsState.touched || selectedVibes.length > 0) return true;
+    if (ratingEl && ratingEl.value && ratingEl.value !== '4 Star') return true;
+    if (durationEl && durationEl.value && durationEl.value !== '2N/3D') return true;
+    return false;
+  }
   function save(){
     const k=key(dest.value); if(!k) return;
-    const has=['city','rooms','guests','date','nights'].some(id=>{ const e=document.getElementById(id); return e&&(e.value||'').trim()!==''; });
-    if(!has) return;
+    if(!hasExtraFilled()) return;
     const a=all();
-    a[k]={ destination:dest.value, city:city.value, rooms:document.getElementById('rooms').value, guests:document.getElementById('guests').value, rating:document.getElementById('rating').value, date:document.getElementById('date').value, nights:document.getElementById('nights').value };
+    a[k]={
+      destination:dest.value,
+      city:city.value,
+      guestsAdults:guestsState.adults,
+      guestsChildren:guestsState.children,
+      guestsInfants:guestsState.infants,
+      guestsTouched:guestsState.touched,
+      rating:ratingEl ? ratingEl.value : '4 Star',
+      rooms:(roomsEl && !roomsEl.disabled) ? roomsEl.value : '',
+      date:dateEl ? dateEl.value : '',
+      duration:durationEl ? durationEl.value : '2N/3D',
+      customDuration:customDurationEl ? customDurationEl.value : '',
+      packageType:packageTypeEl ? packageTypeEl.value : '',
+      vibes:selectedVibes.slice(0,3),
+      budget:budgetEl ? budgetEl.value : ''
+    };
     try{ localStorage.setItem('travesia_drafts', JSON.stringify(a)); }catch(e){}
   }
   function hide(){ const el=document.getElementById('draft-restore-popup'); if(el) el.style.display='none'; }
   function show(){
     const k=key(dest.value); if(!k){ hide(); return; }
     const d=get(k); if(!d){ hide(); return; }
-    const otherFilled=['city','rooms','guests','date','nights'].some(id=>{ const e=document.getElementById(id); return e&&(e.value||'').trim()!==''; });
-    if(otherFilled){ hide(); return; }
+    if(hasExtraFilled()){ hide(); return; }
     let el=document.getElementById('draft-restore-popup');
     if(!el){
       el=document.createElement('div');
@@ -4529,7 +5133,36 @@
       el.addEventListener('click', ()=>{
         const kk=key(dest.value); const dd=get(kk); if(!dd) return;
         dest.value=dd.destination||''; city.value=dd.city||'';
-        ['rooms','guests','rating','date','nights'].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=dd[id]||''; });
+        if (typeof dd.guestsAdults === 'number') {
+          guestsState = {
+            adults: Math.max(1, dd.guestsAdults),
+            children: Math.max(0, dd.guestsChildren || 0),
+            infants: Math.max(0, dd.guestsInfants || 0),
+            touched: !!dd.guestsTouched
+          };
+        } else {
+          guestsState = { adults: 2, children: 1, infants: 0, touched: false };
+        }
+        renderGuestsUI();
+        if (ratingEl) ratingEl.value = dd.rating || '4 Star';
+        syncRoomsDisabledState();
+        if (roomsEl && !roomsEl.disabled) roomsEl.value = dd.rooms || '';
+        if (dateEl) dateEl.value = dd.date || '';
+        if (durationEl) {
+          const dv = dd.duration || '';
+          if (dv && Array.prototype.some.call(durationEl.options, o => o.value === dv)) durationEl.value = dv;
+          else if (dd.nights) durationEl.value = 'Custom';
+          else durationEl.value = '2N/3D';
+        }
+        syncCustomDurationState();
+        if (customDurationEl && durationEl && durationEl.value === 'Custom') {
+          customDurationEl.value = dd.customDuration || (dd.nights ? (dd.nights + 'N') : '');
+        }
+        if (packageTypeEl) packageTypeEl.value = dd.packageType || '';
+        selectedVibes = Array.isArray(dd.vibes) ? dd.vibes.slice(0, 3) : [];
+        if (vibeWarning) vibeWarning.style.display = 'none';
+        renderVibesUI();
+        if (budgetEl) budgetEl.value = dd.budget || '';
         hide();
       });
     }
@@ -4548,7 +5181,17 @@
   if(cta) cta.addEventListener('click', ()=>{ if(modal.classList.contains('show-modal')) save(); form.reset(); hide(); }, true);
   if(closeBtn) closeBtn.addEventListener('click', ()=>{ save(); setTimeout(()=>{ form.reset(); hide(); }, 20); }, true);
   window.addEventListener('click', (e)=>{ if(e.target===modal){ save(); setTimeout(()=>{ form.reset(); hide(); }, 20); } }, true);
-  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && modal.classList.contains('show-modal')){ save(); setTimeout(()=>{ form.reset(); hide(); }, 20); } });
+  document.addEventListener('keydown', (e)=>{
+    if(e.key==='Escape' && modal.classList.contains('show-modal')){
+      if (vibeWrap && vibeWrap.classList.contains('is-open')) {
+        vibeWrap.classList.remove('is-open');
+        if (vibeTrigger) vibeTrigger.setAttribute('aria-expanded', 'false');
+        return;
+      }
+      save();
+      setTimeout(()=>{ form.reset(); hide(); }, 20);
+    }
+  });
   form.addEventListener('input', ()=>{ show(); });
   dest.addEventListener('input', ()=>{ show(); });
   form.addEventListener('submit', ()=>{
@@ -4558,7 +5201,7 @@
   new MutationObserver(()=>{
     if(modal.classList.contains('show-modal')){
       setTimeout(()=>{
-        const leaked = ['city','rooms','guests','date','nights'].some(id=>{ const e=document.getElementById(id); return e&&(e.value||'').trim()!==''; });
+        const leaked = hasExtraFilled();
         const popup=document.getElementById('draft-restore-popup');
         const restored = popup && popup.dataset.restored==='1';
         if(leaked && !restored){
@@ -4571,6 +5214,7 @@
       }, 70);
     }
   }).observe(modal, { attributes:true, attributeFilter:['class'] });
+  resetCustomControls();
 })();
 </script>
 
@@ -4601,20 +5245,29 @@
     e.stopImmediatePropagation();
 
     var city = document.getElementById('city')?.value || '';
-    var rooms = document.getElementById('rooms')?.value || '';
-    var guests = document.getElementById('guests')?.value || '';
-    var rating = document.getElementById('rating')?.value || '';
+    var rating = document.getElementById('rating')?.value || '4 Star';
+    var rooms = rating === 'No Hotel Needed' ? 'Not Needed' : (document.getElementById('rooms')?.value || '');
+    var guests = window.__tnPkgModalState ? window.__tnPkgModalState.getGuestsText() : '2 Adults';
     var date = document.getElementById('date')?.value || '';
-    var nights = document.getElementById('nights')?.value || '';
+    var durSel = document.getElementById('duration')?.value || '';
+    var durCustom = document.getElementById('custom-duration')?.value?.trim() || '';
+    var duration = durSel === 'Custom' ? (durCustom || 'Custom') : durSel;
+    var pkgType = document.getElementById('package-type')?.value || '';
+    var vibes = window.__tnPkgModalState ? window.__tnPkgModalState.getVibes() : [];
+    var vibeText = vibes.length ? vibes.join(', ') : '';
+    var budget = document.getElementById('budget')?.value || '';
 
     var msg = '*New Package Inquiry - Travesia*%0A%0A'
       + '*Destination:* ' + encodeURIComponent(destEl.value) + '%0A'
       + '*City:* ' + encodeURIComponent(city) + '%0A'
-      + '*Rooms:* ' + encodeURIComponent(rooms) + '%0A'
       + '*Guests:* ' + encodeURIComponent(guests) + '%0A'
       + '*Hotel Rating:* ' + encodeURIComponent(rating) + '%0A'
+      + '*Rooms:* ' + encodeURIComponent(rooms) + '%0A'
       + '*Departure Date:* ' + encodeURIComponent(date) + '%0A'
-      + '*Nights:* ' + encodeURIComponent(nights);
+      + '*Duration:* ' + encodeURIComponent(duration)
+      + (pkgType ? ('%0A*Package Type:* ' + encodeURIComponent(pkgType)) : '')
+      + (vibeText ? ('%0A*Trip Vibe:* ' + encodeURIComponent(vibeText)) : '')
+      + (budget ? ('%0A*Budget (Per Person):* ' + encodeURIComponent(budget)) : '');
 
     window.open('https://wa.me/' + MY_WHATSAPP + '?text=' + msg, '_blank');
 
@@ -5297,6 +5950,10 @@
   var monoEpoch = perfNow();
   var hiddenAtTs = document.hidden ? lastActivityTs : 0;
   var frozenAtTs = 0;
+  var awayAtTs = document.hidden ? lastActivityTs : 0;
+  var hadFocus = true;
+  try { hadFocus = typeof document.hasFocus === "function" ? document.hasFocus() : true; } catch (_) {}
+  var blurCheckTimer = 0;
   var lastMouseX = -1;
   var lastMouseY = -1;
   function syncClocks(now) {
@@ -5367,6 +6024,7 @@
       pendingWakeReplay = false;
       hiddenAtTs = 0;
       frozenAtTs = 0;
+      awayAtTs = 0;
       syncClocks(Date.now());
       if (flightRaf) { cancelAnimationFrame(flightRaf); flightRaf = 0; }
       if (smokeGroup) smokeGroup.innerHTML = "";
@@ -5412,6 +6070,7 @@
     pendingWakeReplay = false;
     hiddenAtTs = 0;
     frozenAtTs = 0;
+    awayAtTs = 0;
     syncClocks(Date.now());
     markActive(Date.now(), true);
     document.documentElement.classList.remove("tn-skip-preloader");
@@ -5575,10 +6234,11 @@
   runPreloader(false);
 
   function detectSleepOrIdle(now) {
+    if (awayAtTs > 0 && (now - awayAtTs) >= INACTIVITY_MS) return true;
     if (hiddenAtTs > 0 && (now - hiddenAtTs) >= INACTIVITY_MS) return true;
     if (frozenAtTs > 0 && (now - frozenAtTs) >= INACTIVITY_MS) return true;
-    if (lastIntervalWallTs > 0 && (now - lastIntervalWallTs) >= INACTIVITY_MS) return true;
     if (document.hidden && (now - lastActivityTs) >= INACTIVITY_MS) return true;
+    if ((awayAtTs > 0 || document.hidden || frozenAtTs > 0) && lastIntervalWallTs > 0 && (now - lastIntervalWallTs) >= INACTIVITY_MS) return true;
     return false;
   }
 
@@ -5586,7 +6246,9 @@
     if (isPreloaderActive) return false;
     var now = Date.now();
     if (pendingWakeReplay || detectSleepOrIdle(now)) {
-      if (document.hidden) {
+      var hasFocusNow = true;
+      try { hasFocusNow = typeof document.hasFocus === "function" ? document.hasFocus() : !document.hidden; } catch (_) {}
+      if (document.hidden || (awayAtTs > 0 && !hasFocusNow)) {
         pendingWakeReplay = true;
         syncClocks(now);
         return true;
@@ -5594,13 +6256,14 @@
       pendingWakeReplay = false;
       hiddenAtTs = 0;
       frozenAtTs = 0;
+      awayAtTs = 0;
       syncClocks(now);
       markActive(now, true);
       replayPreloader();
       return true;
     }
     syncClocks(now);
-    if (shouldMarkActive && !document.hidden) markActive(now, false);
+    if (shouldMarkActive && !document.hidden && !awayAtTs) markActive(now, false);
     return false;
   }
 
@@ -5608,11 +6271,15 @@
     var now = Date.now();
     if (document.hidden) {
       if (!hiddenAtTs) hiddenAtTs = now;
-      markActive(now, true);
+      if (!awayAtTs) awayAtTs = now;
+      markActive(awayAtTs, true);
     } else {
+      if (blurCheckTimer) { clearTimeout(blurCheckTimer); blurCheckTimer = 0; }
+      hadFocus = true;
       var didReplay = checkInactivityAndReplay(false);
       hiddenAtTs = 0;
       frozenAtTs = 0;
+      awayAtTs = 0;
       if (!didReplay && !isPreloaderActive) {
         syncClocks(now);
         markActive(now, true);
@@ -5620,7 +6287,10 @@
     }
   });
   document.addEventListener("freeze", function () {
-    frozenAtTs = Date.now();
+    var now = Date.now();
+    frozenAtTs = now;
+    if (!awayAtTs) awayAtTs = now;
+    markActive(awayAtTs, true);
   });
   document.addEventListener("resume", function () {
     var now = Date.now();
@@ -5628,12 +6298,66 @@
       pendingWakeReplay = true;
     }
     if (!document.hidden) {
-      checkInactivityAndReplay(false);
+      var didReplay = checkInactivityAndReplay(false);
+      if (!didReplay && !isPreloaderActive) {
+        awayAtTs = 0;
+        hiddenAtTs = 0;
+        frozenAtTs = 0;
+        syncClocks(now);
+        markActive(now, true);
+      }
     }
   });
+  window.addEventListener("blur", function () {
+    if (blurCheckTimer) clearTimeout(blurCheckTimer);
+    var blurTs = Date.now();
+    blurCheckTimer = window.setTimeout(function () {
+      blurCheckTimer = 0;
+      if (isPreloaderActive) return;
+      var activeEl = null;
+      try { activeEl = document.activeElement; } catch (_) {}
+      if (activeEl && activeEl.tagName === "IFRAME") return;
+      var nowCheck = Date.now();
+      var hopNowRaw = "";
+      try { hopNowRaw = window.sessionStorage ? (window.sessionStorage.getItem("tn_internal_hop") || "") : ""; } catch (_) {}
+      var hopNowTs = hopNowRaw ? parseInt(hopNowRaw, 10) : 0;
+      var isInternalNav =
+        (window.__tnInternalNavTs && (nowCheck - window.__tnInternalNavTs) < 5000) ||
+        (hopNowTs > 0 && (nowCheck - hopNowTs) < 5000);
+      if (isInternalNav) return;
+      var hasFocusNow = true;
+      try { hasFocusNow = typeof document.hasFocus === "function" ? document.hasFocus() : false; } catch (_) { hasFocusNow = false; }
+      if (hadFocus && (!hasFocusNow || document.hidden)) {
+        if (!awayAtTs) awayAtTs = blurTs;
+        markActive(awayAtTs, true);
+      }
+    }, 150);
+  });
   window.addEventListener("focus", function () {
+    if (blurCheckTimer) { clearTimeout(blurCheckTimer); blurCheckTimer = 0; }
+    hadFocus = true;
     if (!document.hidden) {
-      checkInactivityAndReplay(false);
+      var didReplay = checkInactivityAndReplay(false);
+      if (!didReplay && !isPreloaderActive) {
+        awayAtTs = 0;
+        hiddenAtTs = 0;
+        frozenAtTs = 0;
+        syncClocks(Date.now());
+        markActive(Date.now(), true);
+      }
+    }
+  });
+  window.addEventListener("pagehide", function () {
+    var nowHide = Date.now();
+    var hopNowRaw = "";
+    try { hopNowRaw = window.sessionStorage ? (window.sessionStorage.getItem("tn_internal_hop") || "") : ""; } catch (_) {}
+    var hopNowTs = hopNowRaw ? parseInt(hopNowRaw, 10) : 0;
+    var isInternalNav =
+      (window.__tnInternalNavTs && (nowHide - window.__tnInternalNavTs) < 5000) ||
+      (hopNowTs > 0 && (nowHide - hopNowTs) < 5000);
+    if (!isInternalNav) {
+      if (!awayAtTs) awayAtTs = nowHide;
+      markActive(awayAtTs, true);
     }
   });
   ["pointerdown", "keydown", "touchstart", "wheel", "scroll", "mousemove"].forEach(function (evtName) {
@@ -5648,7 +6372,13 @@
         lastMouseX = cx;
         lastMouseY = cy;
       }
-      checkInactivityAndReplay(true);
+      if (blurCheckTimer) { clearTimeout(blurCheckTimer); blurCheckTimer = 0; }
+      hadFocus = true;
+      if (!checkInactivityAndReplay(true) && !isPreloaderActive) {
+        awayAtTs = 0;
+        hiddenAtTs = 0;
+        frozenAtTs = 0;
+      }
     }, { passive: true, capture: true });
   });
   window.addEventListener("pageshow", function (e) {
@@ -5658,7 +6388,11 @@
       pendingWakeReplay = true;
       checkInactivityAndReplay(false);
     } else {
+      awayAtTs = 0;
+      hiddenAtTs = 0;
+      frozenAtTs = 0;
       syncClocks(now);
+      markActive(now, true);
     }
   });
   window.setInterval(function () {
@@ -5667,13 +6401,12 @@
       syncClocks(now);
       return;
     }
-    if (document.hidden) {
+    if (document.hidden || awayAtTs > 0 || frozenAtTs > 0) {
       checkInactivityAndReplay(false);
       return;
     }
-    if (!checkInactivityAndReplay(false)) {
-      markActive(now, false);
-    }
+    markActive(now, false);
+    syncClocks(now);
   }, 1000);
 
   /* Premium 0.1s Left-to-Right Diary Open Scroll Reveal */
