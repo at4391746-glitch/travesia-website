@@ -98,10 +98,14 @@
   safeDel(window.sessionStorage, "tn_internal_hop");
 
   var hopTs = hopRaw ? parseInt(hopRaw, 10) : 0;
-  var hasFreshHop = hopTs > 0 && (now - hopTs) < 20000;
+  var hasFreshHop = hopTs > 0 && (now - hopTs) >= -5000 && (now - hopTs) < 60000;
 
-  var lastActiveRaw = safeGet(window.localStorage, ACTIVITY_KEY) || (wCtx.lastActiveTs ? String(wCtx.lastActiveTs) : "");
-  var lastActiveTs = lastActiveRaw ? parseInt(lastActiveRaw, 10) : 0;
+  var lsActiveRaw = safeGet(window.localStorage, ACTIVITY_KEY);
+  var lsActiveTs = lsActiveRaw ? parseInt(lsActiveRaw, 10) : 0;
+  var ctxActiveTs = wCtx.lastActiveTs ? parseInt(String(wCtx.lastActiveTs), 10) : 0;
+  var lastActiveTs = hasFreshHop
+    ? Math.max(ctxActiveTs || 0, hopTs || 0, lsActiveTs || 0)
+    : (lsActiveTs || ctxActiveTs || 0);
   var wasInactiveLong = lastActiveTs > 0 && (now - lastActiveTs) >= INACTIVITY_MS;
 
   var ssAvailable = false;
@@ -114,24 +118,28 @@
   } catch (_) {}
 
   var siteActive = ssAvailable
-    ? (safeGet(window.sessionStorage, "tn_site_active") === "1")
+    ? (safeGet(window.sessionStorage, "tn_site_active") === "1" || wCtx.active === 1)
     : (wCtx.active === 1);
   var preloaderSeen = ssAvailable
-    ? (safeGet(window.sessionStorage, PRELOADER_SEEN_KEY) === "1")
+    ? (safeGet(window.sessionStorage, PRELOADER_SEEN_KEY) === "1" || wCtx.preloaderSeen === 1)
     : (wCtx.preloaderSeen === 1);
 
-  if (wasInactiveLong) {
+  if (navType === "reload") {
     show = true;
+  } else if (wasInactiveLong && !hasFreshHop) {
+    show = true;
+  } else if (hasFreshHop) {
+    show = false;
+  } else if (wasInactiveLong) {
+    show = true;
+  } else if (sameOriginRef && navType === "navigate") {
+    show = false;
   } else if (navType === "back_forward") {
     show = false;
-  } else if (navType === "reload") {
-    show = true;
   } else if (isHome && preloaderSeen) {
     show = false;
   } else if (!siteActive) {
     show = true;
-  } else if (hasFreshHop || sameOriginRef) {
-    show = false;
   } else {
     show = true;
   }
@@ -206,6 +214,25 @@
     if (!show) document.documentElement.classList.add("tn-skip-preloader");
   }
 
+  function markInternalNav() {
+    try {
+      if (typeof window.__tnIsInactivityDue === "function" && window.__tnIsInactivityDue()) {
+        safeDel(window.sessionStorage, "tn_internal_hop");
+        writeWinCtx({ hopTs: null });
+        return;
+      }
+      var nowClick = Date.now();
+      window.__tnInternalNavTs = nowClick;
+      safeSet(window.sessionStorage, "tn_site_active", "1");
+      safeSet(window.sessionStorage, PRELOADER_SEEN_KEY, "1");
+      safeDel(window.sessionStorage, "tn_force_preloader");
+      safeSet(window.sessionStorage, "tn_internal_hop", String(nowClick));
+      safeSet(window.localStorage, ACTIVITY_KEY, String(nowClick));
+      writeWinCtx({ active: 1, preloaderSeen: 1, forcePre: null, hopTs: nowClick, lastActiveTs: nowClick });
+    } catch (_) {}
+  }
+  window.__tnMarkInternalNav = markInternalNav;
+
   window.addEventListener("click", function (e) {
     try {
       var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
@@ -218,17 +245,14 @@
       if (low.indexOf("javascript:") === 0 || low.indexOf("mailto:") === 0 || low.indexOf("tel:") === 0) return;
       if (/^https?:\/\//i.test(href)) {
         if (new URL(href).origin !== window.location.origin) {
-          safeSet(window.localStorage, ACTIVITY_KEY, String(Date.now()));
-          writeWinCtx({ lastActiveTs: Date.now() });
+          if (!(typeof window.__tnIsInactivityDue === "function" && window.__tnIsInactivityDue())) {
+            safeSet(window.localStorage, ACTIVITY_KEY, String(Date.now()));
+            writeWinCtx({ lastActiveTs: Date.now() });
+          }
           return;
         }
       }
-      var nowClick = Date.now();
-      window.__tnInternalNavTs = nowClick;
-      safeSet(window.localStorage, ACTIVITY_KEY, String(nowClick));
-      safeDel(window.sessionStorage, "tn_force_preloader");
-      safeSet(window.sessionStorage, "tn_internal_hop", String(nowClick));
-      writeWinCtx({ active: 1, preloaderSeen: 1, forcePre: null, hopTs: nowClick, lastActiveTs: nowClick });
+      markInternalNav();
     } catch (_) {}
   }, true);
 
@@ -238,9 +262,12 @@
       var nowHide = Date.now();
       var hopNowRaw = safeGet(window.sessionStorage, "tn_internal_hop");
       var hopNowTs = hopNowRaw ? parseInt(hopNowRaw, 10) : 0;
+      var ctxHide = readWinCtx();
+      var ctxHopTs = ctxHide.hopTs ? parseInt(String(ctxHide.hopTs), 10) : 0;
       var isInternalNav =
-        (window.__tnInternalNavTs && (nowHide - window.__tnInternalNavTs) < 5000) ||
-        (hopNowTs > 0 && (nowHide - hopNowTs) < 5000);
+        (window.__tnInternalNavTs && (nowHide - window.__tnInternalNavTs) < 60000) ||
+        (hopNowTs > 0 && (nowHide - hopNowTs) < 60000) ||
+        (ctxHopTs > 0 && (nowHide - ctxHopTs) < 60000);
       if (!isInternalNav) {
         safeDel(window.sessionStorage, "tn_site_active");
         safeDel(window.sessionStorage, PRELOADER_SEEN_KEY);
@@ -311,6 +338,7 @@
       var hb = document.getElementById("hamburger");
       if (dd) { dd.classList.remove("active"); dd.classList.remove("tn-drawer-anim"); }
       if (hb) hb.classList.remove("active");
+      if (typeof window.__tnMarkInternalNav === "function") window.__tnMarkInternalNav();
       window.location.assign(dest);
     }, true);
   })();
@@ -3096,6 +3124,7 @@
                     <button type="button" class="tn-vibe-option" data-vibe="Nature" role="option" aria-selected="false"><span class="tn-vibe-check"></span><span>Nature</span></button>
                     <button type="button" class="tn-vibe-option" data-vibe="Pilgrimage" role="option" aria-selected="false"><span class="tn-vibe-check"></span><span>Pilgrimage</span></button>
                     <button type="button" class="tn-vibe-option" data-vibe="Family Fun" role="option" aria-selected="false"><span class="tn-vibe-check"></span><span>Family Fun</span></button>
+                    <button type="button" class="tn-vibe-option" data-vibe="Others" role="option" aria-selected="false"><span class="tn-vibe-check"></span><span>Others</span></button>
                 </div>
             </div>
             <div id="vibe-limit-warning" class="tn-vibe-warning" style="display: none;">
@@ -5080,12 +5109,14 @@
       var isBrandLogo = !!link.closest(".tn-header__logo, .menu-logo, .tf-logo-link");
       var nowNav = Date.now();
       try {
-        sessionStorage.removeItem("tn_force_preloader");
-        sessionStorage.setItem("tn_internal_hop", String(nowNav));
-      } catch (_) {}
-      try {
-        if (window.__tnWinCtx && window.__tnWinCtx.write) {
-          window.__tnWinCtx.write({ active: 1, preloaderSeen: 1, forcePre: null, hopTs: nowNav, lastActiveTs: nowNav });
+        if (typeof window.__tnMarkInternalNav === "function") {
+          window.__tnMarkInternalNav();
+        } else {
+          sessionStorage.removeItem("tn_force_preloader");
+          sessionStorage.setItem("tn_internal_hop", String(nowNav));
+          if (window.__tnWinCtx && window.__tnWinCtx.write) {
+            window.__tnWinCtx.write({ active: 1, preloaderSeen: 1, forcePre: null, hopTs: nowNav, lastActiveTs: nowNav });
+          }
         }
       } catch (_) {}
       applyActiveKey(key);
@@ -5285,6 +5316,22 @@
   var hadFocus = true;
   try { hadFocus = typeof document.hasFocus === "function" ? document.hasFocus() : true; } catch (_) {}
   var blurCheckTimer = 0;
+  var awayReplayTimer = 0;
+  function clearAwayReplayTimer() {
+    if (awayReplayTimer) { clearTimeout(awayReplayTimer); awayReplayTimer = 0; }
+  }
+  function scheduleAwayReplayTimer(baseTs) {
+    clearAwayReplayTimer();
+    var startTs = baseTs || awayAtTs || hiddenAtTs || frozenAtTs || 0;
+    if (!startTs) return;
+    var elapsed = Date.now() - startTs;
+    var remaining = Math.max(0, INACTIVITY_MS - elapsed);
+    awayReplayTimer = window.setTimeout(function () {
+      awayReplayTimer = 0;
+      if (isPreloaderActive) return;
+      checkInactivityAndReplay(false);
+    }, remaining);
+  }
   var lastMouseX = -1;
   var lastMouseY = -1;
   function syncClocks(now) {
@@ -5322,6 +5369,7 @@
     if (flightRaf) { cancelAnimationFrame(flightRaf); flightRaf = 0; }
     if (finishTimer) { clearTimeout(finishTimer); finishTimer = 0; }
     if (doneTimer) { clearTimeout(doneTimer); doneTimer = 0; }
+    clearAwayReplayTimer();
     if (pinTimer) { clearTimeout(pinTimer); pinTimer = 0; }
   }
 
@@ -5569,6 +5617,10 @@
   }
   runPreloader(false);
 
+  window.__tnIsInactivityDue = function () {
+    return pendingWakeReplay || detectSleepOrIdle(Date.now());
+  };
+
   function detectSleepOrIdle(now) {
     if (awayAtTs > 0 && (now - awayAtTs) >= INACTIVITY_MS) return true;
     if (hiddenAtTs > 0 && (now - hiddenAtTs) >= INACTIVITY_MS) return true;
@@ -5609,6 +5661,7 @@
       if (!hiddenAtTs) hiddenAtTs = now;
       if (!awayAtTs) awayAtTs = now;
       markActive(awayAtTs, true);
+      scheduleAwayReplayTimer(awayAtTs);
     } else {
       if (blurCheckTimer) { clearTimeout(blurCheckTimer); blurCheckTimer = 0; }
       hadFocus = true;
@@ -5616,6 +5669,7 @@
       hiddenAtTs = 0;
       frozenAtTs = 0;
       awayAtTs = 0;
+      clearAwayReplayTimer();
       if (!didReplay && !isPreloaderActive) {
         syncClocks(now);
         markActive(now, true);
@@ -5627,6 +5681,7 @@
     frozenAtTs = now;
     if (!awayAtTs) awayAtTs = now;
     markActive(awayAtTs, true);
+    scheduleAwayReplayTimer(awayAtTs);
   });
   document.addEventListener("resume", function () {
     var now = Date.now();
@@ -5657,15 +5712,19 @@
       var hopNowRaw = "";
       try { hopNowRaw = window.sessionStorage ? (window.sessionStorage.getItem("tn_internal_hop") || "") : ""; } catch (_) {}
       var hopNowTs = hopNowRaw ? parseInt(hopNowRaw, 10) : 0;
+      var ctxBlurHop = 0;
+      try { var _cb = window.__tnWinCtx && window.__tnWinCtx.read ? window.__tnWinCtx.read() : {}; ctxBlurHop = _cb.hopTs ? parseInt(String(_cb.hopTs), 10) : 0; } catch (_) {}
       var isInternalNav =
-        (window.__tnInternalNavTs && (nowCheck - window.__tnInternalNavTs) < 5000) ||
-        (hopNowTs > 0 && (nowCheck - hopNowTs) < 5000);
+        (window.__tnInternalNavTs && (nowCheck - window.__tnInternalNavTs) < 60000) ||
+        (hopNowTs > 0 && (nowCheck - hopNowTs) < 60000) ||
+        (ctxBlurHop > 0 && (nowCheck - ctxBlurHop) < 60000);
       if (isInternalNav) return;
       var hasFocusNow = true;
       try { hasFocusNow = typeof document.hasFocus === "function" ? document.hasFocus() : false; } catch (_) { hasFocusNow = false; }
       if (hadFocus && (!hasFocusNow || document.hidden)) {
         if (!awayAtTs) awayAtTs = blurTs;
         markActive(awayAtTs, true);
+        scheduleAwayReplayTimer(awayAtTs);
       }
     }, 150);
   });
@@ -5674,6 +5733,7 @@
     hadFocus = true;
     if (!document.hidden) {
       var didReplay = checkInactivityAndReplay(false);
+      clearAwayReplayTimer();
       if (!didReplay && !isPreloaderActive) {
         awayAtTs = 0;
         hiddenAtTs = 0;
@@ -5688,9 +5748,12 @@
     var hopNowRaw = "";
     try { hopNowRaw = window.sessionStorage ? (window.sessionStorage.getItem("tn_internal_hop") || "") : ""; } catch (_) {}
     var hopNowTs = hopNowRaw ? parseInt(hopNowRaw, 10) : 0;
+    var ctxHideHop = 0;
+    try { var _ch = window.__tnWinCtx && window.__tnWinCtx.read ? window.__tnWinCtx.read() : {}; ctxHideHop = _ch.hopTs ? parseInt(String(_ch.hopTs), 10) : 0; } catch (_) {}
     var isInternalNav =
-      (window.__tnInternalNavTs && (nowHide - window.__tnInternalNavTs) < 5000) ||
-      (hopNowTs > 0 && (nowHide - hopNowTs) < 5000);
+      (window.__tnInternalNavTs && (nowHide - window.__tnInternalNavTs) < 60000) ||
+      (hopNowTs > 0 && (nowHide - hopNowTs) < 60000) ||
+      (ctxHideHop > 0 && (nowHide - ctxHideHop) < 60000);
     if (!isInternalNav) {
       if (!awayAtTs) awayAtTs = nowHide;
       markActive(awayAtTs, true);
@@ -5711,6 +5774,7 @@
       if (blurCheckTimer) { clearTimeout(blurCheckTimer); blurCheckTimer = 0; }
       hadFocus = true;
       if (!checkInactivityAndReplay(true) && !isPreloaderActive) {
+        clearAwayReplayTimer();
         awayAtTs = 0;
         hiddenAtTs = 0;
         frozenAtTs = 0;
@@ -5744,7 +5808,7 @@
     }
     markActive(now, false);
     syncClocks(now);
-  }, 1000);
+  }, 250);
 
   /* Premium 0.1s Left-to-Right Diary Open Scroll Reveal */
   var trackedEls = [];
@@ -6058,6 +6122,54 @@
     window.addEventListener("scroll", requestBttTick, { passive: true });
     window.addEventListener("resize", requestBttTick, { passive: true });
     window.addEventListener("load", requestBttTick, { passive: true });
+  }
+
+  // Gentle wheel scroll sensitivity boost (~1.45x) without affecting modals, inner scrollers, zoom, or preloader lock
+  if (!window.__tnWheelBoostBound) {
+    window.__tnWheelBoostBound = true;
+    var TN_SCROLL_MULT = 1.45;
+    var reduceMotionScroll = false;
+    try {
+      reduceMotionScroll = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    } catch (_) {}
+    if (!reduceMotionScroll) {
+      window.addEventListener("wheel", function (e) {
+        try {
+          if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+          var root = document.documentElement;
+          if (!root || root.classList.contains("tn-preloading") || root.classList.contains("tn-gate-black") || root.classList.contains("tn-drawer-open")) return;
+          var body = document.body;
+          if (body && (window.getComputedStyle(body).overflowY === "hidden" || window.getComputedStyle(root).overflowY === "hidden")) return;
+          var rawY = e.deltaY;
+          var rawX = e.deltaX;
+          if (!rawY || Math.abs(rawX) > Math.abs(rawY)) return;
+          var dy = rawY;
+          if (e.deltaMode === 1) dy *= 16;
+          else if (e.deltaMode === 2) dy *= (window.innerHeight || 800);
+          var el = e.target;
+          while (el && el !== body && el !== root) {
+            if (el.nodeType === 1) {
+              var cs = window.getComputedStyle(el);
+              var oy = cs ? cs.overflowY : "";
+              if ((oy === "auto" || oy === "scroll" || oy === "overlay") && el.scrollHeight > el.clientHeight + 1) {
+                var canDown = dy > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1;
+                var canUp = dy < 0 && el.scrollTop > 1;
+                if (canDown || canUp) return;
+              }
+            }
+            el = el.parentElement;
+          }
+          var step = dy * TN_SCROLL_MULT;
+          if (!step) return;
+          e.preventDefault();
+          try {
+            window.scrollBy({ top: step, left: 0, behavior: "instant" });
+          } catch (_) {
+            window.scrollBy(0, step);
+          }
+        } catch (_) {}
+      }, { passive: false });
+    }
   }
 })();
 </script>
