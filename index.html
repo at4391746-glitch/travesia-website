@@ -8322,5 +8322,132 @@
     }
   }
 })();</script>
+<style id="tn-fluid-viewport-css">
+  :root {
+    --tn-fluid-px: clamp(18px, 4vw, 72px);
+  }
+  html {
+    width: 100% !important;
+    min-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: clip !important;
+  }
+  body {
+    width: 100% !important;
+    min-height: 100dvh !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-bottom: 0 !important;
+    box-sizing: border-box !important;
+  }
+  header.tn-header,
+  main,
+  .tn-main,
+  .tn-hero,
+  .tn-packages-section,
+  footer.travesia-footer,
+  .packages-page-wrapper,
+  .why-choose-us,
+  .cta-section,
+  .contact-section,
+  .travesia-map-section,
+  .visa-countries-section,
+  .visa-faq-section,
+  .otb-directory-section,
+  .otb-faq-section,
+  #tickets-cover-section,
+  #hotel-car-cover-section,
+  #about-us-section,
+  #faq-section,
+  #testimonials-section {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+  /* Edge-to-edge fluid layout shells (replaces narrow boxed max-width caps on laptops & wide monitors) */
+  .tn-header .container--custom,
+  .tn-hero .heroSwiper .swiper-slide > .container,
+  .tn-packages-section .container,
+  footer.travesia-footer .tf-inner,
+  .tn-page-header-inner,
+  .travesia-hero-feedback-inner,
+  .page-hero-content,
+  .contact-wrapper,
+  .travesia-map-wrap,
+  .travesia-map-head,
+  .otb-container,
+  .otb-faq-section > .otb-container,
+  .tk-wrap,
+  .visa-container,
+  .packages-page-wrapper .container,
+  .why-choose-us .container,
+  .tk-hero-section .tk-wrap,
+  .hc-hero-section .hc-wrap {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: var(--tn-fluid-px) !important;
+    padding-right: var(--tn-fluid-px) !important;
+    box-sizing: border-box !important;
+  }
+  /* Keep elevated bordered card sections cleanly inset from viewport edges while spanning full fluid width */
+  #tickets-cover-section,
+  #hotel-car-cover-section,
+  #about-us-section,
+  #faq-section,
+  #testimonials-section {
+    padding-left: var(--tn-fluid-px) !important;
+    padding-right: var(--tn-fluid-px) !important;
+  }
+  #tickets-cover-section > .tn-cover-container,
+  #hotel-car-cover-section > .tn-cover-container,
+  #about-us-section > .tn-ed-container,
+  #faq-section > .tn-ed-container,
+  #testimonials-section > .tn-ed-container,
+  .tn-cover-container,
+  .tn-ed-container {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+  /* Keep inner hero/body copy readable at wide monitor widths */
+  .tn-hero .tn-hero__desc {
+    max-width: 58ch !important;
+  }
+  .tn-cover-desc,
+  .tn-about-lead {
+    max-width: 64ch !important;
+  }
+  .travesia-hero-feedback-inner p {
+    max-width: 62ch !important;
+  }
+  .tn-hero .tn-hero__bg {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+  }
+  footer.travesia-footer {
+    margin-bottom: 0 !important;
+  }
+  /* Preserve fixed-header clearance on mobile/tablet without dead bottom gap */
+  @media (min-width: 992px) {
+    .tn-hero,
+    .tn-hero .heroSwiper,
+    .tn-hero .heroSwiper .swiper-wrapper,
+    .tn-hero .heroSwiper .swiper-slide {
+      min-height: calc(100dvh - var(--tn-hdr-h, 104px)) !important;
+    }
+  }
+  @media (max-width: 767px) {
+    :root {
+      --tn-fluid-px: 16px;
+    }
+  }
+</style>
 </body>
 </html>
