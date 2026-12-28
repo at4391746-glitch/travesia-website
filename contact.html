@@ -7954,7 +7954,7 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
 })();</script>
 <style id="tn-fluid-viewport-css">
   :root {
-    --tn-fluid-px: clamp(18px, 4vw, 72px);
+    --tn-fluid-px: clamp(20px, 2.2vw, 36px);
   }
   html {
     width: 100% !important;
@@ -7996,8 +7996,7 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
     max-width: none !important;
     box-sizing: border-box !important;
   }
-  /* Edge-to-edge fluid layout shells (replaces narrow boxed max-width caps on laptops & wide monitors) */
-  .tn-header .container--custom,
+  /* Edge-to-edge fluid layout shells aligned tightly on one crisp horizontal datum */
   .tn-hero .heroSwiper .swiper-slide > .container,
   .tn-packages-section .container,
   footer.travesia-footer .tf-inner,
@@ -8022,6 +8021,63 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
     padding-left: var(--tn-fluid-px) !important;
     padding-right: var(--tn-fluid-px) !important;
     box-sizing: border-box !important;
+  }
+  /* Desktop header edge-to-edge alignment: logo flush left, nav flush right on the same datum (mobile untouched) */
+  @media (min-width: 992px) {
+    header.tn-header .container--custom,
+    header.tn-header .sticky-active .container--custom {
+      width: 100% !important;
+      max-width: none !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      padding-left: var(--tn-fluid-px) !important;
+      padding-right: var(--tn-fluid-px) !important;
+      box-sizing: border-box !important;
+    }
+    header.tn-header .sticky-active .row {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      flex-wrap: nowrap !important;
+      width: 100% !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+    header.tn-header .sticky-active .col {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      margin-left: 0 !important;
+    }
+    header.tn-header .sticky-active .col-auto.d-none.d-lg-block {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      margin-left: auto !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+    header.tn-header .tn-header__logo,
+    header.tn-header .tn-header__logo a {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    header.tn-header .main-menu > ul {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      gap: clamp(24px, 2.8vw, 48px) !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .tn-hero,
+    .tn-hero .heroSwiper,
+    .tn-hero .heroSwiper .swiper-wrapper,
+    .tn-hero .heroSwiper .swiper-slide {
+      min-height: calc(100dvh - var(--tn-hdr-h, 104px)) !important;
+    }
   }
   /* Keep elevated bordered card sections cleanly inset from viewport edges while spanning full fluid width */
   #tickets-cover-section,
@@ -8063,15 +8119,6 @@ window.open('https://www.google.com/maps/dir/?api=1&destination=A-19+Shanti+Dham
   }
   footer.travesia-footer {
     margin-bottom: 0 !important;
-  }
-  /* Preserve fixed-header clearance on mobile/tablet without dead bottom gap */
-  @media (min-width: 992px) {
-    .tn-hero,
-    .tn-hero .heroSwiper,
-    .tn-hero .heroSwiper .swiper-wrapper,
-    .tn-hero .heroSwiper .swiper-slide {
-      min-height: calc(100dvh - var(--tn-hdr-h, 104px)) !important;
-    }
   }
   @media (max-width: 767px) {
     :root {
